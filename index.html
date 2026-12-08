@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Me the MONEY</title>
+<meta name="description" content="주식 공부를 위해 만든 결과 페이지 모음">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6370;--line:#e3e6eb;--accent:#0f7a4a;--accent-bg:#e7f5ee;--muted-bg:#f0f1f4}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#eef0f3;--sub:#9aa3af;--line:#2a2f37;--accent:#3ccf8e;--accent-bg:#16301f;--muted-bg:#20242b}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.55;word-break:keep-all}
+  .wrap{max-width:880px;margin:0 auto;padding:56px 20px 40px}
+  header h1{margin:0;font-size:clamp(32px,6vw,48px);letter-spacing:-.02em;font-weight:800}
+  header h1 b{color:var(--accent)}
+  header p{margin:10px 0 0;color:var(--sub);font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:36px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+  a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08);border-color:var(--accent);outline:none}
+  .icon{font-size:30px;line-height:1}
+  .card h2{margin:14px 0 6px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--sub);font-size:14.5px;flex:1}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px}
+  .tag{background:var(--accent-bg);color:var(--accent);padding:3px 9px;border-radius:999px;font-weight:600}
+  .go{color:var(--accent);font-weight:700}
+  .card.soon{opacity:.6}
+  .card.soon .tag{background:var(--muted-bg);color:var(--sub)}
+  footer{margin-top:44px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Show Me the <b>MONEY</b></h1>
+    <p>주식 공부를 위해 만든 페이지 모음이에요. 카드를 누르면 열려요.</p>
+  </header>
+  <main class="grid" id="list"></main>
+  <footer>정보 제공용이며 투자 권유가 아닙니다. 매수·매도 판단은 본인 몫이에요.</footer>
+</div>
+<script>
+// 새 결과 페이지를 추가할 때 아래 목록에 한 줄만 더하면 됩니다. path가 없으면 "준비 중" 카드로 보여요.
+const PAGES = [
+  {icon:"📊", title:"EarningsLens · 실적발표 핵심 추적기", desc:"관심 종목의 실적 발표를 한 화면에. 예상 대비 실적, 발표 다음 날 주가, 경영진 발언과 장기 차트를 함께 봐요.", tag:"평일 아침 갱신", path:"earningslens/"},
+  {icon:"🗞️", title:"주간 신기술 카드뉴스", desc:"매주 월요일, 주가에 영향을 줄 만한 신기술 뉴스를 카드뉴스로 정리해요. 관련 종목과 주목도 순위도 함께.", tag:"매주 월요일", path:"cardnews/"}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("list").innerHTML = PAGES.map(p => p.path
+  ? `<a class="card" href="${esc(p.path)}"><div class="icon">${p.icon}</div><h2>${esc(p.title)}</h2><p>${esc(p.desc)}</p><div class="meta"><span class="tag">${esc(p.tag)}</span><span class="go">열기 →</span></div></a>`
+  : `<div class="card soon"><div class="icon">${p.icon}</div><h2>${esc(p.title)}</h2><p>${esc(p.desc)}</p><div class="meta"><span class="tag">준비 중</span></div></div>`
+).join("");
+</script>
+</body>
+</html>

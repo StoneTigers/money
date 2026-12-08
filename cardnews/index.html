@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신기술 뉴스로 배우기</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+/* VOICE: calm weekly timetable for a personal study series
+   IDEA: a station departure board, one row per weekly issue
+   PICTURE: the board itself, huge issue numbers hanging left
+   COLOUR and TYPE: white, black, signal red; Archivo numerals + Noto Sans KR
+   LAYOUT: strict left edge, thick top rule, newest first */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#111,#f2f2f2);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1000px}
+header{border-top:10px solid var(--line);padding-top:20px}
+h1{font-weight:900;font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--grey);margin:0}
+.sub b{color:var(--red)}
+ol{list-style:none;margin:36px 0 0;padding:0;border-top:3px solid var(--line)}
+li{display:grid;grid-template-columns:clamp(72px,16vw,140px) minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--grey)}
+.no{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(40px,9vw,72px);line-height:.9;color:var(--red)}
+.date{font-weight:700;font-size:15px;color:var(--grey);white-space:nowrap}
+a.t{display:inline-block;color:var(--ink);font-weight:900;font-size:clamp(20px,4.5vw,26px);line-height:1.25;text-decoration:none;margin:2px 0 10px;padding:4px 0}
+a.t:hover,a.t:focus-visible{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;outline:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1.5px solid var(--line);padding:3px 10px;font-size:14px;font-weight:700}
+a.alt{display:inline-block;margin-top:10px;font-size:14px;color:var(--grey)}
+.empty{color:var(--grey);padding:24px 0}
+footer{color:var(--grey);font-size:14px;margin-top:28px}
+</style></head><body>
+<main class="band">
+<header><h1>신기술 뉴스로 배우기</h1>
+<p class="sub">매주 월요일 아침 <b>07:00</b>에 새 호가 이 목록 맨 위에 자동으로 쌓여요. 주가에 영향 줄 만한 핫한 신기술만 골라요.</p></header>
+<ol id="list"></ol>
+<footer>정보 제공용이며 투자 권유가 아닙니다. 매수·매도 판단은 본인 몫입니다.</footer>
+</main>
+<script>
+{
+// page: 이 목차 artifact 안의 파일(같은 화면에서 열림). url: 따로 발행된 카드뉴스 artifact(새 창).
+const ISSUES=[
+{no:1,date:"2026-12-07",title:"주간 신기술 카드뉴스 – 2026-12-07",page:"issues/2026-12-07.html",url:"https://claude.ai/artifact/K8BE2337p8P7xHRbUX9vHC",topics:["전력망 장비(변압기)","양자내성암호(PQC)","네오클라우드","아마존 AI칩·HBM4","휴머노이드 로봇"]},
+{no:2,date:"2026-12-08",title:"주간 신기술 카드뉴스 – 2026-12-08",page:"issues/2026-12-08.html",url:"https://claude.ai/artifact/ViN858GzTU1vRP8XBTgXNm",topics:["엔비디아 회계 쇼크","메타 '뮤즈' 유럽 출시","테슬라·스페이스X 합병 결렬","AI 개발 속도 조절론"]},
+/*ISSUES-END*/
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const el=document.getElementById('list');
+const rows=ISSUES.slice().sort((a,b)=>b.no-a.no);
+el.innerHTML=rows.length?rows.map(i=>`<li><div class="no">${esc(i.no)}</div><div><div class="date">${esc(i.date)}</div><a class="t" href="${esc(i.page||i.url)}"${i.page?'':' target="_blank" rel="noopener"'}>${esc(i.title)}</a><div class="tags">${(i.topics||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>${i.page&&i.url?`<a class="alt" href="${esc(i.url)}" target="_blank" rel="noopener">따로 열기</a>`:''}</div></li>`).join(''):'<li class="empty">아직 발행된 호가 없어요.</li>';
+}
+</script>
+</body></html>
