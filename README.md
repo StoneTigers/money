@@ -1,6 +1,6 @@
 # Show Me the MONEY
 
-주식 관련 결과 페이지만 모아 공개하는 저장소입니다. 주소: https://stonetigers.github.io/show-me-the-money/
+주식 관련 결과 페이지만 모아 공개하는 저장소입니다. 주소: https://stonetigers.github.io/money/
 
 | 경로 | 내용 | 원본(비공개) | 갱신 방식 |
 |---|---|---|---|
