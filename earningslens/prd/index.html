@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>EarningsLens 기획서 (PRD)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+@page{size:A4;margin:16mm 15mm 16mm 15mm}
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#059669;--dn:#f43f5e;--acc:#2563eb;--amb:#d97706;--bg:#f8fafc}
+*{box-sizing:border-box}
+body{max-width:860px;margin:0 auto!important;padding:28px 20px 60px;background:#fff;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);font-size:10.2pt;line-height:1.62;margin:0}
+h1{font-size:25pt;font-weight:800;margin:0 0 4px;letter-spacing:-.5px}
+h2{font-size:15pt;font-weight:800;margin:26px 0 8px;padding-bottom:5px;border-bottom:2.5px solid var(--ink);break-after:avoid}
+h3{font-size:11.5pt;font-weight:800;margin:16px 0 5px;break-after:avoid}
+h2 .n{color:var(--up);margin-right:6px}
+p{margin:5px 0}
+ul,ol{margin:4px 0;padding-left:20px} li{margin:2px 0}
+table{width:100%;border-collapse:collapse;margin:7px 0 10px;font-size:9.2pt;break-inside:auto}
+th,td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}
+th{background:#f1f5f9;font-weight:700}
+tr{break-inside:avoid}
+.page{break-after:page}
+.cover{min-height:auto;gap:24px;display:flex;flex-direction:column;justify-content:space-between}
+.tag{display:inline-block;font-size:8.6pt;font-weight:700;padding:2px 8px;border-radius:99px;background:#ecfdf5;color:var(--up);border:1px solid #a7f3d0}
+.tag.w{background:#fff7ed;color:var(--amb);border-color:#fed7aa}
+.tag.b{background:#eff6ff;color:var(--acc);border-color:#bfdbfe}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:8px 0;background:var(--bg);break-inside:avoid}
+.box.g{border-left:4px solid var(--up)} .box.w{border-left:4px solid var(--amb);background:#fffbeb} .box.r{border-left:4px solid var(--dn);background:#fff1f2}
+.mut{color:var(--mut);font-size:9pt}
+figure{margin:8px 0 12px;break-inside:avoid;text-align:center}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:8.6pt;color:var(--mut);margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.k{font-weight:700}
+.wire{display:grid;grid-template-columns:65fr 35fr;gap:6px;font-size:8.6pt;break-inside:avoid}
+.wire div{border:1.5px dashed #94a3b8;border-radius:6px;padding:6px 8px;background:#fff}
+.wire .hd{grid-column:1/3;background:#f1f5f9}
+.wire .ft{grid-column:1/3;text-align:center;color:var(--mut)}
+.wire .col div{margin-bottom:5px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid #0002}
+.flow{display:flex;gap:4px;align-items:stretch;font-size:8.6pt;margin:8px 0;break-inside:avoid}
+.flow div{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;text-align:center}
+.flow span{align-self:center;color:var(--mut);font-weight:700}
+code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4px;font-size:8.8pt}
+.toc li{margin:1px 0}
+@media (max-width:640px){.grid2,.grid3,.wire{grid-template-columns:1fr!important}.wire .hd,.wire .ft{grid-column:1}.flow{flex-direction:column}.flow span{transform:rotate(90deg)}table{display:block;overflow-x:auto}h1{font-size:30pt!important}th{white-space:nowrap}.dl .hm{display:none}.dl{font-size:9pt}}
+.dl{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 0;margin:-28px 0 18px;display:flex;justify-content:space-between;align-items:center;font-size:10pt}
+.dl a{white-space:nowrap;color:#fff;background:#059669;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+.dl .b{color:#475569;background:none;padding:0}
+@media print{.dl{display:none}}
+</style></head><body>
+<div class="dl"><a class="b" href="../../">← MONEY</a><span><a class="b hm" href="../" style="margin-right:14px">EarningsLens 열기</a><a href="EarningsLens_PRD.pdf" download>PDF 받기</a></span></div>
+
+<!-- 표지 -->
+<section class="page cover">
+<div>
+<div class="mut" style="font-weight:700;letter-spacing:1px">AI SHIFT · [CLAUDE] 프로젝트 01 · 요구사항 / 기능명세서 (PRD)</div>
+<div style="height:60px"></div>
+<span class="tag">웹 앱 · 미국 주식 초보자용</span>
+<h1 style="font-size:38pt;margin-top:12px">EarningsLens</h1>
+<div style="font-size:16pt;font-weight:700;color:#334155">실적 발표, 무엇을 봐야 하는지 알려 주는 한 장짜리 화면</div>
+<p style="font-size:11pt;color:#475569;margin-top:14px;max-width:150mm">미국 주식 실적 발표를 앞둔 초보 투자자가 <b>EPS·매출과 함께 꼭 봐야 할 업종 핵심 지표 3개</b>, 최근 4분기 성적표, 실명 애널리스트 반응, 그리고 <b>장기 주가 고점·저점에서 경영진이 했던 말</b>을 원문 출처와 함께 한 화면에서 보게 해 주는 웹 앱입니다.</p>
+<figure style="margin-top:22px"><img src="img/s_top.jpg" style="max-height:95mm"><figcaption>현재 프로토타입 첫 화면 (데스크톱, 라이트 모드, 레나 LEN 선택)</figcaption></figure>
+</div>
+<table style="font-size:9.6pt">
+<tr><th style="width:28%">작성자</th><td>홍석호</td></tr>
+<tr><th>작성일 / 버전</th><td>2026-12-09 / v1.0 (과정 제출본)</td></tr>
+<tr><th>공개 주소 (로그인 없이 열림)</th><td>https://stonetigers.github.io/money/earningslens/</td></tr>
+<tr><th>문서 성격</th><td>이 문서만 보고 개발자가 질문 없이 만들 수 있도록 쓴 최종 사양서입니다.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>목차</h2>
+<ol class="toc">
+<li>프로젝트 서사: 왜 이걸 만드나</li>
+<li>제품 개요: 누구를 위한, 무엇을 하는 앱인가</li>
+<li>사용자와 사용 흐름</li>
+<li>화면 구성과 디자인 (화면 배치도, 실제 화면, 색·글꼴·테마)</li>
+<li>기능 명세 (F1~F14, 종목 풀 관리, 산업 생태계 지도)</li>
+<li>데이터와 출처 원칙</li>
+<li>기술 구조와 배포</li>
+<li>완성 판정 기준 (수용 기준)</li>
+<li>하지 않는 것, 알려진 한계와 위험</li>
+<li>개발 계획과 용어 풀이</li>
+</ol>
+
+<h2><span class="n">1</span>프로젝트 서사: 왜 이걸 만드나</h2>
+<h3>출발점: "실적 좋은데 왜 떨어져요?"</h3>
+<p>주식 커뮤니티나 유튜브 주식 방송 댓글창을 보면 실적 시즌마다 같은 질문이 올라옵니다. "실적 좋게 나왔는데 왜 주가는 떨어져요?", "실적이 안 좋다는데 왜 올라요?" 제가 만나 온 고객분들께도 정말 자주 들은 질문입니다. 실적이 좋다는 뉴스에 가진 돈을 다 넣고, 나쁘다는 뉴스에 다 팔아 버리는 안타까운 모습도 많이 봤습니다.</p>
+<h3>주가는 숫자 하나로 움직이지 않는다</h3>
+<p>주가에는 시장의 기대가 먼저 들어가 있습니다. 그래서 실적이 좋은지 나쁜지는 숫자의 절대 크기가 아니라 <b>시장이 이미 기대한 수준과 비교해서</b> 정해집니다. 좋은 실적을 모두가 예상하고 미리 사 두었다면, 막상 좋은 숫자가 나와도 더 오를 힘이 없을 수 있습니다. 반대로 나쁜 소식이 이미 주가에 충분히 반영돼 있었다면, 예상보다 덜 나쁜 숫자에 주가가 오를 수 있습니다.</p>
+<p>그래서 이번 분기 숫자는 "그동안 주가가 미리 걸어 둔 기대가 맞았는지" 확인하는 과정에 가깝습니다. 시장이 더 크게 반응하는 건 그다음, 회사가 내놓는 앞으로의 전망(가이던스)과, 그에 따라 애널리스트들의 예상치가 위로 고쳐지는지 아래로 고쳐지는지입니다. 한 분기 숫자만 보기보다 여러 분기에 걸친 흐름이 이어지는지 꺾이는지를 봐야 하는 이유입니다.</p>
+<h3>업종마다 "계속 잘될지"를 보여 주는 지표가 다르다</h3>
+<p>매출과 EPS는 모든 회사에 공통인 성적표이자 결과입니다. 하지만 그 결과가 앞으로도 이어질지를 먼저 보여 주는 신호는 업종마다 다릅니다.</p>
+<ul>
+<li><b>금리가 높은 시기의 주택건설사</b>(레나 등)는 집을 팔기 위해 가격 할인이나 대출 금리 지원 같은 "인센티브"를 얼마나 쓰는지가 중요합니다. 인센티브를 많이 쓸수록 이익률이 깎이기 때문입니다.</li>
+<li><b>구독형 소프트웨어 회사</b>는 해마다 반복해서 들어오는 구독 매출(연간 반복 매출, ARR)이 얼마나 꾸준히 늘어나는지, 기존 고객이 쓰는 돈을 늘리고 있는지가 핵심입니다.</li>
+</ul>
+<h3>같은 회사도 시기에 따라 봐야 할 지표가 바뀐다</h3>
+<p>테슬라를 예로 들면, 성장 초기에는 분기마다 차를 몇 대 인도했는지가 가장 큰 관심사였습니다. 지금도 인도량은 중요하지만, 주가에서 로보택시, 휴머노이드 로봇 옵티머스 같은 미래 사업에 대한 기대가 차지하는 비중이 훨씬 커졌고, 최근에는 스페이스X와의 합병 검토 보도까지 관심을 끌고 있습니다. 같은 회사라도 금리와 경기, 회사의 성장 단계에 따라 시장이 주목하는 지표가 달라지고, 이 변화를 혼자 따라가기는 생각보다 어렵습니다.</p>
+<h3>그래서 만드는 것</h3>
+<p>EarningsLens는 실적 발표 전에 "이 회사는 지금 이 시기에 이 지표를 보세요"를 알려 주는 서비스입니다. 종목마다 지금 중요한 지표 3개를 골라 지난 값과 회사 전망을 함께 보여 주고, 지난 실적 때 시장과 애널리스트가 실제로 어떻게 반응했는지, 과거 주가가 크게 꺾였던 고점과 저점에서 경영진이 어떤 이야기를 했는지를 원문 출처와 함께 보여 줍니다. 시기마다 달라지는 이야기(내러티브)를 읽는 눈을 기르도록 돕는 것이 목표이며, 사고팔 시점을 알려 주는 서비스는 아닙니다.</p>
+<h3>포트폴리오 관점</h3>
+<ul>
+<li>실제 공시·기사·콜 원문만 쓰고 출처를 하나하나 연결하는 <b>데이터 신뢰성 설계</b>(가짜 수치·가짜 인용 0건을 자동 검사).</li>
+<li>금융 비전문가가 AI 에이전트와 "금융 전문가 리뷰어" 에이전트를 함께 돌리며 지표 선택과 표현을 검증받는 <b>하네스 기반 개발 방식</b>.</li>
+<li>서버 없이 HTML 한 파일로 동작하고, 누구나 링크로 바로 여는 공개 배포.</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="n">2</span>제품 개요</h2>
+<table>
+<tr><th style="width:22%">한 줄 요약</th><td>미국 주식 초보자가 <b>실적 발표 전후에 무엇을 봐야 하는지</b> 한 화면에서 알려 주는 웹 앱.</td></tr>
+<tr><th>대상 사용자</th><td>금융 전문가가 아닌 한국어 사용 개인 투자자. 영어 리포트를 읽기 부담스럽고, 실적 발표 날 헤드라인만 보고 판단해 온 사람.</td></tr>
+<tr><th>해결하는 문제</th><td>① 업종별로 진짜 중요한 지표를 모른다 ② 지난 실적 때 왜 올랐고 왜 빠졌는지 모른다 ③ 애널리스트가 무엇을 근거로 의견을 바꿨는지 모른다 ④ 경영진 말을 어떤 맥락에서 들어야 할지 모른다.</td></tr>
+<tr><th>핵심 가치</th><td>쉬운 한국어 + 실제 원문 출처 + 한 화면. 모든 숫자와 인용은 눌러서 원문(SEC 공시, 회사 보도자료, 기사, 콜 원문)을 확인할 수 있다.</td></tr>
+<tr><th>이 앱이 아닌 것</th><td>주가 예측기, 매매 신호, 투자 자문이 아니다. 화면 문구도 그렇게 읽히지 않아야 한다.</td></tr>
+<tr><th>대상 종목 (17개, 한정 풀)</th><td>주택건설 LEN·DHI / 반도체 NVDA·TSM·MU / AI 클라우드 CRWV·NBIS / 전력·전기장비 ETN·GEV / 보안·네트워크 PANW·CRWD·NET / 스트리밍 NFLX / 양자컴퓨팅 IONQ / 우주 RKLB·<b>SPCX(스페이스X, 신규)</b> / 바이오 MRNA<br><span class="mut">데이터 수집 비용 때문에 종목 수에 상한(20개)을 두고, 새 종목은 "신기술 뉴스로 배우기" 프로젝트의 점수로 들어온다(F13).</span></td></tr>
+<tr><th>플랫폼</th><td>웹 (PC·모바일 브라우저). 로그인 없이 공개 주소로 열림. HTML 한 파일로 오프라인 실행도 가능.</td></tr>
+</table>
+
+<h3>가장 중요한 원칙 3가지</h3>
+<div class="grid3">
+<div class="box g"><b>① 확인한 데이터만</b><br><span class="mut">확인 못 한 값은 "미확인" 또는 "샘플"로 표시. 가짜 URL·가상 인물은 절대 넣지 않는다.</span></div>
+<div class="box g"><b>② 쉬운 말</b><br><span class="mut">AMC·BMO·KPI 같은 약어 대신 "장 마감 후 발표", "핵심 지표". 어려운 용어는 ⓘ를 누르면 한 줄 풀이.</span></div>
+<div class="box g"><b>③ 예측하지 않기</b><br><span class="mut">"사라/팔라"가 아니라 "이걸 보라"만 말한다. 자체 기준선은 회색 "참고용"으로 구분.</span></div>
+</div>
+
+<h2><span class="n">3</span>사용자와 사용 흐름</h2>
+<h3>대표 사용자 (페르소나)</h3>
+<div class="box">
+<b>민지 (30대 직장인, 미국 주식 2년 차)</b> · 엔비디아와 넷플릭스를 갖고 있다. 실적 발표는 다음 날 아침 뉴스로 확인한다. "EPS 상회인데 왜 -5%야?"가 늘 궁금하다. 영어 콜 원문을 읽을 시간은 없다.
+</div>
+<h3>주요 사용 흐름</h3>
+<div class="flow">
+<div><b>1. 접속</b><br>"곧 실적 발표" 띠에서 이번 주 발표 종목 확인</div><span>→</span>
+<div><b>2. 종목 선택</b><br>검색 또는 테마별 목록에서 고르기</div><span>→</span>
+<div><b>3. 미리 보기</b><br>핵심 지표 3개와 지난 4분기 성적표 확인</div><span>→</span>
+<div><b>4. 맥락 읽기</b><br>애널리스트 반응, 장기 고점·저점 발언 확인</div><span>→</span>
+<div><b>5. 준비</b><br>체크리스트 체크, 메모 작성·내보내기</div>
+</div>
+<table>
+<tr><th style="width:30%">사용자가 원하는 것 (사용자 이야기)</th><th>앱이 해 주는 것</th></tr>
+<tr><td>이번 주 실적 발표하는 종목이 뭔지 알고 싶다</td><td>"곧 실적 발표" 띠에 D-day와 한국 시간을 함께 보여 준다 (F2)</td></tr>
+<tr><td>이 회사 실적에서 EPS 말고 뭘 봐야 하나</td><td>업종 핵심 지표 3개 카드: 지난 값, 회사 가이던스, 왜 중요한지 (F4)</td></tr>
+<tr><td>지난번엔 숫자가 좋았는데 왜 떨어졌나</td><td>최근 4분기 표: 예상 대비 결과, 다음 날 주가, 결정적 지표, 경영진 발언 (F5)</td></tr>
+<tr><td>전문가들은 무엇을 보고 의견을 바꿨나</td><td>지표 결과 → 실명 애널리스트 코멘트 → 목표가 변화 한 줄 (F7)</td></tr>
+<tr><td>경영진 말을 얼마나 믿어야 하나</td><td>장기 차트의 고점·저점마다 그 무렵 경영진 발언 원문과 번역 (F6)</td></tr>
+<tr><td>발표 날 뭘 확인할지 적어 두고 싶다</td><td>종목별 체크리스트와 자동 저장 메모, 텍스트 파일 내보내기 (F9)</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">4</span>화면 구성과 디자인</h2>
+<h3>4.1 화면 배치도 (한 페이지 구조)</h3>
+<div class="wire">
+<div class="hd"><b>헤더</b> · 제목 · 프로토타입 배지 · 라이트/다크 전환<br>[티커·종목명 검색창] [전체 N개 ▾] [곧 실적 발표 띠]<br>선택 종목 요약 줄: D-day · 발표 시점 · 회사명 · 직전 분기 실적 · 데이터 출처 요약<br>[이 종목이 속한 생태계 ▾] (접힌 카드, F14)</div>
+<div class="col">
+<div><b>① 업종 핵심 지표 TOP 3 카드</b> (가로 3장)</div>
+<div><b>② 최근 4분기 표</b> + 행을 누르면 그 분기 경영진 발언</div>
+<div><b>③ 장기 차트</b> (주가 고점·저점과 그때의 발언)</div>
+</div>
+<div class="col">
+<div><b>④ 실적 지표 → 애널리스트 반응</b> (분기 선택)</div>
+<div><b>⑤ 콜 질문이 몰린 주제</b> (막대)</div>
+<div><b>⑥ 질문한 애널리스트</b> (접힘)</div>
+<div><b>⑦ 실적 발표 전 체크리스트 · 메모</b></div>
+</div>
+<div class="ft">바닥글: 데이터 성격 안내 (예측·자문 아님, 출처 기준)</div>
+</div>
+<p class="mut">PC(폭 1280px)에서는 왼쪽 약 65%, 오른쪽 약 35% 두 열. 모바일(폭 390px)에서는 위 순서대로 한 열로 쌓인다. 페이지 전체에 가로 스크롤이 생기면 안 된다(표만 표 안에서 가로 스크롤).</p>
+
+<h3>4.2 실제 화면</h3>
+<figure><img src="img/s_table.jpg" style="width:88%"><figcaption>② 최근 4분기 표와 분기 발언. 예상 대비 결과는 영어 Beat/Miss 대신 색(초록 상승, 코랄 하락)과 +/− 부호로 표시. 현재 시안 화면이며, 제목과 열 이름은 5장 사양(리뷰 반영)대로 바뀜</figcaption></figure>
+</section>
+
+<section>
+<figure><img src="img/s_lt.jpg" style="max-height:150mm"><figcaption>③ 장기 차트. 월봉 주가(로그 눈금) 위에 최근 4분기 합 EPS 선과 분기 점, 고점·저점 표시. 실적 지점을 누르면 그 분기 경영진 발언과 증권사 반응 말풍선이 열림</figcaption></figure>
+<div class="grid2">
+<figure><img src="img/s_rx.jpg" style="max-height:95mm"><figcaption>④ 실적 지표 → 실명 애널리스트 반응 → 목표가</figcaption></figure>
+<figure><img src="img/s_check.jpg" style="max-height:95mm"><figcaption>⑤~⑦ 콜 질문 주제, 체크리스트, 메모</figcaption></figure>
+</div>
+</section>
+
+<section>
+<div class="grid3" style="align-items:start">
+<figure><img src="img/mob_light.jpg"><figcaption>모바일 · 라이트</figcaption></figure>
+<figure><img src="img/mob_dark.jpg"><figcaption>모바일 · 다크 (클라우드플레어 NET)</figcaption></figure>
+<div class="box" style="font-size:9pt"><b>모바일 규칙</b><ul><li>한 열로 쌓기</li><li>누르는 영역 최소 40~44px</li><li>차트: 두 손가락 확대, 한 손가락 좌우 이동, 세로 스크롤은 페이지에 양보</li><li>말풍선은 탭으로 열고 바깥을 탭해 닫음</li></ul></div>
+</div>
+<figure><img src="img/desk_dark.jpg" style="max-height:80mm"><figcaption>데스크톱 · 다크 모드 (엔비디아 NVDA)</figcaption></figure>
+
+<h3>4.3 디자인 시스템</h3>
+<table>
+<tr><th style="width:22%">항목</th><th>규칙</th></tr>
+<tr><td>분위기</td><td>깔끔한 금융 대시보드. 흰 바탕(다크는 짙은 남색) 위 둥근 카드, 얇은 회색 테두리. 장식보다 숫자가 먼저 보이게.</td></tr>
+<tr><td>색</td><td><span class="sw" style="background:#059669"></span>상승·좋음 에메랄드 초록 <span class="sw" style="background:#f43f5e;margin-left:8px"></span>하락·나쁨 코랄 <span class="sw" style="background:#2563eb;margin-left:8px"></span>회사 가이던스·비교값 파랑 <span class="sw" style="background:#94a3b8;margin-left:8px"></span>참고용 자체 기준 회색 점선 <span class="sw" style="background:#f59e0b;margin-left:8px"></span>샘플·추정·주의 주황</td></tr>
+<tr><td>테마</td><td>라이트/다크 두 가지. 처음엔 기기 설정을 따르고, 헤더 버튼으로 바꾼다.</td></tr>
+<tr><td>글꼴</td><td>시스템 산세리프. 숫자는 굵게, 보조 설명은 작은 회색 글씨.</td></tr>
+<tr><td>아이콘</td><td>lucide 선 아이콘(필요한 것만 내장).</td></tr>
+<tr><td>지표 게이지</td><td>검은 점 = 실적값, 파란 막대 = 회사 가이던스 범위, 회색 점선 구간 = 참고용 자체 기준.</td></tr>
+<tr><td>용어 표시</td><td>어려운 용어는 점선 밑줄 + ⓘ. 누르면 한 줄 풀이.</td></tr>
+<tr><td>출처 표시</td><td>항목마다 배지를 붙이지 않고, 섹션 아래 버튼 하나 "근거 N건 · 최신순"을 누르면 출처 목록이 펼쳐짐.</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">5</span>기능 명세</h2>
+<p class="mut">우선순위: <span class="tag">필수</span> 첫 공개에 반드시 있어야 함 · <span class="tag b">중요</span> 있어야 완성도가 남 · <span class="tag w">추가</span> 시간이 되면</p>
+<table>
+<tr><th style="width:15%">기능</th><th style="width:9%">우선</th><th>무엇을, 어떻게</th></tr>
+<tr><td><b>F1 종목 선택</b></td><td><span class="tag">필수</span></td><td>검색창에 티커·한글 이름·영문 이름·업종으로 찾기(없으면 "없음" 안내). "전체 N개" 버튼을 누르면 테마별 묶음 목록이 펼쳐지고, 바깥 클릭이나 Esc로 닫힘. 고른 종목은 주소 끝 <code>#티커</code>와 브라우저에 저장되어 새로고침·링크 공유 때 같은 종목이 열림.</td></tr>
+<tr><td><b>F2 곧 실적 발표 띠</b></td><td><span class="tag">필수</span></td><td>회사가 확정한 날짜는 7일 안, 추정 날짜는 14일 안 종목을 가까운 순으로(발표 다음 날까지 유지). 날짜는 미국 동부시간 기준, "장 시작 전 / 장 마감 후 발표"와 한국 시간을 함께. 추정일은 "추정일" 표시. 해당 종목이 없으면 "없음 · 다음은 ○○ D-n".</td></tr>
+<tr><td><b>F3 종목 요약 줄</b></td><td><span class="tag">필수</span></td><td>D-day, 발표 시점, 회사명·업종·회계 분기, 발표일(확정이면 회사 공지 링크). 직전 분기 EPS·매출과 예상치(없으면 "컨센서스 미확인"). "실제 공시·기사·콜 원문 N곳으로 확인, 샘플 M건"처럼 쉬운 말의 출처 요약.</td></tr>
+<tr><td><b>F4 업종 핵심 지표 TOP 3</b></td><td><span class="tag">필수</span></td><td>카드마다: 지표 영문명+한국어명, 한 줄 풀이, 직전 분기 값, 비교값(회사 가이던스 등), 참고용 자체 기준과 그 근거, 좋은 방향(높을수록/낮을수록), "왜 중요한가" 한 단락. "참고 비교 구간"은 고정된 우선순위로 고른다: 회사 가이던스 → 없으면 전년 같은 분기 → 없으면 최근 8분기 범위. 어느 것인지 카드에 적는다(작성자가 유리한 기준을 고르지 않도록). 회사마다 정의가 다른 지표(ARR 등)는 "회사 정의 기준, 다른 회사와 직접 비교 불가". 확인 못 한 수치로는 카드를 만들지 않음. 업종별 후보는 아래 표.</td></tr>
+<tr><td><b>F5 최근 4분기 표</b></td><td><span class="tag">필수</span></td><td>열: 분기 | EPS 예상 대비 | 매출 예상 대비 | 가이던스 예상 대비 | 발표 반영일 주가 (같은 날 S&amp;P500 등락 병기) | 회사·기사가 강조한 지표. 제목은 원인을 단정하지 않는 중립 문구("최근 4분기 실적과 발표 직후 주가"). 예상치 출처(Zacks·LSEG·FactSet)는 종목 안에서 하나로 통일하고, 섞인 행에는 눈에 보이는 표시. 예상 EPS가 적자이거나 절댓값 $0.10 미만이면 %가 아니라 달러 차이(+$0.05). 행을 누르면(키보드 Enter도) 그 분기 경영진 발언 카드: 영문 원문 + 한국어 번역("AI 번역, 원문 우선" 표시) + 발언자 직함. 예상치 없거나 일회성으로 왜곡된 칸은 "—"와 이유 툴팁.</td></tr>
+<tr><td><b>F6 장기 차트</b></td><td><span class="tag b">중요</span></td><td>목적은 예측이 아니라 <b>고점·저점 무렵 경영진이 한 말 비교</b>(차트 위에 목적과 주의 문구). 월봉 캔들(연봉 전환), 로그 눈금. 오른쪽 축: 최근 4분기 합(TTM) EPS 선 + 분기 EPS×4 점. 적자 성장주는 TTM 매출 선이 기본, "EPS/매출" 전환. 고점·저점은 월 종가 기준 30% 이상 반전으로 확정하고 모든 종목에 같은 규칙. 기간 버튼(6년/10년/전체), 휠 확대, 드래그 이동, 두 손가락 확대. 콜 자료가 있는 지점에만 말풍선(핵심 수치 + 발언 + 증권사 반응).</td></tr>
+<tr><td><b>F7 애널리스트 반응</b></td><td><span class="tag">필수</span></td><td>한 줄 = 실적 지표 결과 → 그 지표를 근거로 한 실명 애널리스트 코멘트 → 목표가 변화("$A → $B (+n%)", "유지", "이전 값 미기재"), 옆에 "목표가는 예측이 아님". 지표와 코멘트는 기사에 지표가 명시된 경우에만 연결. "수집 n건 · 전체 의견 아님" 표시. 최근 4분기 버튼으로 분기 선택(반응 없는 분기는 비활성). 실존 인물 + 날짜 있는 실제 기사만. 기사에 근거 지표가 없으면 "근거 미기재".</td></tr>
+<tr><td><b>F8 콜 질문 주제</b></td><td><span class="tag b">중요</span></td><td>직전 실적 콜 애널리스트 질문을 주제별로 센 막대(상위 2개 강조). 접힌 목록에 질문자 이름·소속·질문 원문과 한국어 요지.</td></tr>
+<tr><td><b>F9 체크리스트·메모</b></td><td><span class="tag b">중요</span></td><td>종목별 체크 항목 4개 내외 + 자유 메모. 입력 0.7초 뒤 자동 저장(브라우저 저장소), 종목을 바꾸면 즉시 저장. "전체 메모 내보내기"(.txt, 실패하면 클립보드 복사), "이 종목 초기화".</td></tr>
+<tr><td><b>F10 근거 표시</b></td><td><span class="tag">필수</span></td><td>섹션마다 버튼 하나 "근거 N건 · 최신순"(샘플이 섞이면 "샘플 k건 포함"). 같은 출처는 한 번만.</td></tr>
+<tr><td><b>F11 쉬운 말</b></td><td><span class="tag">필수</span></td><td>과시성 약어 금지. 피할 수 없는 용어(TTM, ARR, 매출총이익률 등)는 ⓘ 한 줄 풀이. 해외 기업은 설명 붙임(예: "TSMC (미국 상장 주식)").</td></tr>
+<tr><td><b>F13 종목 풀 관리</b></td><td><span class="tag b">중요</span></td><td>비용 때문에 종목 수 상한 20개. 새 종목 후보는 "신기술 뉴스로 배우기"(주간 신기술 카드뉴스) 프로젝트에서 점수로 뽑아 온다. 자세한 규칙은 5.1.</td></tr>
+<tr><td><b>F14 산업 생태계 지도</b></td><td><span class="tag w">추가</span></td><td>종목끼리 누가 누구에게 무엇을 공급하고, 누가 누구에게 투자·계약했는지 한 장의 그림으로. 자세한 규칙과 시안은 5.2.</td></tr>
+<tr><td><b>F12 테마·접근성</b></td><td><span class="tag">필수</span></td><td>라이트/다크. 누르는 영역 40~44px 이상, 표 행 키보드 선택, 버튼 상태(aria-pressed/expanded).</td></tr>
+</table>
+
+<h3>업종별 핵심 지표 후보 (F4의 출발점)</h3>
+<table>
+<tr><th style="width:26%">업종</th><th>후보 지표</th></tr>
+<tr><td>주택건설</td><td>판매 인센티브 비율, 주택 매출총이익률, 순신규 수주·수주잔고, 계약 해지율</td></tr>
+<tr><td>반도체</td><td>데이터센터 매출, 조정 매출총이익률, 다음 분기 매출 가이던스, 재고·공급</td></tr>
+<tr><td>구독 소프트웨어·보안</td><td>ARR(연간 반복 매출)·순증 ARR, 잔여 이행 의무, 영업이익률, 잉여현금흐름</td></tr>
+<tr><td>AI 클라우드</td><td>매출 잔고(백로그), 설비투자, 조정 EBITDA</td></tr>
+<tr><td>전력·전기장비</td><td>유기 성장률, 수주·수주잔고, 영업이익률</td></tr>
+<tr><td>스트리밍</td><td>광고 매출, 영업이익률, 콘텐츠 비용</td></tr>
+<tr><td>우주 (발사·위성 통신, 스페이스X)</td><td>스타링크 가입자 수·가입자당 매출·부문 매출, 발사 횟수, 정부 계약 수주잔고, AI 부문 매출(xAI 합병 후 회사가 따로 공시하는 경우), 설비투자·잉여현금흐름</td></tr>
+<tr><td>적자 성장주 (양자·우주·바이오)</td><td>매출·수주잔고, 현금 소진, 핵심 파이프라인 이정표</td></tr>
+</table>
+<p class="mut">지표 3개는 업종 후보에서 고른 뒤 "금융 전문가 리뷰어" 에이전트의 검토를 거친다.</p>
+
+<h3>5.1 종목 풀 관리: 카드뉴스 점수로 새 종목 들이기 (F13)</h3>
+<p>종목마다 공시·기사·콜 원문을 모으고 검증하는 데 비용과 시간이 들기 때문에 모든 종목을 다룰 수 없습니다. 그래서 <b>상한 20개의 한정 풀</b>로 운영하고, 새 종목은 작성자의 다른 프로젝트 "신기술 뉴스로 배우기"(매주 신기술 카드뉴스를 만들고, 기술마다 연관된 미국 상장 종목을 붙임)에서 점수로 골라 옵니다.</p>
+<div class="flow">
+<div><b>주간 카드뉴스</b><br>신기술 + 연관 미국 상장 종목</div><span>→</span>
+<div><b>점수 계산</b><br>언급 빈도 + 연결 강도</div><span>→</span>
+<div><b>입장 조건 확인</b><br>미국 상장 · 실적 공시 1회 이상</div><span>→</span>
+<div><b>풀에 추가</b><br>데이터 수집 → 리뷰어 검토 → 탭 공개</div>
+</div>
+<table>
+<tr><th style="width:22%">항목</th><th>규칙 <span class="mut">(점수식은 제안값. 카드뉴스 쪽 점수가 확정되면 그 점수를 그대로 씀)</span></th></tr>
+<tr><td>점수 (내부용)</td><td>최근 4주 카드뉴스에 나온 주 수(최대 4점) + 연결 강도(직접 3점: 그 기술이 공시상 별도 사업 부문이거나 주요 매출원 / 간접 1점, 근거 문장 저장) + 교육 가치(회사가 업종 핵심 지표를 따로 공시하면 2점). 화제성만 따라가지 않도록 언급 점수에 상한을 둔다. <b>점수와 순위는 화면에 보이지 않는다</b>(추천 목록처럼 읽히지 않게).</td></tr>
+<tr><td>입장 조건</td><td>미국 거래소 상장, 실적 보도자료(8-K 등)가 있음(4분기 미만이면 "이력 부족" 배지), 핵심 숫자를 원문으로 확인할 수 있음. 비상장 회사(예: OpenAI, Anthropic)는 탭을 만들지 않는다.</td></tr>
+<tr><td>슬롯과 퇴장</td><td>20개 = 고정 슬롯 12개(대표 종목) + 순환 슬롯 8개(카드뉴스에서 들어온 종목). 한 업종 묶음은 최대 5개. 들어온 종목은 최소 실적 시즌 2번은 유지. 풀이 꽉 차면 8주 넘게 언급이 없는 순환 종목 중 점수가 가장 낮은 종목을 "기록 보관"으로 돌린다(과거 자료는 계속 볼 수 있음).</td></tr>
+<tr><td>화면 표시</td><td>종목 목록에 "새로 추가됨" 배지와 편입 이유 한 줄(예: "편입 사유: 전력망 장비 기술 직접 수혜").</td></tr>
+<tr><td>점검 주기</td><td>주 1회 카드뉴스 발행 뒤.</td></tr>
+</table>
+<p class="mut">이번에 추가: <b>스페이스X (SPCX)</b> · 2026년 6월 나스닥 상장, 2026년 10월 첫 분기 실적(3분기) 발표 (보도 기준, 원문 공시 확인 전). 상장 기간이 짧아 "이력 부족" 배지를 달고, 장기 차트는 "상장 후 기간이 짧아 고점·저점 판단 불가" 안내, 분기 표는 상장 후 분기만 채운다. 상장 전 수치(증권신고서 S-1)는 "상장 전·참고용"으로 구분. 매출 대부분이 위성 통신(스타링크)이고 AI 사업도 있어 묶음 태그를 우주·통신·AI 여러 개로 달고, 부문별 매출 비중 막대를 맨 위에 둔다. 신규 상장주는 보호예수 해제(기존 주주 매도 제한이 풀리는 날) 같은 일정이 주가를 크게 흔들 수 있어 그 날짜를 일정에 함께 표시한다.</p>
+
+<h3>5.2 산업 생태계 지도 (F14)</h3>
+<p>AI 산업은 여러 회사가 얽혀 있습니다. 엔비디아가 코어위브·네비우스나 대형 클라우드 회사(하이퍼스케일러)에 GPU를 팔고, 그 연산 능력을 빌려 OpenAI·Anthropic 같은 회사가 최첨단 AI 모델을 만들고, 기업과 개인이 그 모델에 돈을 냅니다. 이 흐름을 한 장의 그림으로 보여 줍니다.</p>
+<figure><svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif">
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#059669"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2563eb"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9333ea"/></marker>
+</defs>
+<rect x="0" y="0" width="760" height="400" rx="14" fill="#f8fafc"/>
+<g font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">
+<text x="75" y="24">부품·제조·전력</text><text x="230" y="24">AI 칩</text><text x="390" y="24">클라우드(연산 임대)</text><text x="555" y="24">AI 모델 개발사</text><text x="695" y="24">돈을 내는 곳</text>
+</g>
+<g stroke="#e2e8f0" stroke-width="1"><line x1="152" y1="34" x2="152" y2="390"/><line x1="308" y1="34" x2="308" y2="390"/><line x1="472" y1="34" x2="472" y2="390"/><line x1="636" y1="34" x2="636" y2="390"/></g>
+<!-- edges -->
+<g fill="none" stroke-width="2">
+<path d="M135,72 C165,72 160,164 180,166" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M135,142 C160,142 160,186 180,188" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M135,302 L340,302" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M266,150 C275,100 300,72 340,72" stroke="#2563eb" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+<path d="M280,166 C310,130 318,90 340,90" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M280,182 L340,184" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M280,198 C312,240 315,284 340,286" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M410,206 L410,266" stroke="#9333ea" marker-end="url(#ap)"/>
+<path d="M438,82 C475,82 485,110 506,112" stroke="#9333ea" marker-end="url(#ap)"/>
+<path d="M438,280 C478,268 480,134 506,128" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M426,268 C440,214 548,200 554,140" stroke="#2563eb" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+<path d="M438,292 L506,292" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M438,320 C480,338 548,336 554,314" stroke="#2563eb" stroke-dasharray="5 4" marker-end="url(#ab)"/>
+<path d="M604,118 C640,118 640,190 658,194" stroke="#059669" marker-end="url(#ag)"/>
+<path d="M604,292 C640,292 640,214 658,210" stroke="#059669" marker-end="url(#ag)"/>
+</g>
+<!-- nodes -->
+<g font-size="11">
+<g><rect x="18" y="52" width="117" height="40" rx="9" fill="#fff" stroke="#cbd5e1"/><text x="76" y="70" text-anchor="middle" font-weight="800">TSMC</text><text x="76" y="84" text-anchor="middle" fill="#64748b" font-size="9">TSM · 칩 위탁 생산</text></g>
+<g><rect x="18" y="122" width="117" height="40" rx="9" fill="#fff" stroke="#cbd5e1"/><text x="76" y="140" text-anchor="middle" font-weight="800">마이크론</text><text x="76" y="154" text-anchor="middle" fill="#64748b" font-size="9">MU · 고대역폭 메모리</text></g>
+<g><rect x="18" y="280" width="117" height="40" rx="9" fill="#fff" stroke="#cbd5e1"/><text x="76" y="298" text-anchor="middle" font-weight="800">GE버노바 · 이튼</text><text x="76" y="312" text-anchor="middle" fill="#64748b" font-size="9">GEV · ETN · 전력 장비</text></g>
+<g><rect x="182" y="150" width="98" height="56" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="231" y="174" text-anchor="middle" font-weight="800" font-size="13">엔비디아</text><text x="231" y="192" text-anchor="middle" fill="#047857" font-size="9">NVDA · GPU</text></g>
+<g><rect x="342" y="62" width="96" height="40" rx="9" fill="#fff" stroke="#cbd5e1"/><text x="390" y="80" text-anchor="middle" font-weight="800">코어위브</text><text x="390" y="94" text-anchor="middle" fill="#64748b" font-size="9">CRWV</text></g>
+<g><rect x="342" y="166" width="96" height="40" rx="9" fill="#fff" stroke="#cbd5e1"/><text x="390" y="184" text-anchor="middle" font-weight="800">네비우스</text><text x="390" y="198" text-anchor="middle" fill="#64748b" font-size="9">NBIS</text></g>
+<g><rect x="342" y="268" width="96" height="60" rx="9" fill="#fff" stroke="#cbd5e1"/><text x="390" y="286" text-anchor="middle" font-weight="800">하이퍼스케일러</text><text x="390" y="301" text-anchor="middle" fill="#64748b" font-size="9">마이크로소프트 MSFT</text><text x="390" y="313" text-anchor="middle" fill="#64748b" font-size="9">아마존 AMZN · 구글 GOOGL</text></g>
+<g><rect x="508" y="98" width="96" height="40" rx="9" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="556" y="116" text-anchor="middle" font-weight="800">OpenAI</text><text x="556" y="130" text-anchor="middle" fill="#64748b" font-size="9">비상장</text></g>
+<g><rect x="508" y="272" width="96" height="40" rx="9" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="556" y="290" text-anchor="middle" font-weight="800">Anthropic</text><text x="556" y="304" text-anchor="middle" fill="#64748b" font-size="9">비상장</text></g>
+<g><rect x="660" y="176" width="86" height="52" rx="9" fill="#fff7ed" stroke="#f59e0b"/><text x="703" y="196" text-anchor="middle" font-weight="800">기업·개인</text><text x="703" y="212" text-anchor="middle" fill="#92400e" font-size="9">API · 구독료</text></g>
+</g>
+<g font-size="8.8" fill="#475569" stroke="#f8fafc" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+<text x="246" y="104" fill="#2563eb">지분 투자</text>
+<rect x="282" y="104" width="48" height="14" rx="7" fill="#fef3c7" stroke="#f59e0b"/><text x="306" y="114" text-anchor="middle" fill="#92400e" font-size="8.3">순환 관계</text>
+<text x="300" y="132" fill="#047857">GPU</text>
+<text x="200" y="296" fill="#047857">데이터센터 전력 장비</text>
+<text x="405" y="234" fill="#9333ea" text-anchor="end">연산 임대 계약</text>
+<text x="405" y="245" fill="#9333ea" text-anchor="end">(MS가 네비우스에서</text><text x="405" y="256" fill="#9333ea" text-anchor="end">빌림)</text>
+<text x="446" y="72" fill="#9333ea">연산 임대 계약</text>
+<text x="516" y="186" fill="#2563eb">MS 투자</text>
+<text x="468" y="150" fill="#047857">클라우드</text>
+<text x="456" y="286" fill="#047857">클라우드</text>
+<text x="456" y="346" fill="#2563eb">아마존·구글 투자</text>
+<text x="612" y="158" fill="#047857">모델·서비스</text>
+</g>
+<g font-size="9.5" transform="translate(18,360)">
+<line x1="0" y1="10" x2="24" y2="10" stroke="#059669" stroke-width="2"/><text x="30" y="13">제품·서비스 공급</text>
+<line x1="130" y1="10" x2="154" y2="10" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/><text x="160" y="13">지분 투자</text>
+<line x1="230" y1="10" x2="254" y2="10" stroke="#9333ea" stroke-width="2"/><text x="260" y="13">장기 연산(컴퓨팅) 계약</text>
+<rect x="390" y="3" width="20" height="13" rx="3" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/><text x="416" y="13">비상장 (탭 없음)</text>
+<text x="510" y="13" fill="#475569">화살표 = 주는 쪽 → 받는 쪽. 돈(대금)은 반대로 흐름</text>
+</g>
+</svg>
+<figcaption>생태계 지도 시안 (AI 인프라). 화살표는 제품·연산·투자금을 주는 쪽에서 받는 쪽으로. 대금(돈)은 화살표 반대 방향으로 흐름. 실제 화면에선 선마다 출처·날짜</figcaption></figure>
+<table>
+<tr><th style="width:22%">항목</th><th>규칙</th></tr>
+<tr><td>어디에 두나</td><td>① 종목 화면 요약 줄 바로 아래 접힌 카드 "이 종목이 속한 생태계": 선택 종목을 가운데에 두고 바로 붙은 회사만. ② 헤더의 "생태계 지도" 버튼으로 여는 전체 지도(테마별: AI 인프라, 전력, 우주 등).</td></tr>
+<tr><td>점(회사)</td><td>상장 종목은 티커 표시, 누르면 그 종목 탭으로 이동. 비상장 회사는 점선 상자, 탭 없음.</td></tr>
+<tr><td>선(관계)</td><td>세 종류만: 초록 실선 = 제품·서비스 공급, 파란 점선 = 지분 투자, 보라 실선 = 장기 연산(컴퓨팅) 임대 계약. <b>방향 규칙:</b> 화살표는 항상 주는 쪽 → 받는 쪽(GPU는 엔비디아 → 클라우드, 연산은 빌려주는 회사 → 빌리는 회사, 투자금은 투자자 → 투자받는 회사). 대금은 반대 방향이므로 따로 그리지 않고 범례에 적는다. 같은 두 회사 사이에 관계가 두 개 이상이면 선을 따로 그린다. 선을 누르면 출처(공시·보도), 날짜, 공개된 경우 계약 규모.</td></tr>
+<tr><td>출처 규칙</td><td>선 하나하나에 근거 객체(6.2)와 "마지막 확인일"이 필수. 회사 공시나 날짜 있는 보도로 확인한 관계만 그린다. 루머·추측은 그리지 않는다. 관계는 자주 바뀌므로 12개월 넘게 다시 확인하지 않은 선은 흐리게.</td></tr>
+<tr><td>순환 관계</td><td>두 회사 사이에 투자와 공급이 동시에 있으면(예: 엔비디아가 코어위브에 지분 투자 + 코어위브가 엔비디아 GPU 구매) "순환 관계" 배지와 한 줄 설명. 단순 화살표만 그리면 건강한 수요처럼 보일 수 있기 때문. 공시된 경우 고객 집중도(매출 중 큰 고객 비중)도 함께.</td></tr>
+<tr><td>디자인</td><td>왼쪽→오른쪽 단계(부품 → 칩 → 클라우드 → 모델 → 돈을 내는 곳). 선택 종목과 바로 연결된 선만 진하게, 나머지는 흐리게. 모바일에서는 그림 대신 "누가 → 누구에게 → 무엇을" 표로 바꿔 보여 준다. 종목 카드에는 바로 연결된 회사만 최대 8개. 전체 지도는 AI 인프라 하나로 먼저 내고 넓힌다.</td></tr>
+<tr><td>만드는 방법</td><td>장기 차트와 같은 순수 SVG. 관계 목록(JSON)만 바꾸면 그림이 다시 그려짐. 회사·관계 위치는 단계별 고정 배치(자동 배치보다 읽기 쉬움).</td></tr>
+</table>
+
+<h3 style="break-before:page">숫자 계산 규칙 (개발자가 헷갈리기 쉬운 부분)</h3>
+<table>
+<tr><th style="width:26%">항목</th><th>규칙</th></tr>
+<tr><td>발표 반영일 주가</td><td>"발표 내용이 처음 반영된 거래일의 종가 변화". 장 시작 전 발표 = 직전 거래일 종가 → 발표일 종가. 장 마감 후 발표 = 발표일 종가 → 다음 거래일 종가. 칸마다 기준 표기(예: "장 마감 후 · 12/16→12/17 종가"). 시장 전체 움직임은 빼지 않은 원래 등락률이므로 같은 날 S&amp;P500 등락을 옆에 함께 보여 준다.</td></tr>
+<tr><td>가이던스 예상 대비</td><td>다음 분기 매출 가이던스 중간값 ÷ 시장 예상 − 1. ±1% 안은 "비슷". 연간 가이던스만 있으면 "상향/하향" 글자 배지로(% 값과 섞지 않음). 예상치를 못 찾으면 "예상치 미확인".</td></tr>
+<tr><td>EPS 기준</td><td>예상치는 보통 조정(비GAAP) EPS. 실제값도 같은 기준으로 비교. 장기 차트는 SEC 공시 GAAP 희석 EPS라 기준이 다르다는 점을 고정 문구로 표시.</td></tr>
+<tr><td>고점·저점</td><td>완결된 월 종가 기준. 직전 고점 후보에서 30% 이상 하락하면 고점 확정, 직전 저점 후보에서 30% 이상 상승하면 저점 확정. 표시는 극점 월에 하되 "확정 월"(30% 반전이 확인된 달)을 함께 적는다(그 당시엔 알 수 없던 정보임을 드러내기 위해). 최근 미확정 극점은 "확정 전". 30%는 임의 기준이라 종목 간 표시 개수를 비교하면 안 된다는 문구를 둔다. 주가는 배당 미포함 가격 기준이며, 주가·EPS 모두 분할 조정 여부를 검증한다. 30% 움직임이 없는 종목은 주황 "참고" 표시. 극점과 연결하는 콜은 극점 전후 1분기 안의 콜만.</td></tr>
+<tr><td>단위</td><td>$B 값이 1 미만이면 $M으로 표시(예: $267.8M).</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">6</span>데이터와 출처 원칙</h2>
+<div class="box r"><b>절대 규칙</b> · 확인한 실제 데이터만 화면에 넣는다. 못 찾은 값은 비우거나 "미확인"으로 둔다. 가짜 URL, 가상 애널리스트, 지어낸 인용은 0건이어야 하며 빌드 때 자동 검사한다.</div>
+<h3>6.1 데이터를 어디서 가져오나 (모두 무료 공개 출처)</h3>
+<table>
+<tr><th style="width:24%">데이터</th><th style="width:40%">주 출처</th><th>비고</th></tr>
+<tr><td>실적 수치(EPS·매출·가이던스·업종 지표)</td><td>SEC EDGAR 8-K 첨부 실적 보도자료, 회사 IR 사이트</td><td>원문 숫자를 그대로</td></tr>
+<tr><td>분기 EPS 장기 시계열</td><td>SEC data.sec.gov (희석 EPS)</td><td>주식 분할은 직접 조정</td></tr>
+<tr><td>월봉·일봉 주가</td><td>Yahoo Finance 기록 페이지</td><td>분할 조정 종가 사용</td></tr>
+<tr><td>시장 예상치(컨센서스)</td><td>Zacks 실적 요약 기사, CNBC·Reuters 기사</td><td>대부분 유료라 기사에 문장으로 나온 값만</td></tr>
+<tr><td>컨퍼런스콜 발언</td><td>공개 트랜스크립트(roic.ai 등), 회사 IR</td><td>짧은 인용과 링크만, 원문 재게시 금지</td></tr>
+<tr><td>실적 후 애널리스트 반응</td><td>Investing.com, Benzinga 재게재본, TipRanks 뉴스 등</td><td>날짜·근거가 기사에 있을 때만</td></tr>
+</table>
+<h3>6.2 근거 객체 (모든 숫자·인용에 붙는 꼬리표)</h3>
+<table>
+<tr><th style="width:24%">필드</th><th>뜻</th></tr>
+<tr><td><code>source_name</code></td><td>출처 이름 (예: "Lennar 3분기 실적 보도자료 (SEC 8-K)")</td></tr>
+<tr><td><code>published_date</code></td><td>출처 게시일 YYYY-MM-DD</td></tr>
+<tr><td><code>source_url</code></td><td>원문 https 주소. 확인 못 했으면 빈 문자열</td></tr>
+<tr><td><code>is_verified</code></td><td>원문과 대조해 확인했으면 true (true면 URL 필수)</td></tr>
+</table>
+<h3>6.3 검증 절차</h3>
+<ol>
+<li><b>두 번 조회:</b> 숫자·인용을 가져온 뒤, 같은 원문을 다시 열어 "이 문장/숫자가 그대로 있는가"를 확인(FOUND일 때만 넣음).</li>
+<li><b>1차 자료 우선:</b> 집계 사이트와 공시가 다르면 공시를 쓴다.</li>
+<li><b>날짜 두 개 구분:</b> 애널리스트 의견 변경일과 기사 게시일을 따로 기록.</li>
+<li><b>자동 검사:</b> 빌드 때 근거 4필드 누락, URL 형식, 주가 데이터 정렬·중복·고가/저가 범위를 검사하고, 실패하면 빌드를 멈춘다.</li>
+</ol>
+<h3>6.4 종목 데이터 구조 (요약)</h3>
+<table>
+<tr><th style="width:24%">필드</th><th>뜻</th></tr>
+<tr><td><code>ko, name, sector, fy</code></td><td>한글 이름, 영문 이름, 업종, 다음 발표 회계 분기</td></tr>
+<tr><td><code>date, time, dateOk</code></td><td>다음 발표일(미국 동부), 장 전/장 후, 회사 확정 여부</td></tr>
+<tr><td><code>last</code></td><td>직전 분기 EPS·매출과 예상치</td></tr>
+<tr><td><code>kpis[3]</code></td><td>핵심 지표 3개(값, 비교값, 자체 기준, 좋은 방향, 설명, 근거)</td></tr>
+<tr><td><code>hist[4]</code></td><td>최근 4분기 행(예상 대비, 다음 날 주가, 결정적 지표, 발언, 가이던스 열)</td></tr>
+<tr><td><code>rx[] / an[]</code></td><td>실적 후 애널리스트 반응 / 콜 질문 애널리스트</td></tr>
+<tr><td><code>check[]</code></td><td>체크리스트 문장</td></tr>
+<tr><td>장기 차트 파일</td><td>종목별 월봉 CSV, 분기 EPS CSV, 분기 매출 CSV(선택), 고점·저점·사건·콜 인용을 담은 meta JSON</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">7</span>기술 구조와 배포</h2>
+<div class="flow">
+<div><b>무료 공개 출처</b><br>SEC 공시 · IR · 주가 기록 · 콜 원문 · 기사</div><span>→</span>
+<div><b>원자료</b><br>CSV · JSON<br>(검증된 값 + 근거)</div><span>→</span>
+<div><b>빌드 스크립트</b><br>검증 → 데이터 주입 → 스타일·아이콘 내장</div><span>→</span>
+<div><b>HTML 한 파일</b><br>서버·DB 없음<br>오프라인 실행 가능</div><span>→</span>
+<div><b>공개 배포</b><br>GitHub Pages<br>(로그인 없이 열림)</div>
+</div>
+<table>
+<tr><th style="width:24%">항목</th><th>선택</th></tr>
+<tr><td>화면</td><td>React 18 + htm(빌드 도구 없이 쓰는 JSX 비슷한 문법) + Tailwind CSS 3 + lucide 아이콘</td></tr>
+<tr><td>장기 차트</td><td>순수 JavaScript + SVG로 직접 그림(차트 라이브러리 없음). 앱 안에 iframe으로 넣음</td></tr>
+<tr><td>데이터 저장</td><td>서버 없음. 모든 데이터는 빌드 때 HTML 안에 들어감. 메모·체크는 사용자 브라우저 저장소(localStorage)</td></tr>
+<tr><td>빌드 도구</td><td>Python 스크립트(데이터 검증·병합·주입), Tailwind CLI</td></tr>
+<tr><td>테스트</td><td>Playwright로 실제 브라우저를 띄워 화면·인터랙션·콘솔 오류를 매번 확인</td></tr>
+<tr><td>저장소</td><td>소스는 비공개 저장소, 결과 HTML만 공개 저장소(여러 결과물을 모은 허브)에 올림</td></tr>
+<tr><td>공개 주소</td><td>https://stonetigers.github.io/money/earningslens/</td></tr>
+<tr><td>비용</td><td>호스팅 0원(GitHub Pages). 데이터는 무료 공개 출처만 사용. AI 비용은 종목·분기당 1달러 미만 수준(추정)</td></tr>
+</table>
+<h3>개발 방식 (하네스)</h3>
+<ul>
+<li><b>작업 규칙 파일(CLAUDE.md):</b> 출처 날조 금지, 쉬운 말, 매번 실제 화면으로 기능 디버깅, 결과만 짧게 보고.</li>
+<li><b>금융 전문가 리뷰어 에이전트:</b> 지표 선택·계산 방식·차트 해석 문구를 만들기 전후에 월가 애널리스트 관점으로 비판 검토. 사용자 요청이라도 금융적으로 틀리면 지적하고 대안 제시.</li>
+<li><b>자동 테스트:</b> 종목 전환, 표 클릭, 차트 확대·이동, 말풍선, 모바일 탭, 메모 저장 등 기능 테스트를 Playwright로 실행.</li>
+</ul>
+
+<h2><span class="n">8</span>완성 판정 기준</h2>
+<table>
+<tr><th style="width:5%">#</th><th>확인할 것</th></tr>
+<tr><td>1</td><td>모든 종목 탭을 돌면서 콘솔 오류·페이지 예외 0건</td></tr>
+<tr><td>2</td><td>근거 감사: 근거 4필드 누락 0건, 확인됨인데 URL 없는 항목 0건</td></tr>
+<tr><td>3</td><td>PC 1280px · 모바일 390px × 라이트 · 다크 네 조합에서 겹침·잘림·페이지 가로 스크롤 없음</td></tr>
+<tr><td>4</td><td>검색(일치/불일치/Enter), 묶음 목록 열고 닫기(바깥 클릭·Esc), #티커 주소로 바로 열기</td></tr>
+<tr><td>5</td><td>분기 표 행 클릭·키보드 선택 시 발언 카드가 바뀜. 적자 종목은 EPS 열이 달러 차이로 보임</td></tr>
+<tr><td>6</td><td>장기 차트: 휠 확대·드래그 이동·두 손가락 확대 동작, 기간 버튼 상태가 보이는 구간과 일치, 말풍선이 탭으로 열리고 바깥 탭으로 닫히며 화면 위로 잘리지 않음</td></tr>
+<tr><td>7</td><td>체크·메모가 새로고침 후에도 남고, 내보내기가 파일 또는 클립보드로 동작</td></tr>
+<tr><td>8</td><td>HTML 한 파일이 네트워크 없이 열리고, 메신저 미리보기 같은 제한된 화면에서도 오류 없음</td></tr>
+<tr><td>9</td><td>공개 주소(로그인 없음)에서 최신 버전이 열림</td></tr>
+<tr><td>10</td><td>화면에 AMC·BMO·KPI 같은 약어, Beat/Miss 단어, 가짜 URL, 가상 인물이 없음</td></tr>
+<tr><td>11</td><td>바닥글 면책 문구, 종목별 "데이터 기준일", 번역문의 "AI 번역, 원문 우선" 표시가 모든 종목에서 보임</td></tr>
+<tr><td>12</td><td>생태계 지도의 모든 선에 출처·날짜가 있고, 상장 종목 점을 누르면 해당 탭으로 이동</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="n">9</span>하지 않는 것, 한계와 위험</h2>
+<h3>범위 밖</h3>
+<ul>
+<li>매수·매도 신호, 목표가 예측, 애널리스트 적중률 순위 (무료 자료로 믿을 만한 적중률을 만들기 어려움)</li>
+<li>유료 API·유료 데이터 사용 (현재 단계)</li>
+<li>회원가입·로그인, 서버, 알림 푸시</li>
+<li>컨퍼런스콜 원문 재게시 (짧은 인용과 링크만)</li>
+</ul>
+<h3>알려진 한계 (화면이나 출처 설명에 밝힘)</h3>
+<table>
+<tr><th style="width:26%">한계</th><th>설명과 대응</th></tr>
+<tr><td>시장 예상치 공백</td><td>컨센서스는 대부분 유료라 무료로 일관되게 얻기 어렵다. 못 찾은 칸은 비워 둔다.</td></tr>
+<tr><td>다음 날 주가의 의미</td><td>시장·업종 전체 움직임을 빼지 않은 원래 등락률이다. 실적 때문만은 아닐 수 있다.</td></tr>
+<tr><td>고점·저점 발언의 한계</td><td>고점·저점은 지나고 나서 고른 시점이고 사례가 적어, 그때의 말이 다음 움직임을 알려 주지 않는다. 지금 살아남은 인기 종목만 다뤄 생존 편향이 있다. 차트 위에 이 주의 문구를 고정한다.</td></tr>
+<tr><td>EPS 기준 차이</td><td>장기 차트(GAAP)와 분기 표(주로 조정 EPS)는 기준이 달라 직접 비교하면 안 된다.</td></tr>
+<tr><td>자체 기준선</td><td>회사 가이던스 등 공개 숫자로 만든 참고선일 뿐 애널리스트 의견이나 주가 예측이 아니다. 회색으로 구분한다.</td></tr>
+<tr><td>데이터 라이선스</td><td>정식 서비스로 키우면 주가·컨센서스·트랜스크립트 재배포 라이선스 비용이 가장 크다. 유료화하면 유사투자자문업 해당 여부를 확인해야 한다.</td></tr>
+</table>
+<h3>금융 전문가 리뷰어 검토 결과 (이 문서에 반영함)</h3>
+<div class="box w" style="font-size:9.2pt"><ul style="margin:0">
+<li><b>표가 주가 등락의 원인을 단정하는 것처럼 읽힘</b> → 제목을 중립 문구로, "결정적 지표"를 "회사·기사가 강조한 지표"로, 같은 날 S&amp;P500 등락 병기.</li>
+<li><b>고점·저점 30% 규칙은 사후에야 확정됨</b> → "확정 월" 표기, 30%는 임의 기준이라 종목 간 비교 불가 명시.</li>
+<li><b>참고 기준선이 합격선처럼 보이고 작성자 재량이 들어감</b> → 비교 기준 우선순위 고정(가이던스 → 전년 동기 → 8분기 범위).</li>
+<li><b>목표가·애널리스트 반응이 매수 신호처럼 보이고 일부만 수집됨</b> → "예측 아님", "수집 n건 · 전체 의견 아님" 표시.</li>
+<li><b>면책·기준일·번역 고지 없음</b> → 바닥글 면책, 종목별 데이터 기준일, "AI 번역, 원문 우선" 표시를 완성 기준에 추가.</li>
+</ul></div>
+<p class="mut">참고: 위 항목 중 일부(S&amp;P500 병기, 확정 월 표기, 기준일 표시 등)는 이 문서에서 새로 정한 사양이며 현재 시안 화면에는 아직 반영되지 않았습니다.</p>
+<div class="box r"><b>위험 고지</b> · 이 서비스의 수치·인용은 무료 공개 자료에서 모은 것으로, 출처마다 기준(조정/GAAP, 컨센서스 집계사)이 달라 오차가 있을 수 있습니다. 발표 후 주가 등락과 고점·저점 표시는 시장 움직임을 빼지 않은 사후 관찰일 뿐 원인 설명이나 매수·매도 신호가 아닙니다. 투자 판단과 책임은 이용자 본인에게 있고, 원문(SEC 공시·실적 콜)이 번역·요약보다 우선합니다.</div>
+</section>
+
+<section>
+<h2><span class="n">10</span>개발 계획과 용어 풀이</h2>
+<h3>개발 계획 (과정 일정에 맞춘 단계)</h3>
+<p class="mut">현재 공개 주소의 화면은 기획을 다듬기 위해 먼저 만든 시안입니다. 과정에서는 이 문서를 기준으로 하네스(작업 규칙 + 리뷰어 에이전트 + 자동 테스트)를 구성해 같은 결과물을 다시 구현합니다.</p>
+<table>
+<tr><th style="width:16%">단계</th><th>내용</th><th style="width:30%">완료 확인</th></tr>
+<tr><td>0. 하네스</td><td>작업 규칙 파일, 금융 리뷰어 에이전트, 빌드·테스트 스크립트 준비</td><td>빈 화면이 빌드되고 테스트가 돎</td></tr>
+<tr><td>1. 뼈대</td><td>헤더·검색·종목 목록·곧 실적 발표 띠·요약 줄, 라이트/다크</td><td>판정 기준 3, 4</td></tr>
+<tr><td>2. 핵심 화면</td><td>핵심 지표 카드, 최근 4분기 표와 발언, 근거 버튼 (대표 종목 LEN·NVDA부터)</td><td>판정 기준 2, 5</td></tr>
+<tr><td>3. 반응</td><td>애널리스트 반응, 콜 질문 주제, 체크리스트·메모</td><td>판정 기준 7</td></tr>
+<tr><td>4. 장기 차트</td><td>월봉·TTM 선·고점·저점·말풍선·확대/이동</td><td>판정 기준 6</td></tr>
+<tr><td>5. 확장·배포</td><td>나머지 종목 데이터 채우기(스페이스X 포함), 단독 HTML, GitHub Pages 공개</td><td>판정 기준 1, 8, 9, 10</td></tr>
+<tr><td>6. 추가 기능</td><td>카드뉴스 점수로 종목 풀 관리, 산업 생태계 지도</td><td>판정 기준 12</td></tr>
+</table>
+
+<h3>용어 풀이</h3>
+<table>
+<tr><th style="width:24%">용어</th><th>쉬운 설명</th></tr>
+<tr><td>EPS</td><td>주당순이익. 회사가 번 이익을 주식 수로 나눈 값</td></tr>
+<tr><td>컨센서스(시장 예상치)</td><td>여러 애널리스트 예상치의 평균</td></tr>
+<tr><td>가이던스</td><td>회사가 직접 밝힌 다음 분기·연간 실적 전망</td></tr>
+<tr><td>GAAP / 조정(비GAAP) EPS</td><td>회계 기준 그대로의 EPS / 일회성 항목 등을 뺀 회사 기준 EPS</td></tr>
+<tr><td>TTM</td><td>최근 4개 분기 합계. 계절에 따른 들쭉날쭉함을 줄여 줌</td></tr>
+<tr><td>컨퍼런스콜(콜)</td><td>실적 발표 뒤 경영진이 애널리스트 질문에 답하는 전화 회의</td></tr>
+<tr><td>목표가</td><td>애널리스트가 제시한 12개월 뒤 적정 주가 의견</td></tr>
+<tr><td>8-K</td><td>미국 상장사가 SEC에 내는 수시 공시. 실적 보도자료가 첨부됨</td></tr>
+<tr><td>매출총이익률</td><td>매출에서 원가를 뺀 이익이 매출에서 차지하는 비율</td></tr>
+</table>
+<p class="mut" style="margin-top:14px">이 문서와 앱은 투자 자문이 아닙니다. 모든 수치는 원문 출처로 확인한 값이며, 확인하지 못한 값은 화면에 "미확인"으로 표시합니다.</p>
+</section>
+</body></html>

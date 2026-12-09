@@ -42,7 +42,8 @@
 // 새 결과 페이지를 추가할 때 아래 목록에 한 줄만 더하면 됩니다. path가 없으면 "준비 중" 카드로 보여요.
 const PAGES = [
   {icon:"📊", title:"EarningsLens · 실적발표 핵심 추적기", desc:"관심 종목의 실적 발표를 한 화면에. 예상 대비 실적, 발표 다음 날 주가, 경영진 발언과 장기 차트를 함께 봐요.", tag:"평일 아침 갱신", path:"earningslens/"},
-  {icon:"🗞️", title:"주간 신기술 카드뉴스", desc:"매주 월요일, 주가에 영향을 줄 만한 신기술 뉴스를 카드뉴스로 정리해요. 관련 종목과 주목도 순위도 함께.", tag:"매주 월요일", path:"cardnews/"}
+  {icon:"🗞️", title:"주간 신기술 카드뉴스", desc:"매주 월요일, 주가에 영향을 줄 만한 신기술 뉴스를 카드뉴스로 정리해요. 관련 종목과 주목도 순위도 함께.", tag:"매주 월요일", path:"cardnews/"},
+  {icon:"📝", title:"EarningsLens 기획서 (PRD)", desc:"EarningsLens를 왜, 무엇을, 어떻게 만드는지 정리한 요구사항·기능명세서. 화면 시안과 산업 생태계 지도 포함, PDF로도 받을 수 있어요.", tag:"2026-12-09", path:"earningslens/prd/"}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("list").innerHTML = PAGES.map(p => p.path
