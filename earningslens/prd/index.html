@@ -40,7 +40,7 @@ figcaption{font-size:8.6pt;color:var(--mut);margin-top:3px}
 .flow{display:flex;gap:4px;align-items:stretch;font-size:8.6pt;margin:8px 0;break-inside:avoid}
 .flow div{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;text-align:center}
 .flow span{align-self:center;color:var(--mut);font-weight:700}
-code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4px;font-size:8.8pt}
+code{font-family:Pretendard,monospace;background:#f1f5f9;padding:0 4px;border-radius:4px;font-size:8.8pt}
 .toc li{margin:1px 0}
 @media (max-width:640px){.grid2,.grid3,.wire{grid-template-columns:1fr!important}.wire .hd,.wire .ft{grid-column:1}.flow{flex-direction:column}.flow span{transform:rotate(90deg)}table{display:block;overflow-x:auto}h1{font-size:30pt!important}th{white-space:nowrap}.dl .hm{display:none}.dl{font-size:9pt}}
 .dl{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 0;margin:-28px 0 18px;display:flex;justify-content:space-between;align-items:center;font-size:10pt}
@@ -76,6 +76,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <li>제품 개요: 누구를 위한, 무엇을 하는 앱인가</li>
 <li>사용자와 사용 흐름</li>
 <li>화면 구성과 디자인 (화면 배치도, 실제 화면, 색·글꼴·테마)</li>
+<li><b>핵심 지표는 어떻게 고르나 (이 프로젝트의 핵심)</b></li>
 <li>기능 명세 (F1~F14, 종목 풀 관리, 산업 생태계 지도)</li>
 <li>데이터와 출처 원칙</li>
 <li>기술 구조와 배포</li>
@@ -157,7 +158,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <div class="wire">
 <div class="hd"><b>헤더</b> · 제목 · 프로토타입 배지 · 라이트/다크 전환<br>[티커·종목명 검색창] [전체 N개 ▾] [곧 실적 발표 띠]<br>선택 종목 요약 줄: D-day · 발표 시점 · 회사명 · 직전 분기 실적 · 데이터 출처 요약<br>[이 종목이 속한 생태계 ▾] (접힌 카드, F14)</div>
 <div class="col">
-<div><b>① 업종 핵심 지표 TOP 3 카드</b> (가로 3장)</div>
+<div><b>① 업종 핵심 지표 카드</b> (1~3장, 결정적인 것만)</div>
 <div><b>② 최근 4분기 표</b> + 행을 누르면 그 분기 경영진 발언</div>
 <div><b>③ 장기 차트</b> (주가 고점·저점과 그때의 발언)</div>
 </div>
@@ -206,14 +207,76 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 </section>
 
 <section>
-<h2><span class="n">5</span>기능 명세</h2>
+<h2 style="break-before:page"><span class="n">5</span>핵심 지표는 어떻게 고르나 (이 프로젝트의 핵심)</h2>
+<div class="box g"><b>한 줄 원칙</b> · 종목마다 "이번 실적에서 이 사업이 계속 잘될지를 가장 먼저 보여 주는 숫자"를 <b>1~3개만</b> 고른다. 3개를 채우려고 억지로 넣지 않는다. 결정적인 지표가 하나뿐이면 하나만 보여 준다.</div>
+<p>매출과 EPS는 모든 회사에 공통인 결과 성적표라 항상 따로 보여 주고, 여기서 고르는 지표는 그 결과가 앞으로도 이어질지를 알려 주는 업종·회사별 숫자입니다. 같은 회사라도 시기(금리, 경기, 성장 단계)에 따라 시장이 보는 숫자가 바뀌므로, 한 번 정하고 끝내지 않고 분기마다 다시 점검합니다.</p>
+
+<h3>선정 절차 (5단계)</h3>
+<div class="flow">
+<div><b>① 후보 모으기</b><br>업종 템플릿 · 회사 공시 · 경영진 강조 · 콜 질문 · 애널리스트 근거</div><span>→</span>
+<div><b>② 통과 조건</b><br>4가지 모두 충족해야 후보 유지</div><span>→</span>
+<div><b>③ 근거 점수</b><br>3개 항목 0~2점</div><span>→</span>
+<div><b>④ 검토</b><br>금융 리뷰어 에이전트 + 작성자 확인</div><span>→</span>
+<div><b>⑤ 분기마다 재점검</b><br>바뀌면 이유와 함께 기록</div>
+</div>
+
+<table>
+<tr><th style="width:20%">단계</th><th>무엇을, 어떻게</th></tr>
+<tr><td><b>① 후보 모으기</b></td><td>
+<ul style="margin:0">
+<li><b>업종 템플릿</b>(아래 표)에서 출발점 후보</li>
+<li><b>회사가 실제로 공시하는 지표</b>: 실적 보도자료·투자자 자료에 분기마다 나오는 숫자</li>
+<li><b>경영진이 강조한 지표</b>: 보도자료 첫 문단, 가이던스 항목, 콜 준비 발언</li>
+<li><b>시장이 묻는 지표</b>: 직전 2개 실적 콜에서 애널리스트 질문이 몰린 주제(F8 집계 재사용)</li>
+<li><b>애널리스트가 근거로 쓴 지표</b>: 실적 직후 목표가를 바꾼 기사에서 이유로 든 지표(F7 자료 재사용)</li>
+</ul></td></tr>
+<tr><td><b>② 통과 조건</b><br><span class="mut">(모두 충족)</span></td><td>
+<ol style="margin:0">
+<li>분기마다 공개되거나 공개 숫자로 계산할 수 있다</li>
+<li>원문(공시·보도자료·콜)으로 값을 확인할 수 있다</li>
+<li>매출·EPS를 다르게 말한 것이 아니라, <b>사업이 앞으로도 이어질지</b>를 보여 준다(수주, 가입자, 반복 매출, 이익률, 가격 할인 등)</li>
+<li>비교 기준이 있다(회사 가이던스 또는 전년 같은 분기)</li>
+</ol></td></tr>
+<tr><td><b>③ 근거 점수</b><br><span class="mut">(항목별 0~2점)</span></td><td>
+<table style="margin:2px 0">
+<tr><th style="width:26%">항목</th><th>2점</th><th>1점</th></tr>
+<tr><td>시장 관심</td><td>직전 2개 콜 질문 주제 상위 2위 안, 또는 목표가 변경 근거로 2건 이상</td><td>질문·근거 1건</td></tr>
+<tr><td>경영진 공시·강조</td><td>가이던스 항목이거나 보도자료 첫머리에 나옴. <b>회사가 말없이 공시를 중단한 지표는 경고로 보고 오히려 유지·표시</b></td><td>본문·콜에서 언급</td></tr>
+<tr><td>지금 국면과 맞음</td><td>미리 정한 국면 규칙표에 해당(예: 30년 모기지 금리가 6% 이상이면 주택 인센티브·이익률 2점, 적자 기업이면 현금 소진·버틸 기간 2점)</td><td>규칙표에 약하게 해당</td></tr>
+</table>
+<span class="mut">총점(6점 만점)이 높은 순으로 최대 3개, 3점 미만은 넣지 않는다. 점수마다 근거 문장과 출처를 저장한다. "기사가 주가 등락 이유로 든 분기 수"는 같은 기사에서 나오는 경우가 많아 따로 점수를 주지 않고, 동점일 때만 쓰며 카드에 "사례 n건(원인이라는 뜻 아님)"으로 보여 준다. 기사가 적은 소형주는 시장 관심 점수가 구조적으로 낮으므로, 기사 3건 미만이면 업종 템플릿과 공시 지표만으로 고르고 "근거 적음" 배지를 단다.</span></td></tr>
+<tr><td><b>④ 검토</b></td><td>금융 전문가 리뷰어 에이전트가 사실(값·회계 기준·정의), 방법(계절성·일회성), 해석(신호처럼 읽히는지)을 비판 검토. 작성자가 최종 확인.</td></tr>
+<tr><td><b>⑤ 재점검</b></td><td>매 분기 실적 발표 2주 전. 다시 고르는 신호: 콜 질문 1위 주제가 바뀜, 회사가 공시 지표를 새로 추가·중단, 금리·경기 등 국면 변화, 직전 실적 뒤 주가를 움직인 이유가 기존 지표와 다름. 교체는 새 후보가 <b>2번 연속 점검</b>에서 기존 지표보다 2점 이상 높을 때만(너무 자주 바뀌지 않게), 회사가 공시를 중단하면 즉시. 바뀌면 카드에 <b>"이번 분기부터 바뀐 지표 · 이유 한 줄"</b>을 보여 주고, 이전 지표는 "지표 변천" 기록으로 남긴다. 이 기록이 곧 그 회사 이야기(내러티브)의 변화다.</td></tr>
+</table>
+
+<h3>카드에 보이는 것</h3>
+<ul>
+<li>지표 이름(영문 + 한국어)과 한 줄 풀이, 직전 분기 값, <b>비교 기준을 글자로 명시</b>("회사 가이던스 대비" / "전년 같은 분기 대비"). 시장 예상치가 없으면 "예상 상회/하회" 같은 말을 쓰지 않는다(주가는 예상치와의 차이에 반응하므로).</li>
+<li><b>선정 근거 한 줄</b>: 점수표를 그대로 보여 주지 않고 짧게. 예: "콜 질문 1위 · 목표가 근거 3건 · 회사 가이던스 항목"</li>
+<li>지표가 1~2개뿐이면 카드 수도 그만큼만(빈 카드 없음)</li>
+<li>회사마다 정의가 다른 지표에는 "회사 정의 기준, 다른 회사와 직접 비교 불가"</li>
+</ul>
+
+<h3>예시 (현재 시안 기준)</h3>
+<table>
+<tr><th style="width:15%">종목</th><th style="width:33%">고른 지표</th><th>왜 이 지표인가</th></tr>
+<tr><td>레나 LEN<br><span class="mut">주택건설</span></td><td>매출 대비 판매 인센티브 비율 · 주택 매출총이익률 · 신규 수주와 수주잔고</td><td>금리가 높아 집을 팔려면 할인·대출 금리 지원을 늘려야 하고, 그만큼 이익률이 깎인다. 수주는 다음 분기 매출의 선행 신호.</td></tr>
+<tr><td>엔비디아 NVDA<br><span class="mut">반도체</span></td><td>데이터센터 매출 · 조정 매출총이익률</td><td>매출 대부분이 AI 데이터센터에서 나오고, 이익률은 가격 결정력이 유지되는지를 보여 준다. 다음 분기 매출 가이던스는 데이터센터 매출과 겹치므로 지표 카드가 아니라 분기 표의 "가이던스 예상 대비" 열에서 보여 준다(현재 시안은 3개, 이 규칙으로 2개로 줄임).</td></tr>
+<tr><td>아이온큐 IONQ<br><span class="mut">적자 성장주</span></td><td>현재: 매출 · 수주잔고 · 연간 매출 가이던스<br><b>→ 일부 교체</b></td><td>매출과 매출 가이던스는 매출을 다르게 말한 것이라 ② 조건 3번에 걸린다. 수주잔고는 유지하고, 신규 수주와 현금 소진·버틸 수 있는 기간으로 바꾼다(값 확인 후 교체). 기사가 적어 "근거 적음" 배지 대상.</td></tr>
+<tr><td>클라우드플레어 NET<br><span class="mut">구독 소프트웨어</span></td><td>현재: 매출 · 조정 EPS · 조정 영업이익률<br><b>→ 개선 대상</b></td><td>현재 시안은 세 개 모두 매출·EPS 재표현이라 ② 조건 3번에 걸린다. 이 방법으로 다시 고르면 잔여 이행 의무(RPO) 증가율, 기존 고객 매출 유지율, 연 10만 달러 이상 대형 고객 수 같은 반복 매출 지표로 바뀐다(값 확인 후 교체).</td></tr>
+<tr><td>테슬라 (시기 변화 예)</td><td>성장 초기: 분기 인도량<br>지금: 인도량 + 로보택시·옵티머스 진척</td><td>같은 회사도 성장 단계가 바뀌면 시장이 보는 숫자가 바뀐다. ⑤ 재점검과 "지표 변천" 기록이 이런 변화를 잡는다. (테슬라는 현재 종목 풀 밖의 설명용 예)</td></tr>
+</table>
+
+<p class="mut">업종별 후보 지표 표는 아래 F4 다음에 있다.</p>
+
+<h2 style="break-before:page"><span class="n">6</span>기능 명세</h2>
 <p class="mut">우선순위: <span class="tag">필수</span> 첫 공개에 반드시 있어야 함 · <span class="tag b">중요</span> 있어야 완성도가 남 · <span class="tag w">추가</span> 시간이 되면</p>
 <table>
 <tr><th style="width:15%">기능</th><th style="width:9%">우선</th><th>무엇을, 어떻게</th></tr>
 <tr><td><b>F1 종목 선택</b></td><td><span class="tag">필수</span></td><td>검색창에 티커·한글 이름·영문 이름·업종으로 찾기(없으면 "없음" 안내). "전체 N개" 버튼을 누르면 테마별 묶음 목록이 펼쳐지고, 바깥 클릭이나 Esc로 닫힘. 고른 종목은 주소 끝 <code>#티커</code>와 브라우저에 저장되어 새로고침·링크 공유 때 같은 종목이 열림.</td></tr>
 <tr><td><b>F2 곧 실적 발표 띠</b></td><td><span class="tag">필수</span></td><td>회사가 확정한 날짜는 7일 안, 추정 날짜는 14일 안 종목을 가까운 순으로(발표 다음 날까지 유지). 날짜는 미국 동부시간 기준, "장 시작 전 / 장 마감 후 발표"와 한국 시간을 함께. 추정일은 "추정일" 표시. 해당 종목이 없으면 "없음 · 다음은 ○○ D-n".</td></tr>
 <tr><td><b>F3 종목 요약 줄</b></td><td><span class="tag">필수</span></td><td>D-day, 발표 시점, 회사명·업종·회계 분기, 발표일(확정이면 회사 공지 링크). 직전 분기 EPS·매출과 예상치(없으면 "컨센서스 미확인"). "실제 공시·기사·콜 원문 N곳으로 확인, 샘플 M건"처럼 쉬운 말의 출처 요약.</td></tr>
-<tr><td><b>F4 업종 핵심 지표 TOP 3</b></td><td><span class="tag">필수</span></td><td>카드마다: 지표 영문명+한국어명, 한 줄 풀이, 직전 분기 값, 비교값(회사 가이던스 등), 참고용 자체 기준과 그 근거, 좋은 방향(높을수록/낮을수록), "왜 중요한가" 한 단락. "참고 비교 구간"은 고정된 우선순위로 고른다: 회사 가이던스 → 없으면 전년 같은 분기 → 없으면 최근 8분기 범위. 어느 것인지 카드에 적는다(작성자가 유리한 기준을 고르지 않도록). 회사마다 정의가 다른 지표(ARR 등)는 "회사 정의 기준, 다른 회사와 직접 비교 불가". 확인 못 한 수치로는 카드를 만들지 않음. 업종별 후보는 아래 표.</td></tr>
+<tr><td><b>F4 업종 핵심 지표 (1~3개)</b></td><td><span class="tag">필수</span></td><td>지표 선정은 5장 절차를 따르며, 1~3개(결정적인 것만). 카드마다: 지표 영문명+한국어명, 선정 근거 한 줄, 한 줄 풀이, 직전 분기 값, 비교값(회사 가이던스 등), 참고용 자체 기준과 그 근거, 좋은 방향(높을수록/낮을수록), "왜 중요한가" 한 단락. "참고 비교 구간"은 고정된 우선순위로 고른다: 회사 가이던스 → 없으면 전년 같은 분기 → 없으면 최근 8분기 범위. 어느 것인지 카드에 적는다(작성자가 유리한 기준을 고르지 않도록). 회사마다 정의가 다른 지표(ARR 등)는 "회사 정의 기준, 다른 회사와 직접 비교 불가". 확인 못 한 수치로는 카드를 만들지 않음. 업종별 후보는 아래 표.</td></tr>
 <tr><td><b>F5 최근 4분기 표</b></td><td><span class="tag">필수</span></td><td>열: 분기 | EPS 예상 대비 | 매출 예상 대비 | 가이던스 예상 대비 | 발표 반영일 주가 (같은 날 S&amp;P500 등락 병기) | 회사·기사가 강조한 지표. 제목은 원인을 단정하지 않는 중립 문구("최근 4분기 실적과 발표 직후 주가"). 예상치 출처(Zacks·LSEG·FactSet)는 종목 안에서 하나로 통일하고, 섞인 행에는 눈에 보이는 표시. 예상 EPS가 적자이거나 절댓값 $0.10 미만이면 %가 아니라 달러 차이(+$0.05). 행을 누르면(키보드 Enter도) 그 분기 경영진 발언 카드: 영문 원문 + 한국어 번역("AI 번역, 원문 우선" 표시) + 발언자 직함. 예상치 없거나 일회성으로 왜곡된 칸은 "—"와 이유 툴팁.</td></tr>
 <tr><td><b>F6 장기 차트</b></td><td><span class="tag b">중요</span></td><td>목적은 예측이 아니라 <b>고점·저점 무렵 경영진이 한 말 비교</b>(차트 위에 목적과 주의 문구). 월봉 캔들(연봉 전환), 로그 눈금. 오른쪽 축: 최근 4분기 합(TTM) EPS 선 + 분기 EPS×4 점. 적자 성장주는 TTM 매출 선이 기본, "EPS/매출" 전환. 고점·저점은 월 종가 기준 30% 이상 반전으로 확정하고 모든 종목에 같은 규칙. 기간 버튼(6년/10년/전체), 휠 확대, 드래그 이동, 두 손가락 확대. 콜 자료가 있는 지점에만 말풍선(핵심 수치 + 발언 + 증권사 반응).</td></tr>
 <tr><td><b>F7 애널리스트 반응</b></td><td><span class="tag">필수</span></td><td>한 줄 = 실적 지표 결과 → 그 지표를 근거로 한 실명 애널리스트 코멘트 → 목표가 변화("$A → $B (+n%)", "유지", "이전 값 미기재"), 옆에 "목표가는 예측이 아님". 지표와 코멘트는 기사에 지표가 명시된 경우에만 연결. "수집 n건 · 전체 의견 아님" 표시. 최근 4분기 버튼으로 분기 선택(반응 없는 분기는 비활성). 실존 인물 + 날짜 있는 실제 기사만. 기사에 근거 지표가 없으면 "근거 미기재".</td></tr>
@@ -221,12 +284,12 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <tr><td><b>F9 체크리스트·메모</b></td><td><span class="tag b">중요</span></td><td>종목별 체크 항목 4개 내외 + 자유 메모. 입력 0.7초 뒤 자동 저장(브라우저 저장소), 종목을 바꾸면 즉시 저장. "전체 메모 내보내기"(.txt, 실패하면 클립보드 복사), "이 종목 초기화".</td></tr>
 <tr><td><b>F10 근거 표시</b></td><td><span class="tag">필수</span></td><td>섹션마다 버튼 하나 "근거 N건 · 최신순"(샘플이 섞이면 "샘플 k건 포함"). 같은 출처는 한 번만.</td></tr>
 <tr><td><b>F11 쉬운 말</b></td><td><span class="tag">필수</span></td><td>과시성 약어 금지. 피할 수 없는 용어(TTM, ARR, 매출총이익률 등)는 ⓘ 한 줄 풀이. 해외 기업은 설명 붙임(예: "TSMC (미국 상장 주식)").</td></tr>
-<tr><td><b>F13 종목 풀 관리</b></td><td><span class="tag b">중요</span></td><td>비용 때문에 종목 수 상한 20개. 새 종목 후보는 "신기술 뉴스로 배우기"(주간 신기술 카드뉴스) 프로젝트에서 점수로 뽑아 온다. 자세한 규칙은 5.1.</td></tr>
-<tr><td><b>F14 산업 생태계 지도</b></td><td><span class="tag w">추가</span></td><td>종목끼리 누가 누구에게 무엇을 공급하고, 누가 누구에게 투자·계약했는지 한 장의 그림으로. 자세한 규칙과 시안은 5.2.</td></tr>
+<tr><td><b>F13 종목 풀 관리</b></td><td><span class="tag b">중요</span></td><td>비용 때문에 종목 수 상한 20개. 새 종목 후보는 "신기술 뉴스로 배우기"(주간 신기술 카드뉴스) 프로젝트에서 점수로 뽑아 온다. 자세한 규칙은 6.1.</td></tr>
+<tr><td><b>F14 산업 생태계 지도</b></td><td><span class="tag w">추가</span></td><td>종목끼리 누가 누구에게 무엇을 공급하고, 누가 누구에게 투자·계약했는지 한 장의 그림으로. 자세한 규칙과 시안은 6.2.</td></tr>
 <tr><td><b>F12 테마·접근성</b></td><td><span class="tag">필수</span></td><td>라이트/다크. 누르는 영역 40~44px 이상, 표 행 키보드 선택, 버튼 상태(aria-pressed/expanded).</td></tr>
 </table>
 
-<h3>업종별 핵심 지표 후보 (F4의 출발점)</h3>
+<h3>업종별 핵심 지표 후보 (5장 선정 절차 ①의 출발점)</h3>
 <table>
 <tr><th style="width:26%">업종</th><th>후보 지표</th></tr>
 <tr><td>주택건설</td><td>판매 인센티브 비율, 주택 매출총이익률, 순신규 수주·수주잔고, 계약 해지율</td></tr>
@@ -238,9 +301,9 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <tr><td>우주 (발사·위성 통신, 스페이스X)</td><td>스타링크 가입자 수·가입자당 매출·부문 매출, 발사 횟수, 정부 계약 수주잔고, AI 부문 매출(xAI 합병 후 회사가 따로 공시하는 경우), 설비투자·잉여현금흐름</td></tr>
 <tr><td>적자 성장주 (양자·우주·바이오)</td><td>매출·수주잔고, 현금 소진, 핵심 파이프라인 이정표</td></tr>
 </table>
-<p class="mut">지표 3개는 업종 후보에서 고른 뒤 "금융 전문가 리뷰어" 에이전트의 검토를 거친다.</p>
+<p class="mut">이 표는 출발점일 뿐이며, 최종 선택은 5장의 절차(통과 조건 · 근거 점수 · 리뷰어 검토 · 분기 재점검)를 따른다.</p>
 
-<h3>5.1 종목 풀 관리: 카드뉴스 점수로 새 종목 들이기 (F13)</h3>
+<h3>6.1 종목 풀 관리: 카드뉴스 점수로 새 종목 들이기 (F13)</h3>
 <p>종목마다 공시·기사·콜 원문을 모으고 검증하는 데 비용과 시간이 들기 때문에 모든 종목을 다룰 수 없습니다. 그래서 <b>상한 20개의 한정 풀</b>로 운영하고, 새 종목은 작성자의 다른 프로젝트 "신기술 뉴스로 배우기"(매주 신기술 카드뉴스를 만들고, 기술마다 연관된 미국 상장 종목을 붙임)에서 점수로 골라 옵니다.</p>
 <div class="flow">
 <div><b>주간 카드뉴스</b><br>신기술 + 연관 미국 상장 종목</div><span>→</span>
@@ -258,7 +321,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 </table>
 <p class="mut">이번에 추가: <b>스페이스X (SPCX)</b> · 2026년 6월 나스닥 상장, 2026년 10월 첫 분기 실적(3분기) 발표 (보도 기준, 원문 공시 확인 전). 상장 기간이 짧아 "이력 부족" 배지를 달고, 장기 차트는 "상장 후 기간이 짧아 고점·저점 판단 불가" 안내, 분기 표는 상장 후 분기만 채운다. 상장 전 수치(증권신고서 S-1)는 "상장 전·참고용"으로 구분. 매출 대부분이 위성 통신(스타링크)이고 AI 사업도 있어 묶음 태그를 우주·통신·AI 여러 개로 달고, 부문별 매출 비중 막대를 맨 위에 둔다. 신규 상장주는 보호예수 해제(기존 주주 매도 제한이 풀리는 날) 같은 일정이 주가를 크게 흔들 수 있어 그 날짜를 일정에 함께 표시한다.</p>
 
-<h3>5.2 산업 생태계 지도 (F14)</h3>
+<h3>6.2 산업 생태계 지도 (F14)</h3>
 <p>AI 산업은 여러 회사가 얽혀 있습니다. 엔비디아가 코어위브·네비우스나 대형 클라우드 회사(하이퍼스케일러)에 GPU를 팔고, 그 연산 능력을 빌려 OpenAI·Anthropic 같은 회사가 최첨단 AI 모델을 만들고, 기업과 개인이 그 모델에 돈을 냅니다. 이 흐름을 한 장의 그림으로 보여 줍니다.</p>
 <figure><svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif">
 <defs>
@@ -330,7 +393,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <tr><td>어디에 두나</td><td>① 종목 화면 요약 줄 바로 아래 접힌 카드 "이 종목이 속한 생태계": 선택 종목을 가운데에 두고 바로 붙은 회사만. ② 헤더의 "생태계 지도" 버튼으로 여는 전체 지도(테마별: AI 인프라, 전력, 우주 등).</td></tr>
 <tr><td>점(회사)</td><td>상장 종목은 티커 표시, 누르면 그 종목 탭으로 이동. 비상장 회사는 점선 상자, 탭 없음.</td></tr>
 <tr><td>선(관계)</td><td>세 종류만: 초록 실선 = 제품·서비스 공급, 파란 점선 = 지분 투자, 보라 실선 = 장기 연산(컴퓨팅) 임대 계약. <b>방향 규칙:</b> 화살표는 항상 주는 쪽 → 받는 쪽(GPU는 엔비디아 → 클라우드, 연산은 빌려주는 회사 → 빌리는 회사, 투자금은 투자자 → 투자받는 회사). 대금은 반대 방향이므로 따로 그리지 않고 범례에 적는다. 같은 두 회사 사이에 관계가 두 개 이상이면 선을 따로 그린다. 선을 누르면 출처(공시·보도), 날짜, 공개된 경우 계약 규모.</td></tr>
-<tr><td>출처 규칙</td><td>선 하나하나에 근거 객체(6.2)와 "마지막 확인일"이 필수. 회사 공시나 날짜 있는 보도로 확인한 관계만 그린다. 루머·추측은 그리지 않는다. 관계는 자주 바뀌므로 12개월 넘게 다시 확인하지 않은 선은 흐리게.</td></tr>
+<tr><td>출처 규칙</td><td>선 하나하나에 근거 객체(7.2)와 "마지막 확인일"이 필수. 회사 공시나 날짜 있는 보도로 확인한 관계만 그린다. 루머·추측은 그리지 않는다. 관계는 자주 바뀌므로 12개월 넘게 다시 확인하지 않은 선은 흐리게.</td></tr>
 <tr><td>순환 관계</td><td>두 회사 사이에 투자와 공급이 동시에 있으면(예: 엔비디아가 코어위브에 지분 투자 + 코어위브가 엔비디아 GPU 구매) "순환 관계" 배지와 한 줄 설명. 단순 화살표만 그리면 건강한 수요처럼 보일 수 있기 때문. 공시된 경우 고객 집중도(매출 중 큰 고객 비중)도 함께.</td></tr>
 <tr><td>디자인</td><td>왼쪽→오른쪽 단계(부품 → 칩 → 클라우드 → 모델 → 돈을 내는 곳). 선택 종목과 바로 연결된 선만 진하게, 나머지는 흐리게. 모바일에서는 그림 대신 "누가 → 누구에게 → 무엇을" 표로 바꿔 보여 준다. 종목 카드에는 바로 연결된 회사만 최대 8개. 전체 지도는 AI 인프라 하나로 먼저 내고 넓힌다.</td></tr>
 <tr><td>만드는 방법</td><td>장기 차트와 같은 순수 SVG. 관계 목록(JSON)만 바꾸면 그림이 다시 그려짐. 회사·관계 위치는 단계별 고정 배치(자동 배치보다 읽기 쉬움).</td></tr>
@@ -348,9 +411,9 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 </section>
 
 <section>
-<h2><span class="n">6</span>데이터와 출처 원칙</h2>
+<h2><span class="n">7</span>데이터와 출처 원칙</h2>
 <div class="box r"><b>절대 규칙</b> · 확인한 실제 데이터만 화면에 넣는다. 못 찾은 값은 비우거나 "미확인"으로 둔다. 가짜 URL, 가상 애널리스트, 지어낸 인용은 0건이어야 하며 빌드 때 자동 검사한다.</div>
-<h3>6.1 데이터를 어디서 가져오나 (모두 무료 공개 출처)</h3>
+<h3>7.1 데이터를 어디서 가져오나 (모두 무료 공개 출처)</h3>
 <table>
 <tr><th style="width:24%">데이터</th><th style="width:40%">주 출처</th><th>비고</th></tr>
 <tr><td>실적 수치(EPS·매출·가이던스·업종 지표)</td><td>SEC EDGAR 8-K 첨부 실적 보도자료, 회사 IR 사이트</td><td>원문 숫자를 그대로</td></tr>
@@ -360,7 +423,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <tr><td>컨퍼런스콜 발언</td><td>공개 트랜스크립트(roic.ai 등), 회사 IR</td><td>짧은 인용과 링크만, 원문 재게시 금지</td></tr>
 <tr><td>실적 후 애널리스트 반응</td><td>Investing.com, Benzinga 재게재본, TipRanks 뉴스 등</td><td>날짜·근거가 기사에 있을 때만</td></tr>
 </table>
-<h3>6.2 근거 객체 (모든 숫자·인용에 붙는 꼬리표)</h3>
+<h3>7.2 근거 객체 (모든 숫자·인용에 붙는 꼬리표)</h3>
 <table>
 <tr><th style="width:24%">필드</th><th>뜻</th></tr>
 <tr><td><code>source_name</code></td><td>출처 이름 (예: "Lennar 3분기 실적 보도자료 (SEC 8-K)")</td></tr>
@@ -368,20 +431,20 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <tr><td><code>source_url</code></td><td>원문 https 주소. 확인 못 했으면 빈 문자열</td></tr>
 <tr><td><code>is_verified</code></td><td>원문과 대조해 확인했으면 true (true면 URL 필수)</td></tr>
 </table>
-<h3>6.3 검증 절차</h3>
+<h3>7.3 검증 절차</h3>
 <ol>
 <li><b>두 번 조회:</b> 숫자·인용을 가져온 뒤, 같은 원문을 다시 열어 "이 문장/숫자가 그대로 있는가"를 확인(FOUND일 때만 넣음).</li>
 <li><b>1차 자료 우선:</b> 집계 사이트와 공시가 다르면 공시를 쓴다.</li>
 <li><b>날짜 두 개 구분:</b> 애널리스트 의견 변경일과 기사 게시일을 따로 기록.</li>
 <li><b>자동 검사:</b> 빌드 때 근거 4필드 누락, URL 형식, 주가 데이터 정렬·중복·고가/저가 범위를 검사하고, 실패하면 빌드를 멈춘다.</li>
 </ol>
-<h3>6.4 종목 데이터 구조 (요약)</h3>
+<h3>7.4 종목 데이터 구조 (요약)</h3>
 <table>
 <tr><th style="width:24%">필드</th><th>뜻</th></tr>
 <tr><td><code>ko, name, sector, fy</code></td><td>한글 이름, 영문 이름, 업종, 다음 발표 회계 분기</td></tr>
 <tr><td><code>date, time, dateOk</code></td><td>다음 발표일(미국 동부), 장 전/장 후, 회사 확정 여부</td></tr>
 <tr><td><code>last</code></td><td>직전 분기 EPS·매출과 예상치</td></tr>
-<tr><td><code>kpis[3]</code></td><td>핵심 지표 3개(값, 비교값, 자체 기준, 좋은 방향, 설명, 근거)</td></tr>
+<tr><td><code>kpis[1~3]</code></td><td>핵심 지표 1~3개(값, 비교값, 비교 기준 종류, 좋은 방향, 설명, 근거) + <code>sel</code> 선정 기록(항목별 점수와 근거 문장·출처, 선정 분기, 바뀐 경우 이전 지표와 이유)</td></tr>
 <tr><td><code>hist[4]</code></td><td>최근 4분기 행(예상 대비, 다음 날 주가, 결정적 지표, 발언, 가이던스 열)</td></tr>
 <tr><td><code>rx[] / an[]</code></td><td>실적 후 애널리스트 반응 / 콜 질문 애널리스트</td></tr>
 <tr><td><code>check[]</code></td><td>체크리스트 문장</td></tr>
@@ -390,7 +453,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 </section>
 
 <section>
-<h2><span class="n">7</span>기술 구조와 배포</h2>
+<h2><span class="n">8</span>기술 구조와 배포</h2>
 <div class="flow">
 <div><b>무료 공개 출처</b><br>SEC 공시 · IR · 주가 기록 · 콜 원문 · 기사</div><span>→</span>
 <div><b>원자료</b><br>CSV · JSON<br>(검증된 값 + 근거)</div><span>→</span>
@@ -416,7 +479,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <li><b>자동 테스트:</b> 종목 전환, 표 클릭, 차트 확대·이동, 말풍선, 모바일 탭, 메모 저장 등 기능 테스트를 Playwright로 실행.</li>
 </ul>
 
-<h2><span class="n">8</span>완성 판정 기준</h2>
+<h2><span class="n">9</span>완성 판정 기준</h2>
 <table>
 <tr><th style="width:5%">#</th><th>확인할 것</th></tr>
 <tr><td>1</td><td>모든 종목 탭을 돌면서 콘솔 오류·페이지 예외 0건</td></tr>
@@ -431,11 +494,12 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 <tr><td>10</td><td>화면에 AMC·BMO·KPI 같은 약어, Beat/Miss 단어, 가짜 URL, 가상 인물이 없음</td></tr>
 <tr><td>11</td><td>바닥글 면책 문구, 종목별 "데이터 기준일", 번역문의 "AI 번역, 원문 우선" 표시가 모든 종목에서 보임</td></tr>
 <tr><td>12</td><td>생태계 지도의 모든 선에 출처·날짜가 있고, 상장 종목 점을 누르면 해당 탭으로 이동</td></tr>
+<tr><td>13</td><td>모든 지표 카드에 선정 근거 한 줄과 비교 기준 글자 표시가 있고, 매출·EPS를 다시 말한 지표가 0개. 바뀐 지표는 "바뀐 이유"가 보임</td></tr>
 </table>
 </section>
 
 <section>
-<h2><span class="n">9</span>하지 않는 것, 한계와 위험</h2>
+<h2><span class="n">10</span>하지 않는 것, 한계와 위험</h2>
 <h3>범위 밖</h3>
 <ul>
 <li>매수·매도 신호, 목표가 예측, 애널리스트 적중률 순위 (무료 자료로 믿을 만한 적중률을 만들기 어려움)</li>
@@ -466,7 +530,7 @@ code{font-family:NKL,monospace;background:#f1f5f9;padding:0 4px;border-radius:4p
 </section>
 
 <section>
-<h2><span class="n">10</span>개발 계획과 용어 풀이</h2>
+<h2><span class="n">11</span>개발 계획과 용어 풀이</h2>
 <h3>개발 계획 (과정 일정에 맞춘 단계)</h3>
 <p class="mut">현재 공개 주소의 화면은 기획을 다듬기 위해 먼저 만든 시안입니다. 과정에서는 이 문서를 기준으로 하네스(작업 규칙 + 리뷰어 에이전트 + 자동 테스트)를 구성해 같은 결과물을 다시 구현합니다.</p>
 <table>
