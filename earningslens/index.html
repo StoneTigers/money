@@ -1009,7 +1009,7 @@ const Reaction=({r})=>{const has=r.pt1!=null,ch=has&&r.pt0!=null&&r.pt0!==r.pt1;
  return html`<li className="grid gap-1 py-3" style=${{borderTop:'1px solid var(--line)'}}>
   <div className="flex flex-wrap items-baseline gap-x-2"><${Term} text=${r.metric} className="rounded px-1.5 text-left text-[12px] font-bold" style=${{background:'var(--selbg)',color:'var(--sel)'}}/><span className="text-[14px] font-semibold">${r.result}</span></div>
   <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[14px]">
-   <span><b>${r.who}</b> <span className="mute">· ${r.firm} · ${r.rating}</span></span>
+   <span><b>${r.firm}</b>${r.who&&r.who!=='이름 미기재'?html` <span className="mute">· ${r.who}</span>`:null} <span className="mute">· ${r.rating}</span></span>
    <span className="num font-bold" style=${{color:!has?'var(--mute)':!ch?'var(--ink)':dn?'var(--dn)':'var(--up)'}}>${!has?'목표가 미공개':r.pt0==null?'목표가 $'+r.pt1+' (이전 값 미기재)':!ch?'목표가 $'+r.pt1+' 유지':(r.pt0!=null?'$'+r.pt0+' → ':'')+'$'+r.pt1+(r.pt0!=null?' ('+pct((r.pt1-r.pt0)/r.pt0*100)+')':'')}</span></div>
   <div className="text-[14px]">${r.ko}${r.en?html` <span className="text-[13px] italic mute" lang="en">"${r.en}"</span>`:null}</div>
  </li>`};
