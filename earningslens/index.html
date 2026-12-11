@@ -1170,7 +1170,7 @@ const SegGrowth=({tk})=>{const S=SEGH[tk];if(!S||S.q.length<5)return null;if(S.u
  return html`<section className="panel p-4" id="segGrowth">
   <h2 className="m-0 flex items-center gap-2 text-[20px] font-extrabold leading-tight"><${Ic} n="chart-bar" s=${20}/>매출 구성과 성장</h2>
   <${SegMix} S=${S}/>
-  <p className="m-0 mt-4 text-[14px] font-bold">1년 전 같은 분기보다 얼마나 늘었나</p>
+  <p className="m-0 mt-4 text-[14px] font-bold">1년 전 같은 분기보다 얼마나 늘었나 <span className="font-normal mute text-[12.5px]">(금액과 % 모두 1년 전 대비)</span></p>
   <p className="m-0 mt-2 text-[16px] font-bold"><span className="num">${fmtM(T0)}</span> → <span className="num">${fmtM(T1)}</span> <span style=${{color:T1>=T0?'var(--up)':'var(--dn)'}}>(${sPct(T1/T0-1)})</span></p>
   <ul className="m-0 mt-3 grid list-none gap-2 p-0" aria-label="사업부별 늘어난 매출">
    ${rows.map(r=>html`<li key=${r.s} className="grid items-center gap-2" style=${{gridTemplateColumns:'7.2em minmax(0,1fr)'}} title=${(S.ko&&S.ko[r.s]||r.s)+': '+fmtM(Y.v[r.s])+' → '+fmtM(L.v[r.s])}>
@@ -1185,7 +1185,7 @@ const SegGrowth=({tk})=>{const S=SEGH[tk];if(!S||S.q.length<5)return null;if(S.u
    ${tr.map(r=>html`<li key=${r.s} className="grid items-center gap-2 py-1" style=${{gridTemplateColumns:'7.2em 120px minmax(0,1fr)',borderTop:'1px solid var(--line)'}}>
     <span className="text-[13px] font-semibold leading-tight" style=${{wordBreak:'keep-all'}}>${S.ko&&S.ko[r.s]||r.s}</span>
     ${r.lp?html`<span className="text-[12px] mute leading-tight">통째로 팔 때만 매출이 잡혀 분기 비교 대신 최근 1년 합계로 봐요</span>`:html`<${SegSpark} ys=${r.ys} qs=${qs} brk=${r.brk}/>`}
-    <span className="text-[13px] leading-tight">${r.lp?html`<b className="num">${r.t2!=null?sPct(r.t2):'—'}</b><span className="mute text-[12px]"> 1년 합계</span>`:html`<b className="num">${r.last!=null?sPct(r.last):'—'}</b>`}${r.tag&&!r.small&&!r.lp?html` <span className="mute whitespace-nowrap">· ${r.tag}</span>`:null}${acq(r.s)?html` <span className="whitespace-nowrap text-[12px]" style=${{color:'var(--warn)'}}>· 인수 포함</span>`:null}${r.qd!=null?html`<br/><span className="mute text-[12px]">직전 분기보다 ${r.qd>=0?'+':''}${fmtM(r.qd)}</span>`:null}${r.small?html` <span className="mute">· 규모 작음</span>`:null}</span></li>`)}</ul>`}
+    <span className="text-[13px] leading-tight">${r.lp?html`<b className="num">${r.t2!=null?sPct(r.t2):'—'}</b><span className="mute text-[12px]"> 1년 합계</span>`:html`<b className="num">${r.last!=null?sPct(r.last):'—'}</b>`}${r.tag&&!r.small&&!r.lp?html` <span className="mute whitespace-nowrap">· ${r.tag}</span>`:null}${acq(r.s)?html` <span className="whitespace-nowrap text-[12px]" style=${{color:'var(--warn)'}}>· 인수 포함</span>`:null}${r.qd!=null?html`<br/><span className="mute text-[12px]">석 달 전(바로 전 분기)보다 ${r.qd>=0?'+':''}${fmtM(r.qd)}</span>`:null}${r.small?html` <span className="mute">· 규모 작음</span>`:null}</span></li>`)}</ul>`}
   ${S.notes&&S.notes.length?html`<details className="mt-3 text-[13px]"><summary className="cursor-pointer font-semibold" style=${{color:'var(--warn)'}}>읽을 때 주의 ${S.notes.length}가지</summary><ul className="m-0 mt-1 grid gap-1 pl-4 leading-relaxed">${S.notes.map((x,k)=>html`<li key=${k}>${x}</li>`)}</ul></details>`:null}
   <${PLFlow} tk=${tk}/>
   <${Sources} title="사업부 매출 출처" list=${[...new Map(q.filter(x=>x.url&&x.ok).map(x=>[x.url,x])).values()].map(x=>({e:{source_name:x.src||'회사 실적 발표',published_date:x.rel||'',source_url:x.url,is_verified:!!x.ok},what:q.filter(y=>y.url===x.url&&y.ok).length>1?qShort(q.filter(y=>y.url===x.url&&y.ok)[0].q)+'~'+qShort(x.q):qShort(x.q)}))}/>
