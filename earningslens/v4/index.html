@@ -1373,7 +1373,7 @@ function gridHtml(panels){
     return '<div class="panel'+(wide?' wide':'')+'"><div class="ph"><h3>'+esc(p.title)+'</h3>'+(p.badge?'<span class="badge">'+esc(p.badge)+'</span>':'')+'</div>'+(p.sub||p.nz?'<div class="sub">'+(p.sub||'')+(p.nz?(p.sub?' · ':'')+'세로축은 0부터 아님':'')+'</div>':'')+ch+(p.extra||'')+'</div>';
   }).join('')+'</div>';
 }
-var BADGE='시장이 주목하는 지표';
+var BADGE='';
 
 /* ---------- 1. 지난 실적 한눈에 ---------- */
 function resultChip(g){
@@ -1387,8 +1387,8 @@ function resultChip(g){
 function validGuide(g){return g&&g.length&&g.every(function(x){return has(x.m)&&has(x.range)&&has(x.res)&&has(x.gdate)&&(has(x.actual)||has(x.res_meaning))})}
 function blockSummary(d,tk,miss){
   var cx=ctx(),tiles=[],h='';
-  var title=d.qlabel+(d.cal?' ('+d.cal+')':'')+' 실적';
-  h+='<div class="top-h"><h2>지난 실적 한눈에</h2><div class="sub"><b>'+esc(title)+'</b> · '+esc(d.date)+' '+esc(d.timing)+' 발표 · '+esc(d.ko)+' ('+tk+') · '+esc(d.sector)+'</div></div>';
+  var title=d.qlabel+(d.cal?' ('+d.cal+')':'');
+  h+='<div class="top-h"><h2>지난 실적 한눈에</h2><div class="sub"><b>'+esc(title)+'</b> · '+esc(d.date)+' '+esc(d.timing)+' 발표 · '+esc(d.sector)+'</div></div>';
   if(validGuide(d.guide)){
     d.guide.slice(0,3).forEach(function(g){
       var big,sub,nm=g.m+' · 회사 전망 대비';
@@ -1447,16 +1447,18 @@ function slotWillUse(d,id){
 function blockKpis(d,miss){
   var skip=SLOT_USED[d.slot]||{},panels=[],moved=[],nMoved=0,cx=ctx();
   (d.kpis||[]).forEach(function(k){
-    if(skip[k.id]&&slotWillUse(d,k.id)){moved.push(kpiTile(k));nMoved++;return}
+    if(skip[k.id]&&slotWillUse(d,k.id)){if(!inHead(d,k.id))moved.push(kpiTile(k));nMoved++;return}
     if(!k.pts||k.pts.length<2||k.pts.some(function(p){return !has(p.v)})){miss.push('지표 '+(k.ko||k.id));return}
-    moved.push(kpiTile(k));
+    if(!inHead(d,k.id))moved.push(kpiTile(k));
     panels.push(kpiPanel(k,d,cx));
   });
   panels=panels.slice(0,3);
   if(!panels.length&&!moved.length)return '';
   var th=moved.length?'<div class="tiles'+(moved.length%2?' odd':'')+'" style="--n:'+Math.min(moved.length,4)+'">'+moved.join('')+'</div>'+(nMoved?'<div class="small" style="margin-top:8px">'+(panels.length?'나머지 지표의 ':'')+'분기별 흐름 그래프는 아래 「지금 이게 관건」에 있어요.</div>':''):'';
-  return section('시장이 주목하는 지표','이 회사 실적에서 시장이 가장 먼저 보는 숫자예요. 최근 분기 회사 발표 기준.',th+(panels.length?'<div class="rowlab" style="margin-top:16px">분기별 흐름</div>'+gridHtml(panels):''),cx);
+  return section('시장이 주목하는 지표','투자자들이 발표 때 가장 먼저 확인하는 숫자예요. 최근 분기, 회사 발표 기준.',th+(panels.length?'<div class="rowlab" style="margin-top:16px">분기별 흐름</div>'+gridHtml(panels):''),cx);
 }
+var HEAD_MAP={'신규 수주':'ord','주택 매출총이익률':'gm','영업이익률':'om','연간 매출 전망':'guide'};
+function inHead(d,id){return validGuide(d.guide)&&d.guide.slice(0,3).some(function(g){return HEAD_MAP[g.m]===id})}
 function kpiTile(k){
   var meta=KPI_META[k.id]||{fmt:'pct'},p=k.pts,L=p[p.length-1],P=null,gap=false,isG=!!GUIDE_IDS[k.id];
   for(var i=p.length-2;i>=0;i--){if(!p[i].partial&&has(p[i].v)){P=p[i];break}gap=true}
@@ -1534,7 +1536,7 @@ function slotHousing(d,miss){
   }
   (sd&&sd.src||[]).forEach(function(s){evAdd(cx,'자료',s.name,'',s.url)});
   if(!panels.length)return '';
-  return sectionK('집값을 깎아 팔면서도 남는 돈을 지킬 수 있나','주택건설 회사는 팔린 집 수, 깎아 준 돈, 대출 금리로 실적이 갈려요.',gridHtml(panels)+ng,cx);
+  return sectionK('집값을 깎아 팔면서도 남는 돈을 지킬 수 있나','주택건설 회사는 팔린 집 수, 할인(인센티브) 비율, 대출 금리로 실적이 갈려요.',gridHtml(panels)+ng,cx);
 }
 function slotSubscription(d,miss){
   var sd=d.slotdata,panels=[],cx=ctx();
