@@ -14,6 +14,7 @@ body{background:#f6f7f9;color:#111827;font-family:Pretendard,-apple-system,Blink
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:0 0 16px;position:relative}
 h1,h2,h3{margin:0}
 h2{font-size:18px;font-weight:700;line-height:1.35}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:#3b5bdb;background:#edf2ff;border-radius:6px;padding:2px 8px;margin-bottom:8px}
 h3{font-size:14px;font-weight:700;line-height:1.4}
 .sub{font-size:13px;color:#6b7280;margin-top:2px}
 .small{font-size:13px;color:#4b5563}
@@ -1361,6 +1362,7 @@ function foldHtml(cx){
   if(cx.ev.length)h+='<details class="fold"><summary>근거 '+cx.ev.length+'건 보기</summary><div>'+cx.ev.map(function(e){return '<div class="evr"><span>'+esc(e.what)+(e.src?' · '+esc(e.src):'')+(e.date?' · '+esc(e.date):'')+'</span>'+link(e.url,'원문 열기')+'</div>'}).join('')+'</div></details>';
   return h;
 }
+function sectionK(title,sub,body,cx){return '<section class="card" id="slot"><div class="kicker">이 회사의 승부처</div><h2>'+esc(title)+'</h2>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+body+foldHtml(cx)+'</section>'}
 function section(title,sub,body,cx){return '<section class="card"><h2>'+esc(title)+'</h2>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+body+foldHtml(cx)+'</section>'}
 /* panel: {title,badge,sub(html),chart:function(W,H)|null,extra:html} */
 function gridHtml(panels){
@@ -1451,7 +1453,7 @@ function blockKpis(d,miss){
   });
   panels=panels.slice(0,3);
   if(!panels.length){
-    return moved.length?'<section class="card"><div class="small">이 회사의 핵심 지표('+moved.map(esc).join('·')+')는 아래 업종 칸에 있어요.</div></section>':'';
+    return moved.length?'<section class="card"><div class="small">이 회사의 핵심 지표('+moved.map(esc).join('·')+')는 아래 「이 회사의 승부처」에 있어요.</div></section>':'';
   }
   return section('시장이 주목하는 지표','각 점은 그 분기 실적 발표 때 회사가 알린 값이에요.',gridHtml(panels),cx);
 }
@@ -1521,7 +1523,7 @@ function slotHousing(d,miss){
   }
   (sd&&sd.src||[]).forEach(function(s){evAdd(cx,'자료',s.name,'',s.url)});
   if(!panels.length)return '';
-  return section('집이 팔리고 지어지는 흐름','주택건설 회사에서 특히 중요한 칸이에요.',gridHtml(panels)+ng,cx);
+  return sectionK('집값을 깎아 팔면서도 남는 돈을 지킬 수 있나','주택건설 회사는 팔린 집 수, 깎아 준 돈, 대출 금리로 실적이 갈려요.',gridHtml(panels)+ng,cx);
 }
 function slotSubscription(d,miss){
   var sd=d.slotdata,panels=[],cx=ctx();
@@ -1570,7 +1572,7 @@ function slotSubscription(d,miss){
   }else miss.push('업종 칸: 광고 매출 전망 변경 이력');
   (sd&&sd.src||[]).forEach(function(s){evAdd(cx,'자료',s.name,'',s.url)});
   if(!panels.length)return '';
-  return section('돈을 얼마나 남기나','구독 서비스에서 특히 중요한 칸이에요.',gridHtml(panels),cx);
+  return sectionK('성장이 느려져도 남는 돈은 늘어나나','구독 회사는 매출 성장 속도와 영업이익률, 새 수입원(광고)으로 실적이 갈려요.',gridHtml(panels),cx);
 }
 function burnOf(x){return has(x.burn)?-x.burn:-(x.ocf+x.capex)}
 function slotCashburn(d,miss){
@@ -1625,7 +1627,7 @@ function slotCashburn(d,miss){
   }else miss.push('업종 칸: 발행 주식 수');
   (sd&&sd.src||[]).forEach(function(s){evAdd(cx,'자료',s.name,'',s.url)});
   if(!panels.length)return '';
-  return section('적자 회사가 버틸 힘','아직 이익이 나지 않는 회사에서 특히 중요한 칸이에요.',gridHtml(panels),cx);
+  return sectionK('현금이 떨어지기 전에 매출이 따라오나','아직 적자인 회사는 남은 현금, 돈이 줄어드는 속도, 매출 증가로 실적이 갈려요.',gridHtml(panels),cx);
 }
 
 /* ---------- 4. 증권사 반응 ---------- */
