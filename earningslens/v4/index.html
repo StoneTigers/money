@@ -1215,7 +1215,7 @@ var KPI_META = {
  om:{short:'영업이익률',fmt:'pct',badge:'회사 발표 기준',help:'매출 대비 영업이익 비율'},
  rg:{fmt:'usdB',badge:'회사 전망치',note:'4분기는 원래 매출이 큰 계절이라 전망끼리 단순 비교는 참고만 해 주세요.',help:'회사가 그 분기 실적 발표 때 알려 준 다음 분기 매출 전망'},
  rpo:{fmt:'usdM',badge:'회사 발표 기준',help:'이미 계약했지만 아직 매출로 잡지 않은 금액'},
- guide:{fmt:'usdM',badge:'회사 전망치',help:'회사가 그 분기 실적 발표 때 알려 준 올해 매출 전망의 가운데 값'}
+ guide:{fmt:'usdM',badge:'회사 전망치',tileChip:'인수 매출 포함으로 기준 바뀜(9/8)',help:'회사가 그 분기 실적 발표 때 알려 준 올해 매출 전망의 가운데 값'}
 };
 var SLOT_USED = {housing:{inc:1,gm:1,ord:1}, subscription:{om:1}, cashburn:{}};
 
@@ -1362,7 +1362,7 @@ function foldHtml(cx){
   if(cx.ev.length)h+='<details class="fold"><summary>근거 '+cx.ev.length+'건 보기</summary><div>'+cx.ev.map(function(e){return '<div class="evr"><span>'+esc(e.what)+(e.src?' · '+esc(e.src):'')+(e.date?' · '+esc(e.date):'')+'</span>'+link(e.url,'원문 열기')+'</div>'}).join('')+'</div></details>';
   return h;
 }
-function sectionK(title,sub,body,cx){return '<section class="card" id="slot"><div class="kicker">이 회사의 승부처</div><h2>'+esc(title)+'</h2>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+body+foldHtml(cx)+'</section>'}
+function sectionK(title,sub,body,cx){return '<section class="card" id="slot"><div class="kicker">지금 이게 관건</div><h2>'+esc(title)+'</h2>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+body+foldHtml(cx)+'</section>'}
 function section(title,sub,body,cx){return '<section class="card"><h2>'+esc(title)+'</h2>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+body+foldHtml(cx)+'</section>'}
 /* panel: {title,badge,sub(html),chart:function(W,H)|null,extra:html} */
 function gridHtml(panels){
@@ -1388,7 +1388,7 @@ function validGuide(g){return g&&g.length&&g.every(function(x){return has(x.m)&&
 function blockSummary(d,tk,miss){
   var cx=ctx(),tiles=[],h='';
   var title=d.qlabel+(d.cal?' ('+d.cal+')':'')+' 실적';
-  h+='<div class="top-h"><h2>'+esc(title)+'</h2><div class="sub">'+esc(d.date)+' '+esc(d.timing)+' 발표 · '+esc(d.ko)+' ('+tk+') · '+esc(d.sector)+'</div></div>';
+  h+='<div class="top-h"><h2>지난 실적 한눈에</h2><div class="sub"><b>'+esc(title)+'</b> · '+esc(d.date)+' '+esc(d.timing)+' 발표 · '+esc(d.ko)+' ('+tk+') · '+esc(d.sector)+'</div></div>';
   if(validGuide(d.guide)){
     d.guide.slice(0,3).forEach(function(g){
       var big,sub,nm=g.m+' · 회사 전망 대비';
@@ -1445,17 +1445,28 @@ function slotWillUse(d,id){
   return false;
 }
 function blockKpis(d,miss){
-  var skip=SLOT_USED[d.slot]||{},panels=[],moved=[],cx=ctx();
+  var skip=SLOT_USED[d.slot]||{},panels=[],moved=[],nMoved=0,cx=ctx();
   (d.kpis||[]).forEach(function(k){
-    if(skip[k.id]&&slotWillUse(d,k.id)){moved.push((KPI_META[k.id]||{}).short||k.ko);return}
+    if(skip[k.id]&&slotWillUse(d,k.id)){moved.push(kpiTile(k));nMoved++;return}
     if(!k.pts||k.pts.length<2||k.pts.some(function(p){return !has(p.v)})){miss.push('지표 '+(k.ko||k.id));return}
+    moved.push(kpiTile(k));
     panels.push(kpiPanel(k,d,cx));
   });
   panels=panels.slice(0,3);
-  if(!panels.length){
-    return moved.length?'<section class="card"><div class="small">이 회사의 핵심 지표('+moved.map(esc).join('·')+')는 아래 「이 회사의 승부처」에 있어요.</div></section>':'';
+  if(!panels.length&&!moved.length)return '';
+  var th=moved.length?'<div class="tiles'+(moved.length%2?' odd':'')+'" style="--n:'+Math.min(moved.length,4)+'">'+moved.join('')+'</div>'+(nMoved?'<div class="small" style="margin-top:8px">'+(panels.length?'나머지 지표의 ':'')+'분기별 흐름 그래프는 아래 「지금 이게 관건」에 있어요.</div>':''):'';
+  return section('시장이 주목하는 지표','이 회사 실적에서 시장이 가장 먼저 보는 숫자예요. 최근 분기 회사 발표 기준.',th+(panels.length?'<div class="rowlab" style="margin-top:16px">분기별 흐름</div>'+gridHtml(panels):''),cx);
+}
+function kpiTile(k){
+  var meta=KPI_META[k.id]||{fmt:'pct'},p=k.pts,L=p[p.length-1],P=null,gap=false,isG=!!GUIDE_IDS[k.id];
+  for(var i=p.length-2;i>=0;i--){if(!p[i].partial&&has(p[i].v)){P=p[i];break}gap=true}
+  var nm=(k.ko||meta.short),chip='',base=isG?'직전 전망':(gap?'직전 공개값('+qlabel(P?P.q:'')+')':'직전 분기');
+  if(meta.tileChip){chip='<span class="chip">'+esc(meta.tileChip)+'</span>'}
+  else if(P&&has(P.v)&&has(L.v)){
+    var dv=meta.fmt==='pct'?(L.v-P.v):((L.v/P.v-1)*100),u=meta.fmt==='pct'?'%p':'%';
+    chip='<span class="chip">'+(dv>0?'▲':dv<0?'▼':'●')+' '+base+'보다 '+mn(sgn(dv,Math.abs(dv)>=100?0:1))+u+'</span>';
   }
-  return section('시장이 주목하는 지표','각 점은 그 분기 실적 발표 때 회사가 알린 값이에요.',gridHtml(panels),cx);
+  return '<div class="tile"><div class="tn">'+esc(nm)+' · '+esc(qlabel(L.q))+(isG?' 때 낸 전망':'')+'</div><div class="tv">'+esc(fmtVal(meta.fmt,L.v))+'</div><div class="ts">'+(P?esc(base)+' '+esc(fmtVal(meta.fmt,P.v)):'')+'</div><div class="tc">'+chip+'</div></div>';
 }
 function kpiPanel(k,d,cx){
   var meta=KPI_META[k.id]||{fmt:'pct',badge:'회사 발표 기준',help:''},isG=!!GUIDE_IDS[k.id],sd=d.slotdata||{};
