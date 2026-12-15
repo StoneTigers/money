@@ -417,7 +417,12 @@ var CH=[];
 function chart(H,build){CH.push({H:H,build:build});return '<div class="chart" data-i="'+(CH.length-1)+'" style="height:'+H+'px"></div>'}
 function paintCharts(root){
   var els=root.querySelectorAll('.chart');
-  for(var i=0;i<els.length;i++){var c=CH[+els[i].getAttribute('data-i')],W=Math.max(200,Math.round(els[i].clientWidth));els[i].innerHTML=c.build(W,c.H)}
+  for(var i=0;i<els.length;i++){var c=CH[+els[i].getAttribute('data-i')],W=Math.max(200,Math.round(els[i].clientWidth));els[i].style.height=c.H+'px';els[i].innerHTML=c.build(W,c.H)}
+  /* 2026-12-15 사용자: 옆 칸이 길어 그래프 칸 아래가 텅 비면 그래프를 남는 높이만큼 키워 채운다(최대 360px) */
+  var pans=document.querySelectorAll('.grid2>.panel');
+  for(var j=0;j<pans.length;j++){var pn=pans[j],ce=pn.querySelector(':scope>.chart');if(!ce||!pn.lastElementChild)continue;
+    var pb=pn.getBoundingClientRect().bottom-parseFloat(getComputedStyle(pn).paddingBottom),lb=pn.lastElementChild.getBoundingClientRect().bottom,sl=pb-lb;
+    if(sl>24){var cc=CH[+ce.getAttribute('data-i')],nh=Math.min(Math.round(cc.H+sl),360);ce.style.height=nh+'px';ce.innerHTML=cc.build(Math.max(200,Math.round(ce.clientWidth)),nh)}}
 }
 function txt(x,y,s,o){o=o||{};return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(o.a||'middle')+'" font-size="'+(o.s||12)+'" fill="'+(o.c||'#374151')+'"'+(o.w?' font-weight="'+o.w+'"':'')+'>'+esc(s)+'</text>'}
 function svgWrap(W,H,inner,label,extra){return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label)+'" font-family="inherit"'+(extra||'')+'>'+inner+'</svg>'}
