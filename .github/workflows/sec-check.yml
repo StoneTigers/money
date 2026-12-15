@@ -1,0 +1,32 @@
+# EarningsLens: SEC EDGAR 무료 공시 확인 (AI 토큰 0)
+# 매일 07:10 KST에 새 실적 발표(8-K Item 2.02)·10-Q·10-K를 찾고 분기 숫자를 earningslens/sec/ 에 저장한다.
+name: sec-check
+on:
+  schedule:
+    - cron: "10 22 * * *"   # 22:10 UTC = 다음 날 07:10 KST (미국 동부 17:10/18:10, 장 마감 후 발표 접수 이후)
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["earningslens/sec/*.py", ".github/workflows/sec-check.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: sec-check
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: SEC 확인
+        run: python3 earningslens/sec/sec_check.py --out earningslens/sec
+      - name: 바뀐 것만 커밋
+        run: |
+          git add earningslens/sec
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "sec-check: SEC 공시 갱신 $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
