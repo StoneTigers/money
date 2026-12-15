@@ -170,7 +170,7 @@
    "timing": "DURING"
   }
  ],
- "fetched_at": "2026-12-11",
+ "fetched_at": "2026-11-18",
  "name": "HORTON D R INC /DE/",
  "notes": [],
  "quarters": [
@@ -218,15 +218,15 @@
      "v_first": null
     },
     "ni": {
-     "accn": "0000882184-26-000195",
+     "accn": "0000882184-26-000157",
      "accn_first": "0000882184-26-000157",
      "concept": "NetIncomeLoss",
      "derived": true,
-     "filed": "2026-12-11",
+     "filed": "2026-11-18",
      "filed_first": "2026-11-18",
-     "form": "DEF 14A",
-     "restated": true,
-     "v": 789800000,
+     "form": "10-K",
+     "restated": false,
+     "v": 741800000,
      "v_first": 741800000
     },
     "ocf": {
@@ -683,15 +683,15 @@
      "v_first": null
     },
     "ni": {
-     "accn": "0000882184-26-000195",
+     "accn": "0000882184-26-000157",
      "accn_first": "0000882184-25-000081",
      "concept": "NetIncomeLoss",
      "derived": true,
-     "filed": "2026-12-11",
+     "filed": "2026-11-18",
      "filed_first": "2025-11-19",
-     "form": "DEF 14A",
-     "restated": true,
-     "v": 941000000,
+     "form": "10-K",
+     "restated": false,
+     "v": 905300000,
      "v_first": 905300000
     },
     "ocf": {
@@ -1148,15 +1148,15 @@
      "v_first": null
     },
     "ni": {
-     "accn": "0000882184-26-000195",
+     "accn": "0000882184-26-000157",
      "accn_first": "0000882184-24-000057",
      "concept": "NetIncomeLoss",
      "derived": true,
-     "filed": "2026-12-11",
+     "filed": "2026-11-18",
      "filed_first": "2024-11-19",
-     "form": "DEF 14A",
-     "restated": true,
-     "v": 1333000000,
+     "form": "10-K",
+     "restated": false,
+     "v": 1283400000,
      "v_first": 1283400000
     },
     "ocf": {

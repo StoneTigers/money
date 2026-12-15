@@ -610,7 +610,7 @@
      "filed_first": "2026-01-23",
      "form": "10-Q",
      "restated": false,
-     "v": 2418320000,
+     "v": 2418521000,
      "v_first": 2418521000
     },
     "ocf": {
@@ -1115,15 +1115,15 @@
      "v_first": null
     },
     "ni": {
-     "accn": "0001193125-26-159286",
+     "accn": "0001065280-26-000034",
      "accn_first": "0001065280-25-000044",
      "concept": "NetIncomeLoss",
      "derived": true,
-     "filed": "2026-04-16",
+     "filed": "2026-01-23",
      "filed_first": "2025-01-27",
-     "form": "DEF 14A",
+     "form": "10-K",
      "restated": false,
-     "v": 1868976000,
+     "v": 1868607000,
      "v_first": 1868607000
     },
     "ocf": {
@@ -1628,15 +1628,15 @@
      "v_first": null
     },
     "ni": {
-     "accn": "0001193125-26-159286",
+     "accn": "0001065280-26-000034",
      "accn_first": "0001065280-24-000030",
      "concept": "NetIncomeLoss",
      "derived": true,
-     "filed": "2026-04-16",
+     "filed": "2026-01-23",
      "filed_first": "2024-01-26",
-     "form": "DEF 14A",
+     "form": "10-K",
      "restated": false,
-     "v": 937848000,
+     "v": 937838000,
      "v_first": 937838000
     },
     "ocf": {
