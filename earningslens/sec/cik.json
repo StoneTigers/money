@@ -1,0 +1,78 @@
+{
+ "AMZN": {
+  "cik": 1018724,
+  "name": "AMAZON COM INC"
+ },
+ "CRWD": {
+  "cik": 1535527,
+  "name": "CrowdStrike Holdings, Inc."
+ },
+ "CRWV": {
+  "cik": 1769628,
+  "name": "CoreWeave, Inc."
+ },
+ "DHI": {
+  "cik": 882184,
+  "name": "HORTON D R INC /DE/"
+ },
+ "ETN": {
+  "cik": 1551182,
+  "name": "Eaton Corp plc"
+ },
+ "GEV": {
+  "cik": 1996810,
+  "name": "GE Vernova Inc."
+ },
+ "GOOGL": {
+  "cik": 1652044,
+  "name": "Alphabet Inc."
+ },
+ "IONQ": {
+  "cik": 1824920,
+  "name": "IonQ, Inc."
+ },
+ "LEN": {
+  "cik": 920760,
+  "name": "LENNAR CORP /NEW/"
+ },
+ "MRNA": {
+  "cik": 1682852,
+  "name": "Moderna, Inc."
+ },
+ "MU": {
+  "cik": 723125,
+  "name": "MICRON TECHNOLOGY INC"
+ },
+ "NBIS": {
+  "cik": 1513845,
+  "name": "Nebius Group N.V."
+ },
+ "NET": {
+  "cik": 1477333,
+  "name": "Cloudflare, Inc."
+ },
+ "NFLX": {
+  "cik": 1065280,
+  "name": "NETFLIX INC"
+ },
+ "NVDA": {
+  "cik": 1045810,
+  "name": "NVIDIA CORP"
+ },
+ "PANW": {
+  "cik": 1327567,
+  "name": "Palo Alto Networks Inc"
+ },
+ "RKLB": {
+  "cik": 1819994,
+  "name": "Rocket Lab Corp"
+ },
+ "SPCX": {
+  "cik": 1181412,
+  "name": "SPACE EXPLORATION TECHNOLOGIES CORP"
+ },
+ "TSM": {
+  "cik": 1046179,
+  "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD"
+ }
+}
