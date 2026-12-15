@@ -21,7 +21,9 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
-UA = "EarningsLens-data-check/1.0 (contact via github.com/StoneTigers/money issues)"
+# SEC는 User-Agent에 "이름 + 이메일 형식"을 요구한다(없으면 403). 개인 정보를 넣지 않으려고 일반 주소를 쓴다.
+# 실제 연락처를 넣고 싶으면 저장소 변수 SEC_UA 로 바꾼다.
+UA = os.environ.get("SEC_UA") or "EarningsLens-data-check admin@example.com"
 DEFAULT_TICKERS = ("LEN DHI NVDA TSM MU CRWV NBIS ETN GEV PANW CRWD NET NFLX "
                    "IONQ RKLB MRNA SPCX GOOGL AMZN").split()
 SLEEP = 0.15          # seconds between requests (< 10/s)
