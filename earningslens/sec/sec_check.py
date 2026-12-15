@@ -151,12 +151,19 @@ def resolve_ciks(tickers, out, fetcher, problems):
 
 
 # ---------------------------------------------------------------- facts -> quarters
+# 재무제표가 실린 정기 보고서만 쓴다. 위임장(DEF 14A)의 '보수 대비 성과' 표 등에도 NetIncomeLoss가
+# 다른 정의로 실려 있어, 그 값을 "최신 제출값"으로 고르면 4분기 계산이 틀어진다 (DHI 실측, 2026-12-15).
+FIN_FORMS = {"10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F", "40-F/A"}
+
+
 def index_concept(entries):
     """Per concept: best[(start,end)] = latest filed fact; first[...] = earliest filed
     fact (its fy/fp describe the period itself, later filings repeat it as comparative)."""
     best, first = {}, {}
     for f in entries:
         if "start" not in f or "end" not in f or f.get("val") is None:
+            continue
+        if f.get("form") not in FIN_FORMS:
             continue
         k = (f["start"], f["end"])
         fk = (f.get("filed", ""), f.get("accn", ""))
