@@ -1,0 +1,21 @@
+# SEC check report
+
+- LEN: latest quarter 2026-08-31 | rev 8046.12 M | eps 1.19 | latest release 2026-09-16 | problems: none
+- DHI: latest quarter 2026-09-30 | rev 9371.20 M | eps - | latest release 2026-10-29 | problems: none
+- NVDA: latest quarter 2026-10-25 | rev 115844.00 M | eps 2.7 | latest release 2026-11-17 | problems: none
+- TSM: latest quarter - | rev - | eps - | latest release - | problems: no 8-K Item 2.02 in the last 400 days; no us-gaap quarterly facts (foreign filer / IFRS?): use press release numbers
+- MU: latest quarter 2026-09-03 | rev 54229.00 M | eps - | latest release 2026-09-30 | problems: WARN rev +74% 2026-05-28 vs 2026-02-26; WARN rev +75% 2026-02-26 vs 2025-11-27
+- CRWV: latest quarter 2026-09-30 | rev 3661.00 M | eps -1.27 | latest release 2026-11-10 | problems: WARN rev +42% 2026-09-30 vs 2026-06-30; WARN rev +48% 2024-09-30 vs 2024-06-30; WARN rev +110% 2024-06-30 vs 2024-03-31
+- NBIS: latest quarter - | rev - | eps - | latest release - | problems: no 8-K Item 2.02 in the last 400 days; no us-gaap quarterly facts (foreign filer / IFRS?): use press release numbers
+- ETN: latest quarter 2026-09-30 | rev 8947.00 M | eps 2.77 | latest release 2026-11-03 | problems: none
+- GEV: latest quarter 2026-09-30 | rev 12642.00 M | eps 4.81 | latest release 2026-10-28 | problems: none
+- PANW: latest quarter 2026-10-31 | rev 3445.00 M | eps 0.57 | latest release 2026-11-18 | problems: none
+- CRWD: latest quarter 2026-10-31 | rev 1583.42 M | eps 0.02 | latest release 2026-11-23 | problems: none
+- NET: latest quarter 2026-09-30 | rev 782.51 M | eps -0.1 | latest release 2026-11-05 | problems: none
+- NFLX: latest quarter 2026-09-30 | rev 12874.18 M | eps 0.87 | latest release 2026-10-20 | problems: none
+- IONQ: latest quarter 2026-09-30 | rev 173.83 M | eps 1.35 | latest release 2026-11-05 | problems: WARN rev +117% 2026-09-30 vs 2026-06-30; WARN rev +55% 2025-12-31 vs 2025-09-30; WARN rev +93% 2025-09-30 vs 2025-06-30; WARN rev +174% 2025-06-30 vs 2025-03-31; WARN rev +50% 2024-06-30 vs 2024-03-31
+- RKLB: latest quarter 2026-09-30 | rev 267.83 M | eps -0.12 | latest release 2026-11-09 | problems: WARN rev +55% 2024-03-31 vs 2023-12-31
+- MRNA: latest quarter 2026-09-30 | rev 1313.00 M | eps 0.38 | latest release 2026-11-06 | problems: WARN rev +806% 2026-09-30 vs 2026-06-30; WARN rev -63% 2026-06-30 vs 2026-03-31; WARN rev -43% 2026-03-31 vs 2025-12-31; WARN rev +615% 2025-09-30 vs 2025-06-30; WARN rev -89% 2025-03-31 vs 2024-12-31; WARN rev -48% 2024-12-31 vs 2024-09-30; WARN rev +673% 2024-09-30 vs 2024-06-30; WARN rev +44% 2024-06-30 vs 2024-03-31; WARN rev -94% 2024-03-31 vs 2023-12-31
+- SPCX: latest quarter 2026-09-30 | rev 14575.00 M | eps 0.35 | latest release 2026-10-20 | problems: WARN rev +87% 2026-09-30 vs 2026-06-30; WARN rev +40% 2026-06-30 vs 2025-09-30
+- GOOGL: latest quarter 2026-09-30 | rev 127577.00 M | eps 2.12 | latest release 2026-10-28 | problems: none
+- AMZN: latest quarter 2026-09-30 | rev 201944.00 M | eps 1.89 | latest release 2026-10-29 | problems: none
