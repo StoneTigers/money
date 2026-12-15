@@ -1,0 +1,22 @@
+# SEC check report
+
+- LEN: NO DATA | problems: ticker not found in company_tickers.json
+- DHI: NO DATA | problems: ticker not found in company_tickers.json
+- NVDA: NO DATA | problems: ticker not found in company_tickers.json
+- TSM: NO DATA | problems: ticker not found in company_tickers.json
+- MU: NO DATA | problems: ticker not found in company_tickers.json
+- CRWV: NO DATA | problems: ticker not found in company_tickers.json
+- NBIS: NO DATA | problems: ticker not found in company_tickers.json
+- ETN: NO DATA | problems: ticker not found in company_tickers.json
+- GEV: NO DATA | problems: ticker not found in company_tickers.json
+- PANW: NO DATA | problems: ticker not found in company_tickers.json
+- CRWD: NO DATA | problems: ticker not found in company_tickers.json
+- NET: NO DATA | problems: ticker not found in company_tickers.json
+- NFLX: NO DATA | problems: ticker not found in company_tickers.json
+- IONQ: NO DATA | problems: ticker not found in company_tickers.json
+- RKLB: NO DATA | problems: ticker not found in company_tickers.json
+- MRNA: NO DATA | problems: ticker not found in company_tickers.json
+- SPCX: NO DATA | problems: ticker not found in company_tickers.json
+- GOOGL: NO DATA | problems: ticker not found in company_tickers.json
+- AMZN: NO DATA | problems: ticker not found in company_tickers.json
+- GLOBAL: company_tickers.json: fetch failed https://www.sec.gov/files/company_tickers.json: HTTP Error 403: Forbidden
