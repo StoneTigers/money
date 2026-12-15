@@ -288,6 +288,18 @@
      "v": 12874176000,
      "v_first": 12874176000
     },
+    "sbc": {
+     "accn": "0001065280-26-000291",
+     "accn_first": "0001065280-26-000291",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-10-21",
+     "filed_first": "2026-10-21",
+     "form": "10-Q",
+     "restated": false,
+     "v": 133723000,
+     "v_first": 133723000
+    },
     "tax": {
      "accn": "0001065280-26-000291",
      "accn_first": "0001065280-26-000291",
@@ -416,6 +428,18 @@
      "v": 12559938000,
      "v_first": 12559938000
     },
+    "sbc": {
+     "accn": "0001065280-26-000212",
+     "accn_first": "0001065280-26-000212",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-07-17",
+     "filed_first": "2026-07-17",
+     "form": "10-Q",
+     "restated": false,
+     "v": 131312000,
+     "v_first": 131312000
+    },
     "tax": {
      "accn": "0001065280-26-000212",
      "accn_first": "0001065280-26-000212",
@@ -543,6 +567,18 @@
      "restated": false,
      "v": 12249757000,
      "v_first": 12249757000
+    },
+    "sbc": {
+     "accn": "0001065280-26-000138",
+     "accn_first": "0001065280-26-000138",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-04-17",
+     "filed_first": "2026-04-17",
+     "form": "10-Q",
+     "restated": false,
+     "v": 140405000,
+     "v_first": 140405000
     },
     "tax": {
      "accn": "0001065280-26-000138",
@@ -673,6 +709,18 @@
      "v": 12050762000,
      "v_first": 12050762000
     },
+    "sbc": {
+     "accn": "0001065280-26-000291",
+     "accn_first": "0001065280-26-000034",
+     "concept": "ShareBasedCompensation",
+     "derived": true,
+     "filed": "2026-10-21",
+     "filed_first": "2026-01-23",
+     "form": "10-Q",
+     "restated": false,
+     "v": 134624000,
+     "v_first": 134624000
+    },
     "tax": {
      "accn": "0001065280-26-000291",
      "accn_first": "0001065280-26-000034",
@@ -800,6 +848,18 @@
      "restated": false,
      "v": 11510307000,
      "v_first": 11510307000
+    },
+    "sbc": {
+     "accn": "0001065280-26-000291",
+     "accn_first": "0001065280-25-000406",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-10-21",
+     "filed_first": "2025-10-22",
+     "form": "10-Q",
+     "restated": false,
+     "v": 80986000,
+     "v_first": 80986000
     },
     "tax": {
      "accn": "0001065280-26-000291",
@@ -929,6 +989,18 @@
      "v": 11079166000,
      "v_first": 11079166000
     },
+    "sbc": {
+     "accn": "0001065280-26-000212",
+     "accn_first": "0001065280-25-000323",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-07-17",
+     "filed_first": "2025-07-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 80862000,
+     "v_first": 80862000
+    },
     "tax": {
      "accn": "0001065280-26-000212",
      "accn_first": "0001065280-25-000323",
@@ -1056,6 +1128,18 @@
      "restated": false,
      "v": 10542801000,
      "v_first": 10542801000
+    },
+    "sbc": {
+     "accn": "0001065280-26-000138",
+     "accn_first": "0001065280-25-000176",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-04-17",
+     "filed_first": "2025-04-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 71977000,
+     "v_first": 71977000
     },
     "tax": {
      "accn": "0001065280-26-000138",
@@ -1186,6 +1270,18 @@
      "v": 10246513000,
      "v_first": 10246513000
     },
+    "sbc": {
+     "accn": "0001065280-26-000034",
+     "accn_first": "0001065280-25-000044",
+     "concept": "ShareBasedCompensation",
+     "derived": true,
+     "filed": "2026-01-23",
+     "filed_first": "2025-01-27",
+     "form": "10-K",
+     "restated": false,
+     "v": 61827000,
+     "v_first": 61827000
+    },
     "tax": {
      "accn": "0001065280-26-000034",
      "accn_first": "0001065280-25-000044",
@@ -1313,6 +1409,18 @@
      "restated": false,
      "v": 9824703000,
      "v_first": 9824703000
+    },
+    "sbc": {
+     "accn": "0001065280-25-000406",
+     "accn_first": "0001065280-24-000287",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2025-10-22",
+     "filed_first": "2024-10-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 65650000,
+     "v_first": 65650000
     },
     "tax": {
      "accn": "0001065280-25-000406",
@@ -1442,6 +1550,18 @@
      "v": 9559310000,
      "v_first": 9559310000
     },
+    "sbc": {
+     "accn": "0001065280-25-000323",
+     "accn_first": "0001065280-24-000200",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2025-07-18",
+     "filed_first": "2024-07-19",
+     "form": "10-Q",
+     "restated": false,
+     "v": 68766000,
+     "v_first": 68766000
+    },
     "tax": {
      "accn": "0001065280-25-000323",
      "accn_first": "0001065280-24-000200",
@@ -1569,6 +1689,18 @@
      "restated": false,
      "v": 9370440000,
      "v_first": 9370440000
+    },
+    "sbc": {
+     "accn": "0001065280-25-000176",
+     "accn_first": "0001065280-24-000128",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2025-04-18",
+     "filed_first": "2024-04-22",
+     "form": "10-Q",
+     "restated": false,
+     "v": 76345000,
+     "v_first": 76345000
     },
     "tax": {
      "accn": "0001065280-25-000176",
@@ -1698,6 +1830,18 @@
      "restated": false,
      "v": 8832825000,
      "v_first": 8832825000
+    },
+    "sbc": {
+     "accn": "0001065280-26-000034",
+     "accn_first": "0001065280-24-000030",
+     "concept": "ShareBasedCompensation",
+     "derived": true,
+     "filed": "2026-01-23",
+     "filed_first": "2024-01-26",
+     "form": "10-K",
+     "restated": false,
+     "v": 82519000,
+     "v_first": 82519000
     },
     "tax": {
      "accn": "0001065280-26-000034",
