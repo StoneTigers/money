@@ -50,6 +50,7 @@ FIELDS = [
     ("eps_dil", "USD/shares", ["EarningsPerShareDiluted"], False),
     ("ocf", "USD", ["NetCashProvidedByUsedInOperatingActivities"], True),
     ("capex", "USD", ["PaymentsToAcquirePropertyPlantAndEquipment"], True),
+    ("sbc", "USD", ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"], True),
 ]
 
 
