@@ -592,17 +592,11 @@ function summaryV2(d,miss){
   (d.cons||[]).forEach(function(c){
     if(c.m!=='매출'&&c.m!=='EPS')return;
     var ep=c.m==='EPS';
-    if(!has(c.act)||c.act==='미확인'){miss.push('이번 분기 증권사 예상 대비 '+c.m);return}
-    var sub,chip='',gx='';
-    if(!has(c.est))sub='증권사 예상치를 확인하지 못했어요';
-    else{sub='증권사 예상 '+esc(c.est);
-      if(has(c.pct)&&!c.nopct)chip='<span class="chip">'+arrow(c.pct)+' 예상보다 '+mn(sgn(c.pct))+'%</span>';
-      else if(c.diff)chip='<span class="chip">'+esc(c.diff)+'</span>'}
+    if(!has(c.act)||c.act==='미확인'){miss.push('이번 분기 '+c.m);return}
     var g=!ep&&validGuide(d.guide)?d.guide.filter(function(x){return x.m==='매출'})[0]:null;
-    var gx=g?'<div class="s" style="margin-top:6px">회사 전망 '+esc(ez(g.range))+' '+resultChip(g)+'</div>':'';
-    tiles.push('<div class="tile"><div class="tn">'+(ep?'EPS(주당순이익)':'매출')+' · 증권사 예상 대비</div>'+(c.basis?'<div><span class="badge">'+esc(c.basis)+'</span></div>':'')+'<div class="tv">'+esc(c.act)+'</div><div class="ts">'+sub+'</div><div class="tc">'+chip+gx+'</div></div>');
+    var sub=g?'회사 전망 '+esc(ez(g.range))+(has(g.gdate)?' ('+esc(sdate(g.gdate))+' 발표)':''):'',chip=g?resultChip(g):'';
+    tiles.push('<div class="tile"><div class="tn">'+(ep?'EPS(주당순이익)':(g?'매출 · 회사 전망 대비':'매출'))+'</div>'+(c.basis?'<div><span class="badge">'+esc(c.basis)+'</span></div>':'')+'<div class="tv">'+esc(c.act)+'</div>'+(sub?'<div class="ts">'+sub+'</div>':'')+(chip?'<div class="tc">'+chip+'</div>':'')+'</div>');
   });
-  if(d.cons_src)evAdd(cx,'증권사 예상',d.cons_src.name||'출처',d.date,d.cons_src.url);
   (d.guide||[]).forEach(function(g){evAdd(cx,g.m+' 전망','회사 발표(전망 낸 날 '+g.gdate+')','',g.url);evAdd(cx,g.m+' 실제값','회사 발표','',g.actual_url)});
   var pr=d.price,sp=null;
   if(pr&&has(pr.pct)&&has(pr.c0)&&has(pr.c1)){
