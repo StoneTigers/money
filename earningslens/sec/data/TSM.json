@@ -854,20 +854,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000126/tsm-boardx20251111x6k.htm",
    "report_date": "2025-11-11",
    "timing": "BMO"
-  },
-  {
-   "accepted": "2025-11-10T11:05:54.000Z",
-   "accn": "0001046179-25-000124",
-   "desc": "6-K",
-   "ex99_url": null,
-   "filed": "2025-11-10",
-   "form": "6-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000124/",
-   "items": null,
-   "kind": "foreign",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000124/tsm-revenue20251110.htm",
-   "report_date": "2025-10-31",
-   "timing": "BMO"
   }
  ],
  "fetched_at": "2026-12-10",

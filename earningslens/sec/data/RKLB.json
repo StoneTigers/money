@@ -2,6 +2,20 @@
  "cik": 1819994,
  "events": [
   {
+   "accepted": "2026-12-15T21:28:13.000Z",
+   "accn": "0001753926-26-002424",
+   "desc": "8-K",
+   "ex99_url": null,
+   "filed": "2026-12-15",
+   "form": "8-K",
+   "index_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/",
+   "items": "7.01,8.01,9.01",
+   "kind": "other8k",
+   "primary_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
+   "report_date": "2026-12-15",
+   "timing": "AMC"
+  },
+  {
    "accepted": "2026-11-09T21:15:53.000Z",
    "accn": "0001819994-26-000074",
    "desc": "10-Q",
@@ -238,37 +252,9 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000024/rklb-20251217.htm",
    "report_date": "2025-12-17",
    "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-10T21:26:20.000Z",
-   "accn": "0001819994-25-000021",
-   "desc": "10-Q",
-   "ex99_url": null,
-   "filed": "2025-11-10",
-   "form": "10-Q",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000021/",
-   "items": null,
-   "kind": "q",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000021/rklb-20250930.htm",
-   "report_date": "2025-09-30",
-   "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-10T21:18:08.000Z",
-   "accn": "0001819994-25-000020",
-   "desc": "8-K",
-   "ex99_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000020/rklb-11102025ex991.htm",
-   "filed": "2025-11-10",
-   "form": "8-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000020/",
-   "items": "2.02,5.02,9.01",
-   "kind": "release",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000020/rklb-20251107.htm",
-   "report_date": "2025-11-07",
-   "timing": "AMC"
   }
  ],
- "fetched_at": "2026-11-09",
+ "fetched_at": "2026-12-15",
  "name": "Rocket Lab Corp",
  "notes": [],
  "quarters": [
