@@ -2086,6 +2086,7 @@ const Checklist=({tk,items})=>{
   <ul className="m-0 mt-2 list-none p-0">${items.map((x,i)=>html`<li key=${i}><label className="flex min-h-[44px] cursor-pointer items-center gap-3 py-1 text-[14px]" style=${{borderTop:i?'1px solid var(--line)':'0'}}>
    <input id=${'chk-'+tk+'-'+i} type="checkbox" checked=${!!c[i]} disabled=${mode==='loading'} onChange=${()=>flip(i)} className="h-5 w-5 shrink-0" style=${{accentColor:'var(--up)'}}/>
    <span style=${{textDecoration:c[i]?'line-through':'none',color:c[i]?'var(--mute)':'var(--ink)'}}>${x}</span></label></li>`)}</ul>
+  ${(window.V4&&window.V4[tk]&&window.V4[tk].v2)?null:html`<div>
   <label htmlFor=${'memo-'+tk} className="mt-3 flex items-center gap-1.5 text-[14px] font-semibold"><${Ic} n="notebook-pen" s=${16}/>콜 청취 메모</label>
   <textarea id=${'memo-'+tk} value=${memo} disabled=${mode==='loading'} onChange=${e=>{setMemo(e.target.value);queue(c,e.target.value,false)}} onBlur=${flush} rows="4"
    placeholder="예: CFO가 인센티브 정상화 시점을 2027년 상반기로 언급" className="field mt-1 block w-full p-2 leading-snug"></textarea>
@@ -2093,6 +2094,7 @@ const Checklist=({tk,items})=>{
   <div className="mt-2 flex flex-wrap items-center gap-2">
    <button onClick=${doExport} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-3 text-[14px] font-semibold" style=${{background:'var(--ink)',color:'var(--panel)'}}><${Ic} n=${TOSS?'copy':'download'} s=${16}/>${TOSS?'전체 메모 복사':'전체 메모 내보내기'}</button>
    ${done||memo?html`<button onClick=${()=>{setC({});setMemo('');queue({},'',true)}} className="min-h-[44px] px-2 text-[13px] underline mute">이 종목 초기화</button>`:null}</div>
+  </div>`}
   ${note?html`<p className="m-0 mt-1 text-[13px]" role="status">${note}</p>`:null}
  </section>`};
 
