@@ -2335,7 +2335,7 @@ const App=()=>{
  const[sel,setSel]=useState(3);const[eco,setEco]=useState(false);const[q,setQ]=useState('');const[open,setOpen]=useState(false);
  const[theme,setTheme]=useState(()=>{const sv=store.get('el-theme',null);if(sv==='dark'||sv==='light'){document.documentElement.dataset.theme=sv;return sv}return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')});
  const t=DATA[tk];const aud=useMemo(audit,[]);
- const[segOpen,setSegOpen]=useState(false);const V2=!!(((window.V4||{})[tk]||{}).v2);useEffect(()=>{setSegOpen(false)},[tk]);
+ const[segOpen,setSegOpen]=useState(false);const V2=!!(((window.V4||{})[tk]||{}).v2);useEffect(()=>{setSegOpen(false)},[tk]);useEffect(()=>{if(!segOpen)return;const k=ev=>{if(ev.key==='Escape')setSegOpen(false)};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[segOpen]);
  useEffect(()=>{store.set('el-tk',tk);setSel(DATA[tk].hist.length-1);try{if(location.hash.slice(1)!==tk.toLowerCase())history.replaceState(null,'','#'+tk.toLowerCase())}catch(e){}},[tk]);
  useEffect(()=>{const f=()=>{const h=location.hash.slice(1).toUpperCase();if(ORDER.includes(h))setTk(h)};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
  const flipTheme=()=>{const n=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('el-theme',n);setTheme(n)};
@@ -2392,14 +2392,14 @@ const App=()=>{
      <a href=${L.ev.source_url} target="_blank" rel="noopener" className="ml-1 text-[13px]" style=${{color:'var(--up)'}}>출처</a></span>`}
     <span hidden=${!TOSS} className="text-[13px] mute">${TOSS?'앱 전체 ':''}데이터 출처: <b className="num" style=${{color:'var(--up)'}}>${aud.uniq}곳</b>의 실제 공시·기사·콜 원문으로 확인${TOSS?null:html`, 샘플 <b className="num" style=${{color:'var(--warn)'}}>${aud.smp}건</b>`}${aud.bad?html` · <b style=${{color:'var(--dn)'}}>출처 정보 누락 ${aud.bad}건</b>`:null}</span></div>
    ${V2&&!TOSS?html`<div id="v2bar" className="panel mt-3 flex flex-wrap items-center gap-2 px-4 py-2 text-[14px]"><span className="text-[16px] font-extrabold">${t.name}</span><span className="num mute">${tk}</span><span className="mute">· 더 보기</span>
-    <button type="button" aria-pressed=${segOpen} onClick=${()=>{setSegOpen(!segOpen);if(!segOpen)setTimeout(()=>{const h=[...document.querySelectorAll('main h2')].find(x=>/매출 구성/.test(x.textContent));if(h)h.scrollIntoView({behavior:'smooth',block:'start'})},60)}} className="min-h-[40px] rounded-md px-3 font-bold" style=${{border:'1px solid var(--line)',background:segOpen?'var(--ink)':'transparent',color:segOpen?'var(--panel)':'inherit'}}>매출 구조</button>
-    <button type="button" onClick=${()=>setEco(true)} className="min-h-[40px] rounded-md px-3 font-bold" style=${{border:'1px solid var(--line)'}}>업종 지도</button></div>`:null}
+    <button type="button" aria-pressed=${segOpen} onClick=${()=>setSegOpen(!segOpen)} className="min-h-[40px] rounded-md px-3 font-bold" style=${{border:'1px solid var(--line)',background:segOpen?'var(--ink)':'transparent',color:segOpen?'var(--panel)':'inherit'}}>매출 구조</button>
+    <button type="button" aria-pressed=${eco} onClick=${()=>setEco(true)} className="min-h-[40px] rounded-md px-3 font-bold" style=${{border:'1px solid var(--line)',background:eco?'var(--ink)':'transparent',color:eco?'var(--panel)':'inherit'}}>업종 지도</button></div>`:null}
    <${NewInfo} t=${t}/>
    ${TOSS||V5?null:html`<${EcoCard} key=${'eco'+tk} tk=${tk} onPick=${pick} onMap=${()=>setEco(true)}/>`}
   </header>
   ${V5?html`<main className="mx-auto mt-4 grid max-w-[920px] gap-4">
    <${V5Top} h=${v5r.top} tk=${tk} track=${html`<${KpiTrack} t=${t} tk=${tk} emb=${false} skip=${v5i.cov}/>`} lt=${html`<${LongTerm} tk=${tk}/>`}/>
-   ${V2&&!segOpen?null:html`<${SegGrowth} tk=${tk}/>`}
+   ${V2?(segOpen?html`<div id="segPop" role="dialog" aria-modal="true" aria-label="매출 구조" className="fixed inset-0 z-50 overflow-auto p-2 sm:p-6" style=${{background:'rgba(0,0,0,.45)'}} onClick=${ev=>{if(ev.target.id==='segPop')setSegOpen(false)}}><div className="mx-auto grid max-w-[920px] gap-3"><div className="flex justify-end"><button type="button" id="segClose" onClick=${()=>setSegOpen(false)} className="min-h-[40px] rounded-md px-4 font-bold" style=${{background:'var(--panel)',border:'1px solid var(--line)'}}>닫기 ✕</button></div><${SegGrowth} tk=${tk}/></div></div>`:null):html`<${SegGrowth} tk=${tk}/>`}
    <${MoreTabs} t=${t} tk=${tk} sel=${sel} setSel=${setSel}/>
    ${V2?null:html`<${EcoCard} key=${'eco'+tk} tk=${tk} onPick=${pick} onMap=${()=>setEco(true)}/>`}
    <${V5Foot} h=${v5r.foot}/>
