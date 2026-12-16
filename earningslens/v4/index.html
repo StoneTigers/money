@@ -2301,6 +2301,7 @@ const V5Top=({h,tk,track,lt})=>{const ref=React.useRef(null);const[slot,setSlot]
   return()=>{ro.disconnect();removeEventListener('resize',f)}},[tk,h]);
  const go=e=>{const b=e.target.closest('[data-v5tab]');if(!b)return;const want=b.getAttribute('data-v5tab');
   if(want==='장기 차트'){const l=document.getElementById('longterm');if(l)l.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(want==='증권사 반응'){const rd=document.getElementById('rxDetail');if(rd){rd.open=true;rd.scrollIntoView({behavior:'smooth',block:'start'});return}}
   const m=document.getElementById('moreTabs');const tab=m&&[...m.querySelectorAll('[role=tab]')].find(x=>x.textContent.trim()===want);
   if(tab){tab.click();setTimeout(()=>m.scrollIntoView({behavior:'smooth',block:'start'}),30)}};
  return html`<${React.Fragment}><div className="v5w" id="v5top" ref=${ref} onClick=${go} dangerouslySetInnerHTML=${{__html:h}}></div>${slot&&slot.isConnected&&track?ReactDOM.createPortal(track,slot):null}${ltSlot&&ltSlot.isConnected&&lt?ReactDOM.createPortal(lt,ltSlot):null}<//>`};
@@ -2312,7 +2313,7 @@ const v5SegRest=(t,i)=>{const pt=i.pt||[];const tot=t.seg.rows.reduce((a,r)=>a+r
   <div className="mt-0.5 text-[12px] mute"><a href=${S[t.seg.src].source_url} target="_blank" rel="noopener" style=${{color:'var(--up)'}}>출처</a></div></div>`};
 const v5Why=ks=>{const w=ks.filter(k=>k.why);return w.length?'<details class="fold"><summary>이 지표가 왜 중요한가</summary><ul>'+w.map(k=>'<li><b>'+k.ko+'</b> '+k.why+'</li>').join('')+'</ul></details>':''};
 const V5Foot=({h})=>html`<div className="v5w" id="v5foot" dangerouslySetInnerHTML=${{__html:h}}></div>`;
-const MORE5=(t,tk)=>MORE.filter(([id])=>id==='say'?t.hist.length>0:id==='rx'?t.rx.length>0:id==='qa'?t.an.length>0:id==='chk'?!!(t.check&&t.check.length)&&!((window.V4||{})[tk]||{}).v2:true);
+const MORE5=(t,tk)=>MORE.filter(([id])=>id==='say'?t.hist.length>0:id==='rx'?t.rx.length>0&&!((window.V4||{})[tk]||{}).v2:id==='qa'?t.an.length>0:id==='chk'?!!(t.check&&t.check.length)&&!((window.V4||{})[tk]||{}).v2:true);
 const v5Miss=(t,tk)=>{const m=[];if(!(tk==='LEN'||LTD[tk]||DATA[tk].ltNote))m.push('장기 차트(주가 고점·저점 때 경영진 발언)');
  const S=SEGH[tk];const SP=(((window.V4||{})[tk]||{}).slot||{}).panels||[];const hasSegChart=SP.some(p=>p.type==='stack'||/부문 매출|사업부|클라우드.*매출|AWS 매출|데이터센터 매출/.test(p.title||''));if((!S||S.q.length<5)&&!hasSegChart)m.push('사업부별 매출 성장 그래프');
  if(!t.rx.length&&(((window.V4||{})[tk]||{}).analysts||[]).length)m.push('실적 뒤 증권사 코멘트 기사');if(!t.an.length)m.push('콜 질문(트랜스크립트)');return m};
@@ -2417,6 +2418,7 @@ const App=()=>{
   </header>
   ${V5?html`<main className="mx-auto mt-4 grid max-w-[920px] gap-4">
    <${V5Top} h=${v5r.top} tk=${tk} track=${html`<${KpiTrack} t=${t} tk=${tk} emb=${false} skip=${v5i.cov}/>`} lt=${html`<${LongTerm} tk=${tk}/>`}/>
+   ${V2&&t.rx&&t.rx.length?html`<details id="rxDetail" className="px-1"><summary className="flex min-h-[44px] cursor-pointer items-center text-[15px] font-bold">증권사 반응 상세 · 분기별로 보기</summary><div className="mt-2"><${Reactions} key=${tk} t=${t} tk=${tk}/></div></details>`:null}
    ${V2?(segOpen?html`<div id="segPop" role="dialog" aria-modal="true" aria-label="매출 구조" className="fixed inset-0 z-50 overflow-auto p-2 sm:p-6" style=${{background:'rgba(0,0,0,.45)'}} onClick=${ev=>{if(ev.target.id==='segPop')setSegOpen(false)}}><div className="mx-auto grid max-w-[920px] gap-3"><div className="flex justify-end"><button type="button" id="segClose" onClick=${()=>setSegOpen(false)} className="min-h-[40px] rounded-md px-4 font-bold" style=${{background:'var(--panel)',border:'1px solid var(--line)'}}>닫기 ✕</button></div><${SegGrowth} tk=${tk}/></div></div>`:null):html`<${SegGrowth} tk=${tk}/>`}
    <${MoreTabs} t=${t} tk=${tk} sel=${sel} setSel=${setSel}/>
    ${V2?null:html`<${EcoCard} key=${'eco'+tk} tk=${tk} onPick=${pick} onMap=${()=>setEco(true)}/>`}
