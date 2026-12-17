@@ -2,6 +2,20 @@
  "cik": 723125,
  "events": [
   {
+   "accepted": "2026-12-17T21:02:00.000Z",
+   "accn": "0000723125-26-000042",
+   "desc": "8-K",
+   "ex99_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+   "filed": "2026-12-17",
+   "form": "8-K",
+   "index_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/",
+   "items": "2.02,9.01",
+   "kind": "release",
+   "primary_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+   "report_date": "2026-12-17",
+   "timing": "AMC"
+  },
+  {
    "accepted": "2026-11-05T21:33:48.000Z",
    "accn": "0001104659-26-123389",
    "desc": "FORM 8-K",
@@ -156,7 +170,7 @@
    "timing": "AMC"
   }
  ],
- "fetched_at": "2026-11-05",
+ "fetched_at": "2026-12-17",
  "name": "MICRON TECHNOLOGY INC",
  "notes": [],
  "quarters": [

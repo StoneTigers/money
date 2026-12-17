@@ -32,6 +32,22 @@
   "tk": "RKLB"
  },
  {
+  "accepted": "2026-12-17T21:02:00.000Z",
+  "accn": "0000723125-26-000042",
+  "desc": "8-K",
+  "ex99_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm",
+  "filed": "2026-12-17",
+  "form": "8-K",
+  "id": "MU:0000723125-26-000042",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/",
+  "items": "2.02,9.01",
+  "kind": "release",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+  "report_date": "2026-12-17",
+  "timing": "AMC",
+  "tk": "MU"
+ },
+ {
   "accepted": "2026-12-16T11:08:35.000Z",
   "accn": "0001046179-26-000876",
   "desc": "6-K",

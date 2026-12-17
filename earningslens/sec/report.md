@@ -4,7 +4,7 @@
 - DHI: latest quarter 2026-09-30 | rev 9371.20 M | eps - | latest release 2026-10-29 | problems: none
 - NVDA: latest quarter 2026-10-25 | rev 115844.00 M | eps 2.7 | latest release 2026-11-17 | problems: none
 - TSM: latest quarter - | rev - | eps - | latest release - | problems: no 8-K Item 2.02 in the last 400 days; no us-gaap quarterly facts (foreign filer / IFRS?): use press release numbers
-- MU: latest quarter 2026-09-03 | rev 54229.00 M | eps - | latest release 2026-09-30 | problems: WARN rev +74% 2026-05-28 vs 2026-02-26; WARN rev +75% 2026-02-26 vs 2025-11-27
+- MU: latest quarter 2026-09-03 | rev 54229.00 M | eps - | latest release 2026-12-17 | problems: WARN rev +74% 2026-05-28 vs 2026-02-26; WARN rev +75% 2026-02-26 vs 2025-11-27
 - CRWV: latest quarter 2026-09-30 | rev 3661.00 M | eps -1.27 | latest release 2026-11-10 | problems: WARN rev +42% 2026-09-30 vs 2026-06-30; WARN rev +48% 2024-09-30 vs 2024-06-30; WARN rev +110% 2024-06-30 vs 2024-03-31
 - NBIS: latest quarter - | rev - | eps - | latest release - | problems: no 8-K Item 2.02 in the last 400 days; no us-gaap quarterly facts (foreign filer / IFRS?): use press release numbers
 - ETN: latest quarter 2026-09-30 | rev 8947.00 M | eps 2.77 | latest release 2026-11-03 | problems: none
