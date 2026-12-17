@@ -17,6 +17,8 @@ import json
 import os
 import sys
 import time
+import html as _html
+import re
 import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -66,6 +68,16 @@ class Fetcher:
     def get_json(self, url):
         return self._fixture(url) if self.fixtures else self._http(url)
 
+    def get_text(self, url):
+        """press release HTML as text (fixtures: releases/<last path part>)"""
+        if self.fixtures:
+            path = os.path.join(self.fixtures, "releases", url.rsplit("/", 1)[1])
+            if not os.path.exists(path):
+                raise NotFound(url)
+            with open(path, encoding="utf-8", errors="replace") as f:
+                return f.read()
+        return self._http(url, as_text=True)
+
     def _fixture(self, url):
         # map a SEC url to a file inside the fixtures dir
         if url.endswith("company_tickers.json"):
@@ -85,7 +97,7 @@ class Fetcher:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
 
-    def _http(self, url):
+    def _http(self, url, as_text=False):
         last = None
         for attempt in range(4):  # first try + 3 retries
             time.sleep(SLEEP)
@@ -95,7 +107,7 @@ class Fetcher:
                     raw = r.read()
                     if r.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
                         raw = gzip.decompress(raw)
-                    return json.loads(raw.decode("utf-8"))
+                    return raw.decode("utf-8", "replace") if as_text else json.loads(raw.decode("utf-8"))
             except urllib.error.HTTPError as e:
                 if e.code == 404:
                     raise NotFound(url)
@@ -289,6 +301,31 @@ def find_ex99(fetcher, cik_int, accn_nd, problems, accn):
     return None
 
 
+RELEASE_KEYS = re.compile(
+    r"(total revenues?|revenues?|net sales|net income|net loss|diluted|earnings per share|EPS|gross margin|"
+    r"operating (income|margin)|new orders|deliveries|backlog|guidance|outlook|expect)", re.I)
+
+
+def parse_release(html, max_lines=60):
+    """0-token digest of an 8-K Ex.99.1 press release: title + sentences/rows that carry numbers.
+    Not an interpretation; the refresh step still checks the full text."""
+    t = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
+    t = re.sub(r"(?i)</(p|div|tr|li|h\d|br)\s*>|<br\s*/?>", "\n", t)
+    t = re.sub(r"(?i)</t[dh]>", " | ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = _html.unescape(t).replace("\xa0", " ")
+    lines = [re.sub(r"\s+", " ", x).strip(" |") for x in t.split("\n")]
+    lines = [x for x in lines if len(x) > 3]
+    title = next((x for x in lines if re.search(r"report|result|announce", x, re.I) and len(x) < 200), lines[0] if lines else "")
+    keep = []
+    for x in lines:
+        if re.search(r"[$%]|\d{1,3},\d{3}", x) and RELEASE_KEYS.search(x) and x not in keep:
+            keep.append(x[:400])
+        if len(keep) >= max_lines:
+            break
+    return {"title": title[:200], "lines": keep, "chars": len(t)}
+
+
 def timing_of(accepted):
     """BMO / DURING / AMC from an acceptanceDateTime (UTC) in New York time."""
     if not accepted:
@@ -427,6 +464,15 @@ def main():
             doc = {"tk": tk, "cik": cik_int, "name": name, "fetched_at": max(dates) if dates else None,
                    "quarters": quarters, "events": events, "notes": sorted(notes)}
             dump(path, doc)
+            for e in events:
+                if e["kind"] == "release" and e.get("ex99_url"):
+                    rp = os.path.join(a.out, "releases", "%s_%s.json" % (tk, e["accn"]))
+                    if not os.path.exists(rp):
+                        try:
+                            dig = parse_release(fetcher.get_text(e["ex99_url"]))
+                            dump(rp, dict(dig, tk=tk, accn=e["accn"], filed=e["filed"], url=e["ex99_url"]))
+                        except Exception as ex:
+                            probs.append("release text %s: %s" % (e["accn"], ex))
             for e in events:
                 all_events.append(dict(e, tk=tk, id="%s:%s" % (tk, e["accn"])))
             report.append((tk, doc, probs))
