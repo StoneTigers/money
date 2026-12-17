@@ -1,5 +1,37 @@
 [
  {
+  "accepted": "2026-12-16T23:17:24.000Z",
+  "accn": "0001046179-26-000878",
+  "desc": "6-K",
+  "ex99_url": null,
+  "filed": "2026-12-17",
+  "form": "6-K",
+  "id": "TSM:0001046179-26-000878",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/",
+  "items": null,
+  "kind": "foreign",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000878/a20261217.htm",
+  "report_date": "2026-12-17",
+  "timing": "AMC",
+  "tk": "TSM"
+ },
+ {
+  "accepted": "2026-12-17T14:24:26.000Z",
+  "accn": "0001753926-26-002444",
+  "desc": "8-K",
+  "ex99_url": null,
+  "filed": "2026-12-17",
+  "form": "8-K",
+  "id": "RKLB:0001753926-26-002444",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/",
+  "items": "1.01,2.01,2.03,7.01,9.01",
+  "kind": "other8k",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm",
+  "report_date": "2026-12-17",
+  "timing": "BMO",
+  "tk": "RKLB"
+ },
+ {
   "accepted": "2026-12-16T11:08:35.000Z",
   "accn": "0001046179-26-000876",
   "desc": "6-K",

@@ -2,6 +2,20 @@
  "cik": 1819994,
  "events": [
   {
+   "accepted": "2026-12-17T14:24:26.000Z",
+   "accn": "0001753926-26-002444",
+   "desc": "8-K",
+   "ex99_url": null,
+   "filed": "2026-12-17",
+   "form": "8-K",
+   "index_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/",
+   "items": "1.01,2.01,2.03,7.01,9.01",
+   "kind": "other8k",
+   "primary_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm",
+   "report_date": "2026-12-17",
+   "timing": "BMO"
+  },
+  {
    "accepted": "2026-12-15T21:28:13.000Z",
    "accn": "0001753926-26-002424",
    "desc": "8-K",
@@ -254,7 +268,7 @@
    "timing": "AMC"
   }
  ],
- "fetched_at": "2026-12-15",
+ "fetched_at": "2026-12-17",
  "name": "Rocket Lab Corp",
  "notes": [],
  "quarters": [
