@@ -983,7 +983,7 @@ window.__V5R=function(tk,opt){
 };
 function footHtml(d,miss,opt){
   var uniq=miss.filter(function(x,i){return miss.indexOf(x)===i});
-  return '<section class="card" id="foot">'+(uniq.length?'<div class="small" id="missline">공개 자료로 확인하지 못해 싣지 않은 항목: '+uniq.map(esc).join(', ')+'</div>':'')+(d&&d.later?'<div class="small" id="laterline" style="margin-top:6px">'+esc(d.later.note)+'</div>':'')+'<div class="cap" style="margin-top:'+(uniq.length?10:0)+'px">이 화면은 정보를 제공하는 목적이에요. 특정 종목을 사거나 팔라고 권하지 않아요. 숫자는 공개된 자료에서 옮긴 것이고, 각 카드 맨 아래 "근거 보기"에 출처를 모았어요.</div>'+(opt.audit?'<div class="cap" style="margin-top:6px">'+esc(opt.audit)+'</div>':'')+(d.asof?'<div class="cap" id="asof" style="margin-top:6px">숫자 기준일: '+esc(d.asof)+'</div>':'')+'</section>';
+  return '<section class="card" id="foot">'+(uniq.length?'<div class="small" id="missline">이 종목에 아직 싣지 않은 항목: '+uniq.map(esc).join(', ')+'</div>':'')+(d&&d.later?'<div class="small" id="laterline" style="margin-top:6px">'+esc(d.later.note)+'</div>':'')+'<div class="cap" style="margin-top:'+(uniq.length?10:0)+'px">이 화면은 정보를 제공하는 목적이에요. 특정 종목을 사거나 팔라고 권하지 않아요. 숫자는 공개된 자료에서 옮긴 것이고, 각 카드 맨 아래 "근거 보기"에 출처를 모았어요.</div>'+(opt.audit?'<div class="cap" style="margin-top:6px">'+esc(opt.audit)+'</div>':'')+(d.asof?'<div class="cap" id="asof" style="margin-top:6px">숫자 기준일: '+esc(d.asof)+'</div>':'')+'</section>';
 }
 })();
 </script>
@@ -2343,8 +2343,11 @@ const scrubCons=t=>t
  .replace(/예상를/g,'예상을').replace(/예상와/g,'예상과').replace(/예상는/g,'예상은').replace(/예상가/g,'예상이').replace(/예상로/g,'예상으로')
  .replace(/\.\s?(이전 목표가와 )?근거는 보도에 없음/g,'')
  .replace(/\s?\(근거 미기재\)/g,'')
+ .replace(/\s?경영진 인용은 원문에서 확인하지 못해 수치만 적었습니다\.?/g,'')
+ .replace(/\s?이전 연간 (회사 전망|회사 전망) 수치는 찾지 못해 상향 폭은 적지 않습니다\.?/g,'')
+ .replace(/이며 비교할 예상치는 찾지 못했습니다/g,'이에요')
  .replace(/\(\s*\)/g,'');
-(()=>{const V=window.V4||{};const walk=o=>{if(Array.isArray(o)){for(let i=0;i<o.length;i++){if(typeof o[i]==='string')o[i]=scrubCons(o[i]);else walk(o[i])}}else if(o&&typeof o==='object'){for(const k in o){const v=o[k];if(typeof v==='string'){if(k==='result'&&v==='근거 지표 미기재')o[k]='';else if(v.indexOf('예상')>=0||v.indexOf('보도에 없음')>=0||v.indexOf('미기재')>=0)o[k]=scrubCons(v)}else walk(v)}}};
+(()=>{const V=window.V4||{};const walk=o=>{if(Array.isArray(o)){for(let i=0;i<o.length;i++){if(typeof o[i]==='string')o[i]=scrubCons(o[i]);else walk(o[i])}}else if(o&&typeof o==='object'){for(const k in o){const v=o[k];if(typeof v==='string'){if(k==='result'&&v==='근거 지표 미기재')o[k]='';else if(v.indexOf('예상')>=0||v.indexOf('보도에 없음')>=0||v.indexOf('미기재')>=0||v.indexOf('확인하지 못해')>=0||v.indexOf('찾지 못해')>=0||v.indexOf('찾지 못했습니다')>=0)o[k]=scrubCons(v)}else walk(v)}}};
  Object.keys(DATA).forEach(k=>{if(V[k]&&V[k].v2)walk(DATA[k])})})();
 /* 같은 분기 같은 숫자: '분기별 발언' 표의 마지막(최신) 행 EPS·매출 서프라이즈 %는 v4 카드(window.V4)와 같은 값 하나만 쓴다 */
 (()=>{const V=window.V4||{};Object.keys(DATA).forEach(k=>{const d=V[k],t=DATA[k];if(!d||!t||!t.hist||!t.hist.length||!d.cons)return;
