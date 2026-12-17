@@ -2480,7 +2480,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 (function(){
 var D={days:['2026-11-17','2026-11-18','2026-11-19','2026-11-20','2026-11-23','2026-11-24'],
  O:[156.90,159.19,152.92,143.52,167.04,159.10],H:[158.19,159.70,158.13,143.73,171.50,159.92],L:[150.33,150.40,145.71,124.50,156.93,150.50],C:[155.46,150.96,145.98,125.53,165.05,155.38],
- S:[732.44,730.20,715.87,689.81,722.29,718.78]};
+  P:[156.14,739.95],S:[732.44,730.20,715.87,689.81,722.29,718.78]};
 function pc(a,b){return (a/b-1)*100}
 function f1(x){return (x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)+'%'}
 function cl(x){return x>0?'var(--up)':x<0?'var(--dn)':'inherit'}
@@ -2504,8 +2504,8 @@ function draw(card){var w=card.querySelector('#pxwrap'),h=card.querySelector('#p
 var ST='<style id="px5css">#px5{font-size:12px;line-height:1.5}#px5 svg text.pxt,#px5 table,#px5 th,#px5 td,#px5 .cap,#px5 #pxtip{font-family:inherit;font-size:12px}#px5 .vhead,#px5 .vhead *{font-size:15px}#px5 .vlab{font-size:12px}#px5 .vpx{font-size:13px}#px5 .chip{font-size:11px}#px5 .pxhit,#px5 .pxhit:focus,#px5 .pxhit:focus-visible{outline:none!important}#px5 table{width:max-content!important;min-width:0!important;table-layout:auto!important}#px5 th,#px5 td{width:auto!important;padding:3px 16px 3px 0;text-align:left}</style>';
 function build(){
  var N=D.days.length,e1=pc(D.C[1],D.C[0]),m1=pc(D.S[1],D.S[0]);
- var rows=D.days.slice(1).map(function(d,i){var k=i+1,e=pc(D.C[k],D.C[k-1]),m=pc(D.S[k],D.S[k-1]);
-  return '<tr><td>'+md(d)+(k===1?' <span class="cap">(다음 거래일)</span>':'')+(Math.abs(e)>=10?' <span class="chip warn">큰 변동</span>':'')+'</td><td class="num" style="color:'+cl(e)+'">'+f1(e)+'</td><td class="num">'+f1(m)+'</td></tr>'}).join('');
+ var rows=D.days.map(function(d,k){var e=k?pc(D.C[k],D.C[k-1]):pc(D.C[0],D.P[0]),m=k?pc(D.S[k],D.S[k-1]):pc(D.S[0],D.P[1]);
+  return '<tr><td>'+md(d)+(k===0?' <span class="cap">(발표일, 기준)</span>':k===1?' <span class="cap">(다음 거래일)</span>':'')+(Math.abs(e)>=10?' <span class="chip warn">큰 변동</span>':'')+'</td><td class="num" style="color:'+cl(e)+'">'+f1(e)+'</td><td class="num">'+f1(m)+'</td></tr>'}).join('');
  var big=D.days.slice(1).some(function(d,i){return Math.abs(pc(D.C[i+1],D.C[i]))>=10});
  return ST+'<section class="card" id="px5"><div class="vlab">발표 후 5거래일 주가 · 엔비디아 일봉</div>'
  +'<div class="vhead"><b>발표 다음 거래일(11/18) 엔비디아 <span style="color:'+cl(e1)+'">'+f1(e1)+'</span></b> · S&amp;P500 '+f1(m1)+'</div>'
@@ -2515,8 +2515,8 @@ function build(){
  +'<div class="cap" style="margin-top:4px">등락 = 전날 마감 가격 대비.'+(big?' 하루 10% 넘게 움직인 날은 실적 때문이라고 단정할 수 없어요.':'')+'</div>'
  +'<div class="cap" style="margin-top:4px">출처: Yahoo Finance·stockanalysis.com 일별 시세(수정 전). 시안(NVDA만).</div></section>'}
 function tipHtml(i){
- var d=D.days[i],e=i>0?pc(D.C[i],D.C[i-1]):null,m=i>0?pc(D.S[i],D.S[i-1]):null;
- if(i===0)return '<b>'+md(d)+' 발표일</b><br>마감 가격 $'+D.C[0].toFixed(2)+' (기준선)';
+ var d=D.days[i],e=i>0?pc(D.C[i],D.C[i-1]):pc(D.C[0],D.P[0]),m=i>0?pc(D.S[i],D.S[i-1]):pc(D.S[0],D.P[1]);
+ if(i===0)return '<b>'+md(d)+' 발표일 (기준)</b><br>엔비디아 <b style="color:'+cl(e)+'">'+f1(e)+'</b> · S&amp;P500 '+f1(m)+'<div class="cap">전날 마감 가격 대비 · 발표는 장 마감 후라 반응은 다음 거래일부터 봐요</div>';
  return '<b>'+md(d)+'</b><br>엔비디아 <b style="color:'+cl(e)+'">'+f1(e)+'</b> · S&amp;P500 '+f1(m)+'<div class="cap">전날 마감 가격 대비</div>'}
 function showTip(card,i,ev){var w=card.querySelector('#pxwrap'),t=card.querySelector('#pxtip');if(!w||!t)return;t.innerHTML=tipHtml(i);t.hidden=false;t.__i=i;t.__ts=Date.now();
  var r=w.getBoundingClientRect(),hit=card.querySelectorAll('.pxhit')[i].getBoundingClientRect();var x=hit.left-r.left+hit.width/2-t.offsetWidth/2,y=hit.top-r.top-t.offsetHeight-6;if(y<0)y=hit.bottom-r.top+6;x=Math.max(0,Math.min(x,r.width-t.offsetWidth));t.style.left=x+'px';t.style.top=y+'px'}
