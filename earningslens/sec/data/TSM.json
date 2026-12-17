@@ -2,6 +2,20 @@
  "cik": 1046179,
  "events": [
   {
+   "accepted": "2026-12-16T11:08:35.000Z",
+   "accn": "0001046179-26-000876",
+   "desc": "6-K",
+   "ex99_url": null,
+   "filed": "2026-12-16",
+   "form": "6-K",
+   "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/",
+   "items": null,
+   "kind": "foreign",
+   "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+   "report_date": "2026-12-16",
+   "timing": "BMO"
+  },
+  {
    "accepted": "2026-12-10T11:25:40.000Z",
    "accn": "0001046179-26-000870",
    "desc": "6-K",
@@ -856,7 +870,7 @@
    "timing": "BMO"
   }
  ],
- "fetched_at": "2026-12-10",
+ "fetched_at": "2026-12-16",
  "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
  "notes": [
   "no 8-K Item 2.02 in the last 400 days",

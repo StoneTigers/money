@@ -1,6 +1,6 @@
 # SEC check report
 
-- LEN: latest quarter 2026-08-31 | rev 8046.12 M | eps 1.19 | latest release 2026-09-16 | problems: none
+- LEN: latest quarter 2026-08-31 | rev 8046.12 M | eps 1.19 | latest release 2026-12-16 | problems: none
 - DHI: latest quarter 2026-09-30 | rev 9371.20 M | eps - | latest release 2026-10-29 | problems: none
 - NVDA: latest quarter 2026-10-25 | rev 115844.00 M | eps 2.7 | latest release 2026-11-17 | problems: none
 - TSM: latest quarter - | rev - | eps - | latest release - | problems: no 8-K Item 2.02 in the last 400 days; no us-gaap quarterly facts (foreign filer / IFRS?): use press release numbers

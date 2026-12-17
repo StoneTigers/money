@@ -1,5 +1,37 @@
 [
  {
+  "accepted": "2026-12-16T11:08:35.000Z",
+  "accn": "0001046179-26-000876",
+  "desc": "6-K",
+  "ex99_url": null,
+  "filed": "2026-12-16",
+  "form": "6-K",
+  "id": "TSM:0001046179-26-000876",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/",
+  "items": null,
+  "kind": "foreign",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+  "report_date": "2026-12-16",
+  "timing": "BMO",
+  "tk": "TSM"
+ },
+ {
+  "accepted": "2026-12-16T21:34:25.000Z",
+  "accn": "0001628280-26-079770",
+  "desc": "8-K",
+  "ex99_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/ex991-20261130x8kq4.htm",
+  "filed": "2026-12-16",
+  "form": "8-K",
+  "id": "LEN:0001628280-26-079770",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/",
+  "items": "2.02,9.01",
+  "kind": "release",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/len-20261216.htm",
+  "report_date": "2026-12-16",
+  "timing": "AMC",
+  "tk": "LEN"
+ },
+ {
   "accepted": "2026-12-15T21:28:13.000Z",
   "accn": "0001753926-26-002424",
   "desc": "8-K",
