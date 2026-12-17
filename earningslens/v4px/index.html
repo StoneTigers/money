@@ -2476,7 +2476,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 </script>
 
 <script>
-/* 시안(NVDA만): 발표 후 5거래일 캔들 카드. 데이터: Yahoo Finance·stockanalysis.com 일별 시가·고가·저가·종가(수정 전). */
+/* 시안(NVDA만): 발표 후 5거래일 캔들 카드. 데이터: Yahoo Finance·stockanalysis.com 일별 시세(수정 전). */
 (function(){
 var D={days:['2026-11-17','2026-11-18','2026-11-19','2026-11-20','2026-11-23','2026-11-24'],
  O:[156.90,159.19,152.92,143.52,167.04,159.10],H:[158.19,159.70,158.13,143.73,171.50,159.92],L:[150.33,150.40,145.71,124.50,156.93,150.50],C:[155.46,150.96,145.98,125.53,165.05,155.38],
@@ -2491,7 +2491,7 @@ function chartSvg(W,H){
  function X(i){return L+step*(i+0.5)}function Y(v){return T+(mx-v)*(H-T-B)/(mx-mn)}
  var g='';for(var v=mn;v<=mx;v+=10){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-dasharray="3 3"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="pxt" fill="var(--mute)">$'+v+'</text>'}
  var base=D.C[0];
- g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(base)+'" y2="'+Y(base)+'" stroke="var(--ink)" stroke-width="1.3"/><text x="'+(L+4)+'" y="'+(T+8)+'" class="pxt" fill="var(--ink)">검은 가로선 = 발표일 종가 $'+base.toFixed(2)+'</text>';
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(base)+'" y2="'+Y(base)+'" stroke="var(--ink)" stroke-width="1.3"/><text x="'+(L+4)+'" y="'+(T+8)+'" class="pxt" fill="var(--ink)">검은 가로선 = 발표일 마감 가격 $'+base.toFixed(2)+'</text>';
  D.days.forEach(function(d,i){
   var up=D.C[i]>=D.O[i],c=up?'var(--up)':'var(--dn)',x=X(i),top=Y(Math.max(D.O[i],D.C[i])),bot=Y(Math.min(D.O[i],D.C[i]));
   g+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(D.H[i])+'" y2="'+Y(D.L[i])+'" stroke="'+c+'" stroke-width="2"/>'
@@ -2509,15 +2509,15 @@ function build(){
  var big=D.days.slice(1).some(function(d,i){return Math.abs(pc(D.C[i+1],D.C[i]))>=10});
  return ST+'<section class="card" id="px5"><div class="vlab">발표 후 5거래일 주가 · 엔비디아 일봉</div>'
  +'<div class="vhead"><b>발표 다음 거래일(11/18) 엔비디아 <span style="color:'+cl(e1)+'">'+f1(e1)+'</span></b> · S&amp;P500 '+f1(m1)+'</div>'
- +'<div class="cap" style="margin:4px 0 8px">초록 = 그날 시가보다 높게 마감, 빨강 = 낮게 마감. 검은 가로선 = 발표일(11/17, 장 마감 후 발표) 종가. 캔들에 마우스를 올리면(폰은 탭) 그날 등락이 나와요.</div>'
+ +'<div class="cap" style="margin:4px 0 8px">초록 = 그날 안에서 올랐음, 빨강 = 내렸음. 검은 가로선 = 발표일(11/17, 장 마감 후 발표) 마감 가격. 캔들에 마우스를 올리면(폰은 탭) 그날 등락이 나와요.</div>'
  +'<div id="pxwrap" style="position:relative"><div id="pxsvg"></div><div id="pxtip" role="tooltip" hidden style="position:absolute;z-index:5;max-width:230px;padding:8px 10px;border-radius:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);line-height:1.5;pointer-events:none"></div></div>'
  +'<div style="overflow-x:auto"><table class="vt" style="width:100%;border-collapse:collapse;margin-top:8px;white-space:nowrap"><thead><tr class="cap" style="text-align:left"><th>날짜</th><th>엔비디아</th><th>S&amp;P500</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
- +'<div class="cap" style="margin-top:4px">등락 = 전날 종가 대비.'+(big?' 하루 10% 넘게 움직인 날은 실적 때문이라고 단정할 수 없어요.':'')+'</div>'
- +'<div class="cap" style="margin-top:4px">출처: Yahoo Finance·stockanalysis.com 일별 종가(수정 전). 시안(NVDA만).</div></section>'}
+ +'<div class="cap" style="margin-top:4px">등락 = 전날 마감 가격 대비.'+(big?' 하루 10% 넘게 움직인 날은 실적 때문이라고 단정할 수 없어요.':'')+'</div>'
+ +'<div class="cap" style="margin-top:4px">출처: Yahoo Finance·stockanalysis.com 일별 시세(수정 전). 시안(NVDA만).</div></section>'}
 function tipHtml(i){
  var d=D.days[i],e=i>0?pc(D.C[i],D.C[i-1]):null,m=i>0?pc(D.S[i],D.S[i-1]):null;
- if(i===0)return '<b>'+md(d)+' 발표일</b><br>종가 $'+D.C[0].toFixed(2)+' (기준선)';
- return '<b>'+md(d)+'</b><br>엔비디아 <b style="color:'+cl(e)+'">'+f1(e)+'</b> · S&amp;P500 '+f1(m)+'<div class="cap">전날 종가 대비</div>'}
+ if(i===0)return '<b>'+md(d)+' 발표일</b><br>마감 가격 $'+D.C[0].toFixed(2)+' (기준선)';
+ return '<b>'+md(d)+'</b><br>엔비디아 <b style="color:'+cl(e)+'">'+f1(e)+'</b> · S&amp;P500 '+f1(m)+'<div class="cap">전날 마감 가격 대비</div>'}
 function showTip(card,i,ev){var w=card.querySelector('#pxwrap'),t=card.querySelector('#pxtip');if(!w||!t)return;t.innerHTML=tipHtml(i);t.hidden=false;t.__i=i;t.__ts=Date.now();
  var r=w.getBoundingClientRect(),hit=card.querySelectorAll('.pxhit')[i].getBoundingClientRect();var x=hit.left-r.left+hit.width/2-t.offsetWidth/2,y=hit.top-r.top-t.offsetHeight-6;if(y<0)y=hit.bottom-r.top+6;x=Math.max(0,Math.min(x,r.width-t.offsetWidth));t.style.left=x+'px';t.style.top=y+'px'}
 function hideTip(card){var t=card.querySelector('#pxtip');if(t)t.hidden=true}
