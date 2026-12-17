@@ -2128,12 +2128,13 @@ const OTHER=ORDER.filter(k=>!GROUPS.some(g=>g[1].includes(k)));if(OTHER.length)G
 const ECO_CHK='2026-12-09';
 let ECO_N={
  TSM:{l:'TSMC',s:'칩 대신 만드는 공장',c:0,y:70,tk:'TSM'},MU:{l:'마이크론',s:'AI용 고속 메모리',c:0,y:140,tk:'MU'},
+ SKH:{l:'SK하이닉스',s:'AI용 고속 메모리',c:0,y:205,pub:1},SAMSUNG:{l:'삼성전자',s:'메모리 반도체',c:0,y:270,pub:1},SMCI:{l:'슈퍼마이크로',s:'AI 서버 제조',c:0,y:335,pub:1},
  ETN:{l:'이튼',s:'전기 장비',c:0,y:400,tk:'ETN'},GEV:{l:'GE 버노바',s:'발전기·송전 장비',c:0,y:470,tk:'GEV'},
- NVDA:{l:'엔비디아',s:'AI 칩',c:1,y:215,tk:'NVDA',big:1},
- CRWV:{l:'코어위브',s:'AI 컴퓨터 대여',c:2,y:60,tk:'CRWV'},NBIS:{l:'네비우스',s:'AI 컴퓨터 대여',c:2,y:125,tk:'NBIS'},SPCX:{l:'스페이스X',s:'AI 컴퓨터 대여',c:2,y:190,tk:'SPCX'},
- MSFT:{l:'마이크로소프트',s:'MSFT · 클라우드',c:2,y:270,pub:1},AMZN:{l:'아마존',s:'AMZN · 클라우드',c:2,y:340,pub:1,tk:'AMZN'},GOOGL:{l:'구글',s:'GOOGL · 클라우드',c:2,y:405,pub:1,tk:'GOOGL'},
+ NVDA:{l:'엔비디아',s:'AI 칩',c:1,y:215,tk:'NVDA',big:1},AMD:{l:'AMD',s:'AI 칩 설계',c:1,y:345,pub:1},
+ CRWV:{l:'코어위브',s:'AI 컴퓨터 대여',c:2,y:50,tk:'CRWV'},NBIS:{l:'네비우스',s:'AI 컴퓨터 대여',c:2,y:108,tk:'NBIS'},SPCX:{l:'스페이스X',s:'AI 컴퓨터 대여',c:2,y:166,tk:'SPCX'},ORCL:{l:'오라클',s:'클라우드·데이터센터',c:2,y:224,pub:1},
+ MSFT:{l:'마이크로소프트',s:'MSFT · 클라우드',c:2,y:282,pub:1},AMZN:{l:'아마존',s:'클라우드',c:2,y:340,pub:1,tk:'AMZN'},GOOGL:{l:'구글',s:'AI 모델(제미나이)',c:3,y:420,pub:1,tk:'GOOGL'},
  DC:{l:'데이터센터 고객',s:'여러 회사',c:2,y:480,grp:1},
- OAI:{l:'OpenAI',s:'주식시장에 없음',c:3,y:150},ANT:{l:'Anthropic',s:'26년 11월 나스닥 상장',pub:1,c:3,y:330},/* 2026-12-15 사용자 제보, stocktitan 상장 당일 기사로 확인 */
+ OAI:{l:'OpenAI',s:'주식시장에 없음',c:3,y:150},META:{l:'메타',s:'페이스북·인스타그램 운영',c:3,y:240,pub:1},ANT:{l:'Anthropic',s:'26년 11월 나스닥 상장',pub:1,c:3,y:330},/* 2026-12-15 사용자 제보, stocktitan 상장 당일 기사로 확인 */
  USR:{l:'기업·개인',s:'구독료·사용료',c:4,y:240,grp:1}};
 let ECO_COL=['부품·공장·전기','AI 칩','AI 컴퓨터 빌려주는 회사','AI 만드는 회사','돈을 내는 곳'];
 let ECO_X=[95,285,490,705,895],ECO_W=[150,140,160,140,130];
@@ -2161,6 +2162,14 @@ let ECO_E=[
  ['AMZN','ANT','c','클라우드 1,000억 달러 구매 약속','Anthropic이 아마존 클라우드(AWS)에 1,000억 달러를 쓰기로 약속 (전기 최대 5기가와트 규모). 아마존은 Anthropic의 주 클라우드 파트너','2026-04-24',vr('Axios · 구글·아마존의 Anthropic 추가 투자','2026-04-24','https://www.axios.com/2026/04/24/google-amazon-anthropic-investment')],
  ['GOOGL','ANT','i','100억 달러 투자 (최대 400억)','구글이 Anthropic에 100억 달러 투자(회사 가치 3,500억 달러 기준), 조건을 채우면 300억 달러 더','2026-04-24',vr('TechCrunch · 구글, Anthropic에 최대 $40B 투자','2026-04-24','https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/')],
  ['GOOGL','ANT','c','구글 AI 칩 최대 100만 개','구글이 만든 AI 칩(TPU)을 최대 100만 개까지 쓰는 수백억 달러 규모 계약','2025-10-23',vr('Anthropic 뉴스 · 구글 클라우드 TPU 사용 확대','2025-10-23','https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services')],
+ ['CRWV','META','c','약 210억 달러','코어위브가 메타에 2032년 12월까지 AI 컴퓨터 설비를 제공하는 확대 계약 (약 210억 달러). 엔비디아의 새 AI 칩(베라 루빈) 초기 물량도 이 설비에 들어간다','2026-04-09',vr('CoreWeave 보도자료 · 메타와 약 210억 달러 확대 계약','2026-04-09','https://investors.coreweave.com/news/news-details/2026/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/default.aspx')],
+ ['ORCL','OAI','c','데이터센터 추가 건설','오라클과 OpenAI가 미국에 스타게이트 AI 데이터센터를 4.5기가와트 규모로 더 짓기로 약속','2025-07-22',vr('OpenAI 발표 · 오라클과 스타게이트 확대','2025-07-22','https://openai.com/index/stargate-advances-with-partnership-with-oracle/')],
+ ['AMD','OAI','s','AI 칩 대량 공급','AMD가 OpenAI의 차세대 AI 설비에 쓸 AI 칩을 6기가와트 규모로 공급하기로 합의','2025-10-06',vr('AMD 보도자료 · OpenAI와 6GW 협력','2025-10-06','https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus')],
+ ['AMD','OAI','i','AMD 주식 인수권','AMD가 OpenAI에 AMD 주식을 살 수 있는 권리(워런트)를 최대 1억 6천만 주까지 줌','2025-10-06',vr('AMD 보도자료 · OpenAI와 6GW 협력','2025-10-06','https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus')],
+ ['NVDA','SMCI','s','서버용 AI 칩','슈퍼마이크로는 엔비디아 AI 칩이 든 서버를 만들어 전 세계 고객에게 납품 중 (고객 이름은 공개 안 함)','2025-09-11',vr('Supermicro 보도자료 · 엔비디아 블랙웰 울트라 서버 출하','2025-09-11','https://ir.supermicro.com/news/news-details/2025/Supermicro-Begins-Volume-Shipments-of-NVIDIA-Blackwell-Ultra-Systems-and-Rack-Plug-and-Play-Data-Center-Scale-Solutions/default.aspx')],
+ ['SKH','NVDA','s','다년 협력 계약','엔비디아와 SK하이닉스가 AI용 차세대 메모리 개발·공급을 뒷받침하는 다년 협력을 발표 (기간·금액은 비공개)','2026-06-07',vr('NVIDIA 보도자료 · SK하이닉스 협력','2026-06-07','https://nvidianews.nvidia.com/news/sk-hynix-ai-factory')],
+ ['SAMSUNG','NVDA','s','메모리 공급','엔비디아는 SK하이닉스·마이크론·삼성전자에서 메모리를 산다 (엔비디아 연차보고서)','2026-02-25',vr('NVIDIA 연차보고서(10-K) · 제조 항목','2026-02-25','https://sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm')],
+ ['GOOGL','USR','s','제미나이 구독료','기업·개인이 구글의 AI(제미나이) 구독료를 낸다 (개인용 월 4.99~99.99달러 요금제)','2026-12-17',vr('Gemini 요금제 페이지','2026-12-17','https://gemini.google/subscriptions/')],
  ['OAI','USR','s','ChatGPT 구독·사용료','기업·개인이 ChatGPT 구독료와 사용료를 낸다','2026-12-09',vr('OpenAI 요금 페이지','2026-12-09','https://openai.com/api/pricing/')],
  ['ANT','USR','s','Claude 구독·사용료','기업·개인이 Claude 구독료와 사용료를 낸다','2026-12-09',vr('Claude 요금 페이지','2026-12-09','https://claude.com/pricing')],
 ].map(([f,t,k,l,d,dt,src],i)=>({id:'e'+i,f,t,k,l,d,dt,src,chk:ECO_CHK}));
@@ -2228,6 +2237,7 @@ const EcoMap=({tk,onPick,onClose})=>{const[mid,setMid]=useState(()=>(ecoMapsOf(t
     <defs>${Object.entries(ECO_T).map(([k,T])=>html`<marker key=${k} id=${'ar'+k} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill=${T.c}/></marker>`)}</defs>
     ${ECO_COL.map((c,i)=>html`<text key=${c} x=${ECO_X[i]} y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--mute)">${c}</text>`)}
     ${M.lines.map(x=>html`<line key=${x} x1=${x} y1="28" x2=${x} y2="525" stroke="var(--line)"/>`)}
+    ${Object.entries(M.N).filter(([k,n])=>n.same&&M.N[n.same]).map(([k,n])=>{const a=M.N[n.same],x1=ECO_X[a.c]+ECO_W[a.c]/2,x2=ECO_X[n.c]-ECO_W[n.c]/2,mx=(x1+x2)/2;return html`<g key=${'same'+k} data-same=${k}><path d=${`M${x1},${a.y} C${mx},${a.y} ${mx},${n.y} ${x2},${n.y}`} fill="none" stroke="var(--mute)" strokeWidth="1.6" strokeDasharray="2 4"/><text x=${mx} y=${(a.y+n.y)/2-4} textAnchor="middle" fontSize="10.5" fill="var(--mute)">같은 회사</text></g>`})}
     ${ECO_E.map(e=>{const p=ecoPath(e),T=ECO_T[e.k],o=on(e);return html`<g key=${e.id} style=${{cursor:'pointer'}} onClick=${()=>setSel(e.id)} data-edge=${e.id}>
      <path d=${p.d} fill="none" stroke=${e.end?'var(--mute)':T.c} strokeWidth=${sel===e.id?4:o&&focus?2.6:1.8} strokeDasharray=${e.end?'2 4':T.d||''} markerEnd=${'url(#ar'+e.k+')'} opacity=${(ecoStale(e)?.45:1)*(o||sel===e.id?1:.25)}/>
      <path d=${p.d} fill="none" stroke="transparent" strokeWidth="12"/></g>`})}
@@ -2465,31 +2475,39 @@ ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 }
 </script>
 <script>
-/* 시안(NVDA만): 발표 후 5거래일 주가 카드. 데이터는 Yahoo Finance 종가(수정 전). */
+/* 시안(NVDA만): 발표 후 5거래일 캔들 카드. 데이터: Yahoo Finance·stockanalysis.com 일별 시가·고가·저가·종가(수정 전). */
 (function(){
-var D={base:'2026-11-17',days:['2026-11-17','2026-11-18','2026-11-19','2026-11-20','2026-11-23','2026-11-24'],
- N:[155.46,150.96,145.98,125.53,165.05,155.38],S:[732.44,730.20,715.87,689.81,722.29,718.78]};
+var D={days:['2026-11-17','2026-11-18','2026-11-19','2026-11-20','2026-11-23','2026-11-24'],
+ O:[156.90,159.19,152.92,143.52,167.04,159.10],H:[158.19,159.70,158.13,143.73,171.50,159.92],L:[150.33,150.40,145.71,124.50,156.93,150.50],C:[155.46,150.96,145.98,125.53,165.05,155.38],
+ S:[732.44,730.20,715.87,689.81,722.29,718.78]};
 function pc(a,b){return (a/b-1)*100}
 function f1(x){return (x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)+'%'}
 function cl(x){return x>0?'var(--up)':x<0?'var(--dn)':'inherit'}
 function md(d){var p=d.split('-');return (+p[1])+'/'+(+p[2])}
 function build(){
- var n=D.N.map(function(v){return pc(v,D.N[0])}),s=D.S.map(function(v){return pc(v,D.S[0])});
- var W=560,H=210,L=44,R=16,T=14,B=30,all=n.concat(s),mn=Math.min.apply(0,all),mx=Math.max.apply(0,all);mn=Math.floor(Math.min(mn,0)/5)*5;mx=Math.ceil(Math.max(mx,0)/5)*5;
- function X(i){return L+i*(W-L-R)/(D.days.length-1)}function Y(v){return T+(mx-v)*(H-T-B)/(mx-mn)}
- var g='';for(var v=mn;v<=mx;v+=5){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" '+(v===0?'stroke-width="1.5"':'stroke-dasharray="3 3"')+'/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">'+(v>0?'+':'')+v+'%</text>'}
- D.days.forEach(function(d,i){g+='<text x="'+X(i)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+md(d)+'</text>'});
- function line(a,c,w){return '<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" points="'+a.map(function(v,i){return X(i)+','+Y(v)}).join(' ')+'"/>'+a.map(function(v,i){return '<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+c+'"/>'}).join('')}
- var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="발표 후 5거래일 엔비디아와 S&P500 주가 변화">'+g+line(s,'var(--mute)',2)+line(n,'var(--ink)',2.5)+'</svg>';
- var rows=D.days.slice(1).map(function(d,i){var k=i+1,dn=pc(D.N[k],D.N[k-1]);return '<tr><td>'+md(d)+(k===1?' <span class="cap">(다음 거래일)</span>':'')+(Math.abs(dn)>=10?' <span class="chip warn" style="font-size:10px;padding:1px 5px">하루 '+f1(dn)+' · 큰 변동</span>':'')+'</td><td class="num" style="color:'+cl(n[k])+'">'+f1(n[k])+'</td><td class="num" style="color:'+cl(s[k])+'">'+f1(s[k])+'</td><td class="num">'+(n[k]-s[k]>0?'+':n[k]-s[k]<0?'−':'')+Math.abs(n[k]-s[k]).toFixed(1)+'%p</td></tr>'}).join('');
- var last=n.length-1,ex=n[last]-s[last];
- var h='<section class="card" id="px5"><div class="vlab">발표 후 5거래일 주가 · 엔비디아 vs S&amp;P500</div>'
- +'<div class="vhead"><b>발표 다음 거래일(11/18) 엔비디아 <span style="color:'+cl(n[1])+'">'+f1(n[1])+'</span></b> · S&amp;P500 <span style="color:'+cl(s[1])+'">'+f1(s[1])+'</span></div>'
- +'<div class="cap" style="margin:4px 0 8px">기준 = 발표일(11/17, 장 마감 후 발표) 종가. 발표 반응은 다음 거래일(11/18)부터 셉니다. 진한 선 = 엔비디아, 회색 선 = S&amp;P500.</div>'
- +svg+'<div style="overflow-x:auto"><table class="vt" style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;white-space:nowrap"><thead><tr class="cap" style="text-align:left"><th>날짜</th><th>엔비디아</th><th>S&amp;P500</th><th>차이</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
- +'<div class="vpx" style="margin-top:8px">5거래일 누적(보조): 엔비디아 <b style="color:'+cl(n[last])+'">'+f1(n[last])+'</b> · S&amp;P500 '+f1(s[last])+'</div><div class="cap" style="margin-top:4px">읽는 법: 숫자는 모두 발표일 종가 대비 누적 변화예요. 차이 = 엔비디아 − S&amp;P500(%p)이고, 시장 전체 움직임을 덜어 내려는 대략적인 비교(시장에 반응하는 크기 차이는 반영 안 함)이고, 실적 때문이라고 단정할 수 없어요. 하루 10% 넘게 움직인 날이 있으면 실적 말고 다른 소식이 섞였을 수 있어요. 실적 반응은 보통 첫 거래일 값을 가장 중요하게 보고, 5거래일 누적은 "일주일 지켜보기"용 참고예요. 11/26은 미국 휴장이라 빠졌어요.</div>'
- +'<div class="cap" style="margin-top:4px">출처: Yahoo Finance 일별 종가(수정 전). 시안이라 NVDA만 표시돼요.</div></section>';
- return h}
+ var n=D.C.map(function(v){return pc(v,D.C[0])}),s=D.S.map(function(v){return pc(v,D.S[0])});
+ var W=560,H=250,L=48,R=12,T=14,B=30,mn=Math.floor(Math.min.apply(0,D.L)/10)*10,mx=Math.ceil(Math.max.apply(0,D.H)/10)*10;
+ var N=D.days.length,step=(W-L-R)/N,bw=Math.min(26,step*0.5);
+ function X(i){return L+step*(i+0.5)}function Y(v){return T+(mx-v)*(H-T-B)/(mx-mn)}
+ var g='';for(var v=mn;v<=mx;v+=10){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-dasharray="3 3"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">$'+v+'</text>'}
+ var base=D.C[0];
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(base)+'" y2="'+Y(base)+'" stroke="var(--ink)" stroke-width="1.3"/><text x="'+(L+4)+'" y="'+(T+8)+'" font-size="11" fill="var(--ink)">검은 가로선 = 발표일 종가 $'+base.toFixed(2)+'</text>';
+ D.days.forEach(function(d,i){
+  var up=D.C[i]>=D.O[i],c=up?'var(--up)':'var(--dn)',x=X(i),top=Y(Math.max(D.O[i],D.C[i])),bot=Y(Math.min(D.O[i],D.C[i]));
+  g+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(D.H[i])+'" y2="'+Y(D.L[i])+'" stroke="'+c+'" stroke-width="2"/>'
+   +'<rect x="'+(x-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+Math.max(2,bot-top)+'" fill="'+c+'" stroke="'+c+'" stroke-width="2"/>'
+   +'<text x="'+x+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+md(d)+(i===0?' 발표일':'')+'</text>'});
+ var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="엔비디아 발표 후 5거래일 일봉 캔들">'+g+'</svg>';
+ var rows=D.days.slice(1).map(function(d,i){var k=i+1,dn=pc(D.C[k],D.C[k-1]),gap=pc(D.O[k],D.C[k-1]),rg=(D.H[k]-D.L[k])/D.C[k-1]*100;
+  return '<tr><td>'+md(d)+(k===1?' <span class="cap">(다음 거래일)</span>':'')+(Math.abs(dn)>=10?' <span class="chip warn" style="font-size:10px;padding:1px 5px">큰 변동</span>':'')+'</td><td class="num" style="color:'+cl(gap)+'">'+f1(gap)+'</td><td class="num" style="color:'+cl(dn)+'">'+f1(dn)+'</td><td class="num" style="color:'+cl(n[k])+'">'+f1(n[k])+'</td><td class="num">'+f1(s[k])+'</td></tr>'}).join('');
+ var last=N-1,k1=1,dn1=pc(D.C[1],D.C[0]),gap1=pc(D.O[1],D.C[0]);
+ return '<section class="card" id="px5"><div class="vlab">발표 후 5거래일 주가 · 엔비디아 일봉</div>'
+ +'<div class="vhead"><b>발표 다음 거래일(11/18) 엔비디아 <span style="color:'+cl(dn1)+'">'+f1(dn1)+'</span></b> · S&amp;P500 <span style="color:'+cl(s[1])+'">'+f1(s[1])+'</span></div><div class="cap">그날 시가 '+f1(gap1)+' 출발 → 종가 '+f1(dn1)+'</div>'
+ +'<div class="cap" style="margin:4px 0 8px">발표(11/17, 장 마감 후) 다음 날부터 5거래일이에요. 캔들 하나 = 하루: 몸통은 그날 시가→종가예요(초록 = 시가보다 높게 마감, 빨강 = 시가보다 낮게 마감. 전날 대비 오르내림과는 달라요). 위아래 가는 선은 그날 최고가·최저가, 가로 검은 선은 발표일 종가예요. 표의 "전날 대비"가 전날 종가 대비 그날 변화이고, "시작 갭"은 그날 시가가 전날 종가보다 얼마나 높거나 낮게 열렸는지예요.</div>'
+ +svg+'<div style="overflow-x:auto"><table class="vt" style="width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;white-space:nowrap"><thead><tr class="cap" style="text-align:left"><th>날짜</th><th>시작<br>갭</th><th>전날<br>대비</th><th>엔비디아<br>누적</th><th>S&amp;P500<br>누적</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+ +'<div class="vpx" style="margin-top:8px">5거래일 누적(보조): 엔비디아 <b style="color:'+cl(n[last])+'">'+f1(n[last])+'</b> · S&amp;P500 '+f1(s[last])+'</div>'
+ +'<div class="cap" style="margin-top:4px">읽는 법: 시작 갭 = 그날 시가가 전날 종가보다 얼마나 높거나 낮게 열렸는지, 누적 = 발표일 종가 대비예요. 캔들 한 개로 방향을 단정하지 마세요. 긴 몸통·긴 꼬리는 그날 값이 크게 흔들렸다는 뜻이고(모양에 이름을 붙여 다음 날을 맞히는 용도가 아니에요), 이유는 캔들만으로 알 수 없어요. S&amp;P500 누적과 나란히 놓은 것은 시장 전체 흐름을 보려는 대략적인 비교일 뿐(시장에 반응하는 크기 차이는 반영하지 않았어요), 실적 때문이라고 단정할 수 없어요. 하루 10% 넘게 움직인 날은 실적 말고 다른 소식이 섞였을 수 있어요. 11/26은 미국 휴장이라 빠졌어요.</div>'
+ +'<div class="cap" style="margin-top:4px">출처: Yahoo Finance·stockanalysis.com 일별 시세(수정 전, 분할·배당 없음). 큰 변동일(11/20·11/23) 종가는 두 출처가 일치했어요. 시안이라 NVDA만 표시돼요.</div></section>'}
 function inject(){
  if(document.getElementById('px5'))return;
  var tk=(document.querySelector('#v2bar .num')||{}).textContent;if(tk!=='NVDA')return;
