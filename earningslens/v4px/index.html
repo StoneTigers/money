@@ -2484,37 +2484,56 @@ function pc(a,b){return (a/b-1)*100}
 function f1(x){return (x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1)+'%'}
 function cl(x){return x>0?'var(--up)':x<0?'var(--dn)':'inherit'}
 function md(d){var p=d.split('-');return (+p[1])+'/'+(+p[2])}
-function build(){
- var n=D.C.map(function(v){return pc(v,D.C[0])}),s=D.S.map(function(v){return pc(v,D.S[0])});
- var W=560,H=250,L=48,R=12,T=14,B=30,mn=Math.floor(Math.min.apply(0,D.L)/10)*10,mx=Math.ceil(Math.max.apply(0,D.H)/10)*10;
+function chartSvg(W,H){
+ var L=48,R=12,T=14,B=42,mn=Math.floor(Math.min.apply(0,D.L)/10)*10,mx=Math.ceil(Math.max.apply(0,D.H)/10)*10;
  var N=D.days.length,step=(W-L-R)/N,bw=Math.min(26,step*0.5);
  function X(i){return L+step*(i+0.5)}function Y(v){return T+(mx-v)*(H-T-B)/(mx-mn)}
- var g='';for(var v=mn;v<=mx;v+=10){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-dasharray="3 3"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="var(--mute)">$'+v+'</text>'}
+ var g='';for(var v=mn;v<=mx;v+=10){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-dasharray="3 3"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="pxt" fill="var(--mute)">$'+v+'</text>'}
  var base=D.C[0];
- g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(base)+'" y2="'+Y(base)+'" stroke="var(--ink)" stroke-width="1.3"/><text x="'+(L+4)+'" y="'+(T+8)+'" font-size="11" fill="var(--ink)">검은 가로선 = 발표일 종가 $'+base.toFixed(2)+'</text>';
+ g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(base)+'" y2="'+Y(base)+'" stroke="var(--ink)" stroke-width="1.3"/><text x="'+(L+4)+'" y="'+(T+8)+'" class="pxt" fill="var(--ink)">검은 가로선 = 발표일 종가 $'+base.toFixed(2)+'</text>';
  D.days.forEach(function(d,i){
   var up=D.C[i]>=D.O[i],c=up?'var(--up)':'var(--dn)',x=X(i),top=Y(Math.max(D.O[i],D.C[i])),bot=Y(Math.min(D.O[i],D.C[i]));
   g+='<line x1="'+x+'" x2="'+x+'" y1="'+Y(D.H[i])+'" y2="'+Y(D.L[i])+'" stroke="'+c+'" stroke-width="2"/>'
    +'<rect x="'+(x-bw/2)+'" y="'+top+'" width="'+bw+'" height="'+Math.max(2,bot-top)+'" fill="'+c+'" stroke="'+c+'" stroke-width="2"/>'
-   +'<text x="'+x+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+md(d)+(i===0?' 발표일':'')+'</text>'});
- var svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="엔비디아 발표 후 5거래일 일봉 캔들">'+g+'</svg>';
+   +'<text x="'+x+'" y="'+(H-20)+'" text-anchor="middle" class="pxt" fill="var(--mute)">'+md(d)+'</text>'+(i===0?'<text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" class="pxt" fill="var(--mute)">발표일</text>':'')
+   +'<rect class="pxhit" data-i="'+i+'" x="'+(x-step/2)+'" y="'+T+'" width="'+step+'" height="'+(H-T-B+8)+'" fill="transparent" style="cursor:pointer" tabindex="0" role="button" aria-label="'+md(d)+' 캔들 상세"/>'});
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="엔비디아 발표 후 5거래일 일봉 캔들">'+g+'</svg>';
+}
+function draw(card){var w=card.querySelector('#pxwrap'),h=card.querySelector('#pxsvg');if(!w||!h)return;var W=Math.max(300,Math.floor(w.clientWidth||560)),H=W<500?230:260;if(h.__W===W)return;h.__W=W;h.innerHTML=chartSvg(W,H)}
+var ST='<style id="px5css">#px5{font-size:12px;line-height:1.5}#px5 svg text.pxt,#px5 table,#px5 th,#px5 td,#px5 .cap,#px5 #pxtip{font-family:inherit;font-size:12px}#px5 .vhead,#px5 .vhead *{font-size:15px}#px5 .vlab{font-size:12px}#px5 .vpx{font-size:13px}#px5 .chip{font-size:11px}</style>';
+function build(){
+ var N=D.days.length,n=D.C.map(function(v){return pc(v,D.C[0])}),s=D.S.map(function(v){return pc(v,D.S[0])});
  var rows=D.days.slice(1).map(function(d,i){var k=i+1,dn=pc(D.C[k],D.C[k-1]),gap=pc(D.O[k],D.C[k-1]),rg=(D.H[k]-D.L[k])/D.C[k-1]*100;
-  return '<tr><td>'+md(d)+(k===1?' <span class="cap">(다음 거래일)</span>':'')+(Math.abs(dn)>=10?' <span class="chip warn" style="font-size:10px;padding:1px 5px">큰 변동</span>':'')+'</td><td class="num" style="color:'+cl(gap)+'">'+f1(gap)+'</td><td class="num" style="color:'+cl(dn)+'">'+f1(dn)+'</td><td class="num" style="color:'+cl(n[k])+'">'+f1(n[k])+'</td><td class="num">'+f1(s[k])+'</td></tr>'}).join('');
+  return '<tr><td>'+md(d)+(k===1?' <span class="cap">(다음 거래일)</span>':'')+(Math.abs(dn)>=10?' <span class="chip warn" style="padding:1px 5px">큰 변동</span>':'')+'</td><td class="num" style="color:'+cl(gap)+'">'+f1(gap)+'</td><td class="num" style="color:'+cl(dn)+'">'+f1(dn)+'</td><td class="num" style="color:'+cl(n[k])+'">'+f1(n[k])+'</td><td class="num">'+f1(s[k])+'</td></tr>'}).join('');
  var last=N-1,k1=1,dn1=pc(D.C[1],D.C[0]),gap1=pc(D.O[1],D.C[0]);
- return '<section class="card" id="px5"><div class="vlab">발표 후 5거래일 주가 · 엔비디아 일봉</div>'
+ return ST+'<section class="card" id="px5"><div class="vlab">발표 후 5거래일 주가 · 엔비디아 일봉</div>'
  +'<div class="vhead"><b>발표 다음 거래일(11/18) 엔비디아 <span style="color:'+cl(dn1)+'">'+f1(dn1)+'</span></b> · S&amp;P500 <span style="color:'+cl(s[1])+'">'+f1(s[1])+'</span></div><div class="cap">그날 시가 '+f1(gap1)+' 출발 → 종가 '+f1(dn1)+'</div>'
  +'<div class="cap" style="margin:4px 0 8px">발표(11/17, 장 마감 후) 다음 날부터 5거래일이에요. 캔들 하나 = 하루: 몸통은 그날 시가→종가예요(초록 = 시가보다 높게 마감, 빨강 = 시가보다 낮게 마감. 전날 대비 오르내림과는 달라요). 위아래 가는 선은 그날 최고가·최저가, 가로 검은 선은 발표일 종가예요. 표의 "전날 대비"가 전날 종가 대비 그날 변화이고, "시작 갭"은 그날 시가가 전날 종가보다 얼마나 높거나 낮게 열렸는지예요.</div>'
- +svg+'<div style="overflow-x:auto"><table class="vt" style="width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;white-space:nowrap"><thead><tr class="cap" style="text-align:left"><th>날짜</th><th>시작<br>갭</th><th>전날<br>대비</th><th>엔비디아<br>누적</th><th>S&amp;P500<br>누적</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+ +'<div id="pxwrap" style="position:relative"><div id="pxsvg"></div>'+'<div id="pxtip" role="tooltip" hidden style="position:absolute;z-index:5;max-width:230px;padding:8px 10px;border-radius:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.18);line-height:1.5;pointer-events:none"></div></div><div class="cap" style="margin-top:4px">캔들에 마우스를 올리거나(폰은 탭) 보면 그날 상세가 나와요.</div><div style="overflow-x:auto"><table class="vt" style="width:100%;border-collapse:collapse;margin-top:8px;white-space:nowrap"><thead><tr class="cap" style="text-align:left"><th>날짜</th><th>시작<br>갭</th><th>전날<br>대비</th><th>엔비디아<br>누적</th><th>S&amp;P500<br>누적</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
  +'<div class="vpx" style="margin-top:8px">5거래일 누적(보조): 엔비디아 <b style="color:'+cl(n[last])+'">'+f1(n[last])+'</b> · S&amp;P500 '+f1(s[last])+'</div>'
  +'<div class="cap" style="margin-top:4px">읽는 법: 시작 갭 = 그날 시가가 전날 종가보다 얼마나 높거나 낮게 열렸는지, 누적 = 발표일 종가 대비예요. 캔들 한 개로 방향을 단정하지 마세요. 긴 몸통·긴 꼬리는 그날 값이 크게 흔들렸다는 뜻이고(모양에 이름을 붙여 다음 날을 맞히는 용도가 아니에요), 이유는 캔들만으로 알 수 없어요. S&amp;P500 누적과 나란히 놓은 것은 시장 전체 흐름을 보려는 대략적인 비교일 뿐(시장에 반응하는 크기 차이는 반영하지 않았어요), 실적 때문이라고 단정할 수 없어요. 하루 10% 넘게 움직인 날은 실적 말고 다른 소식이 섞였을 수 있어요. 11/26은 미국 휴장이라 빠졌어요.</div>'
  +'<div class="cap" style="margin-top:4px">출처: Yahoo Finance·stockanalysis.com 일별 시세(수정 전, 분할·배당 없음). 큰 변동일(11/20·11/23) 종가는 두 출처가 일치했어요. 시안이라 NVDA만 표시돼요.</div></section>'}
+function tipHtml(i){
+ var d=D.days[i],pcl=i>0?D.C[i-1]:null,dn=pcl?pc(D.C[i],pcl):null,gap=pcl?pc(D.O[i],pcl):null,rg=(D.H[i]-D.L[i])/(pcl||D.O[i])*100;
+ return '<b>'+md(d)+(i===0?' (발표일, 장 마감 후 발표)':'')+'</b><br>시가 $'+D.O[i].toFixed(2)+' · 고가 $'+D.H[i].toFixed(2)+'<br>저가 $'+D.L[i].toFixed(2)+' · 종가 $'+D.C[i].toFixed(2)
+ +'<br>그날 고저 폭 '+rg.toFixed(1)+'%'+(pcl?'<br>전날 종가 대비 '+f1(dn)+' · 시작 갭 '+f1(gap):'')+(i>0?'<br>발표일 종가 대비 '+f1(pc(D.C[i],D.C[0])):'')+'<br>S&amp;P500 '+(i>0?'발표일 대비 '+f1(pc(D.S[i],D.S[0]))+' · 전날 대비 '+f1(pc(D.S[i],D.S[i-1])):'발표일 종가 '+D.S[0].toFixed(2))}
+function showTip(card,i,ev){var w=card.querySelector('#pxwrap'),t=card.querySelector('#pxtip');if(!w||!t)return;t.innerHTML=tipHtml(i);t.hidden=false;t.__i=i;t.__ts=Date.now();
+ var r=w.getBoundingClientRect(),hit=card.querySelectorAll('.pxhit')[i].getBoundingClientRect();var x=hit.left-r.left+hit.width/2-t.offsetWidth/2,y=hit.top-r.top-t.offsetHeight-6;if(y<0)y=hit.bottom-r.top+6;x=Math.max(0,Math.min(x,r.width-t.offsetWidth));t.style.left=x+'px';t.style.top=y+'px'}
+function hideTip(card){var t=card.querySelector('#pxtip');if(t)t.hidden=true}
+function wire(card){if(card.__w)return;card.__w=1;draw(card);if(window.ResizeObserver)new ResizeObserver(function(){draw(card)}).observe(card.querySelector('#pxwrap'));window.addEventListener('resize',function(){draw(card)});
+ card.addEventListener('mouseover',function(e){var h=e.target.closest&&e.target.closest('.pxhit');if(h)showTip(card,+h.dataset.i,e)});
+ card.addEventListener('touchstart',function(){card.__touch=Date.now()},{passive:true});
+ card.addEventListener('mouseout',function(e){if(Date.now()-(card.__touch||0)<1500)return;if(e.target.closest&&e.target.closest('.pxhit'))hideTip(card)});
+ card.addEventListener('focusin',function(e){var h=e.target.closest&&e.target.closest('.pxhit');if(h)showTip(card,+h.dataset.i,e)});
+ card.addEventListener('focusout',function(){hideTip(card)});
+ card.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('.pxhit'),t=card.querySelector('#pxtip');if(h){var i=+h.dataset.i;if(!t.hidden&&t.__i===i&&Date.now()-t.__ts>500)hideTip(card);else showTip(card,i,e)}else hideTip(card)})}
 function inject(){
- if(document.getElementById('px5'))return;
+ var ex=document.getElementById('px5');if(ex){wire(ex);return}
  var tk=(document.querySelector('#v2bar .num')||{}).textContent;if(tk!=='NVDA')return;
  var secs=[].slice.call(document.querySelectorAll('section.card'));
  var t=secs.filter(function(s){return /증권사 반응/.test((s.querySelector('.vlab,h2,h3,summary,b')||{}).textContent||'')&&!s.id})[0];
- if(!t)return;t.insertAdjacentHTML('beforebegin',build())}
-new MutationObserver(function(){try{inject()}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true});
+ if(!t)return;t.insertAdjacentHTML('beforebegin',build());wire(document.getElementById('px5'))}
+new MutationObserver(function(){try{inject()}catch(e){console.error("PX5ERR "+e.message)}}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
