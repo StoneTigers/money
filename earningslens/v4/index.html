@@ -2128,12 +2128,13 @@ const OTHER=ORDER.filter(k=>!GROUPS.some(g=>g[1].includes(k)));if(OTHER.length)G
 const ECO_CHK='2026-12-09';
 let ECO_N={
  TSM:{l:'TSMC',s:'칩 대신 만드는 공장',c:0,y:70,tk:'TSM'},MU:{l:'마이크론',s:'AI용 고속 메모리',c:0,y:140,tk:'MU'},
+ SKH:{l:'SK하이닉스',s:'AI용 고속 메모리',c:0,y:205,pub:1},SAMSUNG:{l:'삼성전자',s:'메모리 반도체',c:0,y:270,pub:1},SMCI:{l:'슈퍼마이크로',s:'AI 서버 제조',c:0,y:335,pub:1},
  ETN:{l:'이튼',s:'전기 장비',c:0,y:400,tk:'ETN'},GEV:{l:'GE 버노바',s:'발전기·송전 장비',c:0,y:470,tk:'GEV'},
- NVDA:{l:'엔비디아',s:'AI 칩',c:1,y:215,tk:'NVDA',big:1},
- CRWV:{l:'코어위브',s:'AI 컴퓨터 대여',c:2,y:60,tk:'CRWV'},NBIS:{l:'네비우스',s:'AI 컴퓨터 대여',c:2,y:125,tk:'NBIS'},SPCX:{l:'스페이스X',s:'AI 컴퓨터 대여',c:2,y:190,tk:'SPCX'},
- MSFT:{l:'마이크로소프트',s:'MSFT · 클라우드',c:2,y:270,pub:1},AMZN:{l:'아마존',s:'AMZN · 클라우드',c:2,y:340,pub:1,tk:'AMZN'},GOOGL:{l:'구글',s:'GOOGL · 클라우드',c:2,y:405,pub:1,tk:'GOOGL'},
+ NVDA:{l:'엔비디아',s:'AI 칩',c:1,y:215,tk:'NVDA',big:1},AMD:{l:'AMD',s:'AI 칩 설계',c:1,y:345,pub:1},
+ CRWV:{l:'코어위브',s:'AI 컴퓨터 대여',c:2,y:50,tk:'CRWV'},NBIS:{l:'네비우스',s:'AI 컴퓨터 대여',c:2,y:108,tk:'NBIS'},SPCX:{l:'스페이스X',s:'AI 컴퓨터 대여',c:2,y:166,tk:'SPCX'},ORCL:{l:'오라클',s:'클라우드·데이터센터',c:2,y:224,pub:1},
+ MSFT:{l:'마이크로소프트',s:'MSFT · 클라우드',c:2,y:282,pub:1},AMZN:{l:'아마존',s:'클라우드',c:2,y:340,pub:1,tk:'AMZN'},GOOGL:{l:'구글',s:'AI 모델(제미나이)',c:3,y:420,pub:1,tk:'GOOGL'},
  DC:{l:'데이터센터 고객',s:'여러 회사',c:2,y:480,grp:1},
- OAI:{l:'OpenAI',s:'주식시장에 없음',c:3,y:150},ANT:{l:'Anthropic',s:'26년 11월 나스닥 상장',pub:1,c:3,y:330},/* 2026-12-15 사용자 제보, stocktitan 상장 당일 기사로 확인 */
+ OAI:{l:'OpenAI',s:'주식시장에 없음',c:3,y:150},META:{l:'메타',s:'페이스북·인스타그램 운영',c:3,y:240,pub:1},ANT:{l:'Anthropic',s:'26년 11월 나스닥 상장',pub:1,c:3,y:330},/* 2026-12-15 사용자 제보, stocktitan 상장 당일 기사로 확인 */
  USR:{l:'기업·개인',s:'구독료·사용료',c:4,y:240,grp:1}};
 let ECO_COL=['부품·공장·전기','AI 칩','AI 컴퓨터 빌려주는 회사','AI 만드는 회사','돈을 내는 곳'];
 let ECO_X=[95,285,490,705,895],ECO_W=[150,140,160,140,130];
@@ -2161,6 +2162,14 @@ let ECO_E=[
  ['AMZN','ANT','c','클라우드 1,000억 달러 구매 약속','Anthropic이 아마존 클라우드(AWS)에 1,000억 달러를 쓰기로 약속 (전기 최대 5기가와트 규모). 아마존은 Anthropic의 주 클라우드 파트너','2026-04-24',vr('Axios · 구글·아마존의 Anthropic 추가 투자','2026-04-24','https://www.axios.com/2026/04/24/google-amazon-anthropic-investment')],
  ['GOOGL','ANT','i','100억 달러 투자 (최대 400억)','구글이 Anthropic에 100억 달러 투자(회사 가치 3,500억 달러 기준), 조건을 채우면 300억 달러 더','2026-04-24',vr('TechCrunch · 구글, Anthropic에 최대 $40B 투자','2026-04-24','https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/')],
  ['GOOGL','ANT','c','구글 AI 칩 최대 100만 개','구글이 만든 AI 칩(TPU)을 최대 100만 개까지 쓰는 수백억 달러 규모 계약','2025-10-23',vr('Anthropic 뉴스 · 구글 클라우드 TPU 사용 확대','2025-10-23','https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services')],
+ ['CRWV','META','c','약 210억 달러','코어위브가 메타에 2032년 12월까지 AI 컴퓨터 설비를 제공하는 확대 계약 (약 210억 달러). 엔비디아의 새 AI 칩(베라 루빈) 초기 물량도 이 설비에 들어간다','2026-04-09',vr('CoreWeave 보도자료 · 메타와 약 210억 달러 확대 계약','2026-04-09','https://investors.coreweave.com/news/news-details/2026/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/default.aspx')],
+ ['ORCL','OAI','c','데이터센터 추가 건설','오라클과 OpenAI가 미국에 스타게이트 AI 데이터센터를 4.5기가와트 규모로 더 짓기로 약속','2025-07-22',vr('OpenAI 발표 · 오라클과 스타게이트 확대','2025-07-22','https://openai.com/index/stargate-advances-with-partnership-with-oracle/')],
+ ['AMD','OAI','s','AI 칩 대량 공급','AMD가 OpenAI의 차세대 AI 설비에 쓸 AI 칩을 6기가와트 규모로 공급하기로 합의','2025-10-06',vr('AMD 보도자료 · OpenAI와 6GW 협력','2025-10-06','https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus')],
+ ['AMD','OAI','i','AMD 주식 인수권','AMD가 OpenAI에 AMD 주식을 살 수 있는 권리(워런트)를 최대 1억 6천만 주까지 줌','2025-10-06',vr('AMD 보도자료 · OpenAI와 6GW 협력','2025-10-06','https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus')],
+ ['NVDA','SMCI','s','서버용 AI 칩','슈퍼마이크로는 엔비디아 AI 칩이 든 서버를 만들어 전 세계 고객에게 납품 중 (고객 이름은 공개 안 함)','2025-09-11',vr('Supermicro 보도자료 · 엔비디아 블랙웰 울트라 서버 출하','2025-09-11','https://ir.supermicro.com/news/news-details/2025/Supermicro-Begins-Volume-Shipments-of-NVIDIA-Blackwell-Ultra-Systems-and-Rack-Plug-and-Play-Data-Center-Scale-Solutions/default.aspx')],
+ ['SKH','NVDA','s','다년 협력 계약','엔비디아와 SK하이닉스가 AI용 차세대 메모리 개발·공급을 뒷받침하는 다년 협력을 발표 (기간·금액은 비공개)','2026-06-07',vr('NVIDIA 보도자료 · SK하이닉스 협력','2026-06-07','https://nvidianews.nvidia.com/news/sk-hynix-ai-factory')],
+ ['SAMSUNG','NVDA','s','메모리 공급','엔비디아는 SK하이닉스·마이크론·삼성전자에서 메모리를 산다 (엔비디아 연차보고서)','2026-02-25',vr('NVIDIA 연차보고서(10-K) · 제조 항목','2026-02-25','https://sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm')],
+ ['GOOGL','USR','s','제미나이 구독료','기업·개인이 구글의 AI(제미나이) 구독료를 낸다 (개인용 월 4.99~99.99달러 요금제)','2026-12-17',vr('Gemini 요금제 페이지','2026-12-17','https://gemini.google/subscriptions/')],
  ['OAI','USR','s','ChatGPT 구독·사용료','기업·개인이 ChatGPT 구독료와 사용료를 낸다','2026-12-09',vr('OpenAI 요금 페이지','2026-12-09','https://openai.com/api/pricing/')],
  ['ANT','USR','s','Claude 구독·사용료','기업·개인이 Claude 구독료와 사용료를 낸다','2026-12-09',vr('Claude 요금 페이지','2026-12-09','https://claude.com/pricing')],
 ].map(([f,t,k,l,d,dt,src],i)=>({id:'e'+i,f,t,k,l,d,dt,src,chk:ECO_CHK}));
@@ -2228,6 +2237,7 @@ const EcoMap=({tk,onPick,onClose})=>{const[mid,setMid]=useState(()=>(ecoMapsOf(t
     <defs>${Object.entries(ECO_T).map(([k,T])=>html`<marker key=${k} id=${'ar'+k} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill=${T.c}/></marker>`)}</defs>
     ${ECO_COL.map((c,i)=>html`<text key=${c} x=${ECO_X[i]} y="18" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--mute)">${c}</text>`)}
     ${M.lines.map(x=>html`<line key=${x} x1=${x} y1="28" x2=${x} y2="525" stroke="var(--line)"/>`)}
+    ${Object.entries(M.N).filter(([k,n])=>n.same&&M.N[n.same]).map(([k,n])=>{const a=M.N[n.same],x1=ECO_X[a.c]+ECO_W[a.c]/2,x2=ECO_X[n.c]-ECO_W[n.c]/2,mx=(x1+x2)/2;return html`<g key=${'same'+k} data-same=${k}><path d=${`M${x1},${a.y} C${mx},${a.y} ${mx},${n.y} ${x2},${n.y}`} fill="none" stroke="var(--mute)" strokeWidth="1.6" strokeDasharray="2 4"/><text x=${mx} y=${(a.y+n.y)/2-4} textAnchor="middle" fontSize="10.5" fill="var(--mute)">같은 회사</text></g>`})}
     ${ECO_E.map(e=>{const p=ecoPath(e),T=ECO_T[e.k],o=on(e);return html`<g key=${e.id} style=${{cursor:'pointer'}} onClick=${()=>setSel(e.id)} data-edge=${e.id}>
      <path d=${p.d} fill="none" stroke=${e.end?'var(--mute)':T.c} strokeWidth=${sel===e.id?4:o&&focus?2.6:1.8} strokeDasharray=${e.end?'2 4':T.d||''} markerEnd=${'url(#ar'+e.k+')'} opacity=${(ecoStale(e)?.45:1)*(o||sel===e.id?1:.25)}/>
      <path d=${p.d} fill="none" stroke="transparent" strokeWidth="12"/></g>`})}
