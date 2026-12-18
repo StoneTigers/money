@@ -1,5 +1,21 @@
 [
  {
+  "accepted": "2026-12-18T00:07:14.000Z",
+  "accn": "0000723125-26-000044",
+  "desc": "10-Q",
+  "ex99_url": null,
+  "filed": "2026-12-18",
+  "form": "10-Q",
+  "id": "MU:0000723125-26-000044",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
+  "items": null,
+  "kind": "q",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+  "report_date": "2026-12-03",
+  "timing": "AMC",
+  "tk": "MU"
+ },
+ {
   "accepted": "2026-12-16T23:17:24.000Z",
   "accn": "0001046179-26-000878",
   "desc": "6-K",

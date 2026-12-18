@@ -2,6 +2,20 @@
  "cik": 723125,
  "events": [
   {
+   "accepted": "2026-12-18T00:07:14.000Z",
+   "accn": "0000723125-26-000044",
+   "desc": "10-Q",
+   "ex99_url": null,
+   "filed": "2026-12-18",
+   "form": "10-Q",
+   "index_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/",
+   "items": null,
+   "kind": "q",
+   "primary_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+   "report_date": "2026-12-03",
+   "timing": "AMC"
+  },
+  {
    "accepted": "2026-12-17T21:02:00.000Z",
    "accn": "0000723125-26-000042",
    "desc": "8-K",
@@ -170,10 +184,174 @@
    "timing": "AMC"
   }
  ],
- "fetched_at": "2026-12-17",
+ "fetched_at": "2026-12-18",
  "name": "MICRON TECHNOLOGY INC",
  "notes": [],
  "quarters": [
+  {
+   "end": "2026-12-03",
+   "fp": "Q1",
+   "fy": 2027,
+   "start": "2026-09-04",
+   "values": {
+    "capex": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 13210000000,
+     "v_first": 13210000000
+    },
+    "cogs": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "CostOfGoodsAndServicesSold",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 8448000000,
+     "v_first": 8448000000
+    },
+    "eps_dil": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "EarningsPerShareDiluted",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 41.19,
+     "v_first": 41.19
+    },
+    "gp": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "GrossProfit",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 55165000000,
+     "v_first": 55165000000
+    },
+    "ni": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "NetIncomeLoss",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 47211000000,
+     "v_first": 47211000000
+    },
+    "ocf": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "NetCashProvidedByUsedInOperatingActivities",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 48248000000,
+     "v_first": 48248000000
+    },
+    "op": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "OperatingIncomeLoss",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 52763000000,
+     "v_first": 52763000000
+    },
+    "pretax": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 55249000000,
+     "v_first": 55249000000
+    },
+    "rd": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "ResearchAndDevelopmentExpense",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 1855000000,
+     "v_first": 1855000000
+    },
+    "rev": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 63613000000,
+     "v_first": 63613000000
+    },
+    "sbc": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "ShareBasedCompensation",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 461000000,
+     "v_first": 461000000
+    },
+    "sga": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "SellingGeneralAndAdministrativeExpense",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 544000000,
+     "v_first": 544000000
+    },
+    "tax": {
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "IncomeTaxExpenseBenefit",
+     "derived": false,
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
+     "form": "10-Q",
+     "restated": false,
+     "v": 8038000000,
+     "v_first": 8038000000
+    }
+   }
+  },
   {
    "end": "2026-09-03",
    "fp": "Q4",
@@ -510,11 +688,11 @@
    "start": "2025-11-28",
    "values": {
     "capex": {
-     "accn": "0000723125-26-000006",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-26-000006",
      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
      "derived": true,
-     "filed": "2026-03-19",
+     "filed": "2026-12-18",
      "filed_first": "2026-03-19",
      "form": "10-Q",
      "restated": false,
@@ -570,11 +748,11 @@
      "v_first": 13785000000
     },
     "ocf": {
-     "accn": "0000723125-26-000006",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-26-000006",
      "concept": "NetCashProvidedByUsedInOperatingActivities",
      "derived": true,
-     "filed": "2026-03-19",
+     "filed": "2026-12-18",
      "filed_first": "2026-03-19",
      "form": "10-Q",
      "restated": false,
@@ -630,11 +808,11 @@
      "v_first": 23860000000
     },
     "sbc": {
-     "accn": "0000723125-26-000006",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-26-000006",
      "concept": "ShareBasedCompensation",
      "derived": true,
-     "filed": "2026-03-19",
+     "filed": "2026-12-18",
      "filed_first": "2026-03-19",
      "form": "10-Q",
      "restated": false,
@@ -674,11 +852,11 @@
    "start": "2025-08-29",
    "values": {
     "capex": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -686,11 +864,11 @@
      "v_first": 5389000000
     },
     "cogs": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "CostOfGoodsAndServicesSold",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -698,11 +876,11 @@
      "v_first": 5997000000
     },
     "eps_dil": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "EarningsPerShareDiluted",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -710,11 +888,11 @@
      "v_first": 4.6
     },
     "gp": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "GrossProfit",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -722,11 +900,11 @@
      "v_first": 7646000000
     },
     "ni": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "NetIncomeLoss",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -734,11 +912,11 @@
      "v_first": 5240000000
     },
     "ocf": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "NetCashProvidedByUsedInOperatingActivities",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -746,11 +924,11 @@
      "v_first": 8411000000
     },
     "op": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "OperatingIncomeLoss",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -758,23 +936,23 @@
      "v_first": 6136000000
     },
     "pretax": {
-     "accn": "0000723125-25-000046",
-     "accn_first": "0000723125-25-000046",
-     "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+     "accn": "0000723125-26-000044",
+     "accn_first": "0000723125-26-000044",
+     "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
      "derived": false,
-     "filed": "2025-12-18",
-     "filed_first": "2025-12-18",
+     "filed": "2026-12-18",
+     "filed_first": "2026-12-18",
      "form": "10-Q",
      "restated": false,
-     "v": 6061000000,
-     "v_first": 6061000000
+     "v": 6069000000,
+     "v_first": 6069000000
     },
     "rd": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "ResearchAndDevelopmentExpense",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -782,11 +960,11 @@
      "v_first": 1171000000
     },
     "rev": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -794,11 +972,11 @@
      "v_first": 13643000000
     },
     "sbc": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "ShareBasedCompensation",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -806,11 +984,11 @@
      "v_first": 290000000
     },
     "sga": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "SellingGeneralAndAdministrativeExpense",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -818,11 +996,11 @@
      "v_first": 337000000
     },
     "tax": {
-     "accn": "0000723125-25-000046",
+     "accn": "0000723125-26-000044",
      "accn_first": "0000723125-25-000046",
      "concept": "IncomeTaxExpenseBenefit",
      "derived": false,
-     "filed": "2025-12-18",
+     "filed": "2026-12-18",
      "filed_first": "2025-12-18",
      "form": "10-Q",
      "restated": false,
@@ -1978,170 +2156,6 @@
      "restated": false,
      "v": -622000000,
      "v_first": -622000000
-    }
-   }
-  },
-  {
-   "end": "2023-11-30",
-   "fp": "Q1",
-   "fy": 2024,
-   "start": "2023-09-01",
-   "values": {
-    "capex": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 1796000000,
-     "v_first": 1796000000
-    },
-    "cogs": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "CostOfGoodsAndServicesSold",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 4761000000,
-     "v_first": 4761000000
-    },
-    "eps_dil": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "EarningsPerShareDiluted",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": -1.12,
-     "v_first": -1.12
-    },
-    "gp": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "GrossProfit",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": -35000000,
-     "v_first": -35000000
-    },
-    "ni": {
-     "accn": "0000723125-25-000021",
-     "accn_first": "0000723125-23-000077",
-     "concept": "NetIncomeLoss",
-     "derived": false,
-     "filed": "2025-06-26",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": -1234000000,
-     "v_first": -1234000000
-    },
-    "ocf": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "NetCashProvidedByUsedInOperatingActivities",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 1401000000,
-     "v_first": 1401000000
-    },
-    "op": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "OperatingIncomeLoss",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": -1128000000,
-     "v_first": -1128000000
-    },
-    "pretax": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": -1155000000,
-     "v_first": -1155000000
-    },
-    "rd": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "ResearchAndDevelopmentExpense",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 845000000,
-     "v_first": 845000000
-    },
-    "rev": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 4726000000,
-     "v_first": 4726000000
-    },
-    "sbc": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "ShareBasedCompensation",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 188000000,
-     "v_first": 188000000
-    },
-    "sga": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "SellingGeneralAndAdministrativeExpense",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 263000000,
-     "v_first": 263000000
-    },
-    "tax": {
-     "accn": "0000723125-24-000047",
-     "accn_first": "0000723125-23-000077",
-     "concept": "IncomeTaxExpenseBenefit",
-     "derived": false,
-     "filed": "2024-12-19",
-     "filed_first": "2023-12-21",
-     "form": "10-Q",
-     "restated": false,
-     "v": 73000000,
-     "v_first": 73000000
     }
    }
   }
