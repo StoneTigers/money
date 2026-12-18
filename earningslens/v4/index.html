@@ -587,7 +587,7 @@ function verdictHtml(d){
 /* ---------- 새 공통 목차 시안(엔비디아만, data.v2): 1 지난 실적 한눈에(매출·EPS 띠 + 다음 날 주가) / 2 주목할 만한 세부 실적 ---------- */
 function summaryV2(d,miss){
   var cx=ctx(),h='';
-  h+='<div class="top-h"><div class="v2tag"><span class="tag">2</span><h2>지난 실적 한눈에</h2></div><div class="sub"><b>'+esc(d.qlabel)+'</b>'+(d.cal?' <span class="cap">('+esc(d.cal)+')</span>':'')+' · '+esc(d.date)+(d.timing?' '+esc(d.timing):'')+' 발표 · '+esc(d.sector)+'</div></div>';
+  h+='<div class="top-h"><div class="v2tag"><span class="tag">1</span><h2>지난 실적 한눈에</h2></div><div class="sub"><b>'+esc(d.qlabel)+'</b>'+(d.cal?' <span class="cap">('+esc(d.cal)+')</span>':'')+' · '+esc(d.date)+(d.timing?' '+esc(d.timing):'')+' 발표 · '+esc(d.sector)+'</div></div>';
   var tiles=[];
   (d.cons||[]).forEach(function(c){
     if(c.m!=='매출'&&c.m!=='EPS')return;
@@ -621,7 +621,7 @@ function kpiV2(d){
     var ch=chart(130,gapChart(k));
     return '<div class="ktile" data-prev="'+r.prev+'" data-cur="'+shown+'"><div class="kl"><div class="n">'+r.name+(r.basis?' <span class="badge">'+esc(r.basis)+'</span>':'')+'</div><div class="val">'+shown+'</div><div>'+line+'</div>'+(r.help?'<div class="why">'+esc(r.help)+'</div>':'')+'</div><div class="kr"><div class="cap" style="margin:0">최근 4분기 '+(r.guide?'(그 분기에 낸 전망)':'')+'</div>'+ch+'</div></div>';
   }).join('');
-  return '<section class="card" data-data="1"><div class="v2tag"><span class="tag">3</span><h2>주목할 만한 세부 실적</h2></div><div class="sub">이 회사 실적을 가르는 지표 · 직전 분기와 비교 · 오른쪽은 최근 4분기 흐름</div>'+t+foldHtml(cx)+'</section>';
+  return '<section class="card" data-data="1"><div class="v2tag"><span class="tag">2</span><h2>주목할 만한 세부 실적</h2></div><div class="sub">이 회사 실적을 가르는 지표 · 직전 분기와 비교 · 오른쪽은 최근 4분기 흐름</div>'+t+foldHtml(cx)+'</section>';
 }
 
 /* ---------- 1. 지난 실적 한눈에 ---------- */
@@ -931,7 +931,7 @@ function qBar(b){
 function questionsHtml(d){
   var cx=ctx();(d.guide||[]).forEach(function(g){evAdd(cx,g.m+' 전망','회사 발표(전망 낸 날 '+g.gdate+')','',g.url);evAdd(cx,g.m+' 실제값','회사 발표','',g.actual_url)});
   var b=d.questions.map(function(x,i){return '<div class="qc'+(x.hot?' hot':'')+'"><div class="qh"><span class="qnum">'+(i+1)+'</span><span>'+esc(x.q)+(x.hot?' <span class="npill">지난 발표 이후 사건</span>':'')+'</span></div><div class="qbig">'+esc(x.big)+'<small>'+esc(x.bigsub)+'</small></div>'+(x.bar?qBar(x.bar):'')+(x.lab?'<div class="cap">'+esc(x.lab)+'</div>':'')+'<div class="qhint">'+esc(x.hint)+'</div></div>'}).join('');
-  return '<section class="card" id="slot" data-data="1"><div class="v2tag"><span class="tag" style="background:#b45309">1</span><h2>지금 이게 관건</h2></div><div class="sub">다음 발표('+esc(d.nextDate||'')+(d.nextOk?'':' 예상, 회사 공지 전')+')에서 확인할 '+d.questions.length+'가지</div><div class="qgrid">'+b+'</div>'+foldHtml(cx)+'</section>';
+  return '<section class="card" id="slot" data-data="1"><div class="v2tag"><span class="tag" style="background:#b45309">3</span><h2>지금 이게 관건</h2></div><div class="sub">다음 발표('+esc(d.nextDate||'')+(d.nextOk?'':' 예상, 회사 공지 전')+')에서 확인할 '+d.questions.length+'가지</div><div class="qgrid">'+b+'</div>'+foldHtml(cx)+'</section>';
 }
 function blockSlot(m){
   if(m&&!m.panels.length&&m.nf){var nm=m.gone.map(function(k){return (window.__V5N||{})[k]||k}).join(', ');return sectionK(m.s.q,m.s.sub,'<div class="small" style="margin-top:8px">이 질문의 답이 되는 지표 그래프는 바로 위 「시장이 주목하는 지표」에 있어요: '+esc(nm)+'</div>',(function(){var c2=ctx();(m.s.ev||[]).forEach(function(e){evAdd(c2,e.what,e.src,e.date,e.url)});(m.gcx&&m.gcx.ev||[]).forEach(function(e){evAdd(c2,e.what,e.src,e.date,e.url)});return c2})())}
@@ -985,7 +985,7 @@ window.__V5R=function(tk,opt){
   if(hk&&opt.why)hk=hk.replace(/<\/section>$/,opt.why+'</section>');
   var info={pt:(sm?sm.panels:[]).map(function(p){return p.title||''}),eps:/class="tn">EPS/.test(head)||/<td><b>EPS/.test(head),rev:/class="tn">매출 ·/.test(head)||/<td><b>매출/.test(head),px:/class="tn">주가/.test(head),ids:(d.kpis||[]).filter(kvalid).map(function(k){return k.id}),cov:Object.keys(sm?sm.covered:{})};
   var miss2=miss.concat(opt.miss||[]);
-  var r={top:(d.v2&&d.questions?hs+smH+hk+nwH+(d.later&&d.later.px?'<section class="card" id="pxlater" data-data="1"><h2>발표 후 5거래일 주가</h2><div class="cap" style="margin-top:6px">발표 일주일 뒤 채움 · '+esc(d.later.px)+'</div></section>':''):head+hk+hs)+'<div id="v5ltslot" style="display:contents"></div>'+ha,foot:footHtml(d,miss2,opt),info:info};window.__V5I=info;
+  var r={top:(d.v2&&d.questions?smH+hk+hs+nwH+(d.later&&d.later.px?'<section class="card" id="pxlater" data-data="1"><h2>발표 후 5거래일 주가</h2><div class="cap" style="margin-top:6px">발표 일주일 뒤 채움 · '+esc(d.later.px)+'</div></section>':''):head+hk+hs)+'<div id="v5ltslot" style="display:contents"></div>'+ha,foot:footHtml(d,miss2,opt),info:info};window.__V5I=info;
   CACHE={key:key,r:r};return r;
 };
 function footHtml(d,miss,opt){
