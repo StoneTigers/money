@@ -5454,37 +5454,5 @@
   "report_date": "2025-11-12",
   "timing": "AMC",
   "tk": "LEN"
- },
- {
-  "accepted": "2025-11-13T12:01:49.000Z",
-  "accn": "0001104659-25-110831",
-  "desc": "FORM 6-K",
-  "ex99_url": null,
-  "filed": "2025-11-13",
-  "form": "6-K",
-  "id": "NBIS:0001104659-25-110831",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925110831/",
-  "items": null,
-  "kind": "foreign",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925110831/tm2531034d1_6k.htm",
-  "report_date": "2025-11-13",
-  "timing": "BMO",
-  "tk": "NBIS"
- },
- {
-  "accepted": "2025-11-13T21:19:11.000Z",
-  "accn": "0001769628-25-000062",
-  "desc": "10-Q",
-  "ex99_url": null,
-  "filed": "2025-11-13",
-  "form": "10-Q",
-  "id": "CRWV:0001769628-25-000062",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/",
-  "items": null,
-  "kind": "q",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/crwv-20250930.htm",
-  "report_date": "2025-09-30",
-  "timing": "AMC",
-  "tk": "CRWV"
  }
 ]
