@@ -168,20 +168,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828025057408/len-20251216.htm",
    "report_date": "2025-12-16",
    "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-14T22:25:28.000Z",
-   "accn": "0001628280-25-052423",
-   "desc": "8-K",
-   "ex99_url": null,
-   "filed": "2025-11-14",
-   "form": "8-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828025052423/",
-   "items": "5.02,7.01,9.01",
-   "kind": "other8k",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828025052423/len-20251112.htm",
-   "report_date": "2025-11-12",
-   "timing": "AMC"
   }
  ],
  "fetched_at": "2026-12-16",

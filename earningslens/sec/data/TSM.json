@@ -854,20 +854,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000130/a20251125tsmcmediastatement.htm",
    "report_date": "2025-11-25",
    "timing": "BMO"
-  },
-  {
-   "accepted": "2025-11-14T11:05:01.000Z",
-   "accn": "0001046179-25-000128",
-   "desc": "6-K",
-   "ex99_url": null,
-   "filed": "2025-11-14",
-   "form": "6-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/",
-   "items": null,
-   "kind": "foreign",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000128/tsm-fsx20251114x6k.htm",
-   "report_date": "2025-09-30",
-   "timing": "BMO"
   }
  ],
  "fetched_at": "2026-12-17",
