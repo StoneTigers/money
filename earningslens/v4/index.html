@@ -1203,7 +1203,7 @@ const S={
  PANPR:vr('Palo Alto Networks 2027 회계연도 1분기 실적 보도자료 (Finviz 전문 게재)','2026-11-18','https://finviz.com/news/424847/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results'),
  NETPR:vr('Cloudflare 2026년 3분기 실적 보도자료 (Finviz 전문 게재)','2026-11-05','https://finviz.com/news/417855/cloudflare-announces-third-quarter-2026-financial-results'),
  IONQPR:vr('IonQ 2026년 3분기 실적 보도자료 (IR)','2026-11-05','https://investors.ionq.com/news/news-details/2026/IonQ-Announces-Record-3Q26-Revenues-and-Raises-FY2026-Guidance-to-505---515-Million-as-Backlog-Grows-to-1-2-Billion/'),
- CRWVPR:vr('CoreWeave 2026년 3분기 실적 기사 (Pulse2, 2차 출처)','2026-11-12','https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/'),
+ CRWVPR:vr('CoreWeave 2026년 3분기 실적 보도자료 (SEC 8-K)','2026-11-10','https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm'),
  GOOGLPR4:vr('Alphabet 2025년 4분기 실적 보도자료 (회사 IR PDF)','2026-02-04','https://s206.q4cdn.com/479360582/files/doc_financials/2025/q4/2025q4-alphabet-earnings-release.pdf'),
  GOOGLPR1:vr('Alphabet 2026년 1분기 실적 보도자료 (회사 IR PDF)','2026-04-29','https://s206.q4cdn.com/479360582/files/doc_financials/2026/q1/2026q1-alphabet-earnings-release.pdf'),
  GOOGLPR2:vr('Alphabet 2026년 2분기 실적 보도자료 (회사 IR PDF)','2026-07-22','https://s206.q4cdn.com/479360582/files/doc_news/2026/Jul/22/attachments/2026q2-alphabet-earnings-release.pdf'),
@@ -1463,7 +1463,7 @@ CRWV:{ko:'코어위브',name:'CoreWeave',sector:'네오클라우드',fy:'Q4 2026
  hist:[
   {real:true,g:{v:null,tag:"연간 상향",dir:1,m:"연간 매출",gt:"$13~13.3B",ct:"$12.86B",ev:S.GCRWV},d:'2026-11-10',q:'Q3 2026',eps:null,rev:3.3,mv:24.7,mvNote:'장 마감 후 · 11/10→11/11 종가',drv:'매출 +168% · 회사 전망 상향',kw:['매출 $3.66B','백로그 $132.5B','FY26 $13~13.3B'],
    en:'"This was a breakout quarter for CoreWeave."',by:'Michael Intrator (CEO)',
-   ko:'"이번 분기는 CoreWeave의 돌파 분기였습니다." 매출 $3.66B(+168%), 조정 EBITDA $2.26B(마진 62%), GAAP 순손실 $709M(주당 -$1.27)입니다. FY26 매출 회사 전망은 $13~13.3B로 올렸고, 조정 영업이익 회사 전망은 $1.28~1.38B, 자본지출은 $37~39B입니다. 이 수치는 2차 기사 기준이며 회사 IR 원문은 확인하지 못했습니다.',intent:null,ev:S.CRWVPR,ev2:S.CRWVBZ}],
+   ko:'"이번 분기는 CoreWeave의 돌파 분기였습니다." 매출 $3.66B(+168%), 조정 EBITDA $2.26B(마진 62%), GAAP 순손실 $709M(주당 -$1.27)입니다. FY26 매출 회사 전망은 $13~13.3B로 올렸고, 조정 영업이익 회사 전망은 $1.275~1.375B, 자본지출은 $37~39B입니다.',intent:null,ev:S.CRWVPR,ev2:S.CRWVBZ}],
  an:[],rx:[{metric:"자금 조달 구조",result:"매출 $3.66B (+168%), 수주잔고 $132.5B",who:"Gil Luria",firm:"DA Davidson",rating:"Neutral",pt0:100,pt1:45,ko:"성장 수치는 인정하면서도, 자본 비용이 높은 부채로 투자금을 대는 구조 때문에 회사가 계속 가치를 깎아 먹을 것이라고 지적",en:"will continue to destroy value",ev:S.CRWVBZ},
   {metric:"매출·조정 EBITDA",result:"매출 $3.66B (예상 $3.54B), 조정 EBITDA $2.26B (예상 $2.04B)",who:"Brett Knoblauch",firm:"Cantor Fitzgerald",rating:"Overweight",pt0:176,pt1:100,ko:"실적은 예상을 넘었지만 AI 클라우드 업종 전반의 밸류에이션 하락을 반영해 목표가를 낮춤",en:"the de-rating that has occurred across the AI cloud sector",ev:S.CRWVBZ},
   {metric:"조정 영업이익",result:"$379M (예상 $240M)",who:"John Todaro",firm:"Needham",rating:"Hold",pt0:null,pt1:null,ko:"영업이익률 개선과 고객 선수금 증가를 긍정적으로 보면서, 회사가 성장에 더 인내심을 갖고 2028년 용량을 일부러 계약하지 않고 남겨 둔다고 평가",en:"CRWV is becoming more patient about growth, deliberately keeping '28 capacity unsigned",ev:S.CRWVBZ},
