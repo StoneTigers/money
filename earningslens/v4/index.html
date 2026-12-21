@@ -607,8 +607,10 @@ function gapChart(k){
   var gaps=[];pts2.forEach(function(x,i){if(x.gap)gaps.push(i)});
   var vals=pts2.map(function(x){return x.gap?null:x.v}),dec=/^usd[BM]$/.test(k.fmt)?null:decOf(k.fmt,p.map(function(x){return x.v})),isG=!!k.guide;
   var xl=pts2.map(function(x){return qlines(x.q)});
-  return function(W,H){return lineChart({gaps:gaps,series:[{color:'#374151',vals:vals,fmt:function(v,i){return lblc(k.fmt,pts2[i],dec)}}],xl:xl,label:k.ko+' 최근 4분기 추이',gapA:'이 분기 금액',gapB:'공개 안 됨'},W,H)}
+  return function(W,H){return lineChart({gaps:gaps,series:[{color:'#374151',vals:vals,fmt:function(v,i){return lblc(k.fmt,pts2[i],dec)}}],xl:xl,label:k.ko+' 최근 '+qspan(k)+'분기 추이',gapA:'이 분기 금액',gapB:'공개 안 됨'},W,H)}
 }
+function qspan(k){var p=k.pts||[],n=1,c=p.length?p[0].q:null,L=p.length?p[p.length-1].q:null,g=0;while(c&&c!==L&&g++<12){c=qnext(c);n++}return c===L?n:p.length}
+function yago(k){var L=k.pts[k.pts.length-1],q=L&&L.q,c=null;if(!q)return null;for(var i=0;i<k.pts.length-1;i++){c=k.pts[i].q;var x=c,g=0;while(x&&x!==q&&g++<4)x=qnext(x);if(x===q&&g===4&&has(k.pts[i].v)&&!k.pts[i].partial)return k.pts[i]}return null}
 function kpiV2(d){
   var cx=ctx(),ks=(d.kpis||[]).filter(kvalid),a=ks.filter(function(k){return !k.guide}),g=ks.filter(function(k){return k.guide});
   var rows=a.concat(g).slice(0,3).map(kdelta).filter(Boolean);
@@ -618,10 +620,11 @@ function kpiV2(d){
     k.pts.forEach(function(p){evAdd(cx,k.ko+' · '+qlabel(p.q),p.src,p.date,p.url)});
     var pl=r.guide?'직전 전망('+esc(r.pq)+' 발표 때)':(r.adj?'직전 분기('+esc(r.pq)+')':esc(r.pq)+' 값(그 사이 분기는 회사가 금액을 밝히지 않았어요)');
     var line=r.gt?'<span class="chip">'+pl+' '+r.prev+' · 이번 분기는 회사가 정확한 금액 없이 "넘는다"고만 밝혔어요</span>':'<span class="s">'+pl+' '+r.prev+'</span> '+r.chip;
+    var Y=r.guide?null:yago(k),L0=k.pts[k.pts.length-1];if(Y&&!r.k.acqchip&&!L0.gt){var pcY=/^pct/.test(k.fmt),dY=pcY?(L0.v-Y.v):(Y.v?((L0.v/Y.v-1)*100):null);if(dY!=null){var decY=/^usd[BM]$/.test(k.fmt)?null:decOf(k.fmt,k.pts.map(function(x){return x.v}));line='<span class="s">1년 전 같은 분기('+esc(qlabel(Y.q))+') '+esc(lbl(k.fmt,Y,decY))+'</span> <span class="chip">'+(dY>0?'▲':dY<0?'▼':'●')+' 1년 전보다 '+mn(sgn(dY,Math.abs(dY)>=100?0:1))+(pcY?'%p':'%')+'</span><br>'+line.replace(' <span class="cap">(계절 영향이 있을 수 있어요)</span>',' <span class="cap">(계절 영향이 섞여 있어요)</span>')}}
     var ch=chart(130,gapChart(k));
-    return '<div class="ktile" data-prev="'+r.prev+'" data-cur="'+shown+'"><div class="kl"><div class="n">'+r.name+(r.basis?' <span class="badge">'+esc(r.basis)+'</span>':'')+'</div><div class="val">'+shown+'</div><div>'+line+'</div>'+(r.help?'<div class="why">'+esc(r.help)+'</div>':'')+'</div><div class="kr"><div class="cap" style="margin:0">최근 4분기 '+(r.guide?'(각 분기 실적 발표 때 낸 전망)':'')+'</div>'+ch+'</div></div>';
+    return '<div class="ktile" data-prev="'+r.prev+'" data-cur="'+shown+'"><div class="kl"><div class="n">'+r.name+(r.basis?' <span class="badge">'+esc(r.basis)+'</span>':'')+'</div><div class="val">'+shown+'</div><div>'+line+'</div>'+(r.help?'<div class="why">'+esc(r.help)+'</div>':'')+'</div><div class="kr"><div class="cap" style="margin:0">최근 '+qspan(k)+'분기 '+(r.guide?'(각 분기 실적 발표 때 낸 전망)':'')+'</div>'+ch+'</div></div>';
   }).join('');
-  return '<section class="card" data-data="1"><div class="v2tag"><span class="tag">2</span><h2>주목할 만한 세부 실적</h2></div><div class="sub">이 회사 실적에서 눈여겨볼 숫자예요. 직전 분기와 비교했고, 옆 그래프는 최근 4분기 흐름이에요.</div>'+t+foldHtml(cx)+'</section>';
+  return '<section class="card" data-data="1"><div class="v2tag"><span class="tag">2</span><h2>주목할 만한 세부 실적</h2></div><div class="sub">이 회사 실적에서 눈여겨볼 숫자예요. 직전 분기와 비교했고(계절을 타는 지표는 1년 전 같은 분기와 먼저 비교했어요), 옆 그래프는 최근 분기들의 흐름이에요.</div>'+t+foldHtml(cx)+'</section>';
 }
 
 /* ---------- 1. 지난 실적 한눈에 ---------- */
@@ -759,7 +762,7 @@ function kpiPanel(k,d,cx,hasTile){
   if(k.rowlab)extra+='<div class="rowlab">'+esc(k.rowlab)+'</div>';
   if(k.acqchip)extra+='<div class="chips"><span class="chip warn">인수한 회사 매출·수주 포함</span></div>';
   var lasts={};lasts[k.id]=lbl(fmt,pts[n-1],dec);
-  return {title:k.ko,sub:esc(k.help),nz:true,extra:extra,kids:[k.id],lasts:lasts,chart:function(W,H){return lineChart({gaps:gaps,series:[{color:'#374151',vals:vals,fmt:function(v,i){return lblc(fmt,pts[i],dec)}}],xl:xl,label:k.ko+' 최근 4분기 추이'},W,H)}};
+  return {title:k.ko,sub:esc(k.help),nz:true,extra:extra,kids:[k.id],lasts:lasts,chart:function(W,H){return lineChart({gaps:gaps,series:[{color:'#374151',vals:vals,fmt:function(v,i){return lblc(fmt,pts[i],dec)}}],xl:xl,label:k.ko+' 최근 '+qspan(k)+'분기 추이'},W,H)}};
 }
 function blockKpis(d,miss,covered){
   if(d.v2)return kpiV2(d);
