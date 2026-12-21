@@ -1123,9 +1123,13 @@ window.__V5R=function(tk,opt){
   if(hk&&opt.why)hk=hk.replace(/<\/section>$/,opt.why+'</section>');
   var info={pt:(sm?sm.panels:[]).map(function(p){return p.title||''}),eps:/class="tn">EPS/.test(head)||/<td><b>EPS/.test(head),rev:/class="tn">매출 ·/.test(head)||/<td><b>매출/.test(head),px:/class="tn">주가/.test(head),ids:(d.kpis||[]).filter(kvalid).map(function(k){return k.id}),cov:Object.keys(sm?sm.covered:{})};
   var miss2=miss.concat(opt.miss||[]);
-  var r={top:d.v3?hookHtml(d)+analystHtml(d)+hk+hs+moreHtml(d)+'<div id="v5ltslot" style="display:contents"></div><div id="v5rxslot" hidden></div>':(d.v2&&d.questions?smH+hk+hs+nwH+(d.later&&d.later.px?'<section class="card" id="pxlater" data-data="1"><h2>발표 후 5거래일 주가</h2><div class="cap" style="margin-top:6px">발표 일주일 뒤 채움 · '+esc(d.later.px)+'</div></section>':''):head+hk+hs)+'<div id="v5ltslot" style="display:contents"></div>'+ha,foot:footHtml(d,miss2,opt),info:info};window.__V5I=info;
+  var r={top:d.v3?hookHtml(d)+analystHtml(d)+hk+hs+moreHtml(d)+'<div id="v5ltslot" style="display:contents"></div><div id="v5rxslot" hidden></div>':(d.v2&&d.questions?smH+hk+hs+nwH+(d.later&&d.later.px?'<section class="card" id="pxlater" data-data="1"><h2>발표 후 5거래일 주가</h2><div class="cap" style="margin-top:6px">발표 일주일 뒤 채움 · '+esc(d.later.px)+'</div></section>':''):head+hk+hs)+'<div id="v5ltslot" style="display:contents"></div>'+ha,foot:'',info:info};r.foot=footHtml(d,callMiss(miss2,r.top),opt);window.__V5I=info;
   CACHE={key:key,r:r};return r;
 };
+/* 2026-12-21: '콜 질문(트랜스크립트)'은 예전 '콜 질문' 탭(질문 전체 목록)이 비었다는 뜻이다. 위 카드에 설명회 질문을 이미 담은 종목에서는
+   '아직 싣지 않음'이 본문과 어긋나 보이므로(제미나이 지적), 탭이 비었다는 것과 주요 질문은 위에 있다는 것을 나눠 적는다. */
+function callMiss(m,top){var hit=/설명회[^<]{0,40}질문|질문[^<]{0,40}설명회/.test(top||'');
+  return m.map(function(x){return x==='콜 질문(트랜스크립트)'?(hit?'실적 설명회 질문 전체 목록(주요 질문은 위 카드에 담았어요)':'실적 설명회 질문'):x})}
 function footHtml(d,miss,opt){
   var uniq=miss.filter(function(x,i){return miss.indexOf(x)===i});
   return '<section class="card" id="foot">'+(uniq.length?'<div class="small" id="missline">이 종목에 아직 싣지 않은 항목: '+uniq.map(esc).join(', ')+'</div>':'')+(d&&d.later?'<div class="small" id="laterline" style="margin-top:6px">'+esc(d.later.note)+'</div>':'')+'<div class="cap" style="margin-top:'+(uniq.length?10:0)+'px">이 화면은 정보를 제공하는 목적이에요. 특정 종목을 사거나 팔라고 권하지 않아요. 숫자는 공개된 자료에서 옮긴 것이고, 각 카드 맨 아래 "근거 보기"에 출처를 모았어요.</div>'+(opt.audit?'<div class="cap" style="margin-top:6px">'+esc(opt.audit)+'</div>':'')+(d.asof?'<div class="cap" id="asof" style="margin-top:6px">숫자 기준일: '+esc(d.asof)+'</div>':'')+'</section>';
