@@ -12,6 +12,7 @@ from c2r.timeutil import day_before, ny_date, to_cutoff
 
 ROOT = Path(__file__).resolve().parents[1]
 SC = load_config(ROOT).scoring
+SC["guidance"]["blend_weight"] = 0.0  # 식 자체를 확인하는 시험이라 회사 전망치를 섞지 않는다
 M = 1_000_000
 
 
@@ -210,7 +211,7 @@ def test_slippage_and_reliability_move_within_limits():
     assert pr["weights"][3]["base"] == 0.1  # 시작값 0.075에서 한계까지
 
 
-def test_guidance_blend_is_off_by_default_and_visible_when_on():
+def test_guidance_blend_is_visible_when_on():
     snap = hand_example()
     snap.baselines[1].update(guidance_quarter="2026Q3", guidance_low=50 * M, guidance_mid=52 * M, guidance_high=54 * M)
     assert raw_forecast(snap, "2026-11-04", SC)["components"]["base"]["guidance_blend"] == 0

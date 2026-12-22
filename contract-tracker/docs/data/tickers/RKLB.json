@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-22T07:24:57Z",
+ "generated_at": "2026-12-22T07:26:29Z",
  "is_sample": false,
  "is_preview": false,
  "ticker": "RKLB",
@@ -114,9 +114,9 @@
   "as_of_date": "2026-12-22",
   "draw_source": "RPO_12M",
   "range_usd": {
-   "bear": 288132802,
-   "base": 327961749,
-   "bull": 378737698
+   "bear": 274157111,
+   "base": 296356451,
+   "bull": 320640095
   },
   "components_usd": {
    "bear": {
@@ -124,32 +124,31 @@
     "backlog_draw": 259397259,
     "new_contract": 0,
     "haircut": 0,
-    "guidance_blend": 0,
-    "calibration": 2262547
+    "guidance_blend": -11902691,
+    "calibration": 189547
    },
    "base": {
     "non_rpo": 26472996,
     "backlog_draw": 294769612,
     "new_contract": 0,
     "haircut": 0,
-    "guidance_blend": 0,
-    "calibration": 6719141
+    "guidance_blend": -30931957,
+    "calibration": 6045800
    },
    "bull": {
     "non_rpo": 26472996,
     "backlog_draw": 341932750,
     "new_contract": 0,
     "haircut": 0,
-    "guidance_blend": 0,
-    "calibration": 10331952
+    "guidance_blend": -58804310,
+    "calibration": 11038659
    }
   },
   "guidance_mid_usd": 280000000,
   "flags": [
-   "M_AND_A_PENDING",
-   "GUIDANCE_GAP"
+   "M_AND_A_PENDING"
   ],
-  "scoring_hash": "2b3dcb648f24"
+  "scoring_hash": "58c6400f7a58"
  },
  "no_forecast_reason": null,
  "contracts": [],
@@ -159,79 +158,79 @@
   {
    "fiscal_quarter": "2025Q1",
    "run_type": "BACKTEST",
-   "bear": 117354514,
-   "base": 133379625,
-   "bull": 154720365,
+   "bear": 108525433,
+   "base": 123344906,
+   "bull": 140188024,
    "actual": 122569000,
    "guidance_mid": 120000000,
-   "ape": 0.0882,
+   "ape": 0.0063,
    "in_band": true
   },
   {
    "fiscal_quarter": "2025Q2",
    "run_type": "BACKTEST",
-   "bear": 129949263,
-   "base": 146868516,
-   "bull": 169427520,
+   "bear": 123568443,
+   "base": 138418304,
+   "bull": 155136464,
    "actual": 144498000,
    "guidance_mid": 135000000,
-   "ape": 0.0164,
+   "ape": 0.0421,
    "in_band": true
   },
   {
    "fiscal_quarter": "2025Q3",
    "run_type": "BACKTEST",
-   "bear": 125679194,
-   "base": 141530624,
-   "bull": 162665863,
+   "bear": 134693447,
+   "base": 149463168,
+   "bull": 165981834,
    "actual": 155080000,
    "guidance_mid": 150000000,
-   "ape": 0.0874,
+   "ape": 0.0362,
    "in_band": true
   },
   {
    "fiscal_quarter": "2025Q4",
    "run_type": "BACKTEST",
-   "bear": 138133280,
-   "base": 155156123,
-   "bull": 177853247,
+   "bear": 156390171,
+   "base": 172207427,
+   "bull": 189791163,
    "actual": 179652000,
    "guidance_mid": 175000000,
-   "ape": 0.1364,
-   "in_band": false
+   "ape": 0.0414,
+   "in_band": true
   },
   {
    "fiscal_quarter": "2026Q1",
    "run_type": "BACKTEST",
-   "bear": 154603550,
-   "base": 175870243,
-   "bull": 204225833,
+   "bear": 174452412,
+   "base": 190945933,
+   "bull": 209190485,
    "actual": 200348000,
    "guidance_mid": 192500000,
-   "ape": 0.1222,
+   "ape": 0.0469,
    "in_band": true
   },
   {
    "fiscal_quarter": "2026Q2",
    "run_type": "BACKTEST",
-   "bear": 196831749,
-   "base": 222656312,
-   "bull": 255470851,
+   "bear": 214471511,
+   "base": 233635986,
+   "bull": 254748756,
    "actual": 234066000,
    "guidance_mid": 232500000,
-   "ape": 0.0487,
+   "ape": 0.0018,
    "in_band": true
   },
   {
    "fiscal_quarter": "2026Q3",
    "run_type": "BACKTEST",
-   "bear": 267847722,
-   "base": 300769077,
-   "bull": 343646964,
+   "bear": 250700756,
+   "base": 271917735,
+   "bull": 295199001,
    "actual": 267834000,
    "guidance_mid": 257500000,
-   "ape": 0.123,
-   "in_band": false
+   "ape": 0.0152,
+   "in_band": true
   }
  ]
 }

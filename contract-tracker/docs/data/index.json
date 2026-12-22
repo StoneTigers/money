@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-22T07:24:57Z",
+ "generated_at": "2026-12-22T07:26:29Z",
  "is_sample": false,
  "is_preview": false,
  "tickers": [
@@ -15,18 +15,17 @@
    "target_quarter": "2026Q4",
    "as_of_date": "2026-12-22",
    "forecast": {
-    "bear": 288132802,
-    "base": 327961749,
-    "bull": 378737698
+    "bear": 274157111,
+    "base": 296356451,
+    "bull": 320640095
    },
    "guidance_mid_usd": 280000000,
-   "base_vs_guidance_pct": 0.1713,
+   "base_vs_guidance_pct": 0.0584,
    "ltm_revenue_usd": 881900000,
    "pending_count": 23,
    "pending_baselines": 0,
    "flags": [
-    "M_AND_A_PENDING",
-    "GUIDANCE_GAP"
+    "M_AND_A_PENDING"
    ],
    "detail_path": "tickers/RKLB.json"
   },

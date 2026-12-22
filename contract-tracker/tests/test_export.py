@@ -48,7 +48,7 @@ def test_approved_baselines_give_forecast_that_adds_up_and_is_saved_once(real):
     assert len((real / "ledger/RKLB/forecasts.jsonl").read_text(encoding="utf-8").splitlines()) == 1
     # 스펙 3-5 표의 실제 숫자. 보정 전 값이 공시로 손계산한 값과 같아야 한다
     con = connect(real / "data/c2r.sqlite")
-    rows = con.execute("SELECT target_quarter, base_usd - comp_calibration FROM forecasts WHERE run_type='BACKTEST' ORDER BY 1").fetchall()
+    rows = con.execute("SELECT target_quarter, base_usd - comp_calibration - comp_guidance FROM forecasts WHERE run_type='BACKTEST' ORDER BY 1").fetchall()
     con.close()
     assert [(r[0], round(r[1] / 1e6, 1)) for r in rows] == [("2025Q1", 133.4), ("2025Q2", 149.4), ("2025Q3", 144.3), ("2025Q4", 156.2),
                                                             ("2026Q1", 173.8), ("2026Q2", 216.9), ("2026Q3", 291.5)]
