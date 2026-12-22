@@ -1,6 +1,6 @@
 {
  "schema_version": "1.0.0",
- "generated_at": "2026-12-22T07:23:59Z",
+ "generated_at": "2026-12-22T07:24:57Z",
  "is_sample": false,
  "is_preview": false,
  "ticker": "RKLB",
@@ -149,7 +149,7 @@
    "M_AND_A_PENDING",
    "GUIDANCE_GAP"
   ],
-  "scoring_hash": "a2e22ceb1ed9"
+  "scoring_hash": "2b3dcb648f24"
  },
  "no_forecast_reason": null,
  "contracts": [],

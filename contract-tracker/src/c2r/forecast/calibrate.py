@@ -43,12 +43,22 @@ def pr_reliability(events, scoring):
     return {"n": len(every), "score": sum(every) / len(every) if every else None, "weights": weights}
 
 
+def _global_prior(others, c):
+    """다른 종목들의 평소 오차. 한두 종목의 특이한 사정(인수 등)이 번지지 않게 종목별 중앙값의 중앙값을 쓴다."""
+    by = {}
+    for tk, e in others:
+        by.setdefault(tk, []).append(e)
+    if len(others) < c["prior_min_n"] or len(by) < c["prior_min_tickers"]:
+        return c["prior_bias"]
+    return median(median(v) for v in by.values())
+
+
 def adjustment(errors, in_band, others, scoring):
     """지난 오차 ln(실제/보정 전 Base)로 Base의 위치와 범위의 폭을 정한다."""
     c = scoring["calibration"]
     n, kb = len(errors), c["shrink_k"]["bias"]
     mean = sum(errors) / n if n else 0.0
-    prior = median(others) if len(others) >= c["prior_min_n"] else c["prior_bias"]
+    prior = _global_prior(others, c)
     b = n / (n + kb) * mean + kb / (n + kb) * prior
     cap = c["max_bias_shift"]
     b = min(math.log(1 + cap), max(math.log(1 - cap), b))

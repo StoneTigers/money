@@ -28,8 +28,9 @@ calibration:
   target_coverage: 0.80
   z: 1.28                       # 80% 범위에 해당하는 표준값
   shrink_k: {bias: 4, coverage: 4, tier: 6}   # 클수록 새 데이터에 천천히 반응
-  prior_bias: 0.0               # 다른 종목들의 오차가 아래 건수 이상 쌓이면 그 중앙값으로 자동 교체
+  prior_bias: 0.0               # 다른 종목의 오차가 아래 두 조건을 채우면 종목별 중앙값의 중앙값으로 자동 교체
   prior_min_n: 10
+  prior_min_tickers: 5          # 한두 종목의 특이한 오차가 다른 종목에 번지지 않게 한다
   prior_sigma: 0.10
   prior_sigma_weight: 6
   prior_slip: {alpha: 1, beta: 4}   # 시작 지연 확률 20%

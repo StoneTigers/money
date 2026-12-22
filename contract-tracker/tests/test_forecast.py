@@ -187,8 +187,13 @@ def test_shrinkage_limits_and_width():
     assert calibrate.adjustment([0.9] * 20, [False] * 20, [], SC)["bias"] == pytest.approx(math.log(1.15))
     assert calibrate.adjustment([0] * 9, [False] * 9, [], SC)["width"] == 1.3
     assert calibrate.adjustment([0] * 9, [True] * 9, [], SC)["width"] < 1
-    assert calibrate.adjustment([], [], [0.1] * 9, SC)["bias"] == 0  # 다른 종목 자료가 10건이 안 되면 쓰지 않는다
-    assert calibrate.adjustment([], [], [0.1] * 10, SC)["bias"] == pytest.approx(0.1)
+
+
+def test_global_prior_needs_enough_companies_and_ignores_one_odd_company():
+    prior = lambda rows: calibrate.adjustment([], [], rows, SC)["bias"]
+    assert prior([("A", 0.1)] * 9 + [("B", 0.1)] * 9) == 0
+    assert prior([(t, 0.05) for t in "ABCDE"]) == 0  # 5종목이지만 10건이 안 된다
+    assert prior([(t, 0.05) for t in "ABCD"] * 2 + [("E", 0.9)] * 8) == pytest.approx(0.05)
 
 
 def test_slippage_and_reliability_move_within_limits():

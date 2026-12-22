@@ -28,7 +28,7 @@ def _raw(snap, as_of, scoring):
 
 
 def walk(snap, scoring, cutoff, others=()):
-    """실적이 나온 분기마다 발표 하루 전으로 돌아가 예측하고 채점한다. others = [(실적 공표 시각, 오차)]"""
+    """실적이 나온 분기마다 발표 하루 전으로 돌아가 예측하고 채점한다. others = [(종목, 실적 공표 시각, 오차)]"""
     key = (scoring_hash(scoring), cutoff, tuple(others))
     if key in snap._cache:
         return snap._cache[key]
@@ -49,7 +49,7 @@ def walk(snap, scoring, cutoff, others=()):
 
 def finish(f, done, others, scoring):
     adj = calibrate.adjustment([r["log_error"] for r in done], [r["in_band"] for r in done],
-                               [e for at, e in others if at <= f["as_of_date"]], scoring)
+                               [(tk, e) for tk, at, e in others if at <= f["as_of_date"]], scoring)
     final = calibrate.apply(f["raw"], adj, scoring)
     f["range"] = {s: round(final[s]) for s in SCN}
     for s in SCN:  # 항목을 더하면 예측값과 1달러까지 같게 만든다
@@ -77,7 +77,7 @@ def forecast(snap, as_of, scoring, others=()):
 
 
 def other_errors(snaps, ticker, scoring, cutoff):
-    return tuple((r["published"], r["log_error"]) for t, s in sorted(snaps.items()) if t != ticker for r in walk(s, scoring, cutoff))
+    return tuple((t, r["published"], r["log_error"]) for t, s in sorted(snaps.items()) if t != ticker for r in walk(s, scoring, cutoff))
 
 
 def summary(rows):
