@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계약 추적기 · 다음 분기 매출 예측</title>
+<meta name="description" content="미국 소형주의 계약 공시와 다음 분기 매출 예측">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#14171c;--sub:#5b6370;--line:#e3e6eb;--accent:#0f7a4a;--accent-bg:#e7f5ee;--muted-bg:#f0f1f4;
+    --guide:#b4540a;--warn-bg:#fdf1e2;--warn-ink:#7a3d06;color-scheme:light dark}
+  @media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--ink:#eef0f3;--sub:#9aa3af;--line:#2a2f37;--accent:#3ccf8e;--accent-bg:#16301f;--muted-bg:#20242b;
+    --guide:#d9822b;--warn-bg:#33240f;--warn-ink:#ffcf8f}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 40px}
+  a{color:var(--accent)}
+  .top .home{font-size:13px;color:var(--sub);text-decoration:none}
+  .top h1{margin:8px 0 0;font-size:clamp(24px,5vw,34px);letter-spacing:-.02em;font-weight:800;line-height:1.25}
+  nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 20px}
+  nav a{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+  nav a[aria-current=page]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+  a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,.col:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .band{background:var(--warn-bg);color:var(--warn-ink);padding:10px 14px;border-radius:10px;font-weight:700;margin-bottom:14px;font-size:14px}
+  h2{font-size:21px;margin:0 0 4px;letter-spacing:-.01em;line-height:1.35}
+  h3{font-size:17px;margin:30px 0 10px}
+  h4{font-size:14.5px;margin:14px 0 6px}
+  p{margin:6px 0}
+  .sub{color:var(--sub);font-size:14px}
+  .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;min-width:0}
+  .head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+  .big{font-size:clamp(28px,8vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:4px 0}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--muted-bg);color:var(--sub)}
+  .chip.good{background:var(--accent-bg);color:var(--accent)}
+  .chip.warn{background:var(--warn-bg);color:var(--warn-ink)}
+  .warns{list-style:none;margin:14px 0 0;padding:0}
+  .warns li{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:9px 12px;margin-top:6px;font-size:14px}
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0}
+  .nums div{min-width:0}
+  .nums span{display:block;font-size:12.5px;color:var(--sub)}
+  .nums b{font-size:15.5px;font-variant-numeric:tabular-nums}
+  .nums .mid b{color:var(--accent);font-size:17px}
+  .range{position:relative;height:26px;margin:14px 8px 2px}
+  .range i{position:absolute;display:block}
+  .range .track{left:0;right:0;top:12px;height:2px;background:var(--line)}
+  .range .fill{top:7px;height:12px;border-radius:4px;background:var(--accent);opacity:.28}
+  .range .base{top:3px;width:3px;height:20px;margin-left:-1.5px;background:var(--accent);border-radius:2px}
+  .mk-guide{width:11px;height:11px;border:2px solid var(--guide);background:var(--card);transform:rotate(45deg)}
+  .range .mk-guide{top:7.5px;margin-left:-5.5px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--sub);margin:0 0 10px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{display:inline-block}
+  .lg-band{width:14px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+  .lg-live{width:14px;height:12px;border-radius:3px;border:1.5px dashed var(--accent)}
+  .lg-base{width:14px;height:3px;background:var(--accent)}
+  .lg-actual{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+  dl{display:grid;grid-template-columns:minmax(96px,max-content) 1fr;gap:4px 14px;margin:8px 0 0;font-size:14px}
+  dt{color:var(--sub)}
+  dd{margin:0;min-width:0;font-variant-numeric:tabular-nums}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+  details.card>summary{font-size:15px}
+  blockquote{margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--line);color:var(--sub);font-size:13.5px;white-space:pre-line}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  .chart svg{display:block;width:100%;overflow:visible}
+  .chart text{fill:var(--sub);font-size:11px;font-family:inherit}
+  .col{cursor:pointer}
+  .col .hit{fill:transparent}
+  .col:hover .hit,.col.on .hit{fill:var(--muted-bg)}
+  .readout{font-size:13.5px;background:var(--muted-bg);border-radius:10px;padding:9px 12px;margin-top:8px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+  .filters label{font-size:13px;color:var(--sub)}
+  select{font:inherit;font-size:14px;margin-left:6px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:220px}
+  .cmd{display:flex;gap:8px;align-items:flex-start;margin-top:12px;flex-wrap:wrap}
+  code{flex:1 1 200px;min-width:0;background:var(--muted-bg);border-radius:8px;padding:8px 10px;font-size:12.5px;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  button{font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent-bg);color:var(--accent);cursor:pointer}
+  footer{margin-top:40px;color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+  @media (max-width:600px){
+    .wrap{padding:20px 14px 32px}
+    .card{padding:16px}
+    .nums{grid-template-columns:1fr;gap:2px}
+    .nums div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    table.stack thead{display:none}
+    table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+    table.stack tr{padding:8px 0;border-bottom:1px solid var(--line)}
+    table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}
+    table.stack td::before{content:attr(data-label);color:var(--sub);text-align:left}
+    table.stack td:first-child{font-weight:700;text-align:right}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="../../">Show Me the MONEY 목록</a>
+    <h1>계약 추적기 · 다음 분기 매출 예측</h1>
+    <nav aria-label="화면">
+      <a href="#/" data-nav="home">종목</a>
+      <a href="#/queue" data-nav="queue">승인 대기함</a>
+      <a href="#/score" data-nav="score">성적표</a>
+    </nav>
+  </header>
+  <div id="bands"></div>
+  <main id="view"><p class="sub">자료를 읽고 있어요.</p></main>
+  <footer id="foot"></footer>
+  <noscript>이 화면은 자바스크립트를 켜야 보여요.</noscript>
+</div>
+
+<script type="application/json" id="labels">
+{
+  "flag": {
+    "LOW_DATA": ["과거 자료 적음", "같은 기준으로 비교할 수 있는 과거 분기가 4개보다 적어요."],
+    "GUIDANCE_GAP": ["전망치와 차이 큼", "예측이 회사 전망치 중간값과 15% 넘게 달라요."],
+    "M_AND_A": ["인수합병 있음", "기준 분기 뒤에 인수합병이 있어요. 인수한 회사 매출이 전망치에 들어 있는지 직접 확인해 주세요."],
+    "M_AND_A_PENDING": ["인수합병 확인 필요", "승인을 기다리는 인수합병 기록이 있어요. 인수한 회사 매출이 전망치에 들어 있는지 확인이 필요해요."],
+    "NO_GUIDANCE": ["회사 전망치 없음", "회사 전망치가 없어 직전 분기 매출을 기준으로 썼어요. 믿기 어렵고, 범위가 실제보다 좁을 수 있어요."],
+    "NO_FORECAST": ["예측 없음", "아직 예측을 만들 수 없어요."],
+    "BACKLOG_USED": ["발표문 수주잔고 사용", "분기 보고서가 나오기 전이라 발표문의 수주잔고를 썼어요."],
+    "P12_CARRIED": ["이전 비율 사용", "12개월 안에 매출이 되는 비율을 직전 분기 값으로 대신했어요."],
+    "P12_LEARNED": ["과거로 배운 비율", "회사가 비율을 밝히지 않아 지난 분기의 매출과 잔고로 비율을 추정했어요."],
+    "P12_DEFAULT": ["시작값 40% 사용", "배울 과거 자료도 없어 시작값 40%를 썼어요. 믿기 어려워요."],
+    "NO_RPO": ["수주잔고 비공개", "회사가 수주잔고를 밝히지 않아 승인된 계약으로만 계산했어요."]
+  },
+  "anchor_source": {"GUIDANCE": "회사 전망치", "LAST_QUARTER": "직전 분기 매출"},
+  "draw_source": {
+    "RPO_12M": "회계 기준 남은 계약 금액 중 12개월 안의 몫",
+    "BACKLOG_12M": "회사 기준 수주잔고 중 12개월 안의 몫",
+    "RPO_DEFAULT_PCT": "남은 계약 금액에 시작값 비율을 적용",
+    "LEARNED_RATE": "과거 분기의 매출과 잔고에서 배운 비율",
+    "CONTRACT_LEDGER": "승인된 계약 기록",
+    "NONE": "쓸 수 있는 자료 없음"
+  },
+  "run_type": {"BACKTEST": "과거 검증", "LIVE": "실시간 기록"},
+  "stage": {"MOU": "양해각서", "CONDITIONAL": "조건부 계약", "DEFINITIVE": "본계약", "COMPLETED": "이행 완료", "TERMINATED": "해지"},
+  "tier": {"1": "본계약", "2": "조건부 계약", "3": "양해각서 수준"},
+  "amount_type": {"TCV": "계약 전체 금액", "ARR_ACV": "1년치 금액", "CEILING": "한도(최대) 금액", "UNDISCLOSED": "금액 비공개", "TERMINATION": "해지 금액"},
+  "event_class": {"CUSTOMER_CONTRACT": "고객 계약", "FINANCING": "자금 조달", "M_AND_A": "인수합병", "DEBT": "빚(부채)", "SUPPLIER": "공급업체 계약", "OTHER": "기타"},
+  "event_type": {"NEW": "새 계약", "UPGRADE": "본계약 전환", "AMENDMENT": "조건 변경", "OPTION_EXERCISE": "옵션 행사", "RE_MENTION": "재언급", "DELAY": "일정 지연", "TERMINATION": "해지", "REDUCTION": "축소"},
+  "component": {"NEW_CONTRACT": "계약 몫", "TERMINATION_CUT": "해지·축소로 빠짐", "DELAY_SHIFT": "지연으로 밀림"},
+  "capital_kind": {"ATM": "시장에 수시로 파는 주식 발행", "FOLLOW_ON": "추가 주식 발행", "PRIVATE_PLACEMENT": "특정 투자자 대상 발행", "CONVERTIBLE": "주식으로 바꿀 수 있는 채권", "DEBT": "대출·채권", "ACQUISITION": "회사 인수", "DIVESTITURE": "사업 매각"},
+  "can_cancel": {"YES": "고객이 해지할 수 있음", "NO": "해지할 수 없음", "UNKNOWN": "해지 조건 모름"},
+  "source_type": {"SEC_8K": "수시 공시", "SEC_10Q": "분기 보고서", "SEC_10K": "연간 보고서", "SEC_6K": "외국 기업 수시 공시", "SEC_OTHER": "기타 공시", "PR_WIRE": "보도자료", "IR_RSS": "회사 소식", "XBRL": "공시 재무 데이터", "MANUAL": "직접 입력"}
+}
+</script>
+
+<script>
+"use strict";
+const SUPPORTED_MAJOR = "2";
+const L = JSON.parse(document.getElementById("labels").textContent);
+const label = (group, key) => Object.prototype.hasOwnProperty.call(L[group], key) ? L[group][key] : "알 수 없음";
+const flagInfo = f => Object.prototype.hasOwnProperty.call(L.flag, f) ? L.flag[f] : ["확인 필요", "설명이 없는 주의 표시가 있어요."];
+
+/* ---------- 화면 만들기: 자료의 글자는 전부 textContent로만 들어간다 ---------- */
+function build(el, attrs, kids) {
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
+function h(tag, attrs, ...kids) {
+  const [name, ...cls] = tag.split(".");
+  const el = document.createElement(name);
+  if (cls.length) el.className = cls.join(" ");
+  return build(el, attrs, kids);
+}
+const s = (tag, attrs, ...kids) => build(document.createElementNS("http://www.w3.org/2000/svg", tag), attrs, kids);
+const link = (url, text) => typeof url === "string" && url.startsWith("https://") ? h("a", {href: url, target: "_blank", rel: "noopener noreferrer"}, text) : null;
+
+/* ---------- 숫자와 날짜 ---------- */
+const comma = n => n.toLocaleString("en-US");
+function money(v, unknown = "모름") {
+  if (v == null) return unknown;
+  const sign = v < 0 ? "−" : "", a = Math.abs(v);
+  if (a < 1e4) return sign + comma(Math.round(a)) + "달러";
+  let man = Math.round(a / 1e4);
+  const eok = Math.floor(man / 1e4);
+  man %= 1e4;
+  return sign + [eok ? comma(eok) + "억" : "", man ? comma(man) + "만" : ""].filter(Boolean).join(" ") + " 달러";
+}
+const bare = v => money(v).replace(/ ?달러$/, "");
+const signed = v => v == null ? "모름" : (v > 0 ? "+" : "") + money(v);
+const pct = (v, d = 1) => v == null ? "모름" : (v * 100).toFixed(d) + "%";
+const signedPct = v => v == null ? "모름" : (v * 100 >= 0.05 ? "+" : "") + pct(v).replace(/^-/, "−");
+const quarter = q => { const m = /^(\d{4})Q([1-4])$/.exec(q || ""); return m ? `${m[1]}년 ${m[2]}분기` : "모름"; };
+function nyDate(v) {
+  if (!v) return "모름";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const d = new Date(v);
+  return isNaN(d) ? "모름" : new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).format(d);
+}
+function kstTime(v) {
+  const d = new Date(v);
+  return isNaN(d) ? "모름" : new Intl.DateTimeFormat("ko-KR", {timeZone: "Asia/Seoul", dateStyle: "long", timeStyle: "short"}).format(d);
+}
+
+/* ---------- 자료 읽기 ---------- */
+const cache = new Map();
+class LoadError extends Error { constructor(path, why) { super(why); this.path = path; } }
+class SchemaError extends Error {}
+function load(path) {
+  if (!cache.has(path)) {
+    const job = (async () => {
+      let res, data;
+      try { res = await fetch("data/" + path, {cache: "no-cache"}); }
+      catch (e) { throw new LoadError(path, "파일을 가져오지 못했어요. 파일을 더블클릭해서 열면 브라우저가 자료 읽기를 막아요."); }
+      if (!res.ok) throw new LoadError(path, `서버가 파일을 주지 않았어요 (응답 번호 ${res.status}).`);
+      try { data = await res.json(); }
+      catch (e) { throw new LoadError(path, "파일 내용이 올바른 자료 형식이 아니에요."); }
+      if (String(data && data.schema_version).split(".")[0] !== SUPPORTED_MAJOR) throw new SchemaError();
+      return data;
+    })();
+    cache.set(path, job);
+    job.catch(() => cache.delete(path));
+  }
+  return cache.get(path);
+}
+async function detail(row) {
+  if (!/^tickers\/[A-Za-z0-9._-]+\.json$/.test(row.detail_path || "")) throw new LoadError(String(row.detail_path), "파일 주소가 올바르지 않아요.");
+  return load(row.detail_path);
+}
+
+/* ---------- 공통 조각 ---------- */
+const chips = (flags, extra = []) => h("div.chips", {}, extra, (flags || []).map(f => h("span.chip.warn", {}, "주의: " + flagInfo(f)[0])));
+const warnList = flags => (flags || []).length ? h("ul.warns", {}, flags.map(f => h("li", {}, "주의: " + flagInfo(f)[1]))) : null;
+const rows = pairs => h("dl", {}, pairs.filter(Boolean).map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+const quoteBox = text => {
+  if (!text) return null;
+  const q = h("blockquote", {lang: "en"}, text);
+  return text.length > 220 ? h("details", {}, h("summary", {}, "원문 인용 펼치기"), q) : q;
+};
+const legendItem = (cls, text) => h("span", {}, h("i." + cls, {"aria-hidden": "true"}), text);
+function table(head, body) {
+  return h("table.stack", {}, h("thead", {}, h("tr", {}, head.map(t => h("th", {scope: "col"}, t)))),
+    h("tbody", {}, body.map(r => h("tr", {}, r.map((c, i) => h("td", {"data-label": head[i]}, c))))));
+}
+
+function rangeBar(range, guide) {
+  const values = [range.bear, range.base, range.bull].concat(guide == null ? [] : [guide]);
+  let lo = Math.min(...values), hi = Math.max(...values);
+  const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.05 || 1;
+  lo -= pad; hi += pad;
+  const at = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
+  return h("div.range", {role: "img", "aria-label": `나쁠 때 ${money(range.bear)}, 기준 ${money(range.base)}, 좋을 때 ${money(range.bull)}, 회사 전망치 ${money(guide, "없음")}`},
+    h("i.track"), h("i.fill", {style: `left:${at(range.bear)};width:calc(${at(range.bull)} - ${at(range.bear)})`}),
+    h("i.base", {style: "left:" + at(range.base)}), guide == null ? null : h("i.mk-guide", {style: "left:" + at(guide)}));
+}
+const threeNums = r => h("div.nums", {},
+  h("div", {}, h("span", {}, "나쁠 때"), h("b", {}, money(r.bear))),
+  h("div.mid", {}, h("span", {}, "기준"), h("b", {}, money(r.base))),
+  h("div", {}, h("span", {}, "좋을 때"), h("b", {}, money(r.bull))));
+
+/* ---------- 1. 종목 목록 ---------- */
+async function homeView(index) {
+  const cards = await Promise.all(index.tickers.map(async t => {
+    const title = h("div.head", {}, h("h2", {}, `${t.company_name} (${t.ticker})`),
+      h("span.sub", {}, t.target_quarter ? `${quarter(t.target_quarter)} 매출 예측` : "예측 없음"));
+    const extra = [h("span.chip" + (t.pending_count ? ".good" : ""), {}, `승인 대기 ${comma(t.pending_count || 0)}건`),
+      t.pending_baselines ? h("span.chip.good", {}, `분기 실적 승인 대기 ${comma(t.pending_baselines)}건`) : null];
+    let body;
+    if (t.forecast) {
+      const d = t.base_vs_guidance_pct;
+      body = [rangeBar(t.forecast, t.guidance_mid_usd), threeNums(t.forecast),
+        h("p.sub", {}, t.guidance_mid_usd == null
+          ? "회사 전망치가 없어요. 직전 분기 매출을 기준으로 해서 믿기 어려워요."
+          : `회사 전망치 ${money(t.guidance_mid_usd)} · 기준이 전망치와 ${d == null ? "얼마나 다른지 몰라요" : Math.abs(d * 100) < 0.05 ? "같아요" : `비교해 ${pct(Math.abs(d))} ${d > 0 ? "위" : "아래"}예요`}`)];
+    } else {
+      let why = "이유를 읽지 못했어요.";
+      try { why = (await detail(t)).no_forecast_reason || "이유가 기록되어 있지 않아요."; }
+      catch (e) { if (e instanceof SchemaError) throw e; }
+      body = h("p", {}, "아직 예측이 없어요. 이유: " + why);
+    }
+    const flags = (t.flags || []).filter(f => f !== "NO_FORECAST");
+    return h("a.card", {href: "#/" + encodeURIComponent(t.ticker), style: "text-decoration:none;color:inherit"}, title, body, chips(flags, extra));
+  }));
+  return [
+    h("p.sub", {}, "회사를 누르면 근거를 볼 수 있어요. 금액은 모두 다음 분기 매출이에요."),
+    h("div.legend", {}, legendItem("lg-band", "나쁠 때부터 좋을 때까지"), legendItem("lg-base", "기준"), legendItem("mk-guide", "회사 전망치")),
+    cards.length ? cards : h("p", {}, "추적 중인 종목이 없어요.")
+  ];
+}
+
+/* ---------- 2. 종목 상세 ---------- */
+function headlineCard(d) {
+  const f = d.forecast, name = `${d.company_name} (${d.ticker})`;
+  if (!f) return h("section.card", {}, h("h2", {}, name), h("p", {}, "아직 예측이 없어요. 이유: " + (d.no_forecast_reason || "기록되어 있지 않아요.")));
+  const anchor = f.components_usd.base.anchor, cal = f.components_usd.base.calibration;
+  const habit = cal === 0 ? "버릇 보정은 이번에 0달러예요" : `버릇 보정 ${signed(cal)}를 반영한 값이에요`;
+  return h("section.card", {},
+    h("h2", {}, name),
+    h("p.sub", {}, `${quarter(f.target_quarter)} 매출 기준 예측 · ${nyDate(f.as_of_date)} 뉴욕 기준`),
+    h("div.big", {}, money(f.range_usd.base)),
+    rangeBar(f.range_usd, f.guidance_mid_usd), threeNums(f.range_usd),
+    h("p", {}, f.anchor_source === "GUIDANCE"
+      ? `회사 전망치 ${money(anchor)}에 ${habit}.`
+      : `회사 전망치가 없어 직전 분기 매출 ${money(anchor)}를 기준으로 했고, ${habit}. 믿기 어려운 값이에요.`),
+    h("p.sub", {}, "버릇 보정: 회사가 지난 분기들에 자기 전망치를 얼마나 넘기거나 밑돌았는지 반영한 값이에요."),
+    h("div.legend", {style: "margin-top:10px"}, legendItem("lg-band", "범위"), legendItem("lg-base", "기준"), f.guidance_mid_usd == null ? null : legendItem("mk-guide", "회사 전망치")),
+    warnList(f.flags));
+}
+
+function excludedCard(d) {
+  const x = d.forecast.contracts_not_included;
+  const since = d.forecast.anchor_source === "GUIDANCE" ? "전망치 발표" : "직전 분기 말";
+  return [h("h3", {}, "예측에 넣지 않은 계약"), h("section.card", {},
+    rows([["더하지 않은 금액 합계", `${signed(x.usd.base)} (나쁠 때 ${signed(x.usd.bear)}, 좋을 때 ${signed(x.usd.bull)})`],
+      ["금액 비공개 계약", `${comma(x.undisclosed_count)}건`], ["세는 시작일", nyDate(x.since) + " 뒤"]]),
+    h("p.sub", {}, "효과가 확인되지 않아 더하지 않았습니다. 승인된 계약만 셉니다."),
+    h("p.sub", {}, `${since} 뒤에 생기거나 바뀐 금액만 세요. 그전부터 알던 계약은 기준에 이미 들어 있다고 봐요.`))];
+}
+
+function historyChart(history) {
+  const quarters = [...new Set(history.map(r => r.fiscal_quarter))].sort().slice(-12);
+  const readout = h("div.readout", {"aria-live": "polite"});
+  const box = h("div.chart", {});
+  const describe = q => history.filter(r => r.fiscal_quarter === q).map(r =>
+    h("div", {}, h("b", {}, `${quarter(q)} ${label("run_type", r.run_type)}: `),
+      `실제 ${money(r.actual)}, 기준 ${money(r.base)}, 범위 ${money(r.bear)} ~ ${money(r.bull)}, 회사 전망치 ${money(r.guidance_mid, "없음")}`));
+  let selected = quarters[quarters.length - 1], cols = [];
+  const select = q => { selected = q; readout.replaceChildren(...describe(q)); cols.forEach(c => c.classList.toggle("on", c.dataset.q === q)); };
+  function draw() {
+    const width = Math.max(260, Math.floor(box.clientWidth || 600)), height = 250, left = 46, right = 4, top = 10, bottom = 34;
+    const shown = history.filter(r => quarters.includes(r.fiscal_quarter));
+    const all = shown.flatMap(r => [r.bear, r.bull, r.base, r.actual, r.guidance_mid]).filter(v => v != null);
+    let lo = Math.min(...all), hi = Math.max(...all);
+    const raw = ((hi - lo) || Math.abs(hi) || 1) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw);
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+    if (hi === lo) hi = lo + step;
+    const y = v => top + (hi - v) / (hi - lo) * (height - top - bottom);
+    const slot = (width - left - right) / quarters.length;
+    const short = v => v === 0 ? "0" : Math.abs(v) >= 1e8 ? +(v / 1e8).toFixed(2) + "억" : comma(+(v / 1e4).toFixed(1)) + "만";
+    const svg = s("svg", {viewBox: `0 0 ${width} ${height}`, height, role: "group", "aria-label": "분기별 예측 범위와 실제 매출. 같은 값이 아래 표에 있어요."});
+    for (let v = lo; v <= hi + step / 2; v += step) svg.append(
+      s("line", {x1: left, x2: width - right, y1: y(v), y2: y(v), style: "stroke:var(--line)"}),
+      s("text", {x: left - 6, y: y(v) + 4, "text-anchor": "end"}, short(v)));
+    const every = slot < 30 ? 2 : 1;
+    cols = quarters.map((q, i) => {
+      const cx = left + slot * (i + 0.5), mine = shown.filter(r => r.fiscal_quarter === q);
+      const g = s("g", {class: "col", tabindex: 0, "data-q": q, "aria-label": describe(q).map(n => n.textContent).join(". "),
+        onmouseenter: () => select(q), onfocus: () => select(q), onclick: () => select(q)},
+        s("rect", {class: "hit", x: cx - slot / 2 + 1, y: top, width: slot - 2, height: height - top - bottom}));
+      const w = Math.min(18, slot / (mine.length + 0.6));
+      mine.forEach((r, k) => {
+        const x = cx + (k - (mine.length - 1) / 2) * (w + 3);
+        g.append(s("rect", {x: x - w / 2, y: y(r.bull), width: w, height: Math.max(1, y(r.bear) - y(r.bull)), rx: 4,
+          style: r.run_type === "LIVE" ? "fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3" : "fill:var(--accent);fill-opacity:.28"}),
+          s("line", {x1: x - w / 2 - 2, x2: x + w / 2 + 2, y1: y(r.base), y2: y(r.base), style: "stroke:var(--accent);stroke-width:2.5"}));
+        if (r.guidance_mid != null) g.append(s("path", {d: `M${x} ${y(r.guidance_mid) - 6}l6 6l-6 6l-6-6z`, style: "fill:none;stroke:var(--guide);stroke-width:2"}));
+        g.append(s("circle", {cx: x, cy: y(r.actual), r: 4, style: "fill:var(--ink);stroke:var(--card);stroke-width:1.5"}));
+      });
+      if ((quarters.length - 1 - i) % every === 0) {
+        const m = /^\d\d(\d\d)Q(\d)$/.exec(q) || [null, "?", "?"];
+        g.append(s("text", {x: cx, y: height - 18, "text-anchor": "middle"}, m[1] + "년"), s("text", {x: cx, y: height - 4, "text-anchor": "middle"}, m[2] + "분기"));
+      }
+      return g;
+    });
+    svg.append(...cols);
+    box.replaceChildren(svg);
+    select(selected);
+  }
+  return {nodes: [box, readout], draw};
+}
+
+function historySection(d) {
+  const history = [...(d.history || [])].sort((a, b) => a.fiscal_quarter.localeCompare(b.fiscal_quarter) || a.run_type.localeCompare(b.run_type));
+  if (!history.length) return {nodes: [h("h3", {}, "지난 분기에는 얼마나 맞았나"), h("section.card", {}, h("p", {}, "비교할 과거 분기가 아직 없어요."))]};
+  const chart = historyChart(history);
+  const live = history.some(r => r.run_type === "LIVE");
+  return {draw: chart.draw, nodes: [h("h3", {}, "지난 분기에는 얼마나 맞았나"), h("section.card", {},
+    h("div.legend", {}, legendItem("lg-band", "범위(과거 검증)"), live ? legendItem("lg-live", "범위(실시간 기록)") : null, legendItem("lg-base", "기준"),
+      legendItem("lg-actual", "실제 매출"), history.some(r => r.guidance_mid != null) ? legendItem("mk-guide", "회사 전망치") : null),
+    chart.nodes,
+    h("p.sub", {}, "세로축은 달러이고 0에서 시작하지 않아요. 분기를 누르면 값이 보여요."),
+    h("p.sub", {}, "과거 검증은 발표 하루 전으로 돌아가 다시 계산한 값이고, 실시간 기록은 발표 전에 실제로 저장해 둔 값이에요." + (live ? "" : " 실시간 기록은 아직 없어요.")),
+    h("details", {}, h("summary", {}, "표로 보기"), h("p.sub", {}, "표의 금액 단위는 달러예요."),
+      table(["분기", "구분", "나쁠 때", "기준", "좋을 때", "실제", "회사 전망치", "오차", "범위"],
+        history.slice().reverse().map(r => [quarter(r.fiscal_quarter), label("run_type", r.run_type), bare(r.bear), bare(r.base), bare(r.bull), bare(r.actual),
+          r.guidance_mid == null ? "없음" : bare(r.guidance_mid), pct(r.ape), r.in_band ? "안에 듦" : "벗어남"]))))]};
+}
+
+function contractCard(c, d) {
+  const events = (d.events || []).filter(e => (c.event_ids || []).includes(e.event_id));
+  const target = d.forecast && d.forecast.target_quarter;
+  const alloc = (c.allocations || []).filter(a => a.fiscal_quarter === target);
+  const risk = c.cancel_risk || {};
+  const has = t => events.some(e => e.event_type === t);
+  const share = c.amount_usd == null ? "모름 (금액 비공개)"
+    : alloc.length ? alloc.map(a => `${label("component", a.component)} ${money(a.gross_usd)}`).join(", ") : "없음";
+  const term = c.service_start || c.service_end ? `${nyDate(c.service_start)} ~ ${nyDate(c.service_end)}` : "모름";
+  return h("article.card", {},
+    h("h4", {style: "margin-top:0;font-size:16px"}, c.counterparty || c.program_name || "상대방 미상"),
+    c.counterparty && c.program_name ? h("p.sub", {}, c.program_name) : null,
+    h("div.chips", {}, h("span.chip.good", {}, label("stage", c.stage)),
+      c.stage === "TERMINATED" || has("TERMINATION") ? h("span.chip.warn", {}, "주의: 해지 기록 있음") : null,
+      has("DELAY") ? h("span.chip.warn", {}, "주의: 일정 지연 기록 있음") : null,
+      has("REDUCTION") ? h("span.chip.warn", {}, "주의: 축소 기록 있음") : null),
+    rows([
+      ["금액", `${money(c.amount_usd, "비공개")}${c.amount_usd == null ? "" : ` (${label("amount_type", c.amount_type)})`}`],
+      c.funded_usd == null ? null : ["확정된 금액", money(c.funded_usd)],
+      c.pct_of_ltm_revenue == null ? null : ["연매출 대비", pct(c.pct_of_ltm_revenue)],
+      c.signed_date ? ["체결일", nyDate(c.signed_date)] : null,
+      ["기간", term + (c.term_is_assumed ? " (추정 기간)" : "")],
+      ["다음 분기 몫", share],
+      ["전망치 밖 추가 몫", c.amount_usd == null ? "모름" : signed(c.contribution_usd && c.contribution_usd.base)],
+      c.already_in_anchor ? ["참고", "회사의 남은 계약 금액에 이미 들어 있다고 봐요."] : null,
+      ["해지 위험", label("can_cancel", risk.can_cancel)],
+      risk.termination_fee_usd == null ? null : ["해지 수수료", money(risk.termination_fee_usd)],
+      risk.next_quarter_at_risk_usd ? ["다음 분기에 걸린 금액", money(risk.next_quarter_at_risk_usd)] : null,
+      risk.note && risk.note !== label("can_cancel", risk.can_cancel) ? ["메모", risk.note] : null
+    ]),
+    events.map(e => h("div", {style: "margin-top:12px"},
+      h("div.sub", {}, `${nyDate(e.filing_or_pub_date)} ${label("event_type", e.event_type)} `,
+        link(e.source && e.source.url, `원문 보기 (${label("source_type", e.source && e.source.type)})`)),
+      quoteBox(e.quote))));
+}
+
+function contractsSection(d, row) {
+  const list = d.contracts || [];
+  return [h("h3", {}, "승인된 계약"),
+    list.length ? list.map(c => contractCard(c, d)) : h("section.card", {},
+      h("p", {}, d.forecast ? "아직 승인된 계약이 없습니다." : "예측이 없어 계약 계산도 아직 없어요."),
+      row.pending_count ? h("p", {}, h("a", {href: "#/queue?t=" + encodeURIComponent(d.ticker)}, `대기 중 ${comma(row.pending_count)}건 보기`)) : h("p.sub", {}, "승인 대기 중인 항목도 없어요."))];
+}
+
+function baselineSection(d) {
+  const b = d.baseline, f = d.forecast;
+  if (!b) return null;
+  const g = b.guidance, ref = f && f.reference_backlog_formula;
+  return h("details.card", {style: "margin-top:26px"}, h("summary", {}, "기준점과 참고용 수주잔고 식"),
+    h("h4", {}, `기준점: ${quarter(b.fiscal_quarter)} (${nyDate(b.period_start)} ~ ${nyDate(b.period_end)})`),
+    rows([
+      ["분기 매출", money(b.revenue_usd)],
+      ["최근 1년 매출", money(b.revenue_ltm_usd)],
+      ["회사 전망치", g ? `${quarter(g.quarter)} ${money(g.low)} ~ ${money(g.high)} (중간값 ${money(g.mid)})` : "없음"],
+      ["남은 계약 금액 (회계 기준)", money(b.rpo_usd, "비공개")],
+      ["그중 12개월 안 비율", pct(b.rpo_12m_pct, 0)],
+      ["수주잔고 (회사 기준)", money(b.backlog_usd, "비공개")],
+      b.backlog_equals_rpo == null ? null : ["두 값의 관계", b.backlog_equals_rpo ? "회사 공시상 같은 값이에요" : "서로 다른 값이에요"],
+      ["이연매출 (1년 안)", money(b.deferred_revenue_current_usd)],
+      ["이연매출 (1년 뒤)", money(b.deferred_revenue_noncurrent_usd)],
+      ["발표일", nyDate(b.filing_or_pub_date) + " (뉴욕)"]
+    ]),
+    h("p.sub", {}, "남은 계약 금액은 계약했지만 아직 매출로 잡지 않은 돈이에요. 이연매출은 돈을 먼저 받고 아직 매출로 잡지 않은 금액이에요."),
+    b.backlog_definition ? [h("p.sub", {}, "회사가 정한 수주잔고의 뜻"), quoteBox(b.backlog_definition)] : null,
+    ref ? [h("h4", {}, "참고용 수주잔고 식"),
+      h("p.sub", {}, "기준 예측에는 쓰지 않아요. 과거 검증에서 회사 전망치보다 잘 맞지 않았어요."),
+      rows([["나쁠 때", money(ref.range_usd.bear)], ["기준", money(ref.range_usd.base)], ["좋을 때", money(ref.range_usd.bull)], ["쓴 자료", label("draw_source", ref.draw_source)]]),
+      h("h4", {}, "기준 값의 구성"),
+      rows([["수주잔고에 없는 매출", money(ref.components_usd.base.non_rpo)], ["수주잔고에서 나올 몫", money(ref.components_usd.base.backlog_draw)],
+        ["새 계약 몫", money(ref.components_usd.base.new_contract)], ["해지·축소", money(ref.components_usd.base.haircut)]]),
+      warnList(ref.flags)] : null);
+}
+
+function capitalSection(d) {
+  const list = d.capital_events || [];
+  return [h("h3", {}, "자금 조달·인수 기록"), h("section.card", {},
+    h("p.sub", {}, "매출 예측에 넣지 않아요."),
+    list.length ? table(["날짜", "종류", "금액", "지분 희석", "원문"], list.map(e => [nyDate(e.filing_or_pub_date), label("capital_kind", e.kind),
+      e.amount_usd == null ? "비공개" : (e.is_ceiling ? "최대 " : "") + money(e.amount_usd), e.dilution_pct == null ? "모름" : e.dilution_pct + "%", link(e.url, "보기") || "없음"]))
+      : h("p", {}, "승인된 기록이 없어요."))];
+}
+
+async function tickerView(index, ticker) {
+  const row = index.tickers.find(t => t.ticker === ticker);
+  if (!row) return notFound(`"${ticker}" 종목은 목록에 없어요.`);
+  const d = await detail(row);
+  const history = historySection(d);
+  return {after: history.draw, nodes: [h("p", {}, h("a", {href: "#/"}, "‹ 종목 목록")), headlineCard(d), d.forecast ? excludedCard(d) : null,
+    history.nodes, contractsSection(d, row), baselineSection(d), capitalSection(d)]};
+}
+
+/* ---------- 3. 승인 대기함 ---------- */
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {
+    const area = h("textarea", {style: "position:fixed;opacity:0"});
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (x) { ok = false; }
+    area.remove();
+    return ok;
+  }
+}
+const FIELD = {amount_usd: "금액", funded_usd: "확정 금액", termination_fee_usd: "해지 수수료", service_start: "시작일", service_end: "종료일", event_date: "체결일", delay_quarters: "지연 분기 수"};
+function queueCard(x) {
+  const button = h("button", {type: "button", onclick: async () => {
+    button.textContent = await copy(x.cli_command) ? "복사했어요" : "직접 선택해 복사해 주세요";
+    setTimeout(() => { button.textContent = "명령 복사"; }, 2000);
+  }}, "명령 복사");
+  const checks = (x.assumptions || []).filter(a => String(a).startsWith("[자동 검사]"))
+    .map(a => String(a).replace("[자동 검사]", "").trim().replace(/[a-z]+(_[a-z]+)+/g, k => FIELD[k] || "일부 항목"));
+  const change = x.contracts_change_if_approved_usd;
+  return h("article.card", {},
+    h("div.sub", {}, `${x.ticker} · ${label("event_class", x.event_class)} · ${label("event_type", x.event_type)} · 공시 ${nyDate(x.filing_or_pub_date)} (뉴욕)`),
+    h("h4", {style: "margin:6px 0;font-size:16px"}, x.headline),
+    rows([
+      ["금액", x.amount_usd == null ? "비공개" : `${money(x.amount_usd)} (${label("amount_type", x.amount_type)})`],
+      ["연매출 대비", x.amount_usd == null ? "모름" : pct(x.pct_of_ltm_revenue)],
+      x.tier == null ? null : ["계약 수준", label("tier", String(x.tier))],
+      x.event_date ? ["발생일", nyDate(x.event_date)] : null,
+      change ? ["승인하면", `기준 예측은 그대로이고, 따로 보는 계약 금액이 ${signed(change)}만큼 바뀌어요.`] : null,
+      x.proposed_contract_id ? ["연결 추천", "이미 있는 계약에 연결하는 명령이에요."] : null
+    ]),
+    checks.length ? h("ul.warns", {}, checks.map(c => h("li", {}, "자동 검사: " + c))) : null,
+    quoteBox(x.quote),
+    h("p", {}, link(x.source_url, "공시 원문 보기")),
+    / --set event_class=OTHER$/.test(x.cli_command) ? h("p.sub", {}, "연결할 계약이 없어서 이 명령은 '기타'로 분류해 승인해요.") : null,
+    h("div.cmd", {}, h("code", {}, x.cli_command), button));
+}
+async function queueView(index, params) {
+  const queue = await load("pending_queue.json");
+  const items = [...queue.items].sort((a, b) => b.filing_or_pub_date.localeCompare(a.filing_or_pub_date));
+  const ticker = params.get("t") || "", kind = params.get("c") || "";
+  const go = (t, c) => {
+    const p = new URLSearchParams();
+    if (t) p.set("t", t);
+    if (c) p.set("c", c);
+    location.hash = "#/queue" + (p.toString() ? "?" + p : "");
+  };
+  const picker = (id, title, current, options, change) => {
+    const el = h("select", {id, onchange: () => change(el.value)}, h("option", {value: ""}, "전체"), options.map(([v, t]) => h("option", {value: v}, t)));
+    el.value = current;
+    return h("label", {for: id}, title, el);
+  };
+  const tickers = [...new Set(index.tickers.map(t => t.ticker).concat(items.map(i => i.ticker)))];
+  const kinds = [...new Set(items.map(i => i.event_class))];
+  const shown = items.filter(i => (!ticker || i.ticker === ticker) && (!kind || i.event_class === kind));
+  return [h("h2", {}, "승인 대기함"),
+    h("p", {}, "이 화면에서 바로 승인할 수는 없어요. 원본 기록이 git에 있어서 명령으로 승인해요."),
+    h("p.sub", {}, "명령은 contract-tracker 폴더에서 실행해요. 승인한 뒤 자료를 다시 만들어야 화면이 바뀌어요. 같은 계약이 두 번 올라올 수 있으니 오래된 것부터 한 건씩 승인하고 다시 만들면, 다음 건에는 연결할 계약이 제안돼요."),
+    h("div.filters", {}, picker("f-ticker", "종목", ticker, tickers.map(t => [t, t]), v => go(v, kind)),
+      picker("f-kind", "종류", kind, kinds.map(k => [k, label("event_class", k)]), v => go(ticker, v))),
+    h("p.sub", {}, `${comma(shown.length)}건 (전체 ${comma(items.length)}건), 최신순`),
+    shown.length ? shown.map(queueCard) : h("section.card", {}, h("p", {}, items.length ? "고른 조건에 맞는 항목이 없어요." : "승인을 기다리는 항목이 없어요."))];
+}
+
+/* ---------- 4. 성적표 ---------- */
+function scoreCard(t) {
+  const few = t.n_quarters < 8;
+  const mine = t.mape_vs_guidance, theirs = t.guidance_mape;
+  const verdict = mine == null || theirs == null ? "회사 전망치가 있는 분기가 없어 비교할 수 없어요."
+    : Math.abs(mine - theirs) < 0.00005 ? "회사 전망치와 오차가 같았어요."
+    : mine < theirs ? "회사 전망치보다 더 가깝게 맞혔어요." : "회사 전망치가 더 가깝게 맞혔어요.";
+  return h("article.card", {},
+    h("div.head", {}, h("h4", {style: "margin:0;font-size:16px"}, t.ticker), h("span.sub", {}, `${quarter(t.through_quarter)}까지 ${comma(t.n_quarters)}개 분기`)),
+    h("p", {}, verdict),
+    rows([
+      ["우리 평균 오차", pct(mine)],
+      ["회사 전망치 평균 오차", pct(theirs, 1)],
+      t.mape != null && t.mape !== mine ? ["전망치 없는 분기까지 넣은 우리 오차", pct(t.mape)] : null,
+      ["실제가 범위에 든 비율", `${pct(t.band_coverage, 0)} (목표 80%)`]
+    ]),
+    few ? h("p.sub", {}, "분기 수가 적어 아직 믿기 일러요.") : null);
+}
+async function scoreView() {
+  const report = await load("calibration_report.json");
+  const g = report.global, cards = report.tickers || [];
+  const part = (kind, emptyText) => {
+    const list = cards.filter(t => t.run_type === kind);
+    return list.length ? list.map(scoreCard) : h("section.card", {}, h("p", {}, emptyText));
+  };
+  const mixed = cards.some(t => t.run_type === "BACKTEST" && t.mape !== t.mape_vs_guidance);
+  return [h("h2", {}, "성적표"),
+    h("p.sub", {}, "평균 오차는 예측이 실제 매출에서 평균 몇 % 벗어났는지예요. 작을수록 좋아요."),
+    h("h3", {}, "과거 검증"),
+    h("p.sub", {}, "분기마다 발표 하루 전으로 돌아가 다시 계산했어요. 계약 승인은 나중에 했을 수 있어 실시간 성적보다 좋게 나올 수 있어요."),
+    g && g.n_quarters ? h("section.card", {},
+      h("h4", {style: "margin-top:0;font-size:16px"}, "전체 종목"),
+      rows([["우리 평균 오차", pct(g.mape)], ["회사 전망치 평균 오차", pct(g.guidance_mape)], ["실제가 범위에 든 비율", `${pct(g.band_coverage, 0)} (목표 80%)`], ["분기 수", `${comma(g.n_quarters)}개`]]),
+      mixed ? h("p.sub", {}, "전망치가 없던 분기도 우리 오차에 섞여 있어, 전체 값은 곧바로 비교하기 어려워요.") : null,
+      g.n_quarters < 30 ? h("p.sub", {}, "표본이 적어 운이 섞였을 수 있어요.") : null) : null,
+    part("BACKTEST", "과거 검증을 할 수 있는 분기가 아직 없어요."),
+    h("h3", {}, "실시간 성적"),
+    h("p.sub", {}, "발표 전에 저장해 둔 예측만 채점해요."),
+    part("LIVE", "실시간 성적은 아직 없어요. 저장해 둔 예측의 실적이 발표되면 쌓여요.")];
+}
+
+/* ---------- 주소와 오류 ---------- */
+const notFound = text => [h("section.card", {}, h("h2", {}, "찾을 수 없어요"), h("p", {}, text), h("p", {}, h("a", {href: "#/"}, "종목 목록으로 가기")))];
+function errorView(e) {
+  if (e instanceof SchemaError) return [h("section.card", {}, h("h2", {}, "자료 형식이 달라 읽을 수 없습니다"), h("p", {}, "화면과 자료의 버전이 맞지 않아요. 자료를 다시 만들거나 화면을 새로 받아 주세요."))];
+  return [h("section.card", {}, h("h2", {}, "자료를 읽지 못했어요"),
+    h("p", {}, e instanceof LoadError ? `읽지 못한 파일: data/${e.path}` : "화면을 만드는 중에 문제가 생겼어요."),
+    h("p", {}, "이유: " + (e instanceof LoadError ? e.message : "자료의 모양이 예상과 달라요.")),
+    h("p", {}, "내 컴퓨터에서는 이 화면이 있는 docs 폴더에서 아래 명령을 실행한 뒤 http://localhost:8000 을 열어 주세요."),
+    h("div.cmd", {}, h("code", {}, "python -m http.server")))];
+}
+
+let turn = 0, redraw = null, lastPath = null;
+async function route() {
+  const me = ++turn;
+  const [path, query] = (location.hash.replace(/^#\/?/, "")).split("?");
+  let name = path.replace(/\/$/, "");
+  try { name = decodeURIComponent(name); } catch (e) { /* 잘못 적힌 주소는 그대로 둔다 */ }
+  const nav = name === "" ? "home" : name === "queue" || name === "score" ? name : null;
+  document.querySelectorAll("[data-nav]").forEach(a => a.dataset.nav === nav ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  let result, index = null, extra = null;
+  try {
+    index = await load("index.json");
+    if (name === "") result = await homeView(index);
+    else if (name === "queue") { result = await queueView(index, new URLSearchParams(query || "")); extra = await load("pending_queue.json"); }
+    else if (name === "score") { result = await scoreView(); extra = await load("calibration_report.json"); }
+    else if (name.includes("/")) result = notFound("없는 주소예요.");
+    else {
+      result = await tickerView(index, name);
+      const row = index.tickers.find(t => t.ticker === name);
+      if (row) extra = await detail(row);
+    }
+  } catch (e) {
+    console.warn(e.message || e);
+    result = errorView(e);
+  }
+  if (me !== turn) return;
+  const nodes = Array.isArray(result) ? result : result.nodes;
+  const heads = [index, extra].filter(Boolean);
+  document.getElementById("bands").replaceChildren(...[
+    heads.some(d => d.is_sample) ? h("div.band", {}, "예시 자료") : null,
+    heads.some(d => d.is_preview) ? h("div.band", {}, "승인 전 값까지 쓴 미리보기") : null].filter(Boolean));
+  document.getElementById("view").replaceChildren(...[nodes].flat(Infinity).filter(Boolean));
+  document.getElementById("foot").replaceChildren(...(index ? [
+    h("p", {}, `자료를 만든 시각: ${kstTime((extra || index).generated_at)} (한국 시간)`), h("p", {}, index.disclaimer)] : []));
+  redraw = result.after || null;
+  if (redraw) redraw();
+  if (lastPath !== null && lastPath !== name) window.scrollTo(0, 0);
+  lastPath = name;
+}
+let width = window.innerWidth;
+window.addEventListener("resize", () => { if (window.innerWidth !== width) { width = window.innerWidth; if (redraw) redraw(); } });
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

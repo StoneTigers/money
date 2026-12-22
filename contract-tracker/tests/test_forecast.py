@@ -247,6 +247,13 @@ def test_contract_after_guidance_is_shown_but_never_added():
     assert before["range"] == after["range"]
 
 
+def test_old_ceiling_contract_is_not_counted_again_after_guidance():
+    year = {"service_start": "2026-01-01", "service_end": "2026-12-31"}
+    old = ev("a", "A", "2025-12-18", amount_type="CEILING", amount_usd=365 * M, funded_usd=73 * M, **year)
+    f = forecast(guided([50, 55, 66, 77], [50, 60, 70, 80], [old]), "2026-05-01", SC)
+    assert f["contract_line"]["usd"] == {"bear": 0, "base": 0, "bull": 0}
+
+
 def test_backlog_formula_is_reference_only():
     s = guided([50, 55, 66, 77], [50, 60, 70, 80])
     f, g = anchored(s, "2026-05-01", SC), raw_forecast(s, "2026-05-01", SC)

@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-12-22T08:03:18Z",
+ "generated_at": "2026-12-22T14:52:51Z",
  "is_sample": false,
  "is_preview": false,
  "count": 23,
@@ -450,7 +450,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "contracts_change_if_approved_usd": 167124,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000024/rklb-20251217.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 948979b6 --approve --contract new"

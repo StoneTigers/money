@@ -264,9 +264,14 @@ def anchored(snap, as_of, scoring, weights=None, slip=None):
     # 전망치 발표일까지 나온 계약은 전망치에 이미 들어 있다고 본다. 전망치가 없으면 기준 분기 말 뒤의 계약을 센다
     since = max(n["period_end"], ny_date(g["published"])) if g else n["period_end"]
     events = [e for e in snap.events if e["review_status"] in OK_EVENT and e["filing_or_pub_date"] <= f["as_of_date"]]
-    f["contracts"] = contract_parts(events, since, f["target"], scoring, weights or default_weights(scoring))
+    weights = weights or default_weights(scoring)
+    worth = lambda p: {s: p["new"][s] * (1 - slip * scoring["delay"][s]) - p["cut"] for s in SCN}
+    # 전망치에 이미 든 몫(발표일까지의 기록으로 계산한 값)을 빼서, 그 뒤에 달라진 만큼만 센다
+    known = {p["contract_id"]: worth(p) for p in contract_parts([e for e in events if _day(e) <= since], since, f["target"], scoring, weights)}
+    f["contracts"] = contract_parts(events, since, f["target"], scoring, weights)
     for p in f["contracts"]:
-        p["contribution"] = {s: p["new"][s] * (1 - slip * scoring["delay"][s]) - p["cut"] for s in SCN}
+        now, had = worth(p), known.get(p["contract_id"])
+        p["contribution"] = {s: now[s] - (had[s] if had else 0) for s in SCN}
     before = {e.get("contract_id") for e in events if _day(e) <= since}
     f["contract_line"] = {"since": since, "usd": {s: sum(p["contribution"][s] for p in f["contracts"]) for s in SCN},
                           "undisclosed": sum(p["widens_bull"] and p["contract_id"] not in before for p in f["contracts"])}

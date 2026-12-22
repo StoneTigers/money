@@ -1,7 +1,9 @@
 # 대형계약 매출 예측 툴 (contract-tracker)
 
 실적발표와 다음 실적발표 사이에 나온 계약을 모아, 다음 분기 매출 범위를 추정하는 도구입니다.
-지금은 **Phase 2**(수집, 승인, 예측, 과거 검증, 자동 보정, 화면용 JSON)까지 됩니다. 화면은 아직 없습니다.
+지금은 **Phase 3**(수집, 승인, 예측, 과거 검증, 자동 보정, 화면)까지 됩니다.
+
+화면은 `docs/index.html`입니다. 저장소에 올리면 https://stonetigers.github.io/money/contract-tracker/docs/ 에서 열립니다. 내 컴퓨터에서는 `python -m http.server`를 `docs` 폴더에서 실행해 여세요. 파일을 직접 열면 데이터를 못 읽습니다.
 
 ## 처음 한 번
 
