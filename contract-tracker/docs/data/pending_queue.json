@@ -1,6 +1,6 @@
 {
- "schema_version": "1.0.0",
- "generated_at": "2026-12-22T07:26:29Z",
+ "schema_version": "2.0.0",
+ "generated_at": "2026-12-22T08:03:18Z",
  "is_sample": false,
  "is_preview": false,
  "count": 23,
@@ -25,7 +25,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 90f3b45e --approve"
@@ -50,7 +50,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 94e39c27 --approve"
@@ -76,7 +76,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": null,
+   "contracts_change_if_approved_usd": null,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000067/rklb-20261014.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 8c72d4d4 --approve --set event_class=OTHER"
@@ -101,7 +101,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001769/g085951_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 8adcef70 --approve"
@@ -124,7 +124,7 @@
    "assumptions": [],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001463/g085846_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 37609c2e --approve"
@@ -149,7 +149,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001454/g085841_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review c6bb8070 --approve"
@@ -176,7 +176,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": -381026,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000061/rklb-20260810.htm",
    "review_url": null,
    "cli_command": "python -m c2r review bc9dcd5b --approve --contract new"
@@ -204,7 +204,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": -510529,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000061/rklb-20260810.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 717a93cd --approve --contract new"
@@ -229,7 +229,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001085/g085783_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 9ea62f58 --approve"
@@ -252,7 +252,7 @@
    "assumptions": [],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000045/rklb-20260520.htm",
    "review_url": null,
    "cli_command": "python -m c2r review f3cf8bde --approve"
@@ -277,7 +277,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626000799/g085715_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 5fe0e0c8 --approve"
@@ -302,7 +302,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000027/rklb-20260507.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 7e6316e1 --approve --contract new"
@@ -327,7 +327,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000027/rklb-20260507.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 88b4ff59 --approve --contract new"
@@ -352,7 +352,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626000654/g085683_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review be51f7cc --approve"
@@ -375,7 +375,7 @@
    "assumptions": [],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026018789/rklb-20260317.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 7f3fbfdb --approve"
@@ -400,7 +400,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": -3077298,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000012/rklb-20260226.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 915def35 --approve --contract new"
@@ -425,7 +425,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": null,
+   "contracts_change_if_approved_usd": null,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000004/rklb-20260121.htm",
    "review_url": null,
    "cli_command": "python -m c2r review f2e19e94 --approve --set event_class=OTHER"
@@ -450,7 +450,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": -1084461,
+   "contracts_change_if_approved_usd": 167124,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000024/rklb-20251217.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 948979b6 --approve --contract new"
@@ -476,7 +476,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": null,
+   "contracts_change_if_approved_usd": null,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000020/rklb-20251107.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 7d409192 --approve --set event_class=OTHER"
@@ -501,7 +501,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000010/rklb-20250925.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 6be54e57 --approve"
@@ -524,7 +524,7 @@
    "assumptions": [],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392625001488/g084950_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 75f2f97a --approve"
@@ -549,7 +549,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392625001284/g084916_8k.htm",
    "review_url": null,
    "cli_command": "python -m c2r review 7dcd544b --approve"
@@ -574,7 +574,7 @@
    ],
    "proposed_contract_id": null,
    "match_score": null,
-   "base_change_if_approved_usd": 0,
+   "contracts_change_if_approved_usd": 0,
    "source_url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025038900/rklb-20250807.htm",
    "review_url": null,
    "cli_command": "python -m c2r review d3a4b909 --approve --contract new"

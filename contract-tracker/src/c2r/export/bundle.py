@@ -11,9 +11,10 @@ from ..ledger.dedupe import propose
 from ..ledger.fold import FoldError, fold_contracts
 from ..timeutil import ny_date, now_utc, to_cutoff
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 NOTE = "정보 제공용이며 투자 권유가 아닙니다."
-COMPONENTS = ("non_rpo", "backlog_draw", "new_contract", "haircut", "guidance_blend", "calibration")
+COMPONENTS = ("anchor", "calibration")
+REFERENCE = ("non_rpo", "backlog_draw", "new_contract", "haircut")
 
 
 class ExportError(Exception):
@@ -58,7 +59,7 @@ def _contract(part, ltm, quarters, terms, ids):
     return {"contract_id": c["contract_id"], "parent_contract_id": c["parent_contract_id"], "counterparty": c["counterparty"], "program_name": c["program_name"],
             "stage": c["stage"], "tier": c["tier"], "amount_type": c["amount_type"], "amount_usd": c["amount_usd"], "funded_usd": c["funded_usd"],
             "pct_of_ltm_revenue": _pct(c["amount_usd"], ltm), "signed_date": c["signed_date"], "service_start": part["term_start"], "service_end": part["term_end"],
-            "term_is_assumed": part["term_is_assumed"], "in_rpo": part["in_rpo"], "allocations": _allocations(c, part, quarters, terms),
+            "term_is_assumed": part["term_is_assumed"], "already_in_anchor": part["in_rpo"], "allocations": _allocations(c, part, quarters, terms),
             "contribution_usd": {s: round(part["contribution"][s]) for s in SCN},
             "cancel_risk": {"can_cancel": c["can_cancel"], "termination_fee_usd": c["termination_fee_usd"],
                             "next_quarter_at_risk_usd": max(0, round(part["contribution"]["base"])),
@@ -94,7 +95,7 @@ def _history(rows, kind):
 
 
 def _if_approved(snap, e, prop, scoring, as_of, others, now_base):
-    """이 후보를 승인하면 Base가 얼마나 바뀌는지. 모르면 None."""
+    """이 후보를 승인하면 '따로 보는 계약' 금액이 얼마나 바뀌는지. 기준 예측은 바뀌지 않는다. 모르면 None."""
     if now_base is None or e["event_class"] != "CUSTOMER_CONTRACT":
         return 0 if now_base is not None else None
     cid = prop["contract_id"] or f"{e['ticker']}-{e['event_key'][:6]}"
@@ -102,7 +103,7 @@ def _if_approved(snap, e, prop, scoring, as_of, others, now_base):
         return None
     trial = [{**x, "review_status": "APPROVED", "contract_id": cid} if x["event_id"] == e["event_id"] else x for x in snap.events]
     try:
-        return forecast(snap.with_events(trial), as_of, scoring, others)["range"]["base"] - now_base
+        return round(forecast(snap.with_events(trial), as_of, scoring, others)["contract_line"]["usd"]["base"] - now_base)
     except (NoForecast, FoldError):
         return None
 
@@ -145,9 +146,14 @@ def build(con, cfg, led, as_of=None, include_pending=False):
         flags = f["flags"] if f else ["NO_FORECAST"]
         body = None
         if f:
-            body = {"target_quarter": f["target"]["fiscal_quarter"], "as_of_date": ny_date(f["as_of_date"]), "draw_source": f["draw_source"], "range_usd": f["range"],
+            body = {"target_quarter": f["target"]["fiscal_quarter"], "as_of_date": ny_date(f["as_of_date"]), "anchor_source": f["anchor_source"], "range_usd": f["range"],
                     "components_usd": {s: {k: f["components"][s][k] for k in COMPONENTS} for s in SCN},
-                    "guidance_mid_usd": f["guidance"] and f["guidance"]["mid"], "flags": flags, "scoring_hash": scoring_hash(scoring)}
+                    "guidance_mid_usd": f["guidance"] and f["guidance"]["mid"], "flags": flags, "scoring_hash": scoring_hash(scoring),
+                    "contracts_not_included": {"since": f["contract_line"]["since"], "usd": {s: round(f["contract_line"]["usd"][s]) for s in SCN},
+                                               "undisclosed_count": f["contract_line"]["undisclosed"]},
+                    "reference_backlog_formula": {"range_usd": {s: round(f["reference"]["range"][s]) for s in SCN}, "draw_source": f["reference"]["draw_source"],
+                                                  "components_usd": {s: {k: round(f["reference"]["components"][s][k]) for k in REFERENCE} for s in SCN},
+                                                  "flags": f["reference"]["flags"]}}
             now[tk] = f
             records[tk] = _record(tk, f, scoring, stamp)
         ahead = quarters_after(snap, base["fiscal_quarter"], 4) if base else []
@@ -175,7 +181,7 @@ def build(con, cfg, led, as_of=None, include_pending=False):
                           "tier": e["tier"], "amount_type": e["amount_type"], "amount_usd": e["amount_usd"], "pct_of_ltm_revenue": _pct(e["amount_usd"], ltm),
                           "event_date": e["event_date"], "filing_or_pub_date": e["filing_or_pub_date"], "quote": e["quote"], "confidence": e["confidence"],
                           "assumptions": _js(e["assumptions"]), "proposed_contract_id": prop["contract_id"], "match_score": prop["score"] or None,
-                          "base_change_if_approved_usd": _if_approved(snap, e, prop, scoring, as_of, others, f and f["range"]["base"]),
+                          "contracts_change_if_approved_usd": _if_approved(snap, e, prop, scoring, as_of, others, f and f["contract_line"]["usd"]["base"]),
                           "source_url": docs[e["doc_id"]]["url"], "review_url": None,
                           "cli_command": f"python -m c2r review {e['event_key'][:8]} --approve{how}"})
         for kind, rs in (("BACKTEST", rows), ("LIVE", live)):
@@ -204,8 +210,8 @@ def _card(tk, kind, rows, f, scoring):
 def _record(tk, f, scoring, stamp):
     b = f["components"]["base"]
     row = {"ticker": tk, "target_quarter": f["target"]["fiscal_quarter"], "baseline_quarter": f["baseline"]["fiscal_quarter"], "baseline_version": f["baseline"]["version"],
-           "as_of_date": f["as_of_date"], "run_type": "LIVE", **{f"{s}_usd": f["range"][s] for s in SCN}, "comp_non_rpo": b["non_rpo"], "comp_backlog_draw": b["backlog_draw"],
-           "comp_new_contract": b["new_contract"], "comp_haircut": b["haircut"], "comp_guidance": b["guidance_blend"], "comp_calibration": b["calibration"],
+           "as_of_date": f["as_of_date"], "run_type": "LIVE", **{f"{s}_usd": f["range"][s] for s in SCN}, "comp_anchor": b["anchor"], "comp_non_rpo": 0, "comp_backlog_draw": 0,
+           "comp_new_contract": 0, "comp_haircut": 0, "comp_guidance": 0, "comp_calibration": b["calibration"],
            "components_json": f["components"], "draw_source": f["draw_source"], "guidance_mid": f["guidance"] and f["guidance"]["mid"], "scoring_hash": scoring_hash(scoring),
            "flags": f["flags"], "recorded_at": stamp}
     row["forecast_key"] = hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()[:16]

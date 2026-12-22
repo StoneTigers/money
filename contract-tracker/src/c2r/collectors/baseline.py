@@ -72,12 +72,12 @@ class _Release:
             self._docs = [(d["name"], sec.html_to_text(self.client.get_text(d["url"]))) for d in found]
         return self._docs
 
-    def for_period(self, end):
+    def for_period(self, end, near=None):
         """그 분기 끝 날짜와 매출 표가 있는 첨부 (파일이름, 본문)."""
         wanted = ft.long_date(end)
         for name, text in self.docs():
             if wanted in text or ft.quarter_end_in_release(text) == end:
-                if ft.release_revenue(text):
+                if ft.release_revenue(text, near):
                     return name, text
         return None
 
@@ -120,17 +120,17 @@ def _assign_pct(row, sources, got, doc_id):
         _put_text(row, sources, "rpo_12m_pct", pct, doc_id)
 
 
-def _guidance(row, sources, text, doc_id, label, ytd):
+def _guidance(row, sources, text, doc_id, label, end, ytd, revenue):
     """전망. 분기 전망이 있으면 그것을, 연간만 있고 한 분기 남았으면 (연간 - 누적)을 쓴다."""
     fy, q = label
     next_fy, next_q = (fy, q + 1) if q < 4 else (fy + 1, 1)
-    got = ft.next_quarter_guidance(text, next_q, next_fy)
+    got = ft.next_quarter_guidance(text, next_q, next_fy, _shift_quarter(end, 1), revenue)
     basis, method = "QUARTER", "TEXT"
     if got:
         low, high = got[0]
     else:
         # 3분기 보고 때만 남은 분기가 정확히 하나다.
-        got = ft.full_year_guidance(text, fy) if q == 3 else None
+        got = ft.full_year_guidance(text, fy, ytd, revenue) if q == 3 else None
         if not got or ytd is None or got[0][0] <= ytd:
             return
         low, high = got[0][0] - ytd, got[0][1] - ytd
@@ -166,13 +166,13 @@ def _clean(row):
     return {k: v for k, v in row.items() if v is not None}
 
 
-def _release_row(ticker, label, release, found, end, facts):
+def _release_row(ticker, label, release, found, end, facts, near):
     """1판: 보도자료에 적힌 것만."""
     name, text = found
     filing = release.filing
     doc_id = _doc_id(filing, name)
     values, sources = {}, {}
-    revenue = ft.release_revenue(text)
+    revenue = ft.release_revenue(text, near)
     _put_text(values, sources, "revenue", revenue, doc_id)
     got = _read_text(text, end)
     for field in TEXT_FIELDS:
@@ -180,7 +180,7 @@ def _release_row(ticker, label, release, found, end, facts):
             _put_text(values, sources, field, got.get(field), doc_id)
     _assign_pct(values, sources, got, doc_id)
     ytd = _ytd(facts, label, end, filing.filed, revenue[0] if revenue else None)
-    _guidance(values, sources, text, doc_id, label, ytd)
+    _guidance(values, sources, text, doc_id, label, end, ytd, revenue and revenue[0])
     row = _empty(ticker, label, 1)
     row.update(values)
     return _finish(row, sources, filing)
@@ -229,10 +229,16 @@ def _periodic_row(client, ticker, label, filing, end, facts, release, found, ver
         ytd = None
         if label[1] == 3 and values.get("revenue") is not None:
             ytd = _ytd(facts, label, end, known_by, values["revenue"])
-        _guidance(values, sources, found[1], _doc_id(release.filing, found[0]), label, ytd)
+        _guidance(values, sources, found[1], _doc_id(release.filing, found[0]), label, end, ytd, values.get("revenue"))
     row = _empty(ticker, label, version)
     row.update(values)
     return _finish(row, sources, filing)
+
+
+def _last_revenue(facts, end, known_by):
+    """직전 분기 매출. 발표문의 숫자 단위를 가리는 데 쓴다."""
+    got = xbrl.lookup(facts, "revenue", _shift_quarter(end, -1), known_by)
+    return got["value"] if got else None
 
 
 def build_baselines(client, ticker, cik, quarters=8):
@@ -248,7 +254,7 @@ def build_baselines(client, ticker, cik, quarters=8):
         return [], []
     facts = xbrl.fetch_facts(client, cik)
     releases = [_Release(client, f) for f in filings  # 최신순
-                if f.form == "8-K" and "2.02" in f.items]
+                if f.form == "8-K" and ("2.02" in f.items or tuple(f.items) == ("9.01",))]  # SEC 목록에 2.02가 빠진 실적 발표도 있다
     label = _labeler(facts, list(periodic.values()))
     ends = sorted(periodic)
 
@@ -260,7 +266,7 @@ def build_baselines(client, ticker, cik, quarters=8):
             break
         for _, text in release.docs():
             end = ft.quarter_end_in_release(text)
-            if end and _offset(end, ends[-1]) == 1 and release.for_period(end):
+            if end and _offset(end, ends[-1]) == 1 and release.for_period(end, _last_revenue(facts, end, release.filing.filed)):
                 pending_end = end
     all_ends = ends + ([pending_end] if pending_end else [])
     chosen = all_ends[-quarters:]
@@ -275,12 +281,13 @@ def build_baselines(client, ticker, cik, quarters=8):
                 continue
             if f.filed > _day(end, 120):
                 continue
-            found = candidate.for_period(end)
+            near = _last_revenue(facts, end, f.filed)
+            found = candidate.for_period(end, near)
             if found:
                 release = candidate
                 break
         if found:
-            rows.append(_release_row(ticker, label(end), release, found, end, facts))
+            rows.append(_release_row(ticker, label(end), release, found, end, facts, near))
         if filing:
             rows.append(_periodic_row(client, ticker, label(end), filing, end, facts, release, found,
                                       2 if found else 1))

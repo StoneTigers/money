@@ -38,7 +38,6 @@ calibration:
   max_bias_shift: 0.15          # 보정이 Base를 15% 넘게 움직이지 못하게 막음
 
 guidance:
-  blend_weight: 0.75            # 0 = 비교만, 1 = 회사 전망치만. 2026-12-22 사용자 결정. 전망치가 없는 분기는 자동으로 0
   gap_flag_pct: 0.15            # Base가 가이던스 중간값과 15% 넘게 벌어지면 경고
 
 dedupe:

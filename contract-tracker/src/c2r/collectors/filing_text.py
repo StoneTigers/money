@@ -227,10 +227,12 @@ def _guidance_ranges(text):
             yield quarter, year, low[0], high[0], text[quote_start:start + len(s)]
 
 
-def _guidance(text, want, quarter, year):
+def _guidance(text, want, quarter, year, fits=None):
     found = {}
     for q, y, low, high, quote in _guidance_ranges(text):
         if (q is None) != want or (quarter and q != quarter) or (year and y and y != year):
+            continue
+        if fits and not fits(low, high):
             continue
         found.setdefault((low, high), quote)
     if len(found) != 1:
@@ -239,26 +241,133 @@ def _guidance(text, want, quarter, year):
     return value, quote, 0.85
 
 
-def next_quarter_guidance(text, quarter=None, year=None):
-    """분기 매출 전망 ((low, high), 인용, 확신도). quarter/year를 주면 그 분기 것만."""
-    return _guidance(text, False, quarter, year)
+_Q_WORD = (r"(?P<w>first|second|third|fourth)[- ]quarter(?:\s+(?:of\s+)?(?:the\s+)?(?:fiscal\s+)?(?:year\s+)?(?P<wy>20\d\d))?"
+           r"|\bQ(?P<a>[1-4])(?:\s?(?:FY)?\s?['\u2019]?(?P<ay>20\d\d|\d\d))?\b"
+           r"|\b(?P<b>[1-4])Q(?:\s?['\u2019]?(?P<by>20\d\d|\d\d))?\b"
+           r"|quarter\s+ending\s+(?P<d>%s)" % _DATE)
+_Y_WORD = r"(?P<y>full[- ](?:fiscal[- ])?year|\bFY\s?['\u2019]?(?:20)?\d\d|\bFY\b|(?:fiscal\s+)?year\s+end(?:ing|ed)|fiscal\s+(?:year\s+)?20\d\d|20\d\d\s+(?:revenue\s+)?(?:outlook|guidance))"
+_PERIOD = re.compile("%s|%s" % (_Q_WORD, _Y_WORD), re.I)
+_LOOSE = re.compile(r"\$\s*\|?\s*" + _NUM + _UNIT + r"(?:\s*\|)?\s*(?:and|to|-|\u2013|\u2014|\|)\s*(?:approximately\s+)?(?:\$\s*)?\|?\s*" + _NUM + _UNIT, re.I)
+_POINT = re.compile(r"\$\s*" + _NUM + _UNIT, re.I)
+_NOT_SALES = r"EBITDA|loss|margin|income|expense|bookings|capital|interest|compensation|cash|growth|service|space systems|segment|products?|maritime"
 
 
-def full_year_guidance(text, year=None):
-    """연간 매출 전망 ((low, high), 인용, 확신도)."""
-    return _guidance(text, True, None, year)
+def _period_of(m, end):
+    """기간 표현 -> (분기 또는 'Y', 연도 또는 None). 날짜로 적힌 분기는 원하는 끝 날짜와 같은지만 본다."""
+    if m.group("y"):
+        return "Y", None
+    if m.group("d"):
+        return ("END" if end and re.sub(r"\s+", " ", m.group("d")).lower() == long_date(end).lower() else None), None
+    n = _ORDINAL[m.group("w").lower()] if m.group("w") else int(m.group("a") or m.group("b"))
+    y = m.group("wy") or m.group("ay") or m.group("by")
+    return n, (int(y) + (2000 if len(y) == 2 else 0)) if y else None
 
 
-def release_revenue(text):
-    """보도자료 손익계산서의 첫 매출 행에서 첫 번째 열(이번 분기)."""
+def _loose_guidance(text, want, year, end, fits):
+    """표와 느슨한 문장까지 읽는다. fits(금액)가 이번 분기 매출과 견줘 말이 되는지 확인하므로 엉뚱한 숫자는 버려진다."""
+    def same(m):
+        n, y = _period_of(m, end)
+        return n == "END" or n == want and (y is None or year is None or y == year)
+
+    def value(m):
+        u2 = m.group(4)
+        u1 = m.group(2) or u2
+        if not u1:
+            around = text[max(0, m.start() - 2500):m.end()]
+            u1 = u2 = "billion" if re.search(r"billion", around[-60:], re.I) else "million"
+        pair = _amount(m.group(1), u1, None), _amount(m.group(3), u2 or u1, None)
+        low, high = pair[0][0], pair[1][0]
+        return (low, high) if low <= high <= low * 1.6 and fits(low, high) else None
+
+    found, spot = {}, 0
+    lines = [(m.start(), m.group()) for m in re.finditer(r"[^\n]+", text)]
+    header = None  # (줄 번호, 가장 왼쪽 기간 표현, 그 줄)
+    for i, (_, line) in enumerate(lines):
+        marks = list(_PERIOD.finditer(line))
+        row = re.match(r"\W*(?:Total\s+)?(?:net\s+)?revenues?\b(?! excluding)", line, re.I)
+        hit = _LOOSE.search(line)
+        # 표: 앞쪽 머리줄의 첫 칸이 원하는 기간이고, 그 사이에 전망이라는 말이 있다
+        if row and hit and header and i - header[0] <= 12 and not re.search(_NOT_SALES, line[row.end():hit.start()], re.I) and not marks:
+            near = "\n".join(x for _, x in lines[max(0, header[0] - 4):i + 1])
+            if same(header[1]) and re.search(r"guidance|outlook|expect|forecast|ranges", near, re.I) and not re.search(r"months ended", header[2], re.I):
+                v = value(hit)
+                if v:
+                    found.setdefault(v, text[lines[header[0]][0]:lines[i][0] + len(line)])
+        if marks:
+            header = (i, marks[0], line)
+        for off, s in _sentences(line):
+            if not re.search(r"guid|outlook|expect|forecast|project", s, re.I) or re.search(r"months ended", s, re.I):
+                continue
+            for h in list(_LOOSE.finditer(s)) or (list(_POINT.finditer(s)) if want == "Y" else []):
+                before = s[:h.start()]
+                words = list(re.finditer(r"revenues?", before, re.I))
+                if not words or re.search(_NOT_SALES, before[words[-1].end():], re.I) or re.search(r"previous|prior|exceed|beat|run[- ]rate|annualized", before, re.I):
+                    continue
+                when = list(_PERIOD.finditer(before)) or list(_PERIOD.finditer(s[h.end():]))[:1]
+                if not when and i and header and i - header[0] <= 3:
+                    when = [header[1]]
+                if not when or not same(when[-1]):
+                    continue
+                if h.re is _POINT:
+                    a = _amount(h.group(1), h.group(2), None)
+                    v = (a[0], a[0]) if a and fits(a[0], a[0]) else None
+                else:
+                    v = value(h)
+                if v:
+                    found.setdefault(v, s)
+    if len(found) != 1:
+        return None
+    (v, quote), = found.items()
+    return v, quote, 0.75
+
+
+def next_quarter_guidance(text, quarter=None, year=None, end=None, revenue=None):
+    """분기 매출 전망 ((low, high), 인용, 확신도). quarter/year를 주면 그 분기 것만.
+    이번 분기 매출(revenue)을 주면 표에 적힌 전망까지 읽는다."""
+    fits = revenue and (lambda lo, hi: 0.4 * revenue <= lo and hi <= 2.5 * revenue)
+    got = _guidance(text, False, quarter, year, fits)
+    return got or (_loose_guidance(text, quarter, year, end, fits) if fits and quarter else None)
+
+
+def full_year_guidance(text, year=None, ytd=None, revenue=None):
+    """연간 매출 전망 ((low, high), 인용, 확신도). 누적 매출(ytd)을 주면 남은 분기 몫이 말이 되는 표현까지 읽는다."""
+    fits = ytd and revenue and (lambda lo, hi: 0.3 * revenue <= lo - ytd and hi - ytd <= 2.5 * revenue)
+    got = _guidance(text, True, None, year, fits)
+    return got or (_loose_guidance(text, "Y", year, None, fits) if fits else None)
+
+
+def _quarter_column(text, pos):
+    """pos 앞의 가장 가까운 표 머리에서 첫 열이 분기인지. 머리가 없으면 분기로 본다."""
+    heads = list(re.finditer(r"\b(three|six|nine|twelve)\s+months\s+ended|\b(?:fiscal\s+)?years?\s+ended", text[max(0, pos - 4000):pos], re.I))
+    if not heads:
+        return True
+    first = heads[-1]
+    for h in reversed(heads[:-1]):
+        if first.start() - h.end() > 60:
+            break
+        first = h
+    return (first.group(1) or "").lower() == "three"
+
+
+def release_revenue(text, near=None):
+    """보도자료 손익계산서의 첫 분기 매출 행에서 첫 번째 열(이번 분기).
+    near(직전 분기 매출)를 주면 천·백만 단위를 그 크기에 맞춰 정하고, 5배 넘게 다른 값은 버린다."""
     scale_marks = [(m.start(), _SCALE[m.group(1).lower()[:-1]])
                    for m in re.finditer(r"\bin (thousands|millions)\b", text, re.I)]
     for m in re.finditer(r"^(?:Total )?(?:net )?[Rr]evenues? \| (?:\$ \| )?" + _NUM + r"(?= \||$)",
                          text, re.M):
-        prior = [s for pos, s in scale_marks if pos < m.start()]
-        if not prior or "," not in m.group(1):
+        if not _quarter_column(text, m.start()):
             continue
-        return int(round(float(m.group(1).replace(",", "")) * prior[-1])), m.group(), 0.85
+        number = float(m.group(1).replace(",", ""))
+        if near and "," not in m.group(1) and not re.search(r"three\s+months\s+ended", text[max(0, m.start() - 1500):m.start()], re.I):
+            continue  # 쉼표도 분기 머리도 없으면 전망표의 숫자일 수 있다
+        if near:
+            scale = next((s for s in (1, 10**3, 10**6) if near / 5 <= number * s <= near * 5), None)
+        else:
+            prior = [s for pos, s in scale_marks if pos < m.start()]
+            scale = prior[-1] if prior and "," in m.group(1) else None
+        if scale:
+            return int(round(number * scale)), m.group(), 0.85
     return None
 
 

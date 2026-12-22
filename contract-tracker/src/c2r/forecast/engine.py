@@ -1,5 +1,9 @@
 """다음 분기 매출 추정. 보정 전 값까지 계산한다.
 
+기준 예측(anchored) = 회사 전망치. 없으면 직전 분기 매출.
+전망치가 나온 뒤에 생기거나 바뀐 계약은 따로 계산해 보여 주기만 하고 기준 예측에 더하지 않는다.
+
+참고용 수주잔고 식(raw_forecast)
 매출 = 수주잔고에 없는 매출 + 수주잔고 인식분 + 새 계약 몫 × (1 - 지연) - 해지·축소
 """
 import datetime as dt
@@ -7,7 +11,7 @@ from dataclasses import dataclass, field, replace
 from statistics import median
 
 from ..ledger.fold import fold_contracts
-from ..timeutil import add_months, to_cutoff
+from ..timeutil import add_months, ny_date, to_cutoff
 from .allocate import cut_in, firm_and_optional, spread, window
 
 SCN = ("bear", "base", "bull")
@@ -237,10 +241,8 @@ def raw_forecast(snap, as_of, scoring, weights=None, slip=None):
     comp["bull"]["new_contract"] += widen * sum(comp["bull"].values())
 
     g = guidance_for(snap, cutoff, target["fiscal_quarter"])
-    guide = g and {"low": g["guidance_low"] or g["guidance_mid"], "mid": g["guidance_mid"], "high": g["guidance_high"] or g["guidance_mid"]}
-    blend = scoring["guidance"]["blend_weight"] if guide else 0.0
-    for s, k in zip(SCN, ("low", "mid", "high")):
-        comp[s]["guidance_blend"] = blend * (guide[k] - sum(comp[s].values())) if blend else 0.0
+    guide = g and {"low": g["guidance_low"] or g["guidance_mid"], "mid": g["guidance_mid"], "high": g["guidance_high"] or g["guidance_mid"],
+                   "published": g["filing_or_pub_date"]}
     raw = {s: max(0.0, sum(comp[s].values())) for s in SCN}
     if any(e["event_class"] == "M_AND_A" and _day(e) > n["period_end"] for e in events):
         flags.append("M_AND_A")
@@ -249,3 +251,24 @@ def raw_forecast(snap, as_of, scoring, weights=None, slip=None):
     return {"ticker": snap.ticker, "as_of_date": cutoff, "target": target, "baseline": n, "components": comp, "raw": raw, "contracts": parts,
             "draw_source": source, "draw_inputs": {"amount": amount, "pct_12m": p12}, "residuals": residuals, "guidance": guide,
             "undisclosed_widen_pct": widen, "slip": slip, "flags": flags}
+
+
+def anchored(snap, as_of, scoring, weights=None, slip=None):
+    """기준 예측. 수주잔고 식의 결과는 reference에 참고로만 담는다."""
+    f = raw_forecast(snap, as_of, scoring, weights, slip)
+    n, g, slip = f["baseline"], f["guidance"], f["slip"]
+    f["reference"] = {"range": f["raw"], "components": f["components"], "draw_source": f["draw_source"], "draw_inputs": f["draw_inputs"], "flags": f["flags"]}
+    f["anchor_source"] = "GUIDANCE" if g else "LAST_QUARTER"
+    f["raw"] = {s: float(g[k] if g else n["revenue"]) for s, k in zip(SCN, ("low", "mid", "high"))}
+    f["components"] = {s: {"anchor": f["raw"][s]} for s in SCN}
+    # 전망치 발표일까지 나온 계약은 전망치에 이미 들어 있다고 본다. 전망치가 없으면 기준 분기 말 뒤의 계약을 센다
+    since = max(n["period_end"], ny_date(g["published"])) if g else n["period_end"]
+    events = [e for e in snap.events if e["review_status"] in OK_EVENT and e["filing_or_pub_date"] <= f["as_of_date"]]
+    f["contracts"] = contract_parts(events, since, f["target"], scoring, weights or default_weights(scoring))
+    for p in f["contracts"]:
+        p["contribution"] = {s: p["new"][s] * (1 - slip * scoring["delay"][s]) - p["cut"] for s in SCN}
+    before = {e.get("contract_id") for e in events if _day(e) <= since}
+    f["contract_line"] = {"since": since, "usd": {s: sum(p["contribution"][s] for p in f["contracts"]) for s in SCN},
+                          "undisclosed": sum(p["widens_bull"] and p["contract_id"] not in before for p in f["contracts"])}
+    f["flags"] = [x for x in f["flags"] if x.startswith("M_AND_A")] + ([] if g else ["NO_GUIDANCE"])
+    return f

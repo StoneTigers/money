@@ -7,9 +7,11 @@ import pytest
 from c2r.cli import main
 from c2r.config import load_config
 from c2r.export.bundle import ExportError, _check, build
+from c2r.forecast.run import snapshot, walk
 from c2r.review.base import ReviewService
 from c2r.store.db import connect, rebuild
 from c2r.store.ledger import Ledger
+from c2r.timeutil import now_utc
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,9 +48,11 @@ def test_approved_baselines_give_forecast_that_adds_up_and_is_saved_once(real):
     for s, total in d["range_usd"].items():
         assert sum(d["components_usd"][s].values()) == total
     assert len((real / "ledger/RKLB/forecasts.jsonl").read_text(encoding="utf-8").splitlines()) == 1
-    # 스펙 3-5 표의 실제 숫자. 보정 전 값이 공시로 손계산한 값과 같아야 한다
+    assert d["anchor_source"] == "GUIDANCE" and d["components_usd"]["base"]["anchor"] == 280_000_000
+    # 스펙 3-5 표의 실제 숫자. 참고로 보여 주는 수주잔고 식이 공시로 손계산한 값과 같아야 한다
     con = connect(real / "data/c2r.sqlite")
-    rows = con.execute("SELECT target_quarter, base_usd - comp_calibration - comp_guidance FROM forecasts WHERE run_type='BACKTEST' ORDER BY 1").fetchall()
+    snap = snapshot(con, "RKLB")
+    rows = [(r["fiscal_quarter"], r["forecast"]["reference"]["range"]["base"]) for r in walk(snap, load_config(real).scoring, now_utc())]
     con.close()
     assert [(r[0], round(r[1] / 1e6, 1)) for r in rows] == [("2025Q1", 133.4), ("2025Q2", 149.4), ("2025Q3", 144.3), ("2025Q4", 156.2),
                                                             ("2026Q1", 173.8), ("2026Q2", 216.9), ("2026Q3", 291.5)]

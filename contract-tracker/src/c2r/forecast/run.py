@@ -6,7 +6,7 @@ import math
 from ..store import pit
 from ..timeutil import day_before, to_cutoff
 from . import calibrate
-from .engine import SCN, NoForecast, Snapshot, guidance_for, known_quarters, raw_forecast
+from .engine import SCN, NoForecast, Snapshot, anchored, known_quarters
 
 
 def scoring_hash(scoring):
@@ -22,13 +22,13 @@ def snapshot(con, ticker, include_pending=False):
 def _raw(snap, as_of, scoring):
     cutoff = to_cutoff(as_of)
     slip, pr = calibrate.learned([e for e in snap.events if e["filing_or_pub_date"] <= cutoff], scoring)
-    f = raw_forecast(snap, as_of, scoring, pr["weights"], slip["applied"])
+    f = anchored(snap, as_of, scoring, pr["weights"], slip["applied"])
     f["slippage"], f["pr"] = slip, pr
     return f
 
 
 def walk(snap, scoring, cutoff, others=()):
-    """실적이 나온 분기마다 발표 하루 전으로 돌아가 예측하고 채점한다. others = [(종목, 실적 공표 시각, 오차)]"""
+    """실적이 나온 분기마다 발표 하루 전으로 돌아가 예측하고 채점한다. others = [(종목, 실적 공표 시각, 오차, 기준의 종류)]"""
     key = (scoring_hash(scoring), cutoff, tuple(others))
     if key in snap._cache:
         return snap._cache[key]
@@ -48,8 +48,13 @@ def walk(snap, scoring, cutoff, others=()):
 
 
 def finish(f, done, others, scoring):
+    # 버릇은 전망치가 있던 분기에서만 배운다. 직전 분기 매출을 기준으로 쓴 분기는 Base를 옮기지 않고 범위의 폭만 배운다
+    kind = f["anchor_source"]
+    done = [r for r in done if r["forecast"]["anchor_source"] == kind]
     adj = calibrate.adjustment([r["log_error"] for r in done], [r["in_band"] for r in done],
-                               [(tk, e) for tk, at, e in others if at <= f["as_of_date"]], scoring)
+                               [(tk, e) for tk, at, e, k in others if at <= f["as_of_date"] and k == kind], scoring, move=kind == "GUIDANCE")
+    if len(done) < scoring["non_rpo"]["lookback_quarters"]:
+        f["flags"].append("LOW_DATA")
     final = calibrate.apply(f["raw"], adj, scoring)
     f["range"] = {s: round(final[s]) for s in SCN}
     for s in SCN:  # 항목을 더하면 예측값과 1달러까지 같게 만든다
@@ -77,7 +82,7 @@ def forecast(snap, as_of, scoring, others=()):
 
 
 def other_errors(snaps, ticker, scoring, cutoff):
-    return tuple((t, r["published"], r["log_error"]) for t, s in sorted(snaps.items()) if t != ticker for r in walk(s, scoring, cutoff))
+    return tuple((t, r["published"], r["log_error"], r["forecast"]["anchor_source"]) for t, s in sorted(snaps.items()) if t != ticker for r in walk(s, scoring, cutoff))
 
 
 def summary(rows):

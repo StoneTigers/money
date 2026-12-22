@@ -1,6 +1,6 @@
 {
- "schema_version": "1.0.0",
- "generated_at": "2026-12-22T07:26:29Z",
+ "schema_version": "2.0.0",
+ "generated_at": "2026-12-22T08:03:18Z",
  "is_sample": false,
  "is_preview": false,
  "tickers": [
@@ -15,12 +15,12 @@
    "target_quarter": "2026Q4",
    "as_of_date": "2026-12-22",
    "forecast": {
-    "bear": 274157111,
-    "base": 296356451,
-    "bull": 320640095
+    "bear": 264889191,
+    "base": 286039282,
+    "bull": 309147174
    },
    "guidance_mid_usd": 280000000,
-   "base_vs_guidance_pct": 0.0584,
+   "base_vs_guidance_pct": 0.0216,
    "ltm_revenue_usd": 881900000,
    "pending_count": 23,
    "pending_baselines": 0,

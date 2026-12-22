@@ -1,4 +1,3 @@
-import copy
 import math
 from pathlib import Path
 
@@ -6,13 +5,12 @@ import pytest
 
 from c2r.config import load_config
 from c2r.forecast import calibrate
-from c2r.forecast.engine import NoForecast, Snapshot, raw_forecast
+from c2r.forecast.engine import NoForecast, Snapshot, anchored, raw_forecast
 from c2r.forecast.run import forecast, summary, walk
 from c2r.timeutil import day_before, ny_date, to_cutoff
 
 ROOT = Path(__file__).resolve().parents[1]
 SC = load_config(ROOT).scoring
-SC["guidance"]["blend_weight"] = 0.0  # 식 자체를 확인하는 시험이라 회사 전망치를 섞지 않는다
 M = 1_000_000
 
 
@@ -211,13 +209,48 @@ def test_slippage_and_reliability_move_within_limits():
     assert pr["weights"][3]["base"] == 0.1  # 시작값 0.075에서 한계까지
 
 
-def test_guidance_blend_is_visible_when_on():
-    snap = hand_example()
-    snap.baselines[1].update(guidance_quarter="2026Q3", guidance_low=50 * M, guidance_mid=52 * M, guidance_high=54 * M)
-    assert raw_forecast(snap, "2026-11-04", SC)["components"]["base"]["guidance_blend"] == 0
-    sc = copy.deepcopy(SC)
-    sc["guidance"]["blend_weight"] = 1.0
-    assert raw_forecast(snap, "2026-11-04", sc)["raw"]["base"] == pytest.approx(52 * M)
+def guided(revs, mids, events=()):
+    """분기마다 다음 분기 전망치를 함께 발표한 회사. mids의 None은 전망치 없음."""
+    ends = [("2025-01-01", "2025-03-31"), ("2025-04-01", "2025-06-30"), ("2025-07-01", "2025-09-30"), ("2025-10-01", "2025-12-31"), ("2026-01-01", "2026-03-31")]
+    cal = [quarter(f"{b[:4]}Q{int(b[5:7]) // 3}", a, b) for a, b in ends]
+    pubs = ["2025-05-08", "2025-08-07", "2025-11-10", "2026-02-26", "2026-05-07"]
+    names = [q["fiscal_quarter"] for q in cal] + ["2026Q2"]
+    rows = [base(n, p + "T21:00:00Z", r * M, rpo=400 * M, rpo_12m_pct=0.5, **({"guidance_quarter": nx, "guidance_low": (g - 2) * M, "guidance_mid": g * M, "guidance_high": (g + 2) * M} if g else {}))
+            for n, nx, p, r, g in zip(names, names[1:], pubs, revs, mids)]
+    return Snapshot("X", cal[:len(revs)], rows, list(events))
+
+
+def test_base_is_guidance_plus_the_habit_learned_from_guided_quarters():
+    f = forecast(guided([50, 55, 66, 77], [50, 60, 70, 80]), "2026-05-01", SC)
+    assert f["anchor_source"] == "GUIDANCE" and f["components"]["base"]["anchor"] == 80 * M
+    habit = 3 / 7 * math.log(1.1)  # 세 번 모두 10% 넘겼고, 자료가 적어 3/7만 반영
+    assert f["range"]["base"] / M == pytest.approx(80 * math.exp(habit), abs=1e-3)
+
+
+def test_quarters_without_guidance_do_not_teach_the_habit():
+    f = forecast(guided([50, 55, 110, 77], [50, None, 70, 80]), "2026-05-01", SC)
+    assert f["adjustment"]["n"] == 2  # 전망치 없이 두 배로 뛴 2025Q3는 세지 않는다
+    assert f["range"]["base"] / M == pytest.approx(80 * math.exp(2 / 6 * math.log(1.1)), abs=1e-3)
+
+
+def test_without_guidance_base_is_last_quarter_unchanged():
+    f = forecast(guided([50, 55, 66, 77], [None] * 4), "2026-05-01", SC)
+    assert f["anchor_source"] == "LAST_QUARTER" and f["range"]["base"] == 77 * M and "NO_GUIDANCE" in f["flags"]
+    assert f["range"]["bear"] < 77 * M < f["range"]["bull"] and f["adjustment"]["n"] == 3
+
+
+def test_contract_after_guidance_is_shown_but_never_added():
+    year = {"service_start": "2026-01-01", "service_end": "2026-12-31"}
+    line = lambda day: forecast(guided([50, 55, 66, 77], [50, 60, 70, 80], [ev("a", "A", day, amount_usd=365 * M, **year)]), "2026-05-01", SC)
+    before, after = line("2026-02-20"), line("2026-03-02")  # 전망치 발표는 2026-02-26
+    assert before["contract_line"]["usd"]["base"] == 0 and after["contract_line"]["usd"]["base"] / M == pytest.approx(90 * 0.975 * (1 - 1 / 6 * 0.5))
+    assert before["range"] == after["range"]
+
+
+def test_backlog_formula_is_reference_only():
+    s = guided([50, 55, 66, 77], [50, 60, 70, 80])
+    f, g = anchored(s, "2026-05-01", SC), raw_forecast(s, "2026-05-01", SC)
+    assert f["reference"]["range"] == g["raw"] and f["raw"]["base"] == 80 * M
 
 
 def test_scorecard_compares_same_quarters():

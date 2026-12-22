@@ -124,8 +124,8 @@ def save_results(con, tk, records, rows, hash_):
         f, b = r["forecast"], r["forecast"]["components"]["base"]
         fid = _insert(con, "forecasts", {
             "ticker": tk, "target_quarter": r["fiscal_quarter"], "baseline_id": bid(f["baseline"]["fiscal_quarter"], f["baseline"]["version"]), "as_of_date": r["as_of"],
-            "run_type": "BACKTEST", "bear_usd": r["bear"], "base_usd": r["base"], "bull_usd": r["bull"], "comp_non_rpo": b["non_rpo"], "comp_backlog_draw": b["backlog_draw"],
-            "comp_new_contract": b["new_contract"], "comp_haircut": b["haircut"], "comp_guidance": b["guidance_blend"], "comp_calibration": b["calibration"],
+            "run_type": "BACKTEST", "bear_usd": r["bear"], "base_usd": r["base"], "bull_usd": r["bull"], "comp_anchor": b["anchor"], "comp_non_rpo": 0, "comp_backlog_draw": 0,
+            "comp_new_contract": 0, "comp_haircut": 0, "comp_guidance": 0, "comp_calibration": b["calibration"],
             "components_json": f["components"], "draw_source": f["draw_source"], "guidance_mid": r["guidance_mid"], "scoring_hash": hash_, "flags": f["flags"],
             "is_final_pre_earnings": 1, "recorded_at": stamp})
         done, a, slip, pr = rows[:i], f["adjustment"], f["slippage"], f["pr"]

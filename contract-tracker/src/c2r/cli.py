@@ -139,8 +139,7 @@ def _snap(con, cfg, t, pending):
     return snapshot(con, t["ticker"], pending)
 
 
-NAMES = {"non_rpo": "수주잔고에 없는 매출", "backlog_draw": "수주잔고에서 나올 매출", "new_contract": "새 계약 몫", "haircut": "해지·축소·지연 차감",
-         "guidance_blend": "회사 전망치를 섞은 영향", "calibration": "과거 오차 보정"}
+ANCHOR = {"GUIDANCE": "회사 전망치 중간값", "LAST_QUARTER": "직전 분기 매출 (회사 전망치 없음, 참고용)"}
 
 
 def cmd_forecast(a, cfg, led):
@@ -162,9 +161,13 @@ def cmd_forecast(a, cfg, led):
             r, g = f["range"], f["guidance"]
             print(f"{t['ticker']} {f['target']['fiscal_quarter']}  Bear {usd(r['bear'])}  Base {usd(r['base'])}  Bull {usd(r['bull'])}"
                   + (f"  회사 전망치 중간값 {usd(g['mid'])}" if g else "  회사 전망치 없음"))
-            for k, v in f["components"]["base"].items():
-                if v:
-                    print(f"    {NAMES[k]}: {usd(v)}")
+            c, line = f["components"]["base"], f["contract_line"]
+            print(f"    {ANCHOR[f['anchor_source']]}: {usd(c['anchor'])}")
+            if c["calibration"]:
+                print(f"    버릇 보정(지난 분기들에 회사가 전망치를 넘기거나 밑돈 만큼): {usd(c['calibration'])}")
+            if f["contracts"]:
+                print(f"    따로 봄, 위 숫자에 넣지 않음: {line['since']} 뒤에 생기거나 바뀐 계약 {usd(round(line['usd']['base']))}")
+            print(f"    참고, 수주잔고 식: {usd(round(f['reference']['range']['base']))}")
             if f["flags"]:
                 print("    표시: " + ", ".join(f["flags"]))
     finally:
@@ -176,10 +179,6 @@ def cmd_backtest(a, cfg, led):
     from .timeutil import now_utc
     con = connect(rebuild(cfg, led))
     sc = cfg.scoring
-    if a.blend is not None:
-        if not 0 <= a.blend <= 1:
-            raise ConfigError("--blend는 0과 1 사이여야 합니다")
-        sc = {**sc, "guidance": {**sc["guidance"], "blend_weight": a.blend}}
     try:
         now = now_utc()
         snaps = {t["ticker"]: _snap(con, cfg, t, a.include_pending) for t in cfg.active()}
@@ -254,7 +253,6 @@ def parser():
     f.add_argument("--as-of")
     k = s.add_parser("backtest", help="과거 분기마다 발표 하루 전으로 돌아가 예측하고 실제와 비교")
     k.add_argument("--quarters", type=int, default=8)
-    k.add_argument("--blend", type=float, help="회사 전망치를 섞는 비율을 바꿔 시험 (0~1)")
     x = s.add_parser("export", help="화면용 JSON 만들기")
     x.add_argument("--out")
     for q in (f, k):

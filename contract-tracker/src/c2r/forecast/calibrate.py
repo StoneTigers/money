@@ -1,4 +1,7 @@
-"""실적이 나온 뒤의 자동 보정. 자료가 적을수록 시작값 쪽으로 당긴다(수축)."""
+"""실적이 나온 뒤의 자동 보정. 자료가 적을수록 시작값 쪽으로 당긴다(수축).
+
+전망치가 있는 분기에서는 이 보정이 '버릇 보정'이다: 회사가 지난 분기들에 자기 전망치를 얼마나 넘기거나 밑돌았는지 반영한다.
+"""
 import math
 from statistics import median
 
@@ -53,12 +56,12 @@ def _global_prior(others, c):
     return median(median(v) for v in by.values())
 
 
-def adjustment(errors, in_band, others, scoring):
-    """지난 오차 ln(실제/보정 전 Base)로 Base의 위치와 범위의 폭을 정한다."""
+def adjustment(errors, in_band, others, scoring, move=True):
+    """지난 오차 ln(실제/보정 전 Base)로 Base의 위치와 범위의 폭을 정한다. move=False면 폭만 정하고 Base는 그대로 둔다."""
     c = scoring["calibration"]
     n, kb = len(errors), c["shrink_k"]["bias"]
-    mean = sum(errors) / n if n else 0.0
-    prior = _global_prior(others, c)
+    mean = sum(errors) / n if n and move else 0.0
+    prior = _global_prior(others, c) if move else 0.0
     b = n / (n + kb) * mean + kb / (n + kb) * prior
     cap = c["max_bias_shift"]
     b = min(math.log(1 + cap), max(math.log(1 - cap), b))

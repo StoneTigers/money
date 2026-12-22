@@ -213,6 +213,37 @@ def test_guidance():
     assert ft.next_quarter_guidance(other) is None and ft.full_year_guidance(other) is None
 
 
+def test_guidance_in_tables_and_loose_sentences():
+    M = 10**6
+    nq = lambda text, q, y, rev, end=None: (ft.next_quarter_guidance(text, q, y, end, rev * M) or [None])[0]
+    kratos = ("Our fourth quarter and full year 2023 guidance ranges are as follows:\nCurrent Guidance Range\n$M | Q423 | FY23\n"
+              "Revenues | $237 - $257 | $1,000 - $1,020\n(in millions)")
+    assert nq(kratos, 4, 2023, 274) == (237 * M, 257 * M)
+    c3 = "guidance for the third quarter:\n(in millions) | Third Quarter Fiscal 2026 Guidance | Full Year Fiscal 2026 Guidance\nTotal revenue | $72.0 - $80.0 | $289.5 - $309.5"
+    assert nq(c3, 3, 2026, 75) == (72 * M, 80 * M) and nq(c3, 4, 2026, 75) is None
+    planet = ("For the fourth quarter of fiscal year 2024, ending January 31, 2024, Planet expects revenue to be in the range of approximately "
+              "$56 million to $59 million")
+    assert nq(planet, 4, 2024, 55) == (56 * M, 59 * M) and nq(planet, 1, 2025, 55) is None
+    spire = "The Company expects revenue to be in a range of $19.5 million to $21.5 million for the quarter ending September 30, 2025."
+    assert nq(spire, 3, 2025, 19, "2025-09-30") == (19_500_000, 21_500_000) and nq(spire, 4, 2025, 19, "2025-12-31") is None
+    actual = "Three Months Ended | Q4 2025 | Q4 2024\nRevenue | $ | 81.2 | $ | 84.4"
+    assert nq(actual, 4, 2025, 80) is None  # 실적표는 전망이 아니다
+    redwire = "For the full year ended December 31, 2024, Redwire affirms that it is forecasting revenues of $310 million."
+    assert ft.full_year_guidance(redwire, 2024, 234 * M, 68 * M)[0] == (310 * M, 310 * M)
+    assert ft.full_year_guidance(redwire, 2024) is None
+
+
+def test_release_revenue_takes_the_quarter_and_the_right_unit():
+    year_first = ("(In thousands)\nYear Ended December 31, | 2024 | 2023\nRevenues | $ | 198,548 | $ | 209,921\n" + "x" * 80 +
+                  "\nThree Months Ended December 31, | 2024 | 2023\nRevenues | $ | 47,381 | $ | 51,892")
+    assert ft.release_revenue(year_first)[0] == 47_381_000
+    side = "RESULTS FOR THE THREE AND NINE MONTHS ENDED\n" + "x" * 80 + "\n(in thousands)\nThree Months Ended | Nine Months Ended\nRevenues | $ | 67,661 | $ | 63,057 | $ | 184,601"
+    assert ft.release_revenue(side)[0] == 67_661_000
+    wrong_unit = "Outlook in millions\nThree Months Ended September 30, | Nine Months Ended September 30,\nRevenues | $ | 33,988 | $ | 40,651"
+    assert ft.release_revenue(wrong_unit, 38_000_000)[0] == 33_988_000
+    assert ft.release_revenue("Three Months Ended\nRevenue | $ | 14.5 | $ | 15.5\n", 900_000_000) is None
+
+
 def test_short_term_expedient():
     used = ("We do not disclose remaining performance obligations for contracts with an original "
             "expected duration of one year or less.")

@@ -193,7 +193,8 @@ CREATE TABLE forecasts (
   bear_usd          INTEGER NOT NULL,
   base_usd          INTEGER NOT NULL,
   bull_usd          INTEGER NOT NULL,
-  comp_non_rpo      INTEGER NOT NULL,                          -- 식의 항목별 Base 값
+  comp_anchor       INTEGER NOT NULL DEFAULT 0,                -- 기준: 회사 전망치 중간값 또는 직전 분기 매출
+  comp_non_rpo      INTEGER NOT NULL,                          -- 이 줄부터 comp_guidance까지는 예전 식(전망치 섞기)의 항목. 지금은 0
   comp_backlog_draw INTEGER NOT NULL,
   comp_new_contract INTEGER NOT NULL,
   comp_haircut      INTEGER NOT NULL,                          -- 0 또는 음수

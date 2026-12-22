@@ -1,12 +1,12 @@
 {
- "schema_version": "1.0.0",
- "generated_at": "2026-12-22T07:26:29Z",
+ "schema_version": "2.0.0",
+ "generated_at": "2026-12-22T08:03:18Z",
  "is_sample": false,
  "is_preview": false,
  "global": {
   "n_quarters": 7,
-  "mape": 0.027153691299381028,
-  "bias": 0.021522885823804187,
+  "mape": 0.023544282468863066,
+  "bias": 0.019863916659315178,
   "band_coverage": 1.0,
   "guidance_mape": 0.03282689885402745
  },
@@ -16,11 +16,11 @@
    "through_quarter": "2026Q3",
    "run_type": "BACKTEST",
    "n_quarters": 7,
-   "mape": 0.0272,
-   "bias": 0.0215,
+   "mape": 0.0235,
+   "bias": 0.0199,
    "band_coverage": 1.0,
    "guidance_mape": 0.0328,
-   "mape_vs_guidance": 0.0272,
+   "mape_vs_guidance": 0.0235,
    "beats_guidance": true,
    "slippage": {
     "n": 0,
@@ -32,8 +32,8 @@
     "score": null
    },
    "applied": {
-    "bias_shift": 0.0206,
-    "sigma": 0.0701,
+    "bias_shift": 0.0213,
+    "sigma": 0.0692,
     "width_multiplier": 0.8727,
     "slip": 0.2,
     "tier_weights": "기본값"
