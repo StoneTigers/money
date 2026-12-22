@@ -10,6 +10,7 @@ KEYS = {
     "calendar": ("fiscal_quarter", "period_start", "period_end", "is_estimated"),
     "baselines": ("fiscal_quarter", "version"),
     "reviews": ("review_id",),
+    "forecasts": ("forecast_key",),
 }
 
 

@@ -1,0 +1,19 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-22T07:23:59Z",
+ "is_sample": false,
+ "is_preview": false,
+ "ticker": "CRWV",
+ "cik": "0001769628",
+ "company_name": "CoreWeave",
+ "sector_tags": [
+  "AI 인프라"
+ ],
+ "baseline": null,
+ "forecast": null,
+ "no_forecast_reason": "승인된 분기 실적이 없습니다",
+ "contracts": [],
+ "events": [],
+ "capital_events": [],
+ "history": []
+}

@@ -197,9 +197,10 @@ CREATE TABLE forecasts (
   comp_backlog_draw INTEGER NOT NULL,
   comp_new_contract INTEGER NOT NULL,
   comp_haircut      INTEGER NOT NULL,                          -- 0 또는 음수
+  comp_guidance     INTEGER NOT NULL DEFAULT 0,                -- 가이던스를 섞어 바뀐 금액 (기본은 0)
   comp_calibration  INTEGER NOT NULL,                          -- 보정으로 바뀐 금액
   components_json   TEXT NOT NULL,                             -- Bear/Base/Bull 전체 내역과 계약별 기여
-  draw_source       TEXT NOT NULL CHECK (draw_source IN ('RPO_12M','BACKLOG_12M','RPO_DEFAULT_PCT','CONTRACT_LEDGER','NONE')),
+  draw_source       TEXT NOT NULL CHECK (draw_source IN ('RPO_12M','BACKLOG_12M','RPO_DEFAULT_PCT','LEARNED_RATE','CONTRACT_LEDGER','NONE')),
   guidance_mid      INTEGER,                                   -- 비교용. 합산하지 않는다
   scoring_hash      TEXT NOT NULL,                             -- scoring.yaml 지문. 같은 값이면 같은 결과
   flags             TEXT NOT NULL DEFAULT '[]',                -- 'M_AND_A','GUIDANCE_GAP','LOW_DATA' 등

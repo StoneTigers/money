@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-22T07:23:59Z",
+ "is_sample": false,
+ "is_preview": false,
+ "tickers": [
+  {
+   "ticker": "RKLB",
+   "cik": "0001819994",
+   "company_name": "Rocket Lab",
+   "sector_tags": [
+    "방산/우주"
+   ],
+   "active": true,
+   "target_quarter": "2026Q4",
+   "as_of_date": "2026-12-22",
+   "forecast": {
+    "bear": 288132802,
+    "base": 327961749,
+    "bull": 378737698
+   },
+   "guidance_mid_usd": 280000000,
+   "base_vs_guidance_pct": 0.1713,
+   "ltm_revenue_usd": 881900000,
+   "pending_count": 23,
+   "pending_baselines": 0,
+   "flags": [
+    "M_AND_A_PENDING",
+    "GUIDANCE_GAP"
+   ],
+   "detail_path": "tickers/RKLB.json"
+  },
+  {
+   "ticker": "IONQ",
+   "cik": "0001824920",
+   "company_name": "IonQ",
+   "sector_tags": [
+    "양자"
+   ],
+   "active": true,
+   "target_quarter": null,
+   "as_of_date": null,
+   "forecast": null,
+   "guidance_mid_usd": null,
+   "base_vs_guidance_pct": null,
+   "ltm_revenue_usd": null,
+   "pending_count": 0,
+   "pending_baselines": 0,
+   "flags": [
+    "NO_FORECAST"
+   ],
+   "detail_path": "tickers/IONQ.json"
+  },
+  {
+   "ticker": "CRWV",
+   "cik": "0001769628",
+   "company_name": "CoreWeave",
+   "sector_tags": [
+    "AI 인프라"
+   ],
+   "active": true,
+   "target_quarter": null,
+   "as_of_date": null,
+   "forecast": null,
+   "guidance_mid_usd": null,
+   "base_vs_guidance_pct": null,
+   "ltm_revenue_usd": null,
+   "pending_count": 0,
+   "pending_baselines": 0,
+   "flags": [
+    "NO_FORECAST"
+   ],
+   "detail_path": "tickers/CRWV.json"
+  }
+ ],
+ "totals": {
+  "active_tickers": 3,
+  "pending_events": 23
+ },
+ "disclaimer": "정보 제공용이며 투자 권유가 아닙니다."
+}

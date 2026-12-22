@@ -15,7 +15,7 @@ undisclosed_bull_widen: {per_event_pct: 0.01, max_pct: 0.05}   # 비공개 1건�
 
 backlog_draw:     # 12개월 내 인식분 가운데 다음 분기에 잡히는 비율
   first_quarter_share: {bear: 0.22, base: 0.25, bull: 0.29}   # RKLB 7개 분기 실측 0.23~0.29 참고
-  default_12m_pct: 0.40                                       # 회사가 비율을 안 밝힐 때 (신뢰도 낮음 표시)
+  default_12m_pct: 0.40                                       # 회사가 비율을 안 밝히고 배울 과거 분기도 없을 때 (신뢰도 낮음 표시)
 non_rpo:          # 수주잔고에 없는 매출 (분기 안에 계약하고 바로 끝나는 일 등)
   lookback_quarters: 4
   method: median
@@ -28,7 +28,8 @@ calibration:
   target_coverage: 0.80
   z: 1.28                       # 80% 범위에 해당하는 표준값
   shrink_k: {bias: 4, coverage: 4, tier: 6}   # 클수록 새 데이터에 천천히 반응
-  prior_bias: 0.0               # 전체 종목 10건 이상 쌓이면 실제 평균으로 자동 교체
+  prior_bias: 0.0               # 다른 종목들의 오차가 아래 건수 이상 쌓이면 그 중앙값으로 자동 교체
+  prior_min_n: 10
   prior_sigma: 0.10
   prior_sigma_weight: 6
   prior_slip: {alpha: 1, beta: 4}   # 시작 지연 확률 20%

@@ -39,11 +39,17 @@ def _says_nothing_new(c, e):
     return a is None or (b is not None and abs(a - b) <= 0.1 * max(a, b))
 
 
+def _day(e):
+    return e.get("event_date") or e["filing_or_pub_date"][:10]
+
+
 def _apply(c, e):
     kind = "RE_MENTION" if _says_nothing_new(c, e) else e["event_type"]
     if kind in ("NEW", "UPGRADE", "AMENDMENT", "OPTION_EXERCISE"):
         before = c["tier"]
         _set_terms(c, e)
+        if e.get("amount_usd") is not None:
+            c["cuts"] = []  # 새 총액에는 앞선 축소가 이미 반영되어 있다
         # 체결일은 단계가 올라갈 때만 새로 잡는다. RPO에 들어간 분기를 정하는 날짜라서다
         if e.get("event_date") and (c["signed_date"] is None or (e.get("tier") and e["tier"] < before)):
             c["signed_date"] = e["event_date"]
@@ -55,10 +61,13 @@ def _apply(c, e):
                 c[k] = add_months(c[k], 3 * n)
     elif kind == "REDUCTION":
         if c["amount_usd"] is not None and e.get("amount_usd"):
-            c["amount_usd"] = max(0, c["amount_usd"] - e["amount_usd"])
+            cut = min(c["amount_usd"], e["amount_usd"])
+            c["amount_usd"] -= cut
+            c["cuts"] = c["cuts"] + [(_day(e), cut)]
     elif kind == "TERMINATION":
         c["stage"] = "TERMINATED"
-        c["terminated_on"] = e.get("event_date") or e["filing_or_pub_date"][:10]
+        c["terminated_on"] = _day(e)
+        c["terminated_usd"] = e.get("amount_usd")
     # RE_MENTION은 기록만 남는다
 
 
@@ -82,13 +91,16 @@ def fold_contracts(events, calendar=()):
             c = out[cid] = dict.fromkeys(CONTRACT_COLUMNS) | {
                 "contract_id": cid, "ticker": e.get("ticker"), "tier": e.get("tier") or 3, "stage": STAGE[e.get("tier") or 3],
                 "amount_type": "UNDISCLOSED", "term_is_assumed": 0, "recognition_pattern": "STRAIGHT_LINE",
-                "can_cancel": "UNKNOWN", "delay_quarters_total": 0, "terminated_on": None, "definitive_by": None, "event_keys": []}
+                "can_cancel": "UNKNOWN", "delay_quarters_total": 0, "terminated_on": None, "terminated_usd": None, "definitive_by": None,
+                "cuts": [], "first_known": _day(e), "opened_by_cut": e["event_type"] in ("TERMINATION", "REDUCTION"), "has_award": False, "event_keys": []}
             # 해지·축소로 처음 알게 된 계약이면 그 금액은 '줄어든 금액'이지 계약 금액이 아니다
             shrinking = e["event_type"] in ("TERMINATION", "REDUCTION")
             _set_terms(c, {**e, "amount_usd": None} if shrinking else e)
             c["signed_date"] = None if shrinking else e.get("event_date")
             if e["event_type"] in ("TERMINATION", "DELAY"):
                 _apply(c, e)
+            elif shrinking and e.get("amount_usd"):
+                c["cuts"] = [(_day(e), e["amount_usd"])]
         else:
             _apply(c, e)
         for k in ("parent_contract_id", "relation_to_parent"):
@@ -96,7 +108,8 @@ def fold_contracts(events, calendar=()):
                 c[k] = e[k]
         # 본계약이 된 날. 원문에 체결일이 없으면 알려진 날을 쓴다(늦어도 그날까지는 서명했다)
         if c["tier"] == 1 and c["definitive_by"] is None:
-            c["definitive_by"] = e.get("event_date") or e["filing_or_pub_date"][:10]
+            c["definitive_by"] = _day(e)
+        c["has_award"] |= e["event_type"] in ("NEW", "UPGRADE", "AMENDMENT", "OPTION_EXERCISE")
         c["event_keys"].append(e["event_key"])
         c["last_event_key"] = e["event_key"]
         c["updated_at"] = e["filing_or_pub_date"]

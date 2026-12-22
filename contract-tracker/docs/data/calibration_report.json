@@ -1,0 +1,43 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-22T07:23:59Z",
+ "is_sample": false,
+ "is_preview": false,
+ "global": {
+  "n_quarters": 7,
+  "mape": 0.08888822871822134,
+  "bias": 0.02878931440182869,
+  "band_coverage": 0.7142857142857143,
+  "guidance_mape": 0.03282689885402745
+ },
+ "tickers": [
+  {
+   "ticker": "RKLB",
+   "through_quarter": "2026Q3",
+   "run_type": "BACKTEST",
+   "n_quarters": 7,
+   "mape": 0.0889,
+   "bias": 0.0288,
+   "band_coverage": 0.7143,
+   "guidance_mape": 0.0328,
+   "mape_vs_guidance": 0.0889,
+   "beats_guidance": false,
+   "slippage": {
+    "n": 0,
+    "rate": null,
+    "avg_quarters": null
+   },
+   "pr_reliability": {
+    "n": 0,
+    "score": null
+   },
+   "applied": {
+    "bias_shift": 0.0207,
+    "sigma": 0.0956,
+    "width_multiplier": 1.0545,
+    "slip": 0.2,
+    "tier_weights": "기본값"
+   }
+  }
+ ]
+}

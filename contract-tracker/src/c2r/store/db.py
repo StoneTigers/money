@@ -112,6 +112,45 @@ def _fill_ticker(con, t, ledger):
                                             "is_ceiling": int(e.get("amount_type") == "CEILING"), "closing_date": e.get("closing_date")})
 
 
+def save_results(con, tk, records, rows, hash_):
+    """실시간 예측 기록과 과거 검증 결과를 작업용 DB에 넣는다. 다시 만들 수 있는 값이다."""
+    def bid(q, v=None):
+        r = con.execute("SELECT baseline_id FROM earnings_baselines WHERE ticker=? AND fiscal_quarter=? ORDER BY version=? DESC, version DESC", (tk, q, v)).fetchone()
+        return r[0]
+    for r in records:
+        _insert(con, "forecasts", {**r, "baseline_id": bid(r["baseline_quarter"], r["baseline_version"])})
+    stamp = now_utc()
+    for i, r in enumerate(rows, 1):
+        f, b = r["forecast"], r["forecast"]["components"]["base"]
+        fid = _insert(con, "forecasts", {
+            "ticker": tk, "target_quarter": r["fiscal_quarter"], "baseline_id": bid(f["baseline"]["fiscal_quarter"], f["baseline"]["version"]), "as_of_date": r["as_of"],
+            "run_type": "BACKTEST", "bear_usd": r["bear"], "base_usd": r["base"], "bull_usd": r["bull"], "comp_non_rpo": b["non_rpo"], "comp_backlog_draw": b["backlog_draw"],
+            "comp_new_contract": b["new_contract"], "comp_haircut": b["haircut"], "comp_guidance": b["guidance_blend"], "comp_calibration": b["calibration"],
+            "components_json": f["components"], "draw_source": f["draw_source"], "guidance_mid": r["guidance_mid"], "scoring_hash": hash_, "flags": f["flags"],
+            "is_final_pre_earnings": 1, "recorded_at": stamp})
+        done, a, slip, pr = rows[:i], f["adjustment"], f["slippage"], f["pr"]
+        _insert(con, "calibration_metrics", {
+            "ticker": tk, "through_quarter": r["fiscal_quarter"], "run_type": "BACKTEST", "forecast_id": fid, "actual_usd": r["actual"], "ape": r["ape"], "log_error": r["log_error"],
+            "in_band": int(r["in_band"]), "guidance_ape": r["guidance_ape"], "n_quarters": i, "mape": sum(x["ape"] for x in done) / i, "bias": sum(x["log_error"] for x in done) / i,
+            "band_coverage": sum(x["in_band"] for x in done) / i, "slippage_n": slip["n"], "slippage_rate": slip["rate"], "slippage_avg_quarters": slip["avg_quarters"],
+            "pr_n": pr["n"], "pr_reliability": pr["score"], "adj_bias": a["bias"], "adj_sigma": a["sigma"], "adj_slip": slip["applied"],
+            "adj_tier_weights": {str(k): v for k, v in pr["weights"].items()}, "scoring_hash": hash_, "filing_or_pub_date": r["published"], "recorded_at": stamp})
+    con.commit()
+
+
+def save_allocations(con, tk, parts, target):
+    """다음 분기 몫을 계약별로 남긴다."""
+    stamp = now_utc()
+    for p in parts:
+        src = con.execute("SELECT event_id, filing_or_pub_date FROM contract_events WHERE event_key=? ORDER BY revision DESC", (p["contract"]["last_event_key"],)).fetchone()
+        for kind, usd in (("NEW_CONTRACT", p["gross"]), (p["cut_kind"], -p["cut"])):
+            if usd:
+                _insert(con, "quarter_allocations", {
+                    "contract_id": p["contract_id"], "source_event_id": src[0], "fiscal_quarter": target, "component": kind, "gross_usd": round(usd), "overlap_days": p["overlap_days"],
+                    "total_days": p["total_days"], "method": p["contract"]["recognition_pattern"], "in_rpo": int(p["in_rpo"]), "filing_or_pub_date": src[1], "recorded_at": stamp})
+    con.commit()
+
+
 def connect(path):
     con = sqlite3.connect(path)
     con.row_factory = sqlite3.Row

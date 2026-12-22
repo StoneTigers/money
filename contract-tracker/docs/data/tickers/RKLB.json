@@ -1,0 +1,237 @@
+{
+ "schema_version": "1.0.0",
+ "generated_at": "2026-12-22T07:23:59Z",
+ "is_sample": false,
+ "is_preview": false,
+ "ticker": "RKLB",
+ "cik": "0001819994",
+ "company_name": "Rocket Lab",
+ "sector_tags": [
+  "방산/우주"
+ ],
+ "baseline": {
+  "fiscal_quarter": "2026Q3",
+  "period_start": "2026-07-01",
+  "period_end": "2026-09-30",
+  "revenue_usd": 267834000,
+  "revenue_ltm_usd": 881900000,
+  "guidance": {
+   "quarter": "2026Q4",
+   "low": 270000000,
+   "mid": 280000000,
+   "high": 290000000
+  },
+  "rpo_usd": 3572965000,
+  "rpo_12m_pct": 0.33,
+  "backlog_usd": 3572965000,
+  "backlog_definition": "The Company’s backlog represents the estimated transaction prices on performance obligations to the Company’s customers for which work remains to be performed.",
+  "backlog_equals_rpo": true,
+  "deferred_revenue_current_usd": 423580000,
+  "deferred_revenue_noncurrent_usd": null,
+  "filing_or_pub_date": "2026-11-09T21:15:53Z",
+  "field_sources": {
+   "backlog": {
+    "confidence": 0.9,
+    "doc_id": "sec:0001819994-26-000074:rklb-20260930.htm",
+    "method": "TEXT",
+    "quote": "Remaining backlog totaled $3,572,965 as of September 30, 2026, of which approximately 33% is expected to be recognized within 12 months, with the remaining 67% to be recognized beyond 12 months.",
+    "tag": null
+   },
+   "backlog_12m_pct": {
+    "confidence": 0.9,
+    "doc_id": "sec:0001819994-26-000074:rklb-20260930.htm",
+    "method": "TEXT",
+    "quote": "Remaining backlog totaled $3,572,965 as of September 30, 2026, of which approximately 33% is expected to be recognized within 12 months, with the remaining 67% to be recognized beyond 12 months.",
+    "tag": null
+   },
+   "backlog_definition": {
+    "confidence": 0.9,
+    "doc_id": "sec:0001819994-26-000074:rklb-20260930.htm",
+    "method": "TEXT",
+    "quote": "The Company’s backlog represents the estimated transaction prices on performance obligations to the Company’s customers for which work remains to be performed.",
+    "tag": null
+   },
+   "deferred_rev_current": {
+    "confidence": 1.0,
+    "doc_id": "sec:0001819994-26-000074:companyfacts",
+    "method": "XBRL",
+    "quote": null,
+    "tag": "ContractWithCustomerLiabilityCurrent"
+   },
+   "guidance_high": {
+    "confidence": 0.85,
+    "doc_id": "sec:0001819994-26-000073:rklb-11092026ex991.htm",
+    "method": "TEXT",
+    "quote": "For the fourth quarter of 2026, Rocket Lab expects:\n•Revenue between $270 million and $290 million.",
+    "tag": null
+   },
+   "guidance_low": {
+    "confidence": 0.85,
+    "doc_id": "sec:0001819994-26-000073:rklb-11092026ex991.htm",
+    "method": "TEXT",
+    "quote": "For the fourth quarter of 2026, Rocket Lab expects:\n•Revenue between $270 million and $290 million.",
+    "tag": null
+   },
+   "guidance_mid": {
+    "confidence": 0.85,
+    "doc_id": "sec:0001819994-26-000073:rklb-11092026ex991.htm",
+    "method": "TEXT",
+    "quote": "For the fourth quarter of 2026, Rocket Lab expects:\n•Revenue between $270 million and $290 million.",
+    "tag": null
+   },
+   "revenue": {
+    "confidence": 1.0,
+    "doc_id": "sec:0001819994-26-000074:companyfacts",
+    "method": "XBRL",
+    "quote": null,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   "revenue_ltm": {
+    "confidence": 1.0,
+    "doc_id": "sec:0001819994-26-000074:companyfacts",
+    "method": "DERIVED",
+    "quote": null,
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   "rpo": {
+    "confidence": 1.0,
+    "doc_id": "sec:0001819994-26-000074:companyfacts",
+    "method": "XBRL",
+    "quote": null,
+    "tag": "RevenueRemainingPerformanceObligation"
+   },
+   "rpo_12m_pct": {
+    "confidence": 0.9,
+    "doc_id": "sec:0001819994-26-000074:rklb-20260930.htm",
+    "method": "TEXT",
+    "quote": "Remaining backlog totaled $3,572,965 as of September 30, 2026, of which approximately 33% is expected to be recognized within 12 months, with the remaining 67% to be recognized beyond 12 months.",
+    "tag": null
+   }
+  }
+ },
+ "forecast": {
+  "target_quarter": "2026Q4",
+  "as_of_date": "2026-12-22",
+  "draw_source": "RPO_12M",
+  "range_usd": {
+   "bear": 288132802,
+   "base": 327961749,
+   "bull": 378737698
+  },
+  "components_usd": {
+   "bear": {
+    "non_rpo": 26472996,
+    "backlog_draw": 259397259,
+    "new_contract": 0,
+    "haircut": 0,
+    "guidance_blend": 0,
+    "calibration": 2262547
+   },
+   "base": {
+    "non_rpo": 26472996,
+    "backlog_draw": 294769612,
+    "new_contract": 0,
+    "haircut": 0,
+    "guidance_blend": 0,
+    "calibration": 6719141
+   },
+   "bull": {
+    "non_rpo": 26472996,
+    "backlog_draw": 341932750,
+    "new_contract": 0,
+    "haircut": 0,
+    "guidance_blend": 0,
+    "calibration": 10331952
+   }
+  },
+  "guidance_mid_usd": 280000000,
+  "flags": [
+   "M_AND_A_PENDING",
+   "GUIDANCE_GAP"
+  ],
+  "scoring_hash": "a2e22ceb1ed9"
+ },
+ "no_forecast_reason": null,
+ "contracts": [],
+ "events": [],
+ "capital_events": [],
+ "history": [
+  {
+   "fiscal_quarter": "2025Q1",
+   "run_type": "BACKTEST",
+   "bear": 117354514,
+   "base": 133379625,
+   "bull": 154720365,
+   "actual": 122569000,
+   "guidance_mid": 120000000,
+   "ape": 0.0882,
+   "in_band": true
+  },
+  {
+   "fiscal_quarter": "2025Q2",
+   "run_type": "BACKTEST",
+   "bear": 129949263,
+   "base": 146868516,
+   "bull": 169427520,
+   "actual": 144498000,
+   "guidance_mid": 135000000,
+   "ape": 0.0164,
+   "in_band": true
+  },
+  {
+   "fiscal_quarter": "2025Q3",
+   "run_type": "BACKTEST",
+   "bear": 125679194,
+   "base": 141530624,
+   "bull": 162665863,
+   "actual": 155080000,
+   "guidance_mid": 150000000,
+   "ape": 0.0874,
+   "in_band": true
+  },
+  {
+   "fiscal_quarter": "2025Q4",
+   "run_type": "BACKTEST",
+   "bear": 138133280,
+   "base": 155156123,
+   "bull": 177853247,
+   "actual": 179652000,
+   "guidance_mid": 175000000,
+   "ape": 0.1364,
+   "in_band": false
+  },
+  {
+   "fiscal_quarter": "2026Q1",
+   "run_type": "BACKTEST",
+   "bear": 154603550,
+   "base": 175870243,
+   "bull": 204225833,
+   "actual": 200348000,
+   "guidance_mid": 192500000,
+   "ape": 0.1222,
+   "in_band": true
+  },
+  {
+   "fiscal_quarter": "2026Q2",
+   "run_type": "BACKTEST",
+   "bear": 196831749,
+   "base": 222656312,
+   "bull": 255470851,
+   "actual": 234066000,
+   "guidance_mid": 232500000,
+   "ape": 0.0487,
+   "in_band": true
+  },
+  {
+   "fiscal_quarter": "2026Q3",
+   "run_type": "BACKTEST",
+   "bear": 267847722,
+   "base": 300769077,
+   "bull": 343646964,
+   "actual": 267834000,
+   "guidance_mid": 257500000,
+   "ape": 0.123,
+   "in_band": false
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .config import ConfigError, load_config, sec_user_agent
+from .export.bundle import ExportError
 from .ledger.dedupe import propose
 from .ledger.fold import FoldError
 from .review.base import ReviewError, ReviewService
@@ -133,6 +134,94 @@ def cmd_baselines(a, cfg, led):
         con.close()
 
 
+def _snap(con, cfg, t, pending):
+    from .forecast.run import snapshot
+    return snapshot(con, t["ticker"], pending)
+
+
+NAMES = {"non_rpo": "수주잔고에 없는 매출", "backlog_draw": "수주잔고에서 나올 매출", "new_contract": "새 계약 몫", "haircut": "해지·축소·지연 차감",
+         "guidance_blend": "회사 전망치를 섞은 영향", "calibration": "과거 오차 보정"}
+
+
+def cmd_forecast(a, cfg, led):
+    from .forecast.engine import NoForecast
+    from .forecast.run import forecast, other_errors
+    from .timeutil import to_cutoff
+    con = connect(rebuild(cfg, led))
+    try:
+        snaps = {t["ticker"]: _snap(con, cfg, t, a.include_pending) for t in cfg.active()}
+        if a.include_pending:
+            print("미리보기: 승인 전 분기 기준값까지 써서 계산했습니다")
+        for t in cfg.active(a.ticker):
+            snap = snaps.get(t["ticker"]) or _snap(con, cfg, t, a.include_pending)
+            try:
+                f = forecast(snap, a.as_of, cfg.scoring, other_errors(snaps, t["ticker"], cfg.scoring, to_cutoff(a.as_of)))
+            except NoForecast as e:
+                print(f"{t['ticker']}: 예측하지 못했습니다. {e}")
+                continue
+            r, g = f["range"], f["guidance"]
+            print(f"{t['ticker']} {f['target']['fiscal_quarter']}  Bear {usd(r['bear'])}  Base {usd(r['base'])}  Bull {usd(r['bull'])}"
+                  + (f"  회사 전망치 중간값 {usd(g['mid'])}" if g else "  회사 전망치 없음"))
+            for k, v in f["components"]["base"].items():
+                if v:
+                    print(f"    {NAMES[k]}: {usd(v)}")
+            if f["flags"]:
+                print("    표시: " + ", ".join(f["flags"]))
+    finally:
+        con.close()
+
+
+def cmd_backtest(a, cfg, led):
+    from .forecast.run import other_errors, summary, walk
+    from .timeutil import now_utc
+    con = connect(rebuild(cfg, led))
+    sc = cfg.scoring
+    if a.blend is not None:
+        if not 0 <= a.blend <= 1:
+            raise ConfigError("--blend는 0과 1 사이여야 합니다")
+        sc = {**sc, "guidance": {**sc["guidance"], "blend_weight": a.blend}}
+    try:
+        now = now_utc()
+        snaps = {t["ticker"]: _snap(con, cfg, t, a.include_pending) for t in cfg.active()}
+        for t in cfg.active(a.ticker):
+            snap = snaps.get(t["ticker"]) or _snap(con, cfg, t, a.include_pending)
+            rows = walk(snap, sc, now, other_errors(snaps, t["ticker"], sc, now))[-a.quarters:]
+            if not rows:
+                print(f"{t['ticker']}: 비교할 승인된 분기 실적이 부족합니다")
+                continue
+            print(t["ticker"])
+            for r in rows:
+                print(f"  {r['fiscal_quarter']} (기준일 {r['as_of']})  [{usd(r['bear'])} / {usd(r['base'])} / {usd(r['bull'])}]  실제 {usd(r['actual'])}"
+                      f"  오차 {r['ape']:.1%}  범위 {'안' if r['in_band'] else '밖'}  회사 전망치 오차 {'-' if r['guidance_ape'] is None else format(r['guidance_ape'], '.1%')}")
+            s = summary(rows)
+            print(f"  평균 오차 {s['mape']:.1%}, 범위 안에 든 비율 {s['coverage']:.0%}"
+                  + (f", 회사 전망치가 있던 분기만 비교하면 {s['mape_vs_guidance']:.1%} 대 {s['guidance_mape']:.1%}"
+                     f" ({'이 툴이 더 정확' if s['beats_guidance'] else '회사 전망치가 더 정확'})" if s["guidance_mape"] is not None else ""))
+    finally:
+        con.close()
+
+
+def cmd_export(a, cfg, led):
+    from .export.bundle import build, save_live, write
+    from .forecast.run import scoring_hash
+    from .store.db import save_allocations, save_results
+    con = connect(rebuild(cfg, led))
+    try:
+        files, records, every, now = build(con, cfg, led, include_pending=a.include_pending)
+        if a.include_pending and not a.out:
+            raise ConfigError("승인 전 값으로 만든 미리보기는 --out 폴더를 따로 정해 주세요")
+        saved = 0 if a.include_pending else save_live(led, records)
+        for tk, rows in every.items():
+            save_results(con, tk, led.read(tk, "forecasts"), rows, scoring_hash(cfg.scoring))
+        for tk, f in now.items():
+            save_allocations(con, tk, f["contracts"], f["target"]["fiscal_quarter"])
+        out = Path(a.out) if a.out else cfg.root / cfg.settings["export"]["out_dir"]
+        write(files, out)
+        print(f"{out}에 파일 {len(files)}개를 만들었습니다. 새로 기록한 예측 {saved}건")
+    finally:
+        con.close()
+
+
 def cmd_rebuild(a, cfg, led):
     print(f"다시 만들었습니다: {rebuild(cfg, led)}")
 
@@ -161,6 +250,17 @@ def parser():
         q = s.add_parser(name, help=text + " (--as-of로 과거 시점)")
         q.add_argument("--ticker", action="append")
         q.add_argument("--as-of")
+    f = s.add_parser("forecast", help="다음 분기 매출 예측 (--as-of로 과거 시점)")
+    f.add_argument("--as-of")
+    k = s.add_parser("backtest", help="과거 분기마다 발표 하루 전으로 돌아가 예측하고 실제와 비교")
+    k.add_argument("--quarters", type=int, default=8)
+    k.add_argument("--blend", type=float, help="회사 전망치를 섞는 비율을 바꿔 시험 (0~1)")
+    x = s.add_parser("export", help="화면용 JSON 만들기")
+    x.add_argument("--out")
+    for q in (f, k):
+        q.add_argument("--ticker", action="append")
+    for q in (f, k, x):
+        q.add_argument("--include-pending", action="store_true", help="승인 전 분기 기준값도 써서 미리보기")
     s.add_parser("rebuild", help="원본 기록으로 SQLite 다시 만들기")
     return p
 
@@ -173,7 +273,7 @@ def main(argv=None):
     try:
         cfg = load_config(a.root)
         return globals()[f"cmd_{a.cmd}"](a, cfg, Ledger(cfg.ledger_dir)) or 0
-    except (ConfigError, ReviewError, LedgerError, FoldError) as e:
+    except (ConfigError, ReviewError, LedgerError, FoldError, ExportError) as e:
         print(f"오류: {e}", file=sys.stderr)
         return 2
 

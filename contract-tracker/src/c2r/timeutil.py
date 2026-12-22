@@ -16,11 +16,25 @@ def _nth_sunday(year, month, n):
     return first + dt.timedelta(days=(6 - first.weekday()) % 7 + 7 * (n - 1))
 
 
+def _ny_offset(d):
+    return 4 if _nth_sunday(d.year, 3, 2) <= d < _nth_sunday(d.year, 11, 1) else 5
+
+
+def ny_date(stamp: str) -> str:
+    """UTC 시각이 뉴욕에서 며칠인지."""
+    t = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).replace(tzinfo=None)
+    return (t - dt.timedelta(hours=_ny_offset(t.date()))).date().isoformat()
+
+
+def day_before(stamp: str) -> str:
+    """공표 시각의 뉴욕 날짜 하루 전."""
+    return (dt.date.fromisoformat(ny_date(stamp)) - dt.timedelta(days=1)).isoformat()
+
+
 def ny_day_end(day: str) -> str:
     """뉴욕 시각으로 그날 23:59:59를 UTC로. 날짜만 아는 공표일을 미리 안 것으로 치지 않으려고 쓴다."""
     d = dt.date.fromisoformat(day)
-    summer = _nth_sunday(d.year, 3, 2) <= d < _nth_sunday(d.year, 11, 1)
-    t = dt.datetime(d.year, d.month, d.day, 23, 59, 59) + dt.timedelta(hours=4 if summer else 5)
+    t = dt.datetime(d.year, d.month, d.day, 23, 59, 59) + dt.timedelta(hours=_ny_offset(d))
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
