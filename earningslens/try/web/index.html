@@ -3211,7 +3211,7 @@ const findAll=q=>{const k=hkey(q);if(!k)return[];
  return ALLC.map(c=>{const t=hkey(c.tk),n=[c.ko,c.name,...(ALIAS[c.tk]||'').split(' ')].filter(Boolean).map(hkey),all=hkey(ALIAS[c.tk]);
   const r=t===k?0:n.some(x=>x===k)?1:n.some(x=>x.startsWith(k))?2:t.startsWith(k)?3:n.some(x=>x.includes(k))||all.includes(k)?4:k.length>1&&hkey(c.sec+(c.sec2||'')).includes(k)?5:9;return{c,r}}).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||(b.c.deep||0)-(a.c.deep||0)).map(x=>x.c)};
 const openCo=k=>{location.hash=k.toLowerCase()};
-const goHome=()=>{location.hash=''};
+const goHome=()=>{HS.q='';HS.y=0;location.hash=''};      // 단추로 돌아오면 검색을 비우고 맨 위에서, 뒤로 가기는 보던 자리로
 /* ----- 500개 회사: 열 때 자료를 19종목과 같은 모양으로 바꿔 넣는다. 화면은 원래 App 이 그대로 그린다 ----- */
 const S5NOTE='이 회사의 숫자는 회사 실적 발표문과 미국 증권거래위원회(SEC) 자료에서 규칙으로 옮겼어요. 드물게 잘못 옮긴 숫자가 있을 수 있으니, 각 카드 맨 아래 근거에서 원문을 함께 보세요. ‘조정’이 붙은 숫자는 회사가 일부 비용을 빼고 계산한 값이에요.';
 const open5=k=>{if(ORDER.includes(k))return true;const d=S5BY[k];if(!d)return false;if(!DATA[k]){const m=S5MAKE(d);window.V4[k]=m.v4;DATA[k]=m.data;const p=S5PL(d,S5GLO);if(p)PLH[k]=p}return true};
