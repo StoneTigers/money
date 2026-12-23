@@ -242,8 +242,8 @@ body:has(.hero) #tossNotice{background:#403092;border-bottom-color:#403092;color
 @media(min-width:960px){.h-in{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;column-gap:56px;max-width:968px;min-height:560px;padding:20px 24px 64px;text-align:left;align-items:center}.h-b{grid-column:1/-1;font-size:24px}.h-w{grid-column:1;grid-row:2}.lg{grid-column:2;grid-row:2;width:360px;margin:0}.h-t{font-size:42px;letter-spacing:-1.2px}.h-s{font-size:17px;margin:14px 0 24px}.h-q{justify-content:flex-start}
  .hero.on .lg,.hero.on .h-t,.hero.on .h-s{display:block}.hero.on .h-in{min-height:560px;padding-bottom:64px}.hero.on .h-f{margin-top:0}}
 </style><style id="smcss">/* 실적맵 (sectormap/add_map.py). 색은 미국식: 늘면 초록, 줄면 빨강. 진할수록 많이 달라진 것 */
-.sm{--m-up:#0b7a53;--m-dn:#bf3a2b;--m-na:#e3e6ec;--m-na2:#d3d8e0;--m-base:#fff;--m-ink:#0f1720;margin:0 0 30px}
-:root[data-theme=dark] .sm{--m-up:#17835a;--m-dn:#b5392b;--m-na:#2c323c;--m-na2:#3a424e;--m-base:#1b2028;--m-ink:#fff}
+.sm{--m-up:#0b7a53;--m-dn:#bf3a2b;--m-na:#e3e6ec;--m-na2:#d3d8e0;--m-base:#fff;--m-ink:#0f1720;--m-line:#7d8798;margin:0 0 30px}
+:root[data-theme=dark] .sm{--m-up:#17835a;--m-dn:#b5392b;--m-na:#2c323c;--m-na2:#3a424e;--m-base:#1b2028;--m-ink:#fff;--m-line:#76829a}
 .sm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.sm-top .hm-h{margin:0 2px;line-height:1.35;word-break:keep-all;text-wrap:balance}
 .sm-tg{display:flex;flex:none;padding:3px;border-radius:12px;background:var(--m-na)}.sm-tg button{min-height:44px;min-width:56px;border:0;border-radius:9px;background:none;font-size:14.5px;font-weight:700;color:var(--mute)}.sm-tg [aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(15,23,32,.18)}
 .sm-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14.5px!important;font-weight:700!important}
@@ -253,7 +253,7 @@ body:has(.hero) #tossNotice{background:#403092;border-bottom-color:#403092;color
 .sm-m{position:relative;width:100%}
 .sm-m button{font-family:inherit}
 .sm-c,.sm-s{position:absolute;display:block;overflow:hidden;margin:0;padding:0;border:0;border-radius:6px;background:var(--m-base)!important;color:var(--m-ink)!important;-webkit-tap-highlight-color:transparent;transition:filter .15s}
-.sm-s{border-radius:12px}
+.sm-s{border-radius:12px;box-sizing:border-box;border:2px solid var(--m-up)}.sm-s.dn{border-color:var(--m-dn)}.sm-s.na{border-color:var(--m-line)}
 .sm-c>i,.sm-s>i{position:absolute;inset:0;transition:opacity .25s,background-color .25s}
 .up>i{background:var(--m-up)}.dn>i{background:var(--m-dn)}.sm-c.na,.sm-s.na{background:repeating-linear-gradient(135deg,var(--m-na) 0 5px,var(--m-na2) 5px 7px)!important}.full.sm-c,.full.sm-s{color:#fff!important}
 .sm-c>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;text-align:center;white-space:nowrap}
@@ -261,14 +261,13 @@ body:has(.hero) #tossNotice{background:#403092;border-bottom-color:#403092;color
 .sm-s>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:4px;line-height:1.25;text-align:center}
 .sm-s b{font-size:14px;font-weight:800;white-space:nowrap}.sm-s em{font-size:15px;font-weight:800}
 .sm-s.big>span{align-items:flex-start;justify-content:flex-start;padding:12px 8px 8px 13px;text-align:left}.sm-s.big b{font-size:16px}.sm-s.big em{font-size:25px;letter-spacing:-.6px;line-height:1.3}.sm-s small{font-size:12.5px;line-height:1.4;margin-top:auto;font-weight:600}
-.sm-g{position:absolute}.sm-gh{position:absolute;left:0;top:0;width:calc(100% - 0px);height:28px;display:flex;align-items:center;gap:6px;padding:0 2px;border:0;background:none;white-space:nowrap;font-size:13.5px!important}.sm-gh b{font-weight:800}.sm-gh em{font-style:normal;font-weight:800}.sm-gh em.up{color:var(--up)}.sm-gh em.dn{color:var(--dn)}.sm-gh:hover b{text-decoration:underline;text-underline-offset:3px}
+.sm-g,.sm-fr{position:absolute;box-sizing:border-box;border-radius:12px;background:var(--panel)}.sm-g::after,.sm-fr{content:"";position:absolute;inset:0;border:2px solid var(--m-line);border-radius:12px;pointer-events:none}
+.sm-fr{display:flex;align-items:flex-start;gap:7px;padding:7px 10px;font-size:15px;line-height:1.4}.sm-fr em{font-style:normal;font-weight:800}.sm-fr em.up{color:var(--up)}.sm-fr em.dn{color:var(--dn)}
+.sm-gh{position:absolute;left:2px;top:2px;width:calc(100% - 4px);height:30px;display:flex;align-items:center;gap:6px;padding:0 7px;border:0;background:none;white-space:nowrap;font-size:13.5px!important}.sm-gh b{font-weight:800}.sm-gh em{font-style:normal;font-weight:800}.sm-gh em.up{color:var(--up)}.sm-gh em.dn{color:var(--dn)}.sm-gh:hover b{text-decoration:underline;text-underline-offset:3px}
 @media(hover:hover){.sm-c:hover,.sm-s:hover{filter:brightness(.93);z-index:1}}
 .sm-tip{position:absolute;z-index:5;pointer-events:none;width:max-content;max-width:240px;padding:9px 12px;border-radius:10px;background:#0f1720;color:#fff;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(10,14,20,.28);word-break:keep-all}.sm-tip b,.sm-tip span,.sm-tip small{display:block}.sm-tip b{font-size:14px}.sm-tip small{opacity:.8;font-size:12px}
 .sm-lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:12px 2px 6px}.sm-key{display:inline-flex;align-items:center;gap:3px}.sm-key small{font-size:12.5px;color:var(--mute);margin:0 4px}.sm-k{position:relative;width:20px;height:12px;border-radius:3px;overflow:hidden;background:var(--m-base)}.sm-k.na{background:repeating-linear-gradient(135deg,var(--m-na) 0 3px,var(--m-na2) 3px 5px);box-shadow:inset 0 0 0 1px var(--line)}.sm-k u{position:absolute;inset:0;background:var(--m-up)}.sm-k.dn u{background:var(--m-dn)}
 .sm-l{margin:22px 2px 10px;font-size:17px}
-/* 견본 고르는 줄 (견본에서만) */
-.smp{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:16px;background:#14171c;color:#fff;box-shadow:0 10px 30px rgba(10,14,20,.35);width:max-content;max-width:calc(100vw - 20px)}.smp button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:#fff;font:inherit;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer}.smp [aria-pressed=true]{background:#ffc83d;color:#14171c}
-#home{padding-bottom:72px}
 @media(min-width:760px){.sm-tg button{min-width:72px}.sm-p{font-size:15px}}
 </style></head>
 <body>
@@ -3336,7 +3335,7 @@ const smName=(c,w,h,vt='')=>{const iw=w-12,ih=h-8;for(const fs of [17,15,13.5,12
  for(const fs of [13.5,12.5,11.5])if(smTw(c.tk,fs)<=w-6&&smTw(vt,fs*.92)<=w-4&&ih>=fs*2.4)return{ln:[c.tk],fs};
  return smTw(c.tk,11)<=w-4&&h>=16?{ln:[c.tk],fs:11,solo:1}:null};
 const smCol=v=>v.na?{c:' na'}:{c:(v.a<0?' dn':v.a>0?' up':' na')+(Math.abs(v.a)>=1?' full':''),o:v.a?(Math.abs(v.a)>=1?1:.12+.62*Math.abs(v.a)):0};
-const smBox=b=>({left:b.x+'px',top:b.y+'px',width:Math.max(0,b.w-3)+'px',height:Math.max(0,b.h-3)+'px'});
+const smBox=(b,g=3)=>({left:b.x+'px',top:b.y+'px',width:Math.max(0,b.w-g)+'px',height:Math.max(0,b.h-g)+'px'});
 const smSay=(c,k)=>{const v=c[k],n=k==='r'?'매출':c.pre?'세전이익':'영업이익';return v.na?v.na:/^[+−]/.test(v.t)?n+' '+v.t:v.t==='그대로'?n+' 그대로':v.t==='흑자로'?n+'이 적자에서 흑자로 바뀌었어요':v.t==='적자로'?n+'이 흑자에서 적자로 바뀌었어요':v.t==='적자 줄음'?'적자가 줄었어요':v.t==='적자 늘음'?'적자가 늘었어요':n+' '+v.t};
 const SmCell=({b,k,small,tip})=>{const c=b.c,v=c[k],col=smCol(v),nm=smName(c,b.w-3,b.h-3,v.na?'':(b.w<62&&/ /.test(v.t)?'▲':v.t)+(c['m'+k]?'*':''));
  return html`<button type="button" className=${'sm-c'+col.c} data-tk=${c.tk} tabIndex=${small?-1:0} style=${smBox(b)} aria-label=${c.ko+', '+smSay(c,k)} onClick=${()=>openCo(c.tk)} onMouseEnter=${()=>tip&&tip(b)} onMouseLeave=${()=>tip&&tip(null)}><i style=${{opacity:col.o||0}}/>${nm?html`<span style=${{fontSize:nm.fs+'px'}}>${nm.ln.map((t,i)=>html`<b key=${i}>${t}</b>`)}${nm.solo?null:html`<em>${v.na?'–':/ /.test(v.t)&&b.w<62?(v.a>0?'▲':'▼'):v.t}${!v.na&&c['m'+k]?html`<sup>*</sup>`:null}</em>`}</span>`:null}</button>`};
@@ -3348,16 +3347,16 @@ const SmMap=({title})=>{const[,up]=useState(0),set=o=>{Object.assign(HS,o);up(x=
  const go=(s,e)=>{const r=e&&e.currentTarget.closest('.sm-s,.sm-g'),f=box.current;setTip(null);const z=r&&{l:r.offsetLeft,t:r.offsetTop,w:r.offsetWidth,h:r.offsetHeight};set({ms:s,mn:10});
   requestAnimationFrame(()=>{const t=top.current;if(t){const y=t.getBoundingClientRect().top;if(y<44||y>innerHeight*.55)scrollTo(0,scrollY+y-44);const b=t.querySelector('.sm-back');if(b&&e&&e.detail===0)b.focus()}
    if(z&&f&&f.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)f.animate([{clipPath:`inset(${z.t}px ${Math.max(0,f.offsetWidth-z.l-z.w)}px ${Math.max(0,f.offsetHeight-z.t-z.h)}px ${z.l}px round 10px)`,opacity:.4},{clipPath:'inset(0 0 0 0 round 10px)',opacity:1}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})})};
- const H=sel?(wide?460:Math.round(W*1.18)):wide?620:Math.round(W*1.3);
+ const H=sel?(wide?500:Math.round(W*1.3)):wide?660:Math.round(W*1.3);
  let body=null,rest=0;
  if(W&&!sel){const S=[...SMS].sort((a,b)=>b.rev-a.rev);
-  if(!wide)body=smLay(S.map(o=>({w:Math.sqrt(o.rev),o})),0,0,W+3,H+3).map(b=>{const o=b.o,v=o[k],col=smCol(v),big=b.w>112&&b.h>92,ws=smSec(o.sec),cnt=big&&[12.5,11.5].find(f=>smTw(smCnt(o,k),f)<=b.w-24),nf=Math.min(big?16:14,14*(b.w-13)/smTw(ws,14));
-   return html`<button type="button" key=${o.sec} className=${'sm-s'+col.c+(big?' big':'')} style=${smBox(b)} onClick=${e=>go(o.sec,e)} aria-label=${o.sec+', 가운데 회사 '+v.t+', '+smCnt(o,k)}><i style=${{opacity:col.o}}/><span><b style=${{fontSize:nf+'px'}}>${ws}</b><em>${v.t}</em>${cnt?html`<small style=${{fontSize:cnt+'px'}}>${smCnt(o,k)}</small>`:null}</span></button>`});
-  else{const ALLW=SMC.reduce((z,c)=>z+smW(c.rev),0);body=smLay(S.map(o=>({w:Math.max(o.L.reduce((z,c)=>z+smW(c.rev),0),ALLW*.052),o})),0,0,W+6,H+6).map(b=>{const o=b.o,v=o[k],iw=b.w-6,ih=b.h-6,hd=30;
+  if(!wide)body=smLay(S.map(o=>({w:Math.sqrt(o.rev),o})),0,0,W+6,H+6).map(b=>{const o=b.o,v=o[k],col=smCol(v),big=b.w>115&&b.h>95,ws=smSec(o.sec),cnt=big&&[12.5,11.5].find(f=>smTw(smCnt(o,k),f)<=b.w-30),nf=Math.min(big?16:14,14*(b.w-20)/smTw(ws,14));
+   return html`<button type="button" key=${o.sec} className=${'sm-s'+col.c+(big?' big':'')} style=${smBox(b,6)} onClick=${e=>go(o.sec,e)} aria-label=${o.sec+', 가운데 회사 '+v.t+', '+smCnt(o,k)}><i style=${{opacity:col.o}}/><span><b style=${{fontSize:nf+'px'}}>${ws}</b><em>${v.t}</em>${cnt?html`<small style=${{fontSize:cnt+'px'}}>${smCnt(o,k)}</small>`:null}</span></button>`});
+  else{const ALLW=SMC.reduce((z,c)=>z+smW(c.rev),0);body=smLay(S.map(o=>({w:Math.max(o.L.reduce((z,c)=>z+smW(c.rev),0),ALLW*.052),o})),0,0,W+8,H+8).map(b=>{const o=b.o,v=o[k],iw=b.w-8,ih=b.h-8,hd=33,pd=6;
    return html`<div key=${o.sec} className="sm-g" style=${{left:b.x+'px',top:b.y+'px',width:iw+'px',height:ih+'px'}}><button type="button" className="sm-gh" onClick=${e=>go(o.sec,e)} aria-label=${o.sec+' 펼치기, 가운데 회사 '+v.t+', '+smCnt(o,k)}><b>${smSec(o.sec)}</b><em className=${v.a<0?'dn':'up'}>${v.t}</em></button>
-    ${smLay(o.L.map(c=>({w:smW(c.rev),c})),0,hd,iw+3,ih-hd+3).map(q=>html`<${SmCell} key=${q.c.tk} b=${q} k=${k} small=${true} tip=${t=>setTip(t&&{c:t.c,x:b.x+t.x+t.w/2,y:b.y+t.y,h:t.h})}/>`)}</div>`})}}
- if(W&&sel){let n=sel.L.length,B;for(;n>1;n--){B=smLay(sel.L.slice(0,n).map(c=>({w:smW(c.rev),c})),0,0,W+3,H+3);if(B.every(b=>b.w>=48&&b.h>=47))break}rest=sel.L.length-n;
-  body=B.map(b=>html`<${SmCell} key=${b.c.tk} b=${b} k=${k}/>`)}
+    ${smLay(o.L.map(c=>({w:smW(c.rev),c})),pd,hd,iw-pd*2+3,ih-hd-pd+3).map(q=>html`<${SmCell} key=${q.c.tk} b=${q} k=${k} small=${true} tip=${t=>setTip(t&&{c:t.c,x:b.x+t.x+t.w/2,y:b.y+t.y,h:t.h})}/>`)}</div>`})}}
+ if(W&&sel){let n=sel.L.length,B;for(;n>1;n--){B=smLay(sel.L.slice(0,n).map(c=>({w:smW(c.rev),c})),7,37,W-11,H-41);if(B.every(b=>b.w>=48&&b.h>=47))break}rest=sel.L.length-n;
+  body=html`<div className="sm-fr"><b>${sel.sec}</b><em className=${sel[k].a<0?'dn':'up'}>${sel[k].t}</em></div>${B.map(b=>html`<${SmCell} key=${b.c.tk} b=${b} k=${k}/>`)}`}
  const o=sel&&sel[k],fin=sel&&sel.sec==='금융'&&[true,false].map(f=>{const V=sel.L.filter(c=>c.fund===f&&!c[k].na).map(c=>c[k]);return[V.length,smT(smMed(V))]}),note=sel&&(SMN.note[sel.sec]||{})[k],star=sel?sel.L.some(c=>!c[k].na&&c['m'+k]):wide,n=HS.mn||10;
  return html`<section className="sm" ref=${top} aria-label="실적맵">
   <div className="sm-top">${sel?html`<button type="button" className="sm-back" onClick=${()=>go('')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>업종 전체</button>`:html`<h2 className="hm-h">${title}</h2>`}
@@ -3374,7 +3373,7 @@ HS.v=1;
 const RECENT=()=>(store.get('el-recent',[])||[]).filter(k=>C_BY[k]);
 const Home=()=>{
  const[q,setQ0]=useState(HS.q),[on,setOn]=useState(!!HS.q),hero=React.useRef(null),end=React.useRef(null),tm=React.useRef(0);
- const setQ=v=>{HS.q=v;setQ0(v)};const[sv,setSv]=useState(HS.v),pickV=v=>{Object.assign(HS,{v,ms:'',tab:v===2?'c':'b',sec:'',n:10,y:0});setSv(v);setQ('');requestAnimationFrame(()=>scrollTo({top:0}))};
+ const setQ=v=>{HS.q=v;setQ0(v)};
  const play=()=>{if(end.current)end.current();end.current=lgPlay(hero.current)};
  React.useLayoutEffect(()=>{if(!HS.seen&&!HS.q)play();HS.seen=true},[]);
  useEffect(()=>{document.title=BRAND+' · 미국 주식 실적 쉽게 읽기';const f=()=>{HS.y=scrollY};addEventListener('scroll',f,{passive:true});return()=>{removeEventListener('scroll',f);clearTimeout(tm.current)}},[]);
@@ -3390,7 +3389,7 @@ const Home=()=>{
    <div className="h-q" aria-label=${rec.length?'최근에 본 회사':'바로 열어 보기'}>${rec.length?html`<small>최근에 본 회사</small>`:null}${quick.map(k=>html`<button type="button" key=${k} data-tk=${k} onClick=${()=>openCo(k)}>${C_BY[k].ko}</button>`)}</div></div>
   </div></div>
   <div className="hm-body"><div className="hmw">${typing?html`<div id="home-hits"><${Hits} key=${q} q=${q}/></div>`:html`${HS.v===1?html`<${SmMap} title=${'어느 업종의 실적이 늘었을까요?'}/>`:null}<${List} key=${HS.v}/>`}
-   <footer className="hm-ft">정보 제공·학습 목적이며 특정 종목의 매수·매도를 권하지 않아요. 숫자는 회사 발표문과 미국 증권거래위원회(SEC) 자료에서 가져왔고, 한국어 설명은 AI 도움을 받아 만들었어요.</footer></div></div><div className="smp" role="group" aria-label="견본 고르기">${[[1,'견본 1 첫 화면'],[2,'견본 2 업종별 탭']].map(([v,t])=>html`<button type="button" key=${v} aria-pressed=${sv===v} onClick=${()=>pickV(v)}>${t}</button>`)}</div></div>`};
+   <footer className="hm-ft">정보 제공·학습 목적이며 특정 종목의 매수·매도를 권하지 않아요. 숫자는 회사 발표문과 미국 증권거래위원회(SEC) 자료에서 가져왔고, 한국어 설명은 AI 도움을 받아 만들었어요.</footer></div></div></div>`};
 /* ----- 어느 화면을 보일지: 주소 뒤에 아무것도 없으면 처음 화면 ----- */
 const routeOf=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1)).toUpperCase()}catch(e){}return open5(h)?h:''};
 let APPTK='';
