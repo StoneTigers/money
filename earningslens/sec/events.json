@@ -16,6 +16,22 @@
   "tk": "TSM"
  },
  {
+  "accepted": "2026-12-23T21:08:07.000Z",
+  "accn": "0001104659-26-140602",
+  "desc": "FORM 8-K",
+  "ex99_url": null,
+  "filed": "2026-12-23",
+  "form": "8-K",
+  "id": "CRWD:0001104659-26-140602",
+  "index_url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/",
+  "items": "5.02,9.01",
+  "kind": "other8k",
+  "primary_url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm",
+  "report_date": "2026-12-21",
+  "timing": "AMC",
+  "tk": "CRWD"
+ },
+ {
   "accepted": "2026-12-18T00:07:14.000Z",
   "accn": "0000723125-26-000044",
   "desc": "10-Q",
