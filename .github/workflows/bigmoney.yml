@@ -1,0 +1,89 @@
+# 큰돈 추적: 새 공시를 받아 앱 자료를 고치고, 큰 변화가 새로 생겼을 때만 알린다 (AI 토큰 0)
+# 주의: GitHub의 예약 실행은 몇 분에서 몇십 분 늦거나 가끔 한 번 건너뛴다. 건너뛰어도 다음 실행 때 빠짐없이 따라잡는다.
+# 저장소에 60일 동안 아무 변화가 없으면 GitHub가 예약 실행을 끈다. 예약은 기본 브랜치(main)에 있을 때만 돈다.
+# 필요한 값: 변수 SEC_USER_AGENT(없으면 SEC_UA), NOTIFY_ENABLED / 비밀값 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+name: bigmoney
+on:
+  schedule:
+    - cron: "47 22 * * *"   # 07:47 KST, 미국 장 마감 뒤 공시
+    - cron: "17 3 * * *"    # 12:17 KST, 미국에서 그날 접수가 끝난 뒤
+    - cron: "47 13 * * *"   # 22:47 KST, 미국 장 시작 전 공시
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "시험 알림만 한 건 보내기"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: bigmoney
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+    working-directory: contract-tracker
+env:
+  PYTHONPATH: src
+  SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || vars.SEC_UA }}
+  NOTIFY_ENABLED: ${{ vars.NOTIFY_ENABLED || 'false' }}
+  RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q "PyYAML>=6"
+      - name: 시험 알림
+        if: inputs.test
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m c2r notify test
+      - name: 자료 새로 만들기
+        id: update
+        if: ${{ !inputs.test }}
+        timeout-minutes: 15
+        run: |
+          code=0
+          python -m c2r bigmoney-update || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3은 일부 회사만 실패한 것. 나머지 자료는 올리고, 실패는 알림 글에 들어 있다
+          [ "$code" = 0 ] || [ "$code" = 3 ]
+      # 자료와 알릴 글을 먼저 올린 뒤에 보낸다. 올리기에 실패하면 보내지 않으므로 같은 소식이 두 번 가지 않는다
+      - name: 자료 올리기
+        if: ${{ !inputs.test }}
+        run: |
+          bash scripts/push-bigmoney.sh "큰돈 추적: 자료 갱신"
+      - name: 알림 보내기
+        if: ${{ !inputs.test }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          code=0
+          python -m c2r bigmoney-send || code=$?
+          bash scripts/push-bigmoney.sh "큰돈 추적: 보낸 알림 기록"
+          exit $code
+      # 중간에 멈추면 알린다. 바로 앞 실행도 실패했으면 이미 알린 것이라 다시 보내지 않는다
+      - name: 멈췄다고 알리기
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          before=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/bigmoney.yml/runs?status=completed&branch=$GITHUB_REF_NAME&per_page=1" --jq '.workflow_runs[0].conclusion' || true)
+          if [ "$before" = failure ]; then echo "앞 실행에서 이미 알렸습니다"; exit 0; fi
+          python -m c2r notify failed --link "$RUN_LINK"
+      # 텔레그램을 안 켰으면 실행을 실패로 표시해 GitHub 메일로라도 알게 한다
+      - name: 일부 회사 실패
+        if: ${{ !failure() && steps.update.outputs.code == '3' && env.NOTIFY_ENABLED != 'true' }}
+        run: |
+          echo "일부 회사 자료를 받지 못했습니다. 위 기록을 보세요"
+          exit 1

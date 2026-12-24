@@ -242,7 +242,7 @@ class FakeClient:
 def test_one_line_company_and_stable_output(tmp_path):
     write_config(tmp_path, "  - AAA")
     client = FakeClient(Book().g)
-    assert build.run(tmp_path, client, log=lambda m: None, now="2026-12-24T00:00:00Z") == []
+    assert build.run(tmp_path, client, log=lambda m: None, now="2026-12-24T00:00:00Z") == {}
     p = tmp_path / "out" / "AAA.json"
     first = p.read_text(encoding="utf-8")
     d = json.loads(first)
@@ -257,7 +257,7 @@ def test_failure_keeps_old_file_and_reports(tmp_path):
     write_config(tmp_path, "  - AAA")
     build.run(tmp_path, FakeClient(Book().g), log=lambda m: None, now="2026-12-24T00:00:00Z")
     before = (tmp_path / "out" / "AAA.json").read_bytes()
-    assert build.run(tmp_path, FakeClient({}), log=lambda m: None, now="2026-12-25T00:00:00Z") == ["AAA"]
+    assert build.run(tmp_path, FakeClient({}), log=lambda m: None, now="2026-12-25T00:00:00Z") == {"AAA": "분기 현금흐름 자료가 없습니다"}
     assert (tmp_path / "out" / "AAA.json").read_bytes() == before
 
 

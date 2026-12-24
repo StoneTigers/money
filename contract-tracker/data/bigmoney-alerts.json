@@ -1,0 +1,116 @@
+{
+ "companies": {
+  "APLD": {
+   "flags": {
+    "dilution": false
+   },
+   "keys": [
+    "2026-08-31|operating_income",
+    "2026-08-31|revenue",
+    "2026-12-11|2.03|000149315226056589"
+   ]
+  },
+  "ASTS": {
+   "flags": {
+    "dilution": false
+   },
+   "keys": [
+    "2026-09-30|operating_income",
+    "2026-09-30|revenue"
+   ]
+  },
+  "BKSY": {
+   "flags": {
+    "dilution": false,
+    "earnings_drop": false,
+    "unpaid_or_stock": false
+   },
+   "keys": [
+    "2026-09-30|operating_income",
+    "2026-09-30|revenue"
+   ]
+  },
+  "CRWV": {
+   "flags": {
+    "dilution": false
+   },
+   "keys": [
+    "2026-09-30|operating_income",
+    "2026-09-30|revenue",
+    "2026-09-30|rpo",
+    "2026-12-11|2.03|000176962826000496"
+   ]
+  },
+  "IONQ": {
+   "flags": {
+    "dilution": true,
+    "earnings_drop": false,
+    "unpaid_or_stock": false
+   },
+   "keys": [
+    "2026-09-30|dilution",
+    "2026-09-30|operating_income",
+    "2026-09-30|revenue",
+    "2026-09-30|rpo",
+    "2026-11-03|2.01|000119312526449779"
+   ]
+  },
+  "KTOS": {
+   "flags": {
+    "dilution": false,
+    "earnings_drop": false,
+    "unpaid_or_stock": false
+   },
+   "keys": [
+    "2026-09-27|operating_income",
+    "2026-09-27|rpo"
+   ]
+  },
+  "LUNR": {
+   "flags": {
+    "dilution": false,
+    "earnings_drop": false
+   },
+   "keys": [
+    "2026-09-30|operating_income",
+    "2026-09-30|revenue",
+    "2026-09-30|rpo"
+   ]
+  },
+  "PL": {
+   "flags": {
+    "dilution": false,
+    "earnings_drop": false,
+    "unpaid_or_stock": false
+   },
+   "keys": []
+  },
+  "RDW": {
+   "flags": {
+    "dilution": false,
+    "earnings_drop": false,
+    "unpaid_or_stock": true
+   },
+   "keys": [
+    "2026-09-30|rpo",
+    "2026-09-30|unpaid_or_stock"
+   ]
+  },
+  "RKLB": {
+   "flags": {
+    "dilution": false,
+    "earnings_drop": false,
+    "unpaid_or_stock": false
+   },
+   "keys": [
+    "2026-09-30|revenue",
+    "2026-09-30|rpo",
+    "2026-12-17|2.01|000175392626002444",
+    "2026-12-17|2.03|000175392626002444"
+   ]
+  }
+ },
+ "late": {},
+ "queue": [],
+ "troubles": {}
+}

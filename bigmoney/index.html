@@ -356,7 +356,7 @@ function home(all, failed) {
     if (!found.length) list.append(el('p', {class:'card'}, '찾는 회사가 자료에 없어요.'));
   };
   search.oninput = () => { query = search.value; draw(); };
-  app.replaceChildren(search, failed.length ? el('p', {class:'card'}, failed.join(', ') + ' 자료는 불러오지 못했어요.') : '', list);
+  app.replaceChildren(search, checked() || '', failed.length ? el('p', {class:'card'}, failed.join(', ') + ' 자료는 불러오지 못했어요.') : '', list);
   draw();
 }
 
@@ -610,7 +610,7 @@ function dilution(d) {
       x.mid_size ? el('div', {}, '이 정도 크기의 회사에서는 잘 맞지 않았어요. 이 표시 100번 중 14번만 일어났어요.') : null,
       x.outside_tested_size ? el('div', {}, '시험한 회사들보다 커서 맞는지 확인하지 못했어요.') : null,
       el('div', {}, '주가가 떨어진다는 뜻은 아니에요.')),
-    x.report_filed ? el('p', {class:'src'}, `${date(x.period_end)} 기준 보고서, ${date(x.report_filed)} 공시. ${date(x.calculated_at)}에 확인했어요. 원문(영어): `,
+    x.report_filed ? el('p', {class:'src'}, `${date(x.period_end)} 기준 보고서, ${date(x.report_filed)} 공시. ${x.calculated_at ? date(x.calculated_at) + '에 확인했어요.' : '주식 등록 여부는 공시 목록에서 자동으로 확인했어요.'} 원문(영어): `,
       link(reportName(x.report_url), x.report_url)) : null
   ];
 }
@@ -752,12 +752,21 @@ function company(d) {
     ...SECTIONS.map((s, i) => el('section', {class:'card'},
       el('h2', {}, el('span', {class:'no'}, i + 1), typeof s.title === 'function' ? s.title(d) : s.title), s.render(d))));
 }
+/* 자동 확인이 멈추면 옛 자료를 새것처럼 보여 주지 않도록 마지막으로 확인한 날을 적는다. */
+function checked() {
+  if (!CHECKED || !CHECKED.checked_at) return null;
+  const at = new Date(CHECKED.checked_at), kst = new Date(at.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+  const old = Date.now() - at > 3 * 86400e3, missed = (CHECKED.failed || []).map(t => KO[t] || t);
+  const text = `SEC 공시를 ${date(kst)}에 마지막으로 확인했어요.` + (old ? ' 그 뒤에 나온 공시는 빠져 있을 수 있어요.' : '') +
+    (missed.length ? ` ${missed.join(', ')} 자료는 새로 받지 못해 전에 받은 것을 보여 줘요.` : '');
+  return el('p', {class: old || missed.length ? 'card' : 'soft'}, text);
+}
 function message(title, text) {
   head(el('div', {class:'top'}, el('a', {class:'brand', href:'#'}, '큰돈 추적')), el('h1', {}, title));
   app.replaceChildren(el('div', {class:'card'}, el('p', {}, text), el('p', {}, el('a', {href:'#'}, '첫 화면으로'))));
 }
 
-let DATA = null, FAILED = [], homeScroll = 0, onHome = false;
+let DATA = null, CHECKED = null, FAILED = [], homeScroll = 0, onHome = false;
 async function getJSON(path) {
   const res = await fetch(path, {cache:'no-cache'});
   if (!res.ok) throw new Error(res.status);
@@ -769,6 +778,7 @@ async function load() {
   FAILED = index.companies.filter((c, i) => got[i].status === 'rejected').map(c => c.ticker);
   DATA = got.filter(g => g.status === 'fulfilled').map(g => g.value);
   if (!DATA.length) throw new Error('empty');
+  CHECKED = await getJSON('data/status.json').catch(() => null);
 }
 function route() {
   if (!DATA) return;

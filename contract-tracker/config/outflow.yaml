@@ -1,22 +1,25 @@
 # "큰돈 추적" 설정. 매출 예측(scoring.yaml)과는 따로 쓴다.
+# ko는 알림에 쓰는 한글 이름이다. 화면(index.html의 KO)과 같게 적는다.
 # 새 회사는 companies에 "- 티커" 한 줄만 더하면 된다. cik를 비우면 SEC 목록에서 찾는다.
 # ON, NO 같은 티커는 따옴표로 감싼다.
 version: 1
 out_dir: ../bigmoney/data
+app_url: https://stonetigers.github.io/money/bigmoney/   # 알림에 붙는 앱 주소
+alert_state: data/bigmoney-alerts.json   # 이미 알린 소식 기록. 지우면 다음 실행은 알리지 않고 지금 상태만 다시 적는다
 big_pct_of_assets: 0.10     # 총자산의 10% 이상이면 "큰 돈" 표시
 quarters: 12                # 추이에 담을 분기 수
 
 companies:
-  - {ticker: RKLB, cik: "0001819994"}
-  - {ticker: CRWV, cik: "0001769628"}
-  - {ticker: IONQ, cik: "0001824920"}
-  - {ticker: ASTS, cik: "0001780312"}
-  - {ticker: LUNR, cik: "0001844452"}
-  - {ticker: RDW, cik: "0001819810"}
-  - {ticker: PL, cik: "0001836833"}
-  - {ticker: KTOS, cik: "0001069258"}
-  - {ticker: APLD, cik: "0001144879"}
-  - {ticker: BKSY, cik: "0001753539"}
+  - {ticker: RKLB, cik: "0001819994", ko: 로켓랩}
+  - {ticker: CRWV, cik: "0001769628", ko: 코어위브}
+  - {ticker: IONQ, cik: "0001824920", ko: 아이온큐}
+  - {ticker: ASTS, cik: "0001780312", ko: AST 스페이스모바일}
+  - {ticker: LUNR, cik: "0001844452", ko: 인튜이티브 머신스}
+  - {ticker: RDW, cik: "0001819810", ko: 레드와이어}
+  - {ticker: PL, cik: "0001836833", ko: 플래닛랩스}
+  - {ticker: KTOS, cik: "0001069258", ko: 크라토스}
+  - {ticker: APLD, cik: "0001144879", ko: 어플라이드 디지털}
+  - {ticker: BKSY, cik: "0001753539", ko: 블랙스카이}
 
 # 특정 회사만의 예외. 없어도 돌아간다. 2026년 12월에 최신 10-Q 원문과 대조해 정했다.
 # stated는 숫자 자료에 없고 본문이나 재무상태표에만 있는 값을 읽어 적은 것이다. period가 최신 분기와 다르면 저절로 안 쓰인다.

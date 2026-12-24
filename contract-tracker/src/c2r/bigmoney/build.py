@@ -16,7 +16,7 @@ from .compute import OFFERING_FORMS, SCHEMA_VERSION, STATED_KEYS, Company, NoDat
 from .facts import Facts
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
-FORMS = ["10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "8-K", "8-K/A", *sorted(OFFERING_FORMS)]
+FORMS = ["10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "8-K", "8-K/A", *sorted(OFFERING_FORMS), *sorted(dilution.SHELF_FORMS)]
 STALE_AFTER = 200       # 최신 분기 말이 이보다 오래됐으면 경고
 OVERRIDE_KEYS = {"debt_sum", "exclude_tags", "other_investing_is_capex", "notes", "operating_expenses_tag", "stated"}
 DISCLAIMER = "정보 제공용이며 투자 권유가 아닙니다"
@@ -33,7 +33,7 @@ def load(root):
         raise ConfigError(f"outflow.yaml을 읽지 못했습니다: {e}") from e
     if not 0 < big < 1 or not 1 <= n <= 40:
         raise ConfigError("outflow.yaml: big_pct_of_assets는 0~1, quarters는 1~40이어야 합니다")
-    companies = {}
+    companies, names = {}, {}
     for row in rows or []:
         row = row if isinstance(row, dict) else {"ticker": row}
         tk, cik = row.get("ticker"), row.get("cik")
@@ -44,6 +44,7 @@ def load(root):
         if tk.upper() in companies:
             raise ConfigError(f"outflow.yaml: {tk.upper()}가 두 번 들어 있습니다")
         companies[tk.upper()] = cik
+        names[tk.upper()] = row.get("ko") or tk.upper()
     if not companies:
         raise ConfigError("outflow.yaml에 회사가 없습니다")
     for tk, ov in overrides.items():
@@ -52,7 +53,7 @@ def load(root):
         said = ov.get("stated")
         if said is not None and not _good_stated(said):
             raise ConfigError(f"outflow.yaml overrides {tk}: stated는 따옴표로 감싼 period와 항목마다 정수 value, note가 필요합니다")
-    return dict(big=big, quarters=n, out_dir=out, companies=companies, overrides=overrides,
+    return dict(big=big, quarters=n, out_dir=out, companies=companies, overrides=overrides, names=names,
                 dilution=_load_dilution(root))
 
 
@@ -99,8 +100,10 @@ def make(raw_facts, filings, ticker, cik, name, cfg, today, sic=None):
     co = Company(facts, link, cfg["overrides"].get(ticker), cfg["big"], cfg["quarters"])
     end = co.now.end
     body = co.build(deal_events(filings, end))
-    body["dilution"] = dilution.make(body, facts, dilution.public_float(raw_facts),
-                                     cfg.get("dilution", {}).get(ticker), link)
+    written = cfg.get("dilution", {}).get(ticker)
+    if not written or written["period_end"] != end:
+        written = dilution.from_filings(filings, end)
+    body["dilution"] = dilution.make(body, facts, dilution.public_float(raw_facts), written, link)
     care = caution.evaluate(raw_facts, sic)
     if care["status"] == "ok":
         care["report_url"] = link(care["accession"])
@@ -142,8 +145,14 @@ def _write(p, data, stamp):
     p.write_text(json.dumps({**data, "generated_at": stamp}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def _why(e):
+    if isinstance(e, HttpError):
+        return "SEC에서 자료를 받지 못했어요"
+    return str(e) if isinstance(e, NoData) else "받은 자료의 모양이 예상과 달라요"
+
+
 def run(root, client, only=None, out=None, log=print, now=None):
-    """설정된 회사들의 JSON을 만든다. 실패한 회사 목록을 돌려준다."""
+    """설정된 회사들의 JSON을 만든다. {실패한 회사: 이유}를 돌려준다. 실패한 회사는 전에 만든 파일을 그대로 둔다."""
     cfg = load(root)
     stamp = now or now_utc()
     today = stamp[:10]
@@ -153,7 +162,7 @@ def run(root, client, only=None, out=None, log=print, now=None):
     folder = Path(out) if out else (Path(root) / cfg["out_dir"]).resolve()
     folder.mkdir(parents=True, exist_ok=True)
     since = (date.fromisoformat(today) - timedelta(days=366 * (cfg["quarters"] // 4 + 3))).isoformat()
-    failed = []
+    failed = {}
     for tk, cik in cfg["companies"].items():
         if only and tk not in {t.upper() for t in only}:
             continue
@@ -162,9 +171,12 @@ def run(root, client, only=None, out=None, log=print, now=None):
             about = client.get_json(SUBMISSIONS_URL + f"CIK{cik}.json", ttl=SUBMISSIONS_TTL)
             data = make(fetch_facts(client, cik), list_filings(client, tk, cik, since, FORMS), tk, cik, about["name"],
                         cfg, today, about.get("sic"))
-        except (HttpError, NoData, KeyError, ValueError) as e:
-            failed.append(tk)      # 전에 만든 파일은 그대로 둔다
-            log(f"{tk}: 실패했습니다. {e}")
+            old = _read(folder / f"{tk}.json")
+            if old and old["period"]["end"] > data["period"]["end"]:
+                raise NoData(f"받은 자료가 {data['period']['end']} 기준이라 지난번보다 옛것이에요")
+        except Exception as e:      # 한 회사의 이상한 자료 때문에 다른 회사까지 멈추지 않게 한다
+            failed[tk] = _why(e)
+            log(f"{tk}: 실패했습니다. {type(e).__name__}: {e}")
             continue
         _write(folder / f"{tk}.json", data, stamp)
         log(f"{tk}: {data['period']['end']} 기준, {data['affordability']['status']}")

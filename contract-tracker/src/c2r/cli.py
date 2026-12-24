@@ -4,8 +4,10 @@ import os
 import sys
 from pathlib import Path
 
+from . import notify
 from .config import ConfigError, load_config, sec_user_agent
 from .export.bundle import ExportError
+from .notify import NotifyError
 from .ledger.dedupe import propose
 from .ledger.fold import FoldError
 from .review.base import ReviewError, ReviewService
@@ -221,15 +223,39 @@ def cmd_export(a, cfg, led):
         con.close()
 
 
-def cmd_bigmoney(a, cfg, led):
-    from .bigmoney.build import run
+def _sec_client(cfg):
     from .collectors.http import HttpClient
     sec = cfg.settings["sec"]
-    client = HttpClient(sec_user_agent(), sec["max_requests_per_second"], cfg.root / sec["cache_dir"], sec["retries"])
-    failed = run(cfg.root, client, a.ticker, a.out, log=lambda m: print(m, flush=True))
+    return HttpClient(sec_user_agent(), sec["max_requests_per_second"], cfg.root / sec["cache_dir"], sec["retries"])
+
+
+def cmd_bigmoney(a, cfg, led):
+    from .bigmoney.build import run
+    failed = run(cfg.root, _sec_client(cfg), a.ticker, a.out, log=lambda m: print(m, flush=True))
     if failed:
         print("실패한 종목: " + ", ".join(failed))
         return 1
+
+
+def cmd_bigmoney_update(a, cfg, led):
+    """3: 일부 회사 실패(알림 글에 들어감). 1, 2: 실행 자체가 실패."""
+    from .bigmoney.alerts import update
+    failed = update(cfg.root, _sec_client(cfg), log=lambda m: print(m, flush=True))
+    if a.send:
+        cmd_bigmoney_send(a, cfg, led)
+    return 3 if failed else 0
+
+
+def cmd_bigmoney_send(a, cfg, led):
+    from .bigmoney.alerts import send
+    print(f"알림 {send(cfg.root, notify.from_env())}건 처리")
+
+
+def cmd_notify(a, cfg, led):
+    notify.from_env().send({"test": "[큰돈 추적] 시험 알림이에요. 이 글이 보이면 연결이 잘 된 거예요.",
+                            "failed": "[큰돈 추적] 자동 확인이 중간에 멈췄어요. 앱에는 전에 받은 자료가 보여요. "
+                                      "다음 확인도 실패할 수 있으니 Claude에게 '자동 확인 고쳐 줘'라고 해 주세요."}[a.kind]
+                           + (f"\n기록: {a.link}" if a.link else ""))
 
 
 def cmd_rebuild(a, cfg, led):
@@ -273,6 +299,12 @@ def parser():
     b = s.add_parser("bigmoney", help="큰돈 추적 자료 만들기 (매출 예측과 별개)")
     b.add_argument("--ticker", action="append")
     b.add_argument("--out")
+    u = s.add_parser("bigmoney-update", help="큰돈 추적 자료를 새로 만들고 새로 생긴 큰 변화를 알림 글로 적기")
+    u.add_argument("--send", action="store_true", help="적은 글을 바로 보내기")
+    s.add_parser("bigmoney-send", help="적어 둔 알림 글 보내기")
+    n = s.add_parser("notify", help="시험 알림이나 실패 알림 한 건 보내기")
+    n.add_argument("kind", choices=["test", "failed"])
+    n.add_argument("--link")
     s.add_parser("rebuild", help="원본 기록으로 SQLite 다시 만들기")
     return p
 
@@ -284,8 +316,8 @@ def main(argv=None):
     a = parser().parse_args(argv)
     try:
         cfg = load_config(a.root)
-        return globals()[f"cmd_{a.cmd}"](a, cfg, Ledger(cfg.ledger_dir)) or 0
-    except (ConfigError, ReviewError, LedgerError, FoldError, ExportError) as e:
+        return globals()["cmd_" + a.cmd.replace("-", "_")](a, cfg, Ledger(cfg.ledger_dir)) or 0
+    except (ConfigError, ReviewError, LedgerError, FoldError, ExportError, NotifyError) as e:
         print(f"오류: {e}", file=sys.stderr)
         return 2
 

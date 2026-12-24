@@ -90,12 +90,40 @@ copy .env.example .env        (Mac, Linux는 cp)
 - `debt_due_soon.basis`가 `maturity_table`이면 1년이 넘을 수 있으니 `through` 날짜를 그대로 보여 주세요.
 - `events_after_period`의 `424B`는 새 주식·채권 발행 서류(424B2, 424B5)입니다. 분기 뒤 계산이 바뀌었다는 표시(`changed_after_period`)에는 넣지 않습니다.
 - 화면의 `HAND`(index.html)는 사람이 본문에서 확인한 글입니다. 적힌 분기에만 나타나므로 새 분기가 나오면 다시 확인해 적어야 합니다.
-- `caution`은 "실적 조심"(`earnings_drop`, `unpaid_or_stock`)과 선수금 사실(`advance_payments`)입니다. 규칙은 `bigmoney/caution.py`이고 시험에서 고정한 숫자라 바꾸지 않습니다. `status`가 `not_covered`면 대상이 아니고, `on`이 `null`이면 확인하지 못한 것입니다. `false`와 다르게 보여 주세요. 미국 회사에만 씁니다.
+- `caution`은 "눈여겨볼 변화"(`earnings_drop`, `unpaid_or_stock`)과 선수금 사실(`advance_payments`)입니다. 규칙은 `bigmoney/caution.py`이고 시험에서 고정한 숫자라 바꾸지 않습니다. `status`가 `not_covered`면 대상이 아니고, `on`이 `null`이면 확인하지 못한 것입니다. `false`와 다르게 보여 주세요. 미국 회사에만 씁니다.
 - `big`은 총자산의 10% 이상이라는 뜻이고 위험하다는 뜻이 아닙니다. `null`이면 판단할 수 없음입니다.
 - `obligations`의 `is_latest_quarter`가 `false`이면 작년 말 표입니다. `partial_total`은 보이는 칸만 더한 값입니다.
 - `affordability.status`: `covered`(남음), `short`(모자람), `covered_debt_unknown`(곧 갚을 빚을 몰라서 빚 빼기 전까지만 남음), `unknown`(판단 불가).
 - `changed_after_period`가 `true`이면 분기 말 뒤에 인수 완료나 새 빚 공시가 있어 계산이 이미 옛것일 수 있습니다. 꼭 함께 보여 주세요. 공시는 `events_after_period`에 있습니다.
 - 회사가 본문에만 적은 약정이나 회사 고유 꼬리표는 잡지 못합니다.
+
+### 자동 갱신과 알림
+
+`python -m c2r bigmoney-update --send`는 자료를 새로 받고, 새로 생긴 것만 알립니다. AI는 부르지 않습니다.
+
+- 알리는 것: 첫 화면의 "크게 달라진 것" 네 가지와 "눈여겨볼 변화". 새 분기 실적은 분기마다 한 번, 눈여겨볼 변화는 꺼져 있다가 켜질 때만, 분기 뒤 소식(인수·매각 완료, 새 빚)은 공시마다 한 번입니다.
+- 이미 알린 것과 아직 못 보낸 글은 `data/bigmoney-alerts.json`에 있습니다. 이 파일을 지우면 다음 실행은 알리지 않고 지금 상태만 다시 적습니다. 새로 넣은 회사도 처음에는 알리지 않습니다.
+- 회사 자료를 못 받으면 전 자료를 그대로 두고 알립니다. 이어지면 7일마다 다시, 풀리면 한 번 알립니다. 새 보고서가 SEC 숫자 자료에 5일 넘게 안 들어와도 알립니다.
+- 손으로 적은 값(`stated`, `HAND`)이 새 분기에 안 쓰이게 되면 "다시 확인할 것"으로 한 번 알립니다. `dilution.yaml` 값이 지난 분기 것이면 S-3 등록 여부를 공시 목록에서 자동으로 찾습니다. 등록이 없으면 판단하지 않습니다.
+- `NOTIFY_ENABLED=true`가 아니면 보내지 않고 화면에만 찍습니다. 연결 확인은 `python -m c2r notify test`입니다.
+- 텔레그램이 받았는데 답이 끊긴 드문 경우에는 같은 글이 한 번 더 갈 수 있습니다.
+
+GitHub 자동 실행은 `.github/workflows/bigmoney.yml`입니다. main에 병합된 뒤에만 하루 세 번 돕니다. 저장소 Settings의 Secrets and variables, Actions에 적습니다.
+
+| 이름 | 종류 | 값 |
+|---|---|---|
+| `SEC_USER_AGENT` | Variable | SEC가 요구하는 연락처. 이미 `SEC_UA`가 있으면 그것을 씀 |
+| `NOTIFY_ENABLED` | Variable | `true` |
+| `TELEGRAM_BOT_TOKEN` | Secret | BotFather가 준 봇 토큰 |
+| `TELEGRAM_CHAT_ID` | Secret | 알림을 받을 대화방 번호 |
+
+GitHub 예약 실행은 늦거나 건너뛸 수 있습니다. 다음 실행이 빠진 것을 따라잡고, 앱 첫 화면에 마지막으로 확인한 날이 나옵니다.
+
+내 컴퓨터(Windows)에서 돌리려면 `.env`를 채우고 `scripts/update-bigmoney.ps1`을 작업 스케줄러에 넣습니다. GitHub 자동 실행과 함께 켜면 같은 소식이 두 번 올 수 있으니 하나만 씁니다. Windows에서 실제로 돌려 보지는 않았습니다.
+
+```
+schtasks /Create /TN bigmoney /SC DAILY /ST 08:00 /TR "powershell -ExecutionPolicy Bypass -File C:\경로\contract-tracker\scripts\update-bigmoney.ps1"
+```
 
 ## 고칠 곳
 
