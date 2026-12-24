@@ -7,8 +7,8 @@
 <title>큰돈 추적</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--brand:#4d3da8;--yellow:#ffc83d;--bg:#f0eef8;--card:#fff;--ink:#17132b;--soft:#5d5878;--line:#dedaee;--up:#047857;--down:#d93b3b;--bar:#8376c9;--hl:#ffe08a;--tint:#f4f2fc;--link:#4d3da8}
-@media(prefers-color-scheme:dark){:root{--bg:#0c0a14;--card:#15121f;--ink:#ece9f7;--soft:#a9a3c4;--line:#2d2842;--up:#34d399;--down:#ff7a6b;--bar:#8b7fd6;--hl:#6b5110;--tint:#1e1a2e;--link:#b7acf5}}
+:root{--brand:#4d3da8;--yellow:#ffc83d;--bg:#f0eef8;--card:#fff;--ink:#17132b;--soft:#5d5878;--line:#dedaee;--up:#047857;--down:#d93b3b;--bar:#8376c9;--hl:#ffe08a;--tint:#f4f2fc;--link:#4d3da8;--b1:#3b2c94;--b2:#8a7cd0;--b3:#d6d1ee}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0a14;--card:#15121f;--ink:#ece9f7;--soft:#a9a3c4;--line:#2d2842;--up:#34d399;--down:#ff7a6b;--bar:#8b7fd6;--hl:#6b5110;--tint:#1e1a2e;--link:#b7acf5;--b1:#d5ccff;--b2:#8172cc;--b3:#3b3360}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--link)}
@@ -60,22 +60,45 @@ summary{cursor:pointer;color:var(--link);font-size:14px;min-height:40px;display:
 .chart{margin-top:16px}
 .chart h3{margin:0}
 .cols{display:flex;gap:3px;margin-top:6px;height:104px}
-.cols button{flex:1;min-width:0;position:relative;border:0;background:none;cursor:pointer;color:var(--soft);font:12px sans-serif}
+.cols button{flex:1;min-width:0;position:relative;border:0;background:none;cursor:pointer;color:var(--soft);font:13px sans-serif}
 .cols button[aria-pressed=true]{background:var(--tint)}
 .cols i{position:absolute;left:1px;right:1px;background:var(--bar);border-radius:3px 3px 0 0;min-height:2px}
 .cols i.neg{background:var(--down);border-radius:0 0 3px 3px}
 .cols u{position:absolute;left:0;right:0;height:1px;background:var(--line)}
-.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:3px}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:3px}
 .readout{font-size:14px;margin-top:2px}
 .src{font-size:13px;margin-top:12px;color:var(--soft)}
 .src a{display:inline-block;margin-right:10px;padding:5px 0}
 input[type=search]{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:46px;margin-bottom:10px}
-.co{display:flex;gap:6px;align-items:flex-start;padding:12px 8px 12px 16px}
-.co>a{flex:1;min-width:0;color:inherit;text-decoration:none}
-.co h3{margin:0 0 3px;font-size:17px}
-.co h3 small{font-weight:400;color:var(--soft);font-size:13px}
-.co p{font-size:14px;margin-top:2px}
-.ev{display:inline-block;font-size:13px;margin-top:6px;border-left:3px solid var(--yellow);padding-left:8px}
+.co{position:relative;padding:6px 14px 8px}
+.co>a{display:block;color:inherit;text-decoration:none}
+.co h3{margin:0;font-size:16px;line-height:24px;padding-right:38px}
+.co h3 small{font-weight:400;color:var(--soft);font-size:13px;white-space:nowrap}
+.co>.star{position:absolute;top:0;right:4px}
+.big{font-size:20px;font-weight:800;line-height:1.35;margin:2px 0 4px;letter-spacing:-.02em}
+@media(max-width:380px){.big{font-size:19px}}
+.spark{display:flex;align-items:flex-end;gap:3px;height:30px}
+.spark span{flex:1;height:100%;display:flex;align-items:flex-end}
+.spark i{display:block;width:100%;min-height:2px;border-radius:2px 2px 0 0;background:var(--b3)}
+.spark i.ago{background:var(--b2)}.spark i.now{background:var(--b1)}
+.legend{position:relative;height:18px;font-size:13px;line-height:18px;color:var(--soft)}
+.legend span{position:absolute;top:0;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.pill{font-size:13px;line-height:20px;padding:0 7px;border-radius:99px;background:var(--tint);color:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.pill.up{color:var(--up);border-color:currentColor}.pill.down{color:var(--down);border-color:currentColor}
+.ev{font-size:13px;line-height:18px;margin-top:5px;border-left:3px solid var(--yellow);padding-left:7px}
+.cmp{padding:12px 0;border-top:1px solid var(--line)}
+.cmp h3{margin:0;font-size:14px;color:var(--soft)}
+.cmp>p.say{font-size:19px;font-weight:800;line-height:1.4;margin:0 0 4px}
+.pair{display:grid;grid-template-columns:44px 1fr;gap:0 8px;align-items:center;margin-top:5px;font-size:13px}
+.pair .track{margin:0;height:18px}
+.pair .num,.pair .none{grid-column:2;font-size:14px}
+.track i.old{background:var(--b2)}.track i.cur{background:var(--b1)}
+.track i.plus.old,.track i.minus.old{opacity:.5}
+.amt{padding:9px 0;border-top:1px solid var(--line)}
+.amt>div:first-child{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:15px}
+.amt>div:first-child>span:last-child{margin-left:auto}
+.amt>small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
 .star{flex:none;width:44px;height:44px;border:0;background:none;font-size:23px;cursor:pointer;color:var(--soft)}
 .star[aria-pressed=true]{color:#e0a100}
 header .star{color:#fff}header .star[aria-pressed=true]{color:var(--yellow)}
@@ -96,29 +119,29 @@ const HAND = {
   RKLB: {period:'2026-09-30', title:'Iridium 인수가 분기 뒤에 끝났어요',
     lines:['회사는 이 인수에 현금이 30억 달러 넘게 든다고 적었어요. 인수는 12월 17일에 끝났어요.',
            '약 18억 달러인 Iridium의 기존 대출도 남아요. 위 계산에는 둘 다 안 들어 있어요.'],
-    home:'Iridium 인수 끝남(12월 17일). 현금 30억 달러 넘게 든다고 했어요',
+    card:'Iridium 인수에 현금 30억 달러 넘게 들어요',
     links:[['9월 말 분기보고서','https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm']]},
   CRWV: {period:'2026-09-30',
     lines:['12월 9일에 새 주식과 주식을 살 권리를 팔아 약 29억 6천만 달러를 받았어요. 위 계산에는 안 들어 있어요.',
            '12월 11일에는 43억 달러 넘게 더 빌릴 수 있는 대출 계약을 맺었어요. 아직 다 빌린 돈은 아니에요.'],
-    home:'12월에 새 주식 등을 팔아 약 29억 6천만 달러를 받았어요', links:[]},
+    card:'12월에 주식 등 팔아 약 29억 6천만 달러', links:[]},
   IONQ: {period:'2026-09-30',
     growth:'늘어난 매출 1억 3,400만 달러 가운데 8,350만 달러는 7월 31일에 산 회사 SkyWater의 매출이에요.',
     lines:['10월 16일에 새 주식과 주식을 살 권리를 팔아 약 19억 9천만 달러를 받았어요. 위 계산에는 안 들어 있어요.',
            '11월 3일에 끝난 Elisity 인수는 현금이 아니라 새 주식으로 값을 치렀어요.',
            '1년 넘게 둘 투자 6억 6천만 달러는 쓸 수 있는 돈에 넣지 않았어요.'],
-    home:'늘어난 매출의 절반 넘게 새로 산 회사 몫이에요. 10월에는 새 주식 등을 팔아 약 19억 9천만 달러를 받았어요', links:[]},
+    card:'늘어난 매출 절반 넘게 새로 산 회사 몫', links:[]},
   APLD: {period:'2026-08-31',
     lines:['12월 11일에 새 빚 14억 9천만 달러를 냈어요. 데이터센터를 짓고 앞서 빌린 돈을 갚는 데 쓴다고 했어요. 위 계산에는 안 들어 있어요.'],
-    home:'12월에 데이터센터 건설 등에 쓰려고 새 빚 14억 9천만 달러를 냈어요', links:[]},
+    card:'12월에 새 빚 14억 9천만 달러를 냈어요', links:[]},
   LUNR: {period:'2026-09-30',
     growth:'늘어난 매출 2억 1,690만 달러 가운데 2억 1,510만 달러는 1월에 산 회사 Lanteris의 매출이에요. 나머지 매출은 1년 전과 거의 같아요.',
-    home:'늘어난 매출은 거의 다 1월에 산 회사 Lanteris 몫이에요'},
+    card:'늘어난 매출은 거의 다 새로 산 회사 몫'},
   KTOS: {period:'2026-09-27',
     growth:'늘어난 매출 1억 2,420만 달러 가운데 약 4,370만 달러는 새로 산 회사 Nomad와 Orbit의 매출이에요.'},
   ASTS: {period:'2026-09-30',
     lines:['분기보고서 본문에는 위성 부품 등을 사기로 한 약속이 약 8억 4천만~8억 6천만 달러라고 적혀 있어요. 회사가 수량이나 날짜를 바꿀 수 있는 약속이에요. 위 계산에서는 빼지 않았어요.'],
-    home:'본문에만 적힌 구매 약속 약 8억 4천만~8억 6천만 달러가 있어요', links:[]}
+    card:'따로 구매 약속 약 8억 4천만~8억 6천만 달러', links:[]}
 };
 
 /* ---------- 작은 도구 ---------- */
@@ -180,48 +203,11 @@ function starButton(ticker, after) {
 
 /* ---------- 달라진 것 ---------- */
 const tone = (now, old) => now > old ? 'up' : now < old ? 'down' : '';
-function ratio(now, old) {
-  const p = (now - old) / old * 100;
-  if (p >= 200) return (now / old).toFixed(1) + '배로 늘었어요';
-  if (Math.abs(p) < 0.5) return '거의 같아요';
-  return Math.abs(p).toFixed(0) + '% ' + (p > 0 ? '늘었어요' : '줄었어요');
-}
-const word = (text, now, old) => el('span', {class:'num ' + tone(now, old)}, text);
-
-function revenueLine(d) {
-  const x = d.income.revenue, now = x.value, old = x.year_ago && x.year_ago.value;
-  if (!has(now)) return ['매출은 자료가 없어요'];
-  if (!has(old)) return ['매출 ', el('span', {class:'num'}, money(now)), ' (1년 전 값이 없어 비교 못 해요)'];
-  if (old > 0 && now >= 0) return ['매출 ', el('span', {class:'num'}, money(now)), ', 1년 전보다 ', word(ratio(now, old), now, old)];
-  return ['매출 ', money(old), ' → ', word(money(now), now, old)];
-}
 const profitName = v => v < 0 ? '영업손실' : '영업이익';
-function profitLine(d) {
-  const x = d.income.operating_income, now = x.value, old = x.year_ago && x.year_ago.value;
-  if (!has(now)) return ['영업이익은 자료가 없어요'];
-  const cur = money(Math.abs(now));
-  if (!has(old)) return [profitName(now) + ' ', el('span', {class:'num'}, cur), ' (1년 전 값이 없어 비교 못 해요)'];
-  const was = money(Math.abs(old));
-  if (old > 0 && now > 0) return ['영업이익 ', el('span', {class:'num'}, cur), ', 1년 전보다 ', word(ratio(now, old), now, old)];
-  if (old < 0 && now >= 0) return ['1년 전 영업손실 ' + was + ' → ', word('영업이익 ' + cur + ' (영업흑자로 바뀜)', now, old)];
-  if (old >= 0 && now < 0) return ['1년 전 영업이익 ' + was + ' → ', word('영업손실 ' + cur + ' (영업적자로 바뀜)', now, old)];
-  if (now < 0 && old < 0) return ['영업손실 ' + was + ' → ', word(cur, now, old), now < old ? ' (손실이 커졌어요)' : now > old ? ' (손실이 줄었어요)' : ''];
-  return ['영업이익 ' + was + ' → ', word(cur, now, old)];
-}
 function yearAgoRow(d) {
   const cur = d.trend[d.trend.length - 1];
   const m = /^FY(\d+) Q(\d)$/.exec(cur.label);
   return m && d.trend.find(r => r.label === `FY${m[1] - 1} Q${m[2]}`);
-}
-function workLine(d) {
-  const now = d.incoming.rpo.value, row = yearAgoRow(d), old = row && row.rpo;
-  if (!has(now)) {
-    const lease = d.incoming.lease_receipts;
-    if (has(lease.value)) return ['앞으로 받기로 한 임대료 ', el('span', {class:'num'}, money(lease.value))];
-    return ['남은 일감은 자료가 없어요'];
-  }
-  if (!has(old) || old <= 0) return ['남은 일감 ', el('span', {class:'num'}, money(now)), ' (1년 전 값이 없어요)'];
-  return ['남은 일감 ', el('span', {class:'num'}, money(now)), ', 1년 전 ' + money(old) + '에서 ', word(ratio(now, old), now, old)];
 }
 const BIG = [
   ['last_year','capex','지난 1년 설비에'], ['last_year','acquisitions','지난 1년 회사 사는 데'],
@@ -250,46 +236,79 @@ function bigChanges(d) {
   return out;
 }
 
-/* 첫 화면용 짧은 두 줄 */
-function brief(d) {
-  const r = d.income.revenue, o = d.income.operating_income, w = d.incoming.rpo.value, row = yearAgoRow(d);
-  const change = (now, old) => {
-    const k = now / old;
-    const t = k >= 3 ? k.toFixed(1) + '배' : Math.abs(k - 1) < 0.005 ? '그대로' : Math.abs((k - 1) * 100).toFixed(0) + '% ' + (k > 1 ? '↑' : '↓');
-    return word(t, now, old);
-  };
-  const one = ['매출 '];
-  const was = r.year_ago && r.year_ago.value;
-  if (!has(r.value)) one.push('자료 없음');
-  else if (has(was) && was > 0 && r.value >= 0) one.push(change(r.value, was));
-  else one.push(el('span', {class:'num'}, money(r.value)));
-  const p = o.value, q = o.year_ago && o.year_ago.value;
-  if (!has(p)) one.push(' · 영업이익 자료 없음');
-  else if (!has(q)) one.push(` · ${profitName(p)} ${money(Math.abs(p))}`);
-  else if (q < 0 && p >= 0) one.push(' · ', word('영업흑자로 바뀜', p, q), ` (${money(p)})`);
-  else if (q >= 0 && p < 0) one.push(' · ', word('영업적자로 바뀜', p, q), ` (손실 ${money(-p)})`);
-  else one.push(` · ${profitName(p)} ${money(Math.abs(q))} → `, word(money(Math.abs(p)), p, q));
-  const two = [];
-  const old = row && row.rpo, lease = d.incoming.lease_receipts.value;
-  if (has(w)) {
-    two.push('남은 일감 ', el('span', {class:'num'}, money(w)));
-    if (has(old) && old > 0) two.push(' (1년 전보다 ', change(w, old), ')');
-  } else if (has(lease)) two.push('받기로 한 임대료 ', el('span', {class:'num'}, money(lease)));
-  else two.push('남은 일감 자료 없음');
-  return [el('p', {}, one), el('p', {}, two)];
+/* ---------- 첫 화면 카드: 큰 한 문장, 매출 막대, 알약 ---------- */
+const times = k => k.toFixed(1) + '배';
+const percent = k => Math.abs((k - 1) * 100).toFixed(0) + '%';
+const same = k => Math.abs(k - 1) < 0.005;
+/* 1년 전 값과 견줄 수 있을 때만 몇 배인지 낸다. */
+const rate = (now, old) => has(now) && has(old) && old > 0 && now >= 0 ? now / old : null;
+function values(d) {
+  const r = d.income.revenue, o = d.income.operating_income, row = yearAgoRow(d);
+  return {rev:r.value, revOld:r.year_ago && r.year_ago.value, op:o.value, opOld:o.year_ago && o.year_ago.value,
+    work:d.incoming.rpo.value, workOld:row ? row.rpo : null};
+}
+const sentence = (subject, k) => same(k) ? `${subject} 1년 전과 거의 같아요`
+  : k >= 2 ? `${subject} 1년 전의 ${times(k)}예요`
+  : `${subject} 1년 전보다 ${percent(k)} ${k > 1 ? '늘었어요' : '줄었어요'}`;
+/* 매출이 크게 달라졌으면 매출, 아니면 영업이익과 손실이 바뀐 것, 그다음 남은 일감 */
+function headline(d) {
+  const v = values(d), r = rate(v.rev, v.revOld), w = rate(v.work, v.workOld);
+  const large = k => k !== null && (k >= 1.5 || k <= 0.5);
+  if (large(r)) return {kind:'rev', text:sentence('매출이', r)};
+  if (has(v.op) && has(v.opOld) && (v.op < 0) !== (v.opOld < 0))
+    return {kind:'op', text:v.op < 0 ? '영업적자로 바뀌었어요' : '영업흑자로 바뀌었어요'};
+  if (large(w)) return {kind:'work', text:sentence('남은 일감이', w)};
+  if (r !== null) return {kind:'rev', text:sentence('매출이', r)};
+  return {kind:'none', text:has(v.rev) ? '매출 ' + money(v.rev) + '예요' : '매출 자료가 없어요'};
+}
+function pills(d, kind) {
+  const v = values(d), out = [], add = (text, cls) => out.push(el('span', {class:'pill ' + (cls || '')}, text));
+  const short1 = k => same(k) ? '그대로' : k >= 2 ? times(k) : percent(k) + (k > 1 ? ' 늘어남' : ' 줄어듦');
+  const r = rate(v.rev, v.revOld);
+  if (kind !== 'rev' && r !== null) add('매출 ' + short1(r), tone(v.rev, v.revOld));
+  if (kind !== 'op' && has(v.op)) {
+    if (!has(v.opOld)) add(profitName(v.op));
+    else if ((v.op < 0) !== (v.opOld < 0)) add(v.op < 0 ? '영업적자로 바뀜' : '영업흑자로 바뀜', tone(v.op, v.opOld));
+    else if (v.op < 0) add('영업손실 ' + (v.op < v.opOld ? '커짐' : v.op > v.opOld ? '줄어듦' : '그대로'), tone(v.op, v.opOld));
+    else add('영업이익 ' + (v.op > v.opOld ? '늘어남' : v.op < v.opOld ? '줄어듦' : '그대로'), tone(v.op, v.opOld));
+  }
+  const w = rate(v.work, v.workOld);
+  if (kind !== 'work' && w !== null) add('남은 일감 ' + short1(w));
+  const items = new Set(events(d).flatMap(e => e.items));
+  const after = [['2.01','인수'], ['2.03','새 빚'], ['3.02','새 주식']].filter(x => items.has(x[0])).map(x => x[1]);
+  if (after.length) add('분기 뒤 ' + after.join('·'));
+  else if (items.has('424B')) add('새 주식·채권 서류');
+  return el('div', {class:'pills'}, out.slice(0, 4));
+}
+function spark(d) {
+  const rows = d.trend, ago = rows.indexOf(yearAgoRow(d)), now = rows.length - 1;
+  const hi = Math.max(1, ...rows.map(r => r.revenue).filter(has));
+  const gaps = rows.filter(r => !has(r.revenue)).length;
+  const say = r => r && has(r.revenue) ? money(r.revenue) : '자료 없음';
+  const bars = el('div', {class:'spark', role:'img', 'aria-label':
+      `분기 매출 막대 ${rows.length}개. 지금 ${say(rows[now])}, 1년 전 같은 분기 ${say(rows[ago])}.` + (gaps ? ` 자료가 없는 분기 ${gaps}개는 비워 뒀어요.` : '')},
+    rows.map((r, i) => {
+      if (!has(r.revenue)) return el('span');
+      const bar = el('i', {class:i === now ? 'now' : i === ago ? 'ago' : ''});
+      bar.style.height = Math.max(0, r.revenue) / hi * 100 + '%';
+      return el('span', {}, bar);
+    }));
+  const tag = el('span', {}, '1년 전');
+  if (ago >= 0) { tag.style.left = (ago + 0.5) / rows.length * 100 + '%'; tag.style.transform = 'translateX(-50%)'; }
+  const here = el('span', {}, '지금'); here.style.right = '0';
+  return [bars, el('div', {class:'legend', 'aria-hidden':'true'}, el('span', {}, '분기 매출'), ago >= 0 ? tag : null, here)];
 }
 
 /* ---------- 첫 화면 ---------- */
 let query = '';
-function companyCard(d, redraw) {
-  const big = bigOnes(d), ev = events(d), hand = handFor(d), moved = bigChanges(d);
+function companyCard(d, redraw, top) {
+  const hand = handFor(d), h = headline(d);
   const body = el('a', {href:'#' + d.ticker},
-    el('h3', {}, niceName(d), ' ', el('small', {}, d.ticker + ' · ' + span(d.period))),
-    el('p', {class:'soft'}, moved.length ? '크게 달라진 것 ' + moved.length + '가지: ' + moved.join(', ') : '기준을 넘게 달라진 것은 없어요'),
-    brief(d),
-    big.length ? el('p', {class:'soft'}, '큰돈(총자산의 10% 이상): ' + big.join(', ')) : null,
-    hand && hand.home ? el('p', {class:'ev'}, hand.home) : null,
-    ev.length ? el('p', {class:'ev'}, `분기 뒤 ${short(ev[0].date)} ${ev[0].labels.join(', ')}` + (ev.length > 1 ? ` 외 ${ev.length - 1}건` : '')) : null);
+    el('h3', {}, niceName(d), ' ', el('small', {}, d.ticker + ' · ' + span(d.period).replace(/20(\d\d)년/g, '$1년'))),
+    el('p', {class:'big'}, top ? el('span', {class:'mark'}, h.text) : h.text),
+    spark(d),
+    pills(d, h.kind),
+    hand && hand.card ? el('p', {class:'ev'}, hand.card) : null);
   return el('div', {class:'card co'}, body, starButton(d.ticker, redraw));
 }
 function home(all, failed) {
@@ -307,9 +326,9 @@ function home(all, failed) {
     const mine = found.filter(d => stars.has(d.ticker)), rest = found.filter(d => !stars.has(d.ticker));
     const redraw = () => draw();
     list.replaceChildren();
-    if (mine.length) list.append(el('h2', {class:'sec'}, '관심 회사'), ...mine.map(d => companyCard(d, redraw)));
+    if (mine.length) list.append(el('h2', {class:'sec'}, '관심 회사'), ...mine.map((d, i) => companyCard(d, redraw, i === 0)));
     if (rest.length) list.append(el('h2', {class:'sec'}, mine.length ? '다른 회사' : '회사 목록'),
-      el('p', {class:'soft', style:'margin:-4px 2px 8px'}, '크게 달라진 것이 많은 회사부터예요. 좋은 회사 순서가 아니에요.'), ...rest.map(d => companyCard(d, redraw)));
+      el('p', {class:'soft', style:'margin:-4px 2px 8px'}, '크게 달라진 것이 많은 회사부터예요. 좋은 회사 순서가 아니에요.'), ...rest.map((d, i) => companyCard(d, redraw, !mine.length && i === 0)));
     if (found.length) list.append(el('details', {class:'card'}, el('summary', {}, '무엇을 크게 달라졌다고 보나요?'),
       el('p', {class:'soft'}, '1년 전 같은 분기와 비교해 네 가지를 세요. ① 매출이 1.5배 이상이거나 절반 이하 ② 영업이익이나 영업손실이 2배 이상이거나 절반 이하, 또는 이익과 손실이 서로 바뀜 ③ 남은 일감이 1.5배 이상이거나 절반 이하 ④ 분기가 끝난 뒤 인수나 매각을 마쳤거나 새 빚이 생김. 개수가 같으면 분기 뒤 소식이 최근인 회사가 먼저예요.')));
     if (!found.length) list.append(el('p', {class:'card'}, '찾는 회사가 자료에 없어요.'));
@@ -328,16 +347,54 @@ function sources(urls) {
 const reportName = u => { const m = /-(\d{4})(\d{2})(\d{2})\.htm$/.exec(u || ''); return m ? `${m[1]}년 ${+m[2]}월 말 보고서` : '회사 보고서'; };
 const src = (...items) => sources(items.filter(Boolean).map(x => [reportName(x.url), x.url]));
 
+/* 1년 전과 지금을 같은 눈금의 막대 두 개로 견준다. */
+function compare(name, say, sayClass, old, now, kind, extra) {
+  const hi = Math.max(1, ...[old, now].filter(has).map(Math.abs));
+  const line = (when, v, cls) => {
+    const track = el('div', {class:'track', 'aria-hidden':'true'});
+    if (has(v) && v !== 0) {
+      const i = el('i', {class:cls + (kind === 'profit' ? (v < 0 ? ' minus' : ' plus') : '')});
+      i.style.left = '0'; i.style.width = Math.abs(v) / hi * 100 + '%';
+      track.append(i);
+    }
+    const text = !has(v) ? el('span', {class:'none'}, '자료 없음')
+      : el('span', {class:'num'}, (kind === 'profit' ? (v < 0 ? '손실 ' : '이익 ') : '') + money(Math.abs(v)));
+    return el('div', {class:'pair'}, el('span', {}, when), track, text);
+  };
+  return el('div', {class:'cmp'}, el('h3', {}, name), el('p', {class:'say ' + sayClass}, say),
+    line('1년 전', old, 'old'), line('지금', now, 'cur'), extra);
+}
 function changed(d) {
   const item = (name, line) => el('div', {class:'change'}, el('b', {}, name), line);
-  const big = bigOnes(d), ev = events(d);
+  const big = bigOnes(d), ev = events(d), v = values(d);
   const hand = handFor(d), bought = d.last_year.acquisitions.big === true;
   const mix = hand && hand.growth ? hand.growth : bought ? '지난 1년에 다른 회사를 크게 샀어요. 늘어난 매출에 그 회사 몫이 섞였을 수 있어요.' : null;
+  const verdict = (now, old) => {
+    if (!has(now)) return '자료가 없어요';
+    if (!has(old)) return '1년 전 값이 없어 비교 못 해요';
+    const k = rate(now, old);
+    if (k === null) return '비율로는 비교 못 해요';
+    return same(k) ? '거의 같아요' : k >= 2 ? times(k) + '로 늘었어요' : percent(k) + (k > 1 ? ' 늘었어요' : ' 줄었어요');
+  };
+  const profit = () => {
+    const p = v.op, q = v.opOld;
+    if (!has(p)) return ['영업이익 자료가 없어요', ''];
+    if (!has(q)) return ['1년 전 값이 없어 비교 못 해요', ''];
+    if ((p < 0) !== (q < 0)) return [p < 0 ? '영업적자로 바뀌었어요' : '영업흑자로 바뀌었어요', tone(p, q)];
+    if (p === q) return ['거의 같아요', ''];
+    if (p < 0) return [p < q ? '손실이 커졌어요' : '손실이 줄었어요', tone(p, q)];
+    return [p > q ? '이익이 늘었어요' : '이익이 줄었어요', tone(p, q)];
+  };
+  const [opSay, opTone] = profit();
+  const lease = d.incoming.lease_receipts.value;
   return [
     el('p', {class:'soft', style:'margin-bottom:10px'}, span(d.period) + ' 석 달을 1년 전 같은 때와 비교했어요.'),
-    item('매출', [revenueLine(d), mix ? el('div', {class:'soft'}, mix) : null]),
-    item('영업이익 (장사해서 남긴 돈)', profitLine(d)),
-    item('남은 일감 (계약했지만 아직 매출이 아닌 돈)', workLine(d)),
+    compare('매출', verdict(v.rev, v.revOld), tone(v.rev, has(v.revOld) ? v.revOld : v.rev), v.revOld, v.rev, 'plain',
+      mix ? el('p', {class:'soft', style:'margin-top:6px'}, mix) : null),
+    compare('영업이익 (장사해서 남긴 돈)', opSay, opTone, v.opOld, v.op, 'profit'),
+    !has(v.work) && has(lease)
+      ? item('앞으로 받기로 한 임대료 (남은 일감은 자료가 없어요)', el('span', {class:'num'}, money(lease)))
+      : compare('남은 일감 (계약했지만 아직 매출이 아닌 돈)', verdict(v.work, v.workOld), '', v.workOld, v.work, 'plain'),
     item('나간 돈과 갚거나 낼 돈 가운데 총자산의 10%가 넘는 것', big.length ? big.join(', ') : '자료에서는 안 보여요'),
     item('분기가 끝난 뒤 생긴 일', ev.length
       ? ev.map(e => el('div', {}, `${date(e.date)} ${e.labels.join(', ')} `, link('공시 보기', e.url)))
@@ -463,24 +520,39 @@ function incoming(d) {
     src(r, lease)];
 }
 
+/* 금액이 있는 항목은 칸 전체에서 같은 눈금의 가로 막대로. */
+function amountRow(name, x, hi, opts) {
+  const full = row(name, x, opts);
+  const track = el('div', {class:'track', 'aria-hidden':'true'});
+  if (x.value !== 0) { const i = el('i'); i.style.left = '0'; i.style.width = Math.abs(x.value) / hi * 100 + '%'; track.append(i); }
+  const note = full.querySelector('small'), table = full.querySelector('details');
+  return el('div', {class:'amt'}, el('div', {}, el('span', {}, name), el('span', {class:'num'}, money(x.value))), track,
+    note ? el('small', {}, note.textContent) : null, table);
+}
 function outgoing(d) {
   const y = d.last_year, o = d.obligations;
+  const groups = [
+    ['이미 낸 돈 (지난 1년)', [['설비를 사고 짓는 데', y.capex], ['다른 회사를 사는 데', y.acquisitions],
+      ['빚을 갚는 데', y.debt_repaid], ['그 밖의 투자에', y.other_investing]]],
+    ['앞으로 낼 돈 (약속한 것)', [['건물과 장비 임대료', o.operating_leases], ['나눠 내고 갖는 설비값', o.finance_leases],
+      ['사기로 약속한 돈', o.purchase]]],
+    ['빚', [['지금 있는 빚', d.position.total_debt, {hint: d.position.total_debt.long_term_part_only ? '1년 넘게 남은 빚만 잡혔어요.' : ''}],
+      [dueName(d), d.debt_due_soon], ['갚는 날짜별 빚', o.debt_maturities],
+      ['지난 1년에 새로 빌린 돈', {...y.new_borrowing, big:undefined}]]]
+  ];
+  const all = groups.flatMap(g => g[1]);
+  const hi = Math.max(1, ...all.map(r => r[1].value).filter(has).map(Math.abs));
+  const missing = all.filter(r => !has(r[1].value));
   return [
-    el('h3', {}, '이미 낸 돈 (지난 1년)'),
-    el('div', {class:'rows'},
-      row('설비를 사고 짓는 데', y.capex), row('다른 회사를 사는 데', y.acquisitions),
-      row('빚을 갚는 데', y.debt_repaid), row('그 밖의 투자에', y.other_investing)),
-    el('h3', {}, '앞으로 낼 돈 (약속한 것)'),
-    el('div', {class:'rows'},
-      row('건물과 장비 임대료', o.operating_leases), row('나눠 내고 갖는 설비값', o.finance_leases),
-      row('사기로 약속한 돈', o.purchase)),
+    el('p', {class:'soft'}, '막대가 길수록 큰돈이에요. 이 칸의 막대는 모두 같은 눈금이에요.'),
+    groups.map(([title, rows]) => {
+      const shown = rows.filter(r => has(r[1].value));
+      return shown.length ? [el('h3', {}, title), shown.map(([n, x, opts]) => amountRow(n, x, hi, opts))] : null;
+    }),
+    missing.length ? el('details', {}, el('summary', {}, `회사가 따로 적지 않은 항목 ${missing.length}개`),
+      el('p', {class:'soft'}, '0이라는 뜻이 아니에요. 숫자 자료에서 금액을 확인하지 못한 항목이에요.'),
+      el('div', {class:'rows'}, missing.map(([n, x, opts]) => row(n, x, opts)))) : null,
     el('p', {class:'soft'}, '자료에 안 잡힌 약속이 있을 수 있어요. 보고서 본문에만 적은 것은 못 읽어요.'),
-    el('h3', {}, '빚'),
-    el('div', {class:'rows'},
-      row('지금 있는 빚', d.position.total_debt, {hint: d.position.total_debt.long_term_part_only ? '1년 넘게 남은 빚만 잡혔어요.' : ''}),
-      row(dueName(d), d.debt_due_soon),
-      row('갚는 날짜별 빚', o.debt_maturities),
-      row('지난 1년에 새로 빌린 돈', {...y.new_borrowing, big:undefined})),
     src(y.capex, y.acquisitions, o.operating_leases, o.purchase, d.position.total_debt, o.debt_maturities)
   ];
 }
