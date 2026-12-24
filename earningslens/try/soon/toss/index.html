@@ -372,7 +372,7 @@ html:root header :focus-visible{outline-color:var(--k-y)}
 .rl em{font-style:normal;font-weight:800;color:#ffc83d;font-variant-numeric:tabular-nums}.rl-i em{flex:none;margin-left:auto}
 .rl .rl-x{flex:none;display:grid;place-items:center;width:44px;height:48px;padding:0}.rl-x svg{transition:transform .2s}.rl.open .rl-x svg{transform:rotate(180deg)}
 .rl-p{position:absolute;top:calc(100% + 6px);left:0;right:0;padding:12px 8px;border-radius:14px;background:#fff;color:#17132b;box-shadow:0 18px 44px -10px rgba(20,10,70,.6)}
-.rl-p p{margin:0 8px 6px;font-size:12.5px;line-height:1.5;color:#5e5975}.rl-p ol{list-style:none;margin:0 0 8px;padding:0}
+.rl-p p{margin:0 8px 6px;font-size:12.5px;line-height:1.5;color:#5e5975}.rl-p ol{list-style:none;margin:0 0 8px;padding:0;max-height:max(464px,60vh);overflow-y:auto;overscroll-behavior:contain}
 .rl-p li button{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:46px;padding:4px 8px;border-radius:9px;text-align:left}
 .rl-p li button:hover{background:#f3f0fc}.rl-p em{color:#4d3da8}.rl-p b{font-weight:700}
 .rl-p li span{font-size:13.5px;text-align:right}.rl-p small{display:block;font-size:12px;color:#5e5975}
@@ -2947,7 +2947,7 @@ const App=()=>{
         className="tab panel flex min-h-[48px] items-center justify-between gap-2 px-2.5 py-1.5 text-left" style=${hot&&k!==tk&&!false?{borderColor:'var(--warn)',background:'var(--warnbg)'}:null}>
         <span><span className="block text-[15px] font-extrabold leading-tight">${k}</span><span className="block text-[12px] opacity-75">${d.ko}${d.isNew&&!false?html` <b style=${{color:'var(--sel)'}}>NEW</b>`:null}</span></span>
         <span className="num text-right text-[12px] font-bold">${ddLabel(nn)}${d.dateOk?'':html`<span className="block font-normal opacity-75">추정</span>`}</span></button>`})}</div></div>`:null})}
-      ${qq?null:html`<button type="button" className="hm-b" onClick=${goHome}>나머지 ${S5.length}곳은 이름으로 찾거나 처음 화면에서 고르세요</button>`}</div>`:null}
+      ${qq?null:html`<button type="button" className="hm-b" onClick=${goHome}>나머지 ${S5.length}곳은 이름으로 찾거나, 처음 화면에서 업종을 눌러 고르세요</button>`}</div>`:null}
     </div>
     <div className="rl-h"><${Roll}/></div></div>
    <div className="panel mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-[14px]">
@@ -3368,16 +3368,8 @@ const Hits=({q})=>{const h=findAll(q);const[n,setN]=useState(20);
  return h.length?html`<div className="hm-l">${h.slice(0,n).map(c=>html`<${Row} key=${c.tk} c=${c} side=${mdDay(c.date)+' 발표'}/>`)}</div><${More} n=${h.length-n} on=${()=>setN(n+40)}/>`
   :html`<p className="hm-n" role="status">'${q.trim()}'에 맞는 회사가 없어요. 영어 이름이나 종목 기호(예: AAPL)로도 찾아보세요.</p>`};
 /* ----- 회사 목록 ----- */
-const HS={toList:0,y:0,tab:'b',n:10,sec:'',q:'',seen:false};
-const TABS=[['b','큰 회사'],['r','최근 발표'],['s','곧 발표'],['c','업종별']];
-const List=()=>{const[,up]=useState(0);const set=o=>{Object.assign(HS,o);up(x=>x+1)};const{tab,n,sec}=HS;
- const src=tab==='b'?BIG:tab==='s'?SOON:tab==='c'?BYDATE.filter(c=>c.sec===sec):BYDATE,side=c=>tab==='b'?(c.rev?'매출 '+bigT(c.rev):''):tab==='s'?ddLabel(Math.max(0,dday(c.next)))+' · '+mdDay(c.next)+(c.ok?'':' 추정'):mdDay(c.date)+' 발표';
- return html`<section id="co-list" aria-label="회사 고르기"><h2 className="hm-h">회사 ${ALLC.length}곳</h2>
-  <div className="hm-tabs" role="tablist" aria-label="보는 순서">${TABS.filter(t=>HS.v!==1||t[0]!=='c').map(([id,t])=>html`<button type="button" role="tab" key=${id} aria-selected=${tab===id} onClick=${()=>set({tab:id,n:10,sec:''})}>${t}</button>`)}</div>
-  ${tab==='b'?html`<p className="hm-n">지난 분기에 매출이 컸던 순서예요.</p>`:tab==='s'?html`<p className="hm-n">‘추정’이 붙은 날짜는 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 거예요.</p>`:null}
-  ${tab==='c'?html`<${SmMap} title=${'어느 업종의 실적이 늘었을까요?'}/>`
-  :html`${sec?html`<button type="button" className="hm-back" onClick=${()=>set({sec:''})}>${sec}<span>다른 업종 보기</span></button>`:null}
-   <div className="hm-l">${src.slice(0,n).map(c=>html`<${Row} key=${c.tk} c=${c} side=${side(c)}/>`)}</div><${More} n=${src.length-n} on=${()=>set({n:n+40})}/>`}</section>`};
+const HS={y:0,tab:'b',n:10,sec:'',q:'',seen:false};
+
 /* ===== 실적맵: 505곳을 11개 업종으로 묶어, 1년 전보다 나아졌는지를 색으로 보여 준다. 주가는 쓰지 않는다. (sectormap/add_map.py 가 끼워 넣음)
    숫자는 새로 받지 않고 앱에 이미 있는 자료(S5 의 Q·pl, 19종목의 PLH)에서 그 자리에서 계산한다. ===== */
 const SMN={"note":{
@@ -3468,25 +3460,25 @@ const rlDay=c=>+c.next.slice(5,7)+'월 '+(+c.next.slice(8,10))+'일';
 const rlKo=c=>c.tm==='AMC'?'한국 다음 날 새벽':c.tm==='BMO'?'한국 그날 밤':'';
 const rlDD=c=>ddLabel(Math.max(0,dday(c.next)));
 const Roll=()=>{
- const L=SOON.filter(rlLive).slice(0,RLN),[st,setSt]=useState({i:0,p:-1}),[open,setOpen]=useState(false),box=React.useRef(null),hold=React.useRef(false);
+ const LA=SOON.filter(rlLive),L=LA.slice(0,RLN),[pn,setPn]=useState(RLN),[st,setSt]=useState({i:0,p:-1}),[open,setOpen]=useState(false),box=React.useRef(null),hold=React.useRef(false);
  useEffect(()=>{if(open||L.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const t=setInterval(()=>{if(!hold.current&&!document.hidden)setSt(s=>({i:(s.i+1)%L.length,p:s.i}))},RLMS);return()=>clearInterval(t)},[open,L.length]);
  useEffect(()=>{if(!open)return;const f=e=>{if(box.current&&!box.current.contains(e.target))setOpen(false)},k=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('click',f);document.addEventListener('keydown',k);return()=>{document.removeEventListener('click',f);document.removeEventListener('keydown',k)}},[open]);
  if(!L.length)return null;
- const h=v=>()=>{hold.current=v},all=()=>{setOpen(false);Object.assign(HS,{tab:'s',n:10,sec:'',q:'',y:0,toList:1});if(location.hash.length>1)location.hash='';else dispatchEvent(new Event('rl-all'))};
+ const h=v=>()=>{hold.current=v};
  const line=(c,cls)=>html`<span key=${c.tk} className=${'rl-i '+cls} aria-hidden=${cls==='out'?'true':undefined}><b>${c.ko}</b><span className="rl-d">${rlDay(c)}${c.ok?'':html` <i>추정</i>`}</span><em>${rlDD(c)}</em></span>`;
  const c=L[st.i%L.length],p=st.p>=0&&st.p!==st.i?L[st.p]:null;
  return html`<div className=${'rl'+(open?' open':'')} ref=${box} onMouseEnter=${h(true)} onMouseLeave=${h(false)} onFocus=${h(true)} onBlur=${h(false)} onTouchStart=${h(true)} onTouchEnd=${h(false)} onTouchCancel=${h(false)}>
   <div className="rl-b"><span className="rl-t">곧 발표</span>
    <button type="button" className="rl-w" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}>${p?line(p,'out'):null}${line(c,p?'in':'')}</button>
-   <button type="button" className="rl-x" aria-expanded=${open} aria-label=${open?'목록 접기':'곧 발표하는 회사 모두 보기'} onClick=${()=>setOpen(!open)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-  ${open?html`<div className="rl-p"><p>발표가 가까운 순서 · 날짜는 미국 기준</p><ol>${L.map(c=>html`<li key=${c.tk}><button type="button" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}><em>${rlDD(c)}</em><b>${c.ko}</b><span>${rlDay(c)}${c.ok?'':html` <i>추정</i>`}${rlKo(c)?html`<small>${rlKo(c)}</small>`:null}</span></button></li>`)}</ol>
-   <p>‘추정’은 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 날짜예요.</p><button type="button" className="rl-a" onClick=${all}>발표 예정 ${SOON.length}곳 보기</button></div>`:null}</div>`};
+   <button type="button" className="rl-x" aria-expanded=${open} aria-label=${open?'목록 접기':'곧 발표하는 회사 모두 보기'} onClick=${()=>{setPn(RLN);setOpen(!open)}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  ${open?html`<div className="rl-p"><p>발표가 가까운 순서 · 날짜는 미국 기준</p><ol>${LA.slice(0,pn).map(c=>html`<li key=${c.tk}><button type="button" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}><em>${rlDD(c)}</em><b>${c.ko}</b><span>${rlDay(c)}${c.ok?'':html` <i>추정</i>`}${rlKo(c)?html`<small>${rlKo(c)}</small>`:null}</span></button></li>`)}</ol>
+   <p>‘추정’은 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 날짜예요.</p>${LA.length>pn?html`<button type="button" className="rl-a" onClick=${()=>setPn(pn+20)}>20곳 더 보기</button>`:null}</div>`:null}</div>`};
 /* ----- 처음 화면 ----- */
 const RECENT=()=>(store.get('el-recent',[])||[]).filter(k=>C_BY[k]);
 const Home=()=>{
  const[q,setQ0]=useState(HS.q),[on,setOn]=useState(!!HS.q),hero=React.useRef(null),end=React.useRef(null),tm=React.useRef(0);
- const setQ=v=>{HS.q=v;setQ0(v)};const[,rlUp]=useState(0);useEffect(()=>{const f=()=>{if(!HS.toList)return;HS.toList=0;setQ0('');setOn(false);rlUp(x=>x+1);setTimeout(()=>{const e=document.getElementById('co-list');if(e){const y=e.getBoundingClientRect().top+scrollY-44;HS.y=y;scrollTo(0,y)}},60)};f();addEventListener('rl-all',f);return()=>removeEventListener('rl-all',f)},[]);
+ const setQ=v=>{HS.q=v;setQ0(v)};
  const play=()=>{if(end.current)end.current();end.current=lgPlay(hero.current)};
  React.useLayoutEffect(()=>{if(!HS.seen&&!HS.q)play();HS.seen=true},[]);
  useEffect(()=>{document.title=BRAND+' · 미국 주식 실적 쉽게 읽기';const f=()=>{HS.y=scrollY};addEventListener('scroll',f,{passive:true});return()=>{removeEventListener('scroll',f);clearTimeout(tm.current)}},[]);
@@ -3501,7 +3493,7 @@ const Home=()=>{
    <label className="h-f"><${Ic} n="search" s=${20}/><input id="home-search" value=${q} onChange=${e=>setQ(e.target.value)} onFocus=${()=>fold(true)} onBlur=${()=>{if(!HS.q.trim())fold(false)}} onKeyDown=${e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){const h=findAll(q)[0];if(h)openCo(h.tk)}}} placeholder="회사 이름이나 종목 기호" aria-label="회사 찾기" autoComplete="off" enterKeyHint="search"/>${q?html`<button type="button" aria-label="지우기" onClick=${()=>{setQ('');document.getElementById('home-search').focus()}}>✕</button>`:null}</label>
    <div className="h-q" aria-label=${rec.length?'최근에 본 회사':'바로 열어 보기'}>${rec.length?html`<small>최근에 본 회사</small>`:null}${quick.map(k=>html`<button type="button" key=${k} data-tk=${k} onClick=${()=>openCo(k)}>${C_BY[k].ko}</button>`)}</div></div>
   </div></div>
-  <div className="hm-body"><div className="hmw">${typing?html`<div id="home-hits"><${Hits} key=${q} q=${q}/></div>`:html`${HS.v===1?html`<${SmMap} title=${'어느 업종의 실적이 늘었을까요?'}/>`:null}<${List} key=${HS.v+HS.tab}/>`}
+  <div className="hm-body"><div className="hmw">${typing?html`<div id="home-hits"><${Hits} key=${q} q=${q}/></div>`:html`${HS.v===1?html`<${SmMap} title=${'어느 업종의 실적이 늘었을까요?'}/>`:null}`}
    <footer className="hm-ft">정보 제공·학습 목적이며 특정 종목의 매수·매도를 권하지 않아요. 숫자는 회사 발표문과 미국 증권거래위원회(SEC) 자료에서 가져왔고, 한국어 설명은 AI 도움을 받아 만들었어요.</footer></div></div></div>`};
 /* ----- 어느 화면을 보일지: 주소 뒤에 아무것도 없으면 처음 화면 ----- */
 const routeOf=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1)).toUpperCase()}catch(e){}return open5(h)?h:''};
