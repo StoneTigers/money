@@ -143,3 +143,41 @@ def test_real_files_fit_together():
     assert len(listed) >= 500 and page["out"]["total"] == len(listed)
     assert {r["tk"] for r in page["rows"]} <= set(listed) and [r["rk"] for r in page["rows"]] == list(range(1, len(page["rows"]) + 1))
     assert set(listed) - set(state["companies"]) <= cfg["by_hand"]
+
+
+def test_profit_growing_more_than_sales_is_told_as_unsure_then_as_sure_when_it_lasts(root):
+    odd = lambda until: book(lambda n: 1e9 if n <= NOW else 2e9, lambda n: 7e8 if n >= NOW else 1e8, until)
+    go(root, Client({1: odd(NOW - 1), 2: flat(NOW - 1)}, {"2027-02-04": []}), "2027-02-04", everything=True)
+    news, queue = go(root, Client({1: odd(NOW)}, {"2027-02-05": [("10-K", 1)]}), "2027-02-06")
+    assert news == ["AAA"] and "확인 필요" in queue[0] and "이익이 매출보다 더 많이 늘었어요" in queue[0] and "크게 뛴 회사가" not in queue[0]
+    news, queue = go(root, Client({1: odd(NOW + 1)}, {"2027-05-05": [("10-Q", 1)]} | {"2027-02-10": []}), "2027-05-06")
+    assert news == ["AAA"] and "크게 뛴 회사가" in queue[0] and "확인 필요" not in queue[0]
+
+
+def reasons(revenue, profit, sector="기술", limit=.2, extra=None):
+    b = calc.Book("X", [book(revenue, profit, NOW, extra)])
+    return calc.doubts(b, b.jump(b.last), sector, limit)
+
+
+def test_doubt_reasons():
+    grow = lambda n: 2e9 if n >= NOW else 1e9
+    assert reasons(grow, lambda n: 7e8 if n >= NOW else 1e8) == []
+    assert reasons(grow, lambda n: 7e8 if n >= NOW else 1e8, "금융") == ["bank"]
+    assert reasons(lambda n: 1e9, lambda n: 7e8 if n >= NOW else 1e8) == ["cost"]
+    assert reasons(lambda n: 1.5e9 if n >= NOW else 1e9, lambda n: -2e8 if n == NOW - 4 else 2e8) == ["base"]
+    swing = {"DerivativeGainLossOnDerivativeNet": lambda n: 5e8 if n == NOW else 0}
+    assert reasons(grow, lambda n: 7e8 if n >= NOW else 1e8, extra=swing) == ["hedge"]
+
+
+def test_sale_gain_with_flipped_sign_is_still_removed():
+    sold = {"GainLossOnDispositionOfAssets": lambda n: 6e8 if n == NOW else None,
+            "GainLossOnDispositionOfAssets1": lambda n: -7e8 if n == NOW else None}
+    b = calc.Book("X", [book(lambda n: 1e9, lambda n: 7e8 if n == NOW else 1e8, NOW, sold)])
+    assert calc.size(b.jump(b.last)) == pytest.approx(0)
+
+
+def test_restated_year_does_not_break_last_quarter():
+    row = lambda start, end, val, filed: dict(start=start, end=end, val=val, filed=filed)
+    rows = [row("2025-01-01", "2025-09-30", 750, "2025-11-01"), row("2025-01-01", "2025-12-31", 1000, "2026-02-01"),
+            row("2025-01-01", "2025-12-31", 800, "2027-02-01")]
+    assert calc.quarters(rows)["2025-12-31"] == 250

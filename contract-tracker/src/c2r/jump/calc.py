@@ -39,7 +39,13 @@ INVESTMENTS = {
     "투자 이익": ["EquitySecuritiesFvNiGainLoss", "GainLossOnInvestments", "EquitySecuritiesFvNiUnrealizedGainLoss",
               "UnrealizedGainLossOnInvestments", "DebtAndEquitySecuritiesGainLoss", "RealizedInvestmentGainsLosses",
               "EquityMethodInvestmentRealizedGainLossOnDisposal", "GainLossOnSaleOfInvestments"],
+    "싸게 인수한 이익": ["BusinessCombinationBargainPurchaseGainRecognizedAmount"],
+    "대출 관리권 평가이익": ["ServicingAssetAtFairValueChangesInFairValueResultingFromChangesInValuationInputsOrChangesInAssumptions"],
 }
+# 가격 변동에 대비한 계약의 손익. 매출에 넣는 회사도 있고 아닌 회사도 있어 빼지 않고 의심하는 데만 쓴다
+HEDGES = ["GainLossOnOilAndGasHedgingActivity", "DerivativeGainLossOnDerivativeNet", "GainLossOnDerivativeInstrumentsNetPretax", "UnrealizedGainLossOnDerivatives",
+          "GainLossOnPriceRiskDerivativeInstrumentsNet", "UnrealizedGainLossOnDerivativesAndCommodityContracts",
+          "DerivativeInstrumentsNotDesignatedAsHedgingInstrumentsGainLossNet"]
 RPO = "RevenueRemainingPerformanceObligation"
 MIN_REVENUE = 1e8
 FACTS = ("rev", "run", "cash", "margin")
@@ -55,26 +61,39 @@ def _days(a, b):
 
 
 def quarters(rows):
-    """{분기 끝: 값}. 누적 값은 앞 누적을 빼서 구한다. 같은 기간이 여러 번이면 나중 제출이 이긴다."""
-    best = {}
+    """{분기 끝: 값}. 누적 값은 앞 누적을 빼서 구한다. 같은 기간이 여러 번이면 나중 제출이 이긴다.
+
+    사업을 떼어 내면 회사가 지난 1년치만 다시 고쳐 적는 때가 있다. 고친 1년치에서 안 고친 아홉 달을 빼면 분기 값이
+    엉뚱해지므로, 고친 흔적이 있으면 뺄 때는 양쪽 다 처음 낸 값을 쓴다."""
+    best, first = {}, {}
     for x in rows:
-        if "start" in x and ((k := (x["start"], x["end"])) not in best or x["filed"] >= best[k][0]):
-            best[k] = (x["filed"], x["val"])
-    out, by_start = {}, {}
-    for (s, e), (_, v) in best.items():
-        if 75 <= _days(s, e) <= 125:
-            out[e] = v
-        by_start.setdefault(s, []).append((e, v))
-    for rows_ in by_start.values():
-        rows_.sort()
-        for (e0, v0), (e1, v1) in zip(rows_, rows_[1:]):
-            if 75 <= _days(e0, e1) <= 125 and e1 not in out:
-                out[e1] = v1 - v0
+        if "start" in x:
+            k = (x["start"], x["end"])
+            if k not in best or x["filed"] >= best[k][0]:
+                best[k] = (x["filed"], x["val"])
+            if k not in first or x["filed"] < first[k][0]:
+                first[k] = (x["filed"], x["val"])
+    changed = lambda k: abs(best[k][1] - first[k][1]) > .02 * abs(first[k][1])
+
+    def minus(whole, parts):
+        used = first if any(changed(k) for k in (whole, *parts)) else best
+        return used[whole][1] - sum(used[k][1] for k in parts)
+    out, by_start, direct = {}, {}, {}
+    for k, (_, v) in best.items():
+        if 75 <= _days(*k) <= 125:
+            out[k[1]], direct[k[1]] = v, k
+        by_start.setdefault(k[0], []).append(k)
+    for keys in by_start.values():
+        keys.sort()
+        for a, b in zip(keys, keys[1:]):
+            if 75 <= _days(a[1], b[1]) <= 125 and b[1] not in out:
+                out[b[1]] = minus(b, [a])
     for (s, e), (_, v) in best.items():
         if 350 <= _days(s, e) <= 380 and e not in out:
             inside = [k for k in out if s < k < e]
             if len(inside) == 3:
-                out[e] = v - sum(out[k] for k in inside)
+                out[e] = minus((s, e), [direct[k] for k in inside]) if all(k in direct for k in inside) \
+                    else v - sum(out[k] for k in inside)
     return out
 
 
@@ -123,12 +142,14 @@ class Book:
         self.measure = next((m for m in ("op", "pt", "ni") if self.last and near(part[m], self.last) is not None), None)
         if ticker == "APA":                     # 영업이익 꼬리표가 본사 비용을 빼기 전 부문 합계다
             self.measure = "pt"
+        self.sales = [q for t in FLOWS["rev"] if (q := quarters(rows(t)))] + ([known["rev"]] if known.get("rev") else [])
+        self.hedges = _pick([q for t in HEDGES if (q := quarters(rows(t)))], {})
         self.rows = {}
         if not self.measure:
             return
         profit = part[self.measure]
         ends = sorted([*rev, *(e for e in profit if e < self.last and e not in wrong and near(rev, e) is None)])
-        extra = [([[quarters(rows(t)) for t in tags] for tags in group.values()], sign, keep)
+        extra = [([[quarters(rows(t)) for t in tags] for tags in group.values()], sign, keep, group is GAINS)
                  for group, sign, keep in ((CHARGES, 1, True), (GAINS, -1, False), (INVESTMENTS, -1, False))
                  if group is not INVESTMENTS or self.measure != "op"]
         stock = {}
@@ -146,9 +167,11 @@ class Book:
                 if oneoffs and (hand := near(oneoffs, e)) is not None:
                     core -= hand
                 else:
-                    for group, sign, only_positive in extra:
+                    for group, sign, only_positive, gain in extra:
                         for tags in group:
                             found = [v for q in tags if (v := near(q, e)) is not None and (v > 0 or not only_positive)]
+                            if gain and any(v > 0 for v in found):    # 현금흐름표에서 온 값은 부호가 거꾸로인 때가 있다
+                                found = [v for v in found if v > 0]
                             core += sign * max(found, key=abs) if found else 0
             self.rows[e] = {**r, "core": core}
 
@@ -178,6 +201,11 @@ class Book:
                                rpo=x["rpo"] >= 1.1 * y["rpo"] if x["rpo"] and y["rpo"] else None),
                     kept=None if not later or later["core"] is None else later["core"] >= x["core"])
 
+    def same_revenue(self, end, ago):
+        """두 분기의 매출이 같은 꼬리표에서 나왔나."""
+        close = lambda q, e: (v := near(q, e)) is not None and abs(v - self.rows[e]["rev"]) <= .02 * self.rows[e]["rev"]
+        return any(close(q, end) and close(q, ago) for q in self.sales)
+
     def record(self):
         """[크게 뛴 뒤 1년을 지킨 횟수, 크게 뛴 횟수]."""
         past = [j["kept"] for e in self.rows if (j := self.jump(e)) and size(j) >= .05 and j["now"]["core"] > 0
@@ -198,6 +226,26 @@ def score(j):
     enough = len(known) >= 3
     return dict(size=big, core=25 * (1 - once), last=25 * sum(known) / len(known) if enough else None, once=once,
                 level=["강함", "보통", "약함"][min(2, known.count(False))] if enough else None)
+
+
+def doubts(b, j, sector, limit):
+    """한 번뿐인 이익이거나 숫자가 어긋났을 수 있는 이유들. 하나라도 있으면 "확인 필요"로 따로 알린다.
+
+    limit: 이만큼은 뛰어야 알린다는 기준(0.2 또는 0.5). 공시 숫자만으로 확실히 가를 수 없는 것을 골라낸다."""
+    x, y, s, out = j["now"], j["ago"], size(j), []
+    if not b.same_revenue(x["end"], y["end"]):
+        out.append("tags")          # 두 분기의 매출이 서로 다른 항목에서 왔다
+    if s * y["rev"] > x["rev"] - y["rev"]:
+        out.append("cost")          # 늘어난 이익이 늘어난 매출보다 크다. 더 판 것만으로는 이렇게 될 수 없다
+    around = [a["core"] / a["rev"] for n in range(2, 7) if (a := b.back(x["end"], n)) and a["rev"] and a["core"] is not None]
+    if len(around) >= 4 and x["core"] / y["rev"] - statistics.median(around) < limit:
+        out.append("base")          # 1년 전 그 분기만 유독 나빴다. 앞뒤 분기와 견주면 기준에 못 미친다
+    if (a := near(b.hedges, x["end"])) is not None and s - (a - (near(b.hedges, y["end"]) or 0)) / y["rev"] < limit:
+        out.append("hedge")         # 가격 변동에 대비한 계약의 평가이익을 빼면 기준에 못 미친다
+    before = b.back(x["end"], 1)
+    if sector == "금융" and not ((p := before and b.jump(before["end"])) and size(p) >= limit / 2):
+        out.append("bank")          # 금융회사는 주식이나 자산을 판 이익도 매출에 들어간다. 지난 분기에는 안 뛰었다
+    return out
 
 
 def status(j, sc):

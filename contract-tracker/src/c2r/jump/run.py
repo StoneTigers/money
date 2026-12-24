@@ -140,10 +140,25 @@ def text(row):
     return "\n".join([*lines, f"공시 원문(영어): {row['u']}"])
 
 
+DOUBTS = {
+    "tags": "1년 전 매출과 이번 매출이 같은 기준인지 확인이 필요해요",
+    "cost": "이익이 매출보다 더 많이 늘었어요. 자산을 판 이익이나 1년 전 큰 손실 때문일 수 있어요",
+    "base": "1년 전 그 분기만 유독 나빴을 수 있어요",
+    "hedge": "가격 변동에 대비한 계약의 평가이익이 섞였을 수 있어요",
+    "bank": "주식이나 자산을 판 이익이 섞였을 수 있어요",
+}
+
+
 def message(rows, app_url):
-    return "\n\n".join(["[실적 급증] 이익이 매출에 견줘 크게 뛴 회사가 새로 나왔어요", *(text(r) for r in rows),
-                        f"순위 보기: {app_url}\n공시 숫자를 자동으로 계산했고 원문은 아직 확인하지 않았어요. "
-                        f"지난 분기에 원문과 맞춰 보니 이런 회사 35곳 중 5곳은 한 번뿐인 이익 때문이거나 기준에 못 미쳤어요. {alerts.FOOT}"])
+    sure, unsure = [r for r in rows if not r.get("doubt")], [r for r in rows if r.get("doubt")]
+    parts = []
+    if sure:
+        parts += ["[실적 급증] 이익이 매출에 견줘 크게 뛴 회사가 새로 나왔어요", *(text(r) for r in sure)]
+    if unsure:
+        parts += [("" if sure else "[실적 급증] ") + "확인 필요: 숫자는 크게 뛰었지만 한 번뿐일 수 있는 회사예요",
+                  *(f"{r['ko']}({r['tk']}): {DOUBTS[r['doubt'][0]]}\n공시 원문(영어): {r['u']}" for r in unsure)]
+    return "\n\n".join([*parts, f"순위 보기: {app_url}\n공시 숫자를 자동으로 계산했고 원문은 아직 확인하지 않았어요. "
+                        f"지난 자료로 원문과 맞춰 보니 급증으로 알린 30건 중 2건은 한 번뿐인 이익 때문이었어요. {alerts.FOOT}"])
 
 
 def _write(p, data):
@@ -194,12 +209,16 @@ def update(root, client, everything=False, log=print, now=None):
                 if not url and mine and mine["e"] == b.last:
                     filed, url = mine["filed"], mine["u"]
                 rows[tk] = page_row(tk, co, b, j, sc, filed, url or REPORT_LIST % co["cik"], page["rates"])
+                if mine and mine["e"] == b.last:        # 같은 분기를 다시 계산할 때 인수 설명은 화면에 있던 그대로 둔다
+                    rows[tk].pop("acq", None)
+                    rows[tk].update({"acq": mine["acq"]} if mine.get("acq") else {})
             now_tier = tier(rows[tk]) if tk in rows else 0
-            if old and not everything and now_tier > old["tier"]:
-                news.append(rows[tk])
+            why_unsure = calc.doubts(b, j, co["sec"], now_tier / 100) if now_tier and not rows[tk].get("ok") else []
+            if old and not everything and (now_tier > old["tier"] or now_tier and old.get("doubt") and not why_unsure):
+                news.append({**rows[tk], "doubt": why_unsure})
             if not everything or not old:
                 page["look"] = [r for r in page["look"] if r["tk"] != tk or r["e"] == b.last]
-            known[tk] = dict(end=b.last or "", status=why, tier=now_tier)
+            known[tk] = dict(end=b.last or "", status=why, tier=now_tier, **(dict(doubt=why_unsure) if why_unsure else {}))
             waiting.pop(tk, None)
             log(f"{tk}: {b.last} {why or rows[tk]['j']}")
         elif b and tk in waiting and _already_in(facts, waiting[tk][0], b.last):

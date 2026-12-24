@@ -241,6 +241,10 @@
 "tier": 0
 },
 "BA": {
+"doubt": [
+"cost",
+"base"
+],
 "end": "2026-09-30",
 "status": "",
 "tier": 20
@@ -346,6 +350,10 @@
 "tier": 0
 },
 "BXP": {
+"doubt": [
+"cost",
+"base"
+],
 "end": "2026-09-30",
 "status": "",
 "tier": 20
