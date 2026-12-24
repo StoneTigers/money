@@ -119,7 +119,7 @@ def test_new_quarter_numbers():
     _, seen = told(sample(), None)
     assert told(sample("2026-12-31", "FY2026 Q4"), seen)[0] is None       # 크게 안 달라졌으면 조용히
     text, seen2 = told(sample("2026-12-31", "FY2026 Q4", rev=(159e6, 100e6), op=(5e6, -20e6), rpo=(40e6, 100e6)), seen)
-    assert "매출 1억 5천만 달러" not in text and "매출 1억 6천만 달러, 1년 전의 1.5배" in text
+    assert "매출 1억 5천만 달러" not in text and "매출 1억 6천만 달러, 1년 전의 1.6배" in text
     assert "영업이익 500만 달러로 바뀜 (1년 전에는 손실 2,000만 달러)" in text
     assert "4,000만 달러, 1년 전의 40% 수준" in text
     assert told(sample("2026-12-31", "FY2026 Q4", rev=(160e6, 100e6), op=(5e6, -20e6), rpo=(40e6, 100e6)), seen2)[0] is None

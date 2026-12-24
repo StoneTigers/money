@@ -42,7 +42,7 @@ def _jumped(now, old, up, down):
 
 def _ratio(now, old):
     r = now / old
-    return f"1년 전의 {int(r * 10) / 10:g}배" if r >= 1 else f"1년 전의 {round(r * 100)}% 수준"
+    return f"1년 전의 {r:.1f}배" if r >= 1 else f"1년 전의 {round(r * 100)}% 수준"
 
 
 def _year_ago_rpo(d):
