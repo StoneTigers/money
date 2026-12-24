@@ -11,13 +11,15 @@ from pathlib import Path
 import yaml
 
 from ..collectors.http import HttpError
+from ..collectors.sec import list_documents, list_filings
 from ..timeutil import now_utc
-from . import build, issuance
+from . import build, contracts, issuance
 
 DEALS = {"2.01": "인수나 매각을 마쳤어요", "2.03": "새 빚이 생겼어요", "2.04": "빚을 일찍 갚아야 할 사유가 생겼어요"}
 LAG_DAYS = 5            # 새 보고서가 숫자 자료에 이만큼 늦으면 알린다
 REMIND_DAYS = 7         # 같은 문제가 이어지면 이 간격으로 다시 알린다
 SAME_DEAL_DAYS = 7      # 같은 종류의 발행 서류가 이 안에 또 나오면 같은 발행의 뒤 절차로 본다(가안, 확정안, 완료 보고)
+SAME_PRICE_DAYS = 30    # 같은 금액의 계약이 이 안에 또 나오면 같은 계약으로 본다
 FOOT = "공개된 공시를 정리한 것이고 투자 권유가 아니에요."
 ODDS = {
     "earnings_drop": "과거 이런 회사 100곳 중 47곳은 1년 안에 실적이 크게 나빠졌고 53곳은 아니었어요. 비슷한 회사는 22곳이었어요.",
@@ -139,11 +141,49 @@ def share_issues(d, seen, read):
     return news, keys, last, unread
 
 
+def new_deals(d, filings, seen, client, today):
+    """새로 딴 계약과 중요한 계약 공시. [(글, 주소)], 기록할 것 {"keys", "deals_to", "amounts"}, 읽지 못한 주소.
+
+    seen이 None이거나 전에 이 확인을 한 적이 없으면 읽지 않고 오늘부터 본다."""
+    start = (seen or {}).get("deals_to")
+    amounts, keys, news, unread = dict((seen or {}).get("amounts", {})), set(), [], []
+    oldest = today
+    if start:       # SEC 목록에 늦게 오르는 공시가 있어 사흘 전까지 다시 본다. 본 공시는 keys로 거른다
+        oldest = max(start, (date.fromisoformat(today) - timedelta(days=3)).isoformat())
+        year = 4 * (d["income"]["revenue"]["value"] or 0)
+        for x in sorted((x for x in filings if x.form == "8-K" and x.filed >= start), key=lambda x: x.accepted):
+            key = f"{x.filed}|deal|{x.accession}"
+            if key in seen["keys"] or "2.02" in x.items or not {"1.01", "7.01", "8.01"} & set(x.items):
+                continue        # 실적 발표문에는 옛 계약이 다시 적혀 있어 읽지 않는다
+            try:
+                papers = [(p["kind"], p["url"], issuance.plain(client.get_text(p["url"]))) for p in list_documents(client, x)
+                          if p["kind"] in ("PRIMARY", "EX99") and p["name"].lower().endswith((".htm", ".html"))]
+            except HttpError:
+                unread.append(x.primary_url)
+                oldest = min(oldest, x.filed)
+                continue
+            keys.add(key)
+            day = f"{int(x.filed[5:7])}월 {int(x.filed[8:])}일: "
+            won = next(((v[0], url) for _, url, t in papers if (v := contracts.customer_deal(t, year * contracts.MIN_SHARE))), None)
+            if won:
+                value = str(int(won[0]))
+                if amounts.get(value, "") < (date.fromisoformat(x.filed) - timedelta(days=SAME_PRICE_DAYS)).isoformat():
+                    news.append((f"{day}{money(won[0])} 규모의 계약을 따냈다고 알렸어요" +
+                                 (f" (최근 1년 매출로 보면 약 {won[0] / year:.1f}배)" if year and won[0] >= year else ""), won[1]))
+                amounts[value] = x.filed
+            elif "1.01" in x.items and not {*DEALS, "3.02"} & set(x.items):
+                kind = contracts.agreement(next((t for k, _, t in papers if k == "PRIMARY"), ""))
+                if kind != "share":     # 새 주식 판매 계약은 발행 서류 쪽에서 알린다
+                    news.append((day + ("다른 회사를 사거나 합치기로 했어요" if kind == "buy" else
+                                        "중요한 계약을 맺었어요. 고객 계약인지 대출인지는 원문에 있어요"), x.primary_url))
+    return news, dict(keys=keys, deals_to=oldest, amounts=amounts), unread
+
+
 def _told(key, keys):
     return key in keys or key.endswith("|") and any(k.startswith(key) for k in keys)
 
 
-def company(d, seen, name, app_url, read):
+def company(d, seen, name, app_url, read, won=()):
     """(보낼 글 또는 None, 새 기록, 읽지 못한 공시). seen이 None이면 처음 보는 회사라 기록만 한다."""
     issues, keys, issued, unread = share_issues(d, seen, read)
     last = dict(seen["flags"]) if seen else {}
@@ -171,16 +211,19 @@ def company(d, seen, name, app_url, read):
             keys.update(new)
             happened.append(text)
             links.append(url)
-    links += [u for _, u in issues]
+    links += [u for _, u in [*won, *issues]]
     record = {"keys": sorted(keys), "flags": last, "issued": issued}
-    if not seen or not (numbers or care or happened or issues):
+    if not seen or not (numbers or care or happened or issues or won):
         return None, record, unread
     _, m, day = end.split("-")
     shares = [t for t, _ in issues]
     if shares:
         shares[-1] += "\n  주식 수가 늘면 내 몫이 작아질 수 있어요. 공시 문장을 자동으로 읽은 것이라 종류는 틀릴 수 있어요."
     lines = [f"[큰돈 추적] {name}"]
-    for title, rows in ((f"크게 달라진 것 ({int(m)}월 {int(day)}일에 끝난 분기)", numbers),
+    signed = [t for t, _ in won]
+    if signed:
+        signed[-1] += "\n  공시 문장을 자동으로 읽은 것이라 금액이나 종류가 틀릴 수 있어요."
+    for title, rows in (("큰 계약 소식", signed), (f"크게 달라진 것 ({int(m)}월 {int(day)}일에 끝난 분기)", numbers),
                         ("분기가 끝난 뒤 소식", happened), ("주식 수가 늘 수 있는 소식", shares), ("눈여겨볼 변화", care)):
         if rows:
             lines += ["", title, *(f"• {r}" for r in rows)]
@@ -206,7 +249,7 @@ def _page_periods(root):
 def troubles(failed, companies, late, unread, today, name):
     """{열쇠: 글}. late: {회사: 새 보고서가 숫자 자료에 없는 것을 처음 본 날} (여기서 고친다)."""
     out = {f"{tk}|failed": f"{name(tk)}: {why}" for tk, why in failed.items()}
-    out.update({f"{tk}|unread": f"{name(tk)}: 주식 발행 공시 원문을 열지 못했어요" for tk in unread})
+    out.update({f"{tk}|unread": f"{name(tk)}: 공시 원문을 열지 못했어요" for tk in unread})
     for tk, d in companies.items():
         text = " ".join(d["warnings"])
         if "더 새로운 보고서" not in text:
@@ -270,8 +313,11 @@ def update(root, client, out=None, log=print, now=None):
         if tk in failed:
             continue
         seen = state["companies"].get(tk)
-        text, record, missed = company(d, seen, name(tk), app_url, client.get_text)
-        if missed:
+        since = (date.fromisoformat(today) - timedelta(days=400)).isoformat()
+        won, deal_record, unopened = new_deals(d, list_filings(client, tk, d["cik"], since, ["8-K"]), seen, client, today)
+        text, record, missed = company(d, seen, name(tk), app_url, client.get_text, won)
+        record.update(keys=sorted({*record["keys"], *deal_record.pop("keys")}), **deal_record)
+        if missed or unopened:
             unread.append(tk)
         stated = (cfg["overrides"].get(tk, {}).get("stated") or {}).get("period")
         old = expired_notes(d, stated, page.get(tk))

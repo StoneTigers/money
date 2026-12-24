@@ -5,12 +5,13 @@ import re
 import shutil
 import subprocess
 import urllib.error
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from c2r import notify
-from c2r.bigmoney import alerts, build, dilution
+from c2r.bigmoney import alerts, build, contracts, dilution
 from c2r.collectors.http import HttpError
 from test_bigmoney import Book, FakeClient, filing
 
@@ -108,7 +109,7 @@ def test_unreadable_issue_paper_is_reported_and_tried_again(root):
     ok = Book().g
     go(root, Client(ok), "2026-12-01")
     c = Client(ok, [("424B5", "2026-12-02", "")])
-    assert "주식 발행 공시 원문을 열지 못했어요" in go(root, c, "2026-12-02")[1][0]
+    assert "공시 원문을 열지 못했어요" in go(root, c, "2026-12-02")[1][0]
     c.get_text = lambda url, ttl=None: STOCK
     got = go(root, c, "2026-12-03")[1]
     assert len(got) == 2 and "유상증자" in got[0] and "다시 정상" in got[1]
@@ -329,3 +330,49 @@ def test_telegram_request_split_retry_and_no_token_in_errors(monkeypatch):
     with pytest.raises(notify.NotifyError) as e:
         bot.send("a")
     assert "SECRET" not in str(e.value) and e.value.__suppress_context__
+
+
+@pytest.mark.parametrize("text, value", [
+    ("The contract with SDA has a total value of $816 million, which includes options totaling $10 million.", 816e6),
+    ("Meta has initially committed to pay the Company up to approximately $14.2 billion through 2031.", 14.2e9),
+    ("The lease provides for approximately $5.4 billion in base-term contracted revenue.", 5.4e9),
+    ("Jane Street signs $6 billion AI cloud agreement with CoreWeave.", 6e9),
+    ("The lease brings total contracted lease revenue to approximately $11 billion.", None),
+    ("The Company entered into a credit agreement for loans of up to $2.0 billion.", None),
+    ("The Company entered into an agreement to acquire Beta for $900 million.", None),
+    ("The Company signed a $90 million CHIPS incentives award agreement.", None),
+    ("NASA awarded the Company a $5 million contract.", None),
+])
+def test_customer_contract_sentences(text, value):
+    found = contracts.customer_deal(text, 40e6)
+    assert (found and found[0]) == value
+
+
+def deals(monkeypatch, filings, papers, seen, today="2026-12-10", broken=()):
+    class Client:
+        def get_text(self, url):
+            if url in broken:
+                raise HttpError("404", 404)
+            return papers[url]
+    monkeypatch.setattr(alerts, "list_documents", lambda c, x: [dict(kind="PRIMARY", name="a.htm", url=x.primary_url)])
+    news, record, unread = alerts.new_deals(sample(), filings, seen, Client(), today)
+    return [t for t, _ in news], record, unread
+
+
+def test_big_contract_is_told_once_and_retried_when_unreadable(monkeypatch):
+    x = lambda day, items, n: replace(filing("8-K", day, items, n), primary_doc=n + ".htm")
+    a, b, c, e, m = (x("2026-12-01", ["7.01"], "a"), x("2026-12-03", ["8.01"], "b"), x("2026-12-04", ["1.01"], "c"),
+                     x("2026-12-05", ["2.02", "7.01"], "e"), x("2026-12-06", ["1.01"], "m"))
+    win = "<p>Alpha signs $600 million cloud agreement with Beta.</p>"
+    papers = {a.primary_url: win, b.primary_url: win, e.primary_url: win,
+              c.primary_url: "<p>Item 1.01 Entry. Underwriting Agreement with banks.</p>",
+              m.primary_url: "<p>Item 1.01 Entry. Agreement and Plan of Merger.</p>"}
+    news, first, _ = deals(monkeypatch, [a], papers, None, "2026-12-01")
+    assert news == [] and first["deals_to"] == "2026-12-01"
+    seen = dict(first, keys=[])
+    news, record, unread = deals(monkeypatch, [a, b, c, e, m], papers, seen, broken=[a.primary_url])
+    assert unread == [a.primary_url] and record["deals_to"] == "2026-12-01"
+    assert len(news) == 2 and "12월 3일: 6억 달러 규모의 계약을 따냈다고 알렸어요" in news[0] and "1.5배" in news[0] and "사거나 합치기" in news[1]
+    seen = dict(record, keys=sorted(record["keys"]))
+    news, record, unread = deals(monkeypatch, [a, b, c, e, m], papers, seen)
+    assert news == [] and unread == []      # 같은 금액이라 같은 계약으로 본다

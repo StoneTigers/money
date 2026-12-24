@@ -1,6 +1,8 @@
 {
  "companies": {
   "APLD": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false
    },
@@ -13,6 +15,8 @@
    ]
   },
   "ASTS": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false
    },
@@ -25,6 +29,8 @@
    ]
   },
   "BKSY": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false,
     "earnings_drop": false,
@@ -37,6 +43,8 @@
    ]
   },
   "CRWV": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false
    },
@@ -51,6 +59,8 @@
    ]
   },
   "IONQ": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": true,
     "earnings_drop": false,
@@ -72,6 +82,8 @@
    ]
   },
   "KTOS": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false,
     "earnings_drop": false,
@@ -84,6 +96,8 @@
    ]
   },
   "LUNR": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false,
     "earnings_drop": false
@@ -96,6 +110,8 @@
    ]
   },
   "PL": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false,
     "earnings_drop": false,
@@ -105,6 +121,8 @@
    "keys": []
   },
   "RDW": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false,
     "earnings_drop": false,
@@ -117,6 +135,8 @@
    ]
   },
   "RKLB": {
+   "amounts": {},
+   "deals_to": "2026-12-24",
    "flags": {
     "dilution": false,
     "earnings_drop": false,
