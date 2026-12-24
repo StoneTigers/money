@@ -294,6 +294,76 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 html .v5w .qdeck>[data-pos="0"]:first-child{transform:translateX(calc((100% - 100cqw)/2 + 1px))}html .v5w .qdeck>[data-pos="0"]:last-child:not(:first-child){transform:translateX(calc((100cqw - 100%)/2 - 1px))}
 html .v5w .qdeck>[data-pos="-1"]>.qh,html .v5w .qdeck>[data-pos="1"]>.qh{opacity:0}}
 @media(min-width:768px){#picker .field{min-height:54px}}
+</style><style id="kskin">/* 색 견본(2026-12-24): 시작 화면의 보라 #4d3da8 · 노랑 #ffc83d 을 본 화면에. 원칙: 보라 = 앱의 색(번호·막대·버튼), 노랑 = 눈길(형광펜·날짜·지금 볼 것), 초록·빨강 = 오름·내림에만. */
+:root{--k-v:#4d3da8;--k-y:#ffc83d;
+--bg:light-dark(#f0eef8,#0c0a14);--panel:light-dark(#fff,#15121f);--panel2:light-dark(#f6f4fc,#1d192b);
+--ink:light-dark(#17132b,#ece9f7);--mute:light-dark(#5e5975,#a099ba);--line:light-dark(#e0dbef,#2f2946);
+--sel:light-dark(#4d3da8,#b6a9ff);--selbg:light-dark(#ebe7fa,#2a2250);--warn:light-dark(#7a4b00,#ffd66b);--warnbg:light-dark(#fff3cf,#33280d);
+--k-b1:light-dark(#5b49bd,#9d8df2);--k-b0:light-dark(#cdc5ee,#4a4172);--k-g:light-dark(#b9adf0,#6f62b4);
+--k-hot:light-dark(#f7f4ff,#1c1730);--k-hotl:light-dark(#cfc5f5,#4a3f85);--k-pill:light-dark(#ffe08a,#ffc83d)}
+.v5w{--c-accent:var(--sel);--c-accent-bg:var(--selbg);--c-hot-bg:var(--k-hot);--c-hot-line:var(--k-hotl);--c-news-bg:var(--k-hot);--c-news-line:var(--k-hotl);
+--c-amber:var(--k-b1);--c-band:var(--k-b0);--c-band-mark:var(--k-g);--c-qnum-bg:var(--selbg);--c-qnum:var(--sel);--c-line-faint:var(--line)}
+.v5w .v2tag .tag,.v5w #hook .tag{background:var(--k-v)!important;color:#fff!important}
+/* 지난 실적: 지난 분기는 옅은 보라, 이번 분기는 진한 보라 (오름·내림과 무관) */
+.v5w #hook,.v5w #hook:is(html[data-theme=dark] *){--hb1:var(--k-b1);--hb0:var(--k-b0);--htint:var(--panel2);--htintl:var(--line);--hline:var(--line);--hline2:var(--line);--hbase:var(--k-b0);--hmute:var(--mute);--hmute2:var(--mute);--hnone:var(--mute);--hchip:var(--selbg);--hchipt:light-dark(#4a4270,#d3cbf5);--hbr:var(--selbg);--hbrl:transparent;--hbrt:var(--ink);--hink:var(--ink);--hbody:var(--ink);--hpan:var(--panel)}
+.v5w #hook .hkbr::before{color:light-dark(#fff,#15121f)}
+html .v5w #hook .hkg .hy.hi{background:var(--hup);color:var(--hupt)}
+/* 전망과 실제를 나란히 놓은 그림: 실제는 진한 보라, 넘긴 폭(+%)만 초록 */
+.v5w [data-vz=pair]:not(:has([style*='background:#b91c1c'])) [style*='background:#15803d']{background:var(--k-b1)!important}
+/* 성장률 둔화는 줄어든 게 아니라 느려진 것이라 회색 */
+#segPop [data-tr] span[style*='--warnbg']{background:var(--panel2)!important;color:var(--mute)!important}
+/* 세부 실적 선 그래프: 선은 보라, 가장 최근 점은 노랑 */
+.v5w svg [stroke='#374151']{stroke:var(--k-b1)!important}.v5w svg circle[fill='#374151']{fill:var(--k-b1)!important}
+.v5w svg[data-kind=line] circle:last-of-type{fill:var(--k-y)!important;stroke:var(--k-b1)!important;stroke-width:2.5!important;r:5.5px}
+.v5w svg :is([fill='#475569'],[fill='#64748b'],[fill='#4f8cff'],[fill='#2563eb']){fill:var(--k-b1)!important}.v5w svg [fill='#a5b4c4']{fill:var(--k-b0)!important}
+.v5w [style*='background:#2563eb'],.v5w [style*='background:#64748b'],.v5w [style*='background:#475569'],.v5w .vsb i[style*='--ink']{background:var(--k-b1)!important}
+.v5w [style*='background:#93c5fd'],.v5w [style*='background:#60a5fa']{background:var(--k-g)!important}.v5w [style*='background:#bfdbfe'],.v5w [style*='background:#a5b4c4']{background:var(--k-b0)!important}
+.v5w [style*='--c:#2563eb']{--c:var(--sel)!important}
+html .v5w [style*='color:#6b7280']{color:var(--mute)!important}html[data-theme=dark] .v5w [style*='color:#15803d']:not([style*='background:#15803d']):not([style*='--c:']){color:#4ade80!important}html[data-theme=dark] .v5w [style*='color:#b91c1c']:not([style*='background:#b91c1c']):not([style*='--c:']){color:#fca5a5!important}
+/* 관건 막대: 가장 최근(검정) 막대를 보라로. 파랑이 같이 쓰인 그림은 구분하려고 그대로 */
+.v5w .vcols:not(:has([style*='#2563eb'])) .vbw i[style*='--ink']{background:var(--k-b1)!important}
+/* 보라 바탕 위의 사업 색 점 (스페이스X) */
+header .panel [style*='124, 58, 237']{background:#ffc83d!important}header .panel [style*='8, 145, 178']{background:#fff!important}header .panel [style*='100, 116, 139']{background:#a99bf0!important}
+/* 세부 실적 ▲▼: 오르면 초록, 내리면 빨강. 비용·해지율처럼 늘어도 좋은 일이 아닌 숫자는 회색 그대로(build 의 KCHIP 이 고름) */
+.v5w .ktile .chip.cu{background:light-dark(#eaf4ee,#1c3327);color:light-dark(#256a43,#7fd0a0)}.v5w .ktile .chip.cd{background:light-dark(#f9ecec,#3a2224);color:light-dark(#a83f3f,#f0a0a0)}
+/* 관건: 빨강은 '내렸다'로 읽혀서 보라 바탕 + 노랑 이름표로 */
+.v5w .qc .qnum,.v5w .qc.hot .qnum{background:var(--k-v);color:#fff}
+html .v5w .qc.hot{color:var(--ink)!important}html .v5w .qc.hot *{color:inherit!important}
+html .v5w .npill:not(.g),html .v5w .qc.hot .npill{background:var(--k-pill);color:#2a1f66!important}
+html .v5w .qc.hot .qnum{background:var(--k-v);color:#fff!important}
+html .v5w .qc.hot :is(.vz,.qhint){background:var(--panel);border-color:var(--k-hotl)}
+html .v5w .qdeck>.qc.hot:is([data-pos='-1'],[data-pos='1']){background:var(--k-hot)}
+html[data-theme] .v5w .qc.hot .vshare .vsb{background:var(--line)}html[data-theme] .v5w .qc.hot .vshare .vsb i{background:var(--k-b1)!important}
+.v5w .qc.hot .qstep .qk,.v5w .qstep .qk{background:var(--k-b1)}
+.v5w .vtl .on b{background:var(--k-v);color:#fff!important}
+.v5w .qc:not([data-pos='0']){background:var(--panel2)}
+html .v5w .qstep.end .qk,html .v5w .qc.hot .qstep.end .qk{background:var(--k-v)}html .v5w .qstep.end .qk::after{color:#fff!important}
+/* 종목 목록에서 고른 회사, 매출 구조 창 */
+#ticker-list .tab[aria-selected=true]{background:var(--k-v);border-color:var(--k-v);color:#fff}#ticker-list .tab[aria-selected=true] *{color:#fff!important}
+#segPop{--k-s1:light-dark(#5b49bd,#9d8df2);--k-s2:#ffc83d;--k-s3:light-dark(#b9adf0,#5f529f);--k-s4:light-dark(#8a8399,#8f87a8);--k-s5:light-dark(#2f2470,#d9d1ff);--k-s6:light-dark(#d9a21b,#a87a10)}
+#segPop path[stroke='var(--ink)'],#segPop circle[stroke='var(--ink)']{stroke:var(--k-b1)}#segPop circle[fill='var(--ink)'],#segPop rect[fill='var(--ink)']{fill:var(--k-b1)}
+#root #tossNotice,#tossNotice{background:#403092!important;border-bottom-color:#403092!important;color:#fff!important}
+#v2bar button[aria-pressed=false]{color:var(--sel);border-color:var(--k-hotl)!important}
+/* 근거 링크와 창 */
+.v5w a,main a{color:var(--sel)}
+
+/* ---- 2안: 시작 화면처럼 위쪽이 보라 ---- */
+html:root #root{isolation:isolate}
+html:root header:has(#picker){position:relative;padding-bottom:22px;color:#fff;
+ --panel:rgba(255,255,255,.13);--panel2:rgba(255,255,255,.1);--line:rgba(255,255,255,.24);--ink:#fff;--mute:rgba(255,255,255,.84);--sel:#ffd66b;--up:#fff;--warn:#ffd66b;--warnbg:rgba(28,15,84,.4)}
+html:root header:has(#picker)::before{content:"";position:absolute;z-index:-1;top:0;bottom:-46px;left:50%;width:100vw;transform:translateX(-50%);background:var(--k-v);border-radius:0 0 26px 26px}
+html:root header :is(.field,#ticker-list){color-scheme:inherit;--panel:light-dark(#fff,#15121f);--panel2:light-dark(#f6f4fc,#1d192b);--line:light-dark(#e0dbef,#2f2946);--ink:light-dark(#17132b,#ece9f7);--mute:light-dark(#5e5975,#a099ba);--sel:light-dark(#4d3da8,#b6a9ff);--warn:light-dark(#7a4b00,#ffd66b);--warnbg:light-dark(#fff3cf,#33280d);color:var(--ink);border-radius:14px}
+html:root header .field:focus-within{box-shadow:0 0 0 3px var(--k-y)}
+html:root header .field input{outline:0}
+html:root header .panel{border-color:transparent}html:root header #ticker-list{border-color:var(--line)}
+html:root header .panel>span.font-bold:first-child[style*='--ink']{background:var(--k-y)!important;color:#2a1f66!important}
+html:root header .panel>span.font-bold:first-child[style*='--ink'] svg{stroke:#2a1f66}
+html:root #v2bar{background:none;border:0;padding:6px 2px 0;margin-top:14px}
+html:root #v2bar>span:first-child{font-size:26px;letter-spacing:-.5px;line-height:1.25}
+html:root #v2bar button{border-color:transparent!important;background:rgba(255,255,255,.16)!important;color:#fff!important;border-radius:999px;padding:0 16px}
+html:root header .hm-home,html:root header .hm-home~button{border-color:transparent!important;border-radius:999px}
+html:root header :focus-visible{outline-color:var(--k-y)}
+
 </style></head>
 <body>
 <div id="root"><div class="boot" aria-hidden="true"><div class="hero"><div class="h-in"><h1 class="h-b">EarningsLens</h1><button type="button" class="lg" aria-label="로고 다시 움직이기" tabindex="-1"><svg viewBox="-202.5 -214.4 430 430" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="38" aria-hidden="true" focusable="false"><defs>
@@ -821,6 +891,7 @@ function tilesHtml(arr){
 }
 
 /* ---------- 0. 한 줄 결론 (핵심 지표가 주인공, 매출·EPS 아님) ---------- */
+function KCHIP(h,n){return /비용|손실|부채|빚|배수|연체|못 받은|대손|상각비|상각액|상각률|상각비율|해지|이탈|취소|공실|손해율|재해|재고|회수일수|소요 기간|판관비|판매관리비|효율|원가|의료비|투자 계획|투자액|설비투자|자본 지출|자본적 지출|자본 투자|회전율|정지율|감소율|준비금|예치금 이자|할인 혜택/.test(n)?h:h.replace(/<span class="chip">▲/g,'<span class="chip cu">▲').replace(/<span class="chip">▼/g,'<span class="chip cd">▼')}
 function kdelta(k){
   var p=k.pts,L=p[p.length-1],P=null,gap=false;
   for(var i=p.length-2;i>=0;i--){if(!p[i].partial&&has(p[i].v)){P=p[i];break}gap=true}
@@ -885,7 +956,7 @@ function kpiV2(d){
     var line=r.gt?'<span class="s">앞서 값을 밝힌 '+esc(r.pq)+'에는 '+r.prev+'</span> <span class="chip">이번에는 "이 숫자를 넘는다"고 밝혔어요</span>':'<span class="s">'+pl+' '+r.prev+'</span> '+r.chip;
     var Y=r.guide?null:yago(k),L0=k.pts[k.pts.length-1];if(Y&&!r.k.acqchip&&!L0.gt){var pcY=/^pct/.test(k.fmt),dY=pcY?(L0.v-Y.v):(Y.v?((L0.v/Y.v-1)*100):null);if(dY!=null){var decY=/^usd[BM]$/.test(k.fmt)?null:decOf(k.fmt,k.pts.map(function(x){return x.v}));line=S5LINE(k,k.pts.length===2&&k.s5?'':line,Y,dY)||'<span class="s">1년 전 같은 분기('+esc(qlabel(Y.q))+') '+esc(lbl(k.fmt,Y,decY))+'</span> <span class="chip">'+(dY>0?'▲':dY<0?'▼':'●')+' 1년 전보다 '+mn(sgn(dY,Math.abs(dY)>=100?0:1))+(pcY?'%p':'%')+'</span><br>'+line.replace(' <span class="cap">(계절 영향이 있을 수 있어요)</span>',' <span class="cap">(계절 영향이 섞여 있어요)</span>')}}
     if(!Y&&k.s5&&k.c)line=S5LINE(k,line,null,null);var ch=chart(130,gapChart(k));
-    return '<div class="ktile" data-prev="'+r.prev+'" data-cur="'+shown+'"><div class="kl"><div class="n">'+r.name+(r.basis?' <span class="badge">'+esc(r.basis)+'</span>':'')+'</div><div class="val">'+shown+'</div><div>'+line+'</div>'+(r.help?'<div class="why">'+esc(r.help)+'</div>':'')+'</div><div class="kr"><div class="cap" style="margin:0">'+(k.s5?(k.pts.length===2?'1년 전과 이번 분기':'최근 '+k.pts.length+'분기'):'최근 '+qspan(k)+'분기 ')+(r.guide?'(각 분기 실적 발표 때 낸 전망)':'')+'</div>'+ch+'</div></div>';
+    return '<div class="ktile" data-prev="'+r.prev+'" data-cur="'+shown+'"><div class="kl"><div class="n">'+r.name+(r.basis?' <span class="badge">'+esc(r.basis)+'</span>':'')+'</div><div class="val">'+shown+'</div><div>'+KCHIP(line,k.ko)+'</div>'+(r.help?'<div class="why">'+esc(r.help)+'</div>':'')+'</div><div class="kr"><div class="cap" style="margin:0">'+(k.s5?(k.pts.length===2?'1년 전과 이번 분기':'최근 '+k.pts.length+'분기'):'최근 '+qspan(k)+'분기 ')+(r.guide?'(각 분기 실적 발표 때 낸 전망)':'')+'</div>'+ch+'</div></div>';
   }).join('');
   return '<section class="card" data-data="1"><div class="v2tag"><span class="tag">2</span><h2>주목할 만한 세부 실적</h2></div><div class="sub">이 회사 실적에서 눈여겨볼 숫자예요. 직전 분기나 1년 전과 비교했고, 옆 그래프는 최근 분기들의 흐름이에요.</div>'+t+foldHtml(cx)+'</section>';
 }
@@ -1332,7 +1403,7 @@ function estSplit(t){
 function estCells(rows){
   var p=rows.map(function(r){return estSplit(r.est)});
   if(p.some(function(o){return o.x}))return rows.map(function(r){return '<div class="hy">'+esc(r.est)+'</div>'}).join('');
-  var line=function(k){return p.some(function(o){return o[k]})?p.map(function(o){return o[k]?'<div class="hy'+(/낮/.test(o[k])?' lo':'')+'">'+esc(o[k])+'</div>':'<div class="hy hyn" title="비교 자료 없음">–</div>'}).join(''):''};
+  var line=function(k){return p.some(function(o){return o[k]})?p.map(function(o){return o[k]?'<div class="hy'+(/낮/.test(o[k])?' lo':/높/.test(o[k])?' hi':'')+'">'+esc(o[k])+'</div>':'<div class="hy hyn" title="비교 자료 없음">–</div>'}).join(''):''};
   return line('r')+line('e');
 }
 function hookHtml(d){
@@ -2219,7 +2290,7 @@ const SegSpark=({ys:ys0,qs:qs0,brk:brk0,zero=true,fix,lab})=>{const N=Math.min(4
   ${ys.map((y,i)=>y==null?null:html`<text key=${'y'+i} data-v="1" x=${sx(i)} y=${sy(y)-7} textAnchor="middle" fontSize="9.5" fill="var(--ink)" fontWeight=${i===N-1?700:500} stroke="var(--panel)" strokeWidth="2.5" paintOrder="stroke" style=${{fontVariantNumeric:'tabular-nums'}}>${zero?sPct(y):Math.round(y*100)+'%'}</text>`)}
   ${qs.map((q,i)=>html`<text key=${'t'+i} data-q="1" x=${sx(i)} y=${H-2} textAnchor="middle" fontSize="9.5" fill="var(--mute)" fontWeight=${i===N-1?700:400}>${ql(q)}</text>`)}
  </svg>`};
-const SEGC=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17'];
+const SEGC=['var(--k-s1,#257de0)','var(--k-s2,#f47230)','var(--k-s3,#00b894)','var(--k-s4,#f2a600)','var(--k-s5,#ee7fac)','var(--k-s6,#008a17)'];
 const SegMix=({S,share})=>{const L=S.q[S.q.length-1];const nm=s=>S.ko&&S.ko[s]||s;const ss=S.segs.filter(s=>!adj(s)&&L.v[s]!=null&&L.v[s]>0);const tot=ss.reduce((a,s)=>a+L.v[s],0);if(!tot||ss.length<2)return null;
  const col=s=>S.s5?(s===S.rest?'#9aa5b5':[...SEGC,'#8b6bd9','#a0673a','#00a3b8'][S.segs.indexOf(s)%9]):SEGC[S.segs.indexOf(s)%SEGC.length];const pc=s=>share?L.v[s]:L.v[s]/tot*100;
  return html`<div className="mt-3" id="segMix"><div className="text-[14px] font-bold">${qShort(L.q)} 매출 구성${share||V5?'':html` <span className="num font-normal mute">· 합계 ${fmtM(L.total||tot)}</span>`}</div>
