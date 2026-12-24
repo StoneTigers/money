@@ -245,6 +245,8 @@ const CARE = [
   {key:'unpaid_or_stock', pill:'실적 조심: 외상·재고',
     odds:'과거에 외상값이나 재고가 이렇게 는 회사 100곳 중 30곳은 1년 안에 실적이 크게 나빠졌고, 70곳은 그렇지 않았어요. 비슷한 회사는 100곳 중 19곳이었어요.'}
 ];
+const carePill = (d, x) => { const u = d.caution[x.key];
+  return x.key !== 'unpaid_or_stock' || (u.receivables && u.inventory) ? x.pill : '실적 조심: ' + (u.receivables ? '외상' : '재고'); };
 const careOn = (d, key) => !!(d.caution && d.caution.status === 'ok' && d.caution[key].on === true);
 
 /* ---------- 첫 화면 카드: 큰 한 문장, 매출 막대, 알약 ---------- */
@@ -290,7 +292,7 @@ function pills(d, kind) {
   if (after.length) add('분기 뒤 ' + after.join('·'));
   else if (items.has('424B')) add('새 주식·채권 서류');
   const dil = d.dilution && d.dilution.status === 'caution';
-  const care = CARE.filter(x => careOn(d, x.key)).map(x => el('span', {class:'pill care'}, x.pill));
+  const care = CARE.filter(x => careOn(d, x.key)).map(x => el('span', {class:'pill care'}, carePill(d, x)));
   const shown = [...care, ...out.slice(0, 4 - care.length - (dil ? 1 : 0))];
   if (dil) shown.push(el('span', {class:'pill'}, '주식 늘 수 있음'));
   return el('div', {class:'pills'}, shown);
@@ -338,9 +340,14 @@ function home(all, failed) {
     const found = all.filter(d => !q || [d.ticker, d.name, KO[d.ticker] || ''].some(s => s.toLowerCase().includes(q)));
     const latest = d => events(d)[0] ? events(d)[0].date : '';
     found.sort((a, b) => bigChanges(b).length - bigChanges(a).length || latest(b).localeCompare(latest(a)));
+    const flagged = found.map(d => [d, [...CARE.filter(x => careOn(d, x.key)).map(x => carePill(d, x)),
+      ...(d.dilution && d.dilution.status === 'caution' ? ['주식 늘 수 있음'] : [])]]).filter(x => x[1].length);
     const mine = found.filter(d => stars.has(d.ticker)), rest = found.filter(d => !stars.has(d.ticker));
     const redraw = () => draw();
     list.replaceChildren();
+    if (flagged.length) list.append(el('div', {class:'card'}, el('b', {}, '조심 표시가 뜬 회사'),
+      ...flagged.map(([d, t]) => el('p', {style:'margin:6px 0 0'}, el('a', {href:'#' + d.ticker, style:'font-weight:700'}, KO[d.ticker] || d.name), ' ' + t.join(', '))),
+      el('p', {class:'soft', style:'margin:6px 0 0'}, '시험해 보니 절반 넘게는 실제로 일어나지 않았어요. 회사 이름을 누르면 이유가 나와요.')));
     if (mine.length) list.append(el('h2', {class:'sec'}, '관심 회사'), ...mine.map((d, i) => companyCard(d, redraw, i === 0)));
     if (rest.length) list.append(el('h2', {class:'sec'}, mine.length ? '다른 회사' : '회사 목록'),
       el('p', {class:'soft', style:'margin:-4px 2px 8px'}, '크게 달라진 것이 많은 회사부터예요. 좋은 회사 순서가 아니에요.'), ...rest.map((d, i) => companyCard(d, redraw, !mine.length && i === 0)));
