@@ -4,9 +4,11 @@
    "flags": {
     "dilution": false
    },
+   "issued": {},
    "keys": [
     "2026-08-31|operating_income",
     "2026-08-31|revenue",
+    "2026-11-23|3.02|000149315226054002",
     "2026-12-11|2.03|000149315226056589"
    ]
   },
@@ -14,9 +16,12 @@
    "flags": {
     "dilution": false
    },
+   "issued": {},
    "keys": [
     "2026-09-30|operating_income",
-    "2026-09-30|revenue"
+    "2026-09-30|revenue",
+    "2026-11-17|424B|000149315226052716",
+    "2026-11-18|424B|000149315226053004"
    ]
   },
   "BKSY": {
@@ -25,6 +30,7 @@
     "earnings_drop": false,
     "unpaid_or_stock": false
    },
+   "issued": {},
    "keys": [
     "2026-09-30|operating_income",
     "2026-09-30|revenue"
@@ -34,10 +40,13 @@
    "flags": {
     "dilution": false
    },
+   "issued": {},
    "keys": [
     "2026-09-30|operating_income",
     "2026-09-30|revenue",
     "2026-09-30|rpo",
+    "2026-12-07|424B|000162828026077540",
+    "2026-12-07|424B|000162828026077548",
     "2026-12-11|2.03|000176962826000496"
    ]
   },
@@ -47,12 +56,19 @@
     "earnings_drop": false,
     "unpaid_or_stock": false
    },
+   "issued": {},
    "keys": [
     "2026-09-30|dilution",
     "2026-09-30|operating_income",
     "2026-09-30|revenue",
     "2026-09-30|rpo",
-    "2026-11-03|2.01|000119312526449779"
+    "2026-10-09|3.02|000119312526419609",
+    "2026-10-14|424B|000119312526421072",
+    "2026-10-14|424B|000119312526421074",
+    "2026-11-03|2.01|000119312526449779",
+    "2026-11-03|3.02|000119312526449779",
+    "2026-11-10|3.02|000119312526461016",
+    "2026-12-22|3.02|000119312526506080"
    ]
   },
   "KTOS": {
@@ -61,6 +77,7 @@
     "earnings_drop": false,
     "unpaid_or_stock": false
    },
+   "issued": {},
    "keys": [
     "2026-09-27|operating_income",
     "2026-09-27|rpo"
@@ -71,6 +88,7 @@
     "dilution": false,
     "earnings_drop": false
    },
+   "issued": {},
    "keys": [
     "2026-09-30|operating_income",
     "2026-09-30|revenue",
@@ -83,6 +101,7 @@
     "earnings_drop": false,
     "unpaid_or_stock": false
    },
+   "issued": {},
    "keys": []
   },
   "RDW": {
@@ -91,6 +110,7 @@
     "earnings_drop": false,
     "unpaid_or_stock": true
    },
+   "issued": {},
    "keys": [
     "2026-09-30|rpo",
     "2026-09-30|unpaid_or_stock"
@@ -102,6 +122,7 @@
     "earnings_drop": false,
     "unpaid_or_stock": false
    },
+   "issued": {},
    "keys": [
     "2026-09-30|revenue",
     "2026-09-30|rpo",

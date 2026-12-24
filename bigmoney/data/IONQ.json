@@ -479,7 +479,10 @@
    "labels": [
     "새 주식·채권 발행 서류 제출"
    ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421074/d165327d424b5.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421074/d165327d424b5.htm",
+   "others": [
+    "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421072/d162787d424b5.htm"
+   ]
   },
   {
    "date": "2026-10-09",
@@ -762,5 +765,5 @@
   "report_url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/ionq-20260930.htm"
  },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T04:16:05Z"
+ "generated_at": "2026-12-24T06:40:29Z"
 }

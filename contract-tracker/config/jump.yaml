@@ -1,0 +1,11 @@
+# 실적 급증 순위. 회사 목록은 Earning Lens 화면에서 읽으므로 여기에 적지 않는다.
+page_data: ../bigmoney/jump/data.json
+state: data/jump-state.json            # 어느 분기까지 봤는지. 지우면 jump-update --all로 다시 만들어야 한다
+oneoffs: config/jump-oneoffs.json      # 원문에서 확인한 한 번뿐인 금액. {티커: {분기 끝: 달러, +는 이익을 늘린 것}}
+lens_page: ../earningslens/v4/index.html
+lens_cik: ../earningslens/sec/cik.json
+app_url: https://stonetigers.github.io/money/bigmoney/jump/
+by_hand: [TSM, NBIS]                   # 미국식 분기보고서를 내지 않아 발표문에서 손으로 옮긴 회사. 자동으로 못 고친다
+old_cik: {XOM: "0000034088"}           # 2026년에 회사 번호가 바뀌어 옛 번호 자료를 합친다
+names: {LEN: 레나, DHI: D.R. 호튼, NVDA: 엔비디아, TSM: TSMC, MU: 마이크론, CRWV: 코어위브, NBIS: 네비우스, ETN: 이튼, GEV: GE 버노바, PANW: 팔로알토 네트웍스, CRWD: 크라우드스트라이크, NET: 클라우드플레어, NFLX: 넷플릭스, IONQ: 아이온큐, RKLB: 로켓랩, MRNA: 모더나, SPCX: 스페이스X, GOOGL: 구글, AMZN: 아마존}
+sectors: {LEN: "소비(차·쇼핑·여행)", DHI: "소비(차·쇼핑·여행)", GOOGL: 통신·미디어, AMZN: "소비(차·쇼핑·여행)", ETN: 산업·운송, GEV: 산업·운송, RKLB: 산업·운송, SPCX: 산업·운송, MRNA: "건강·제약", NFLX: 통신·미디어}

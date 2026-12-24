@@ -520,12 +520,15 @@ class Company:
 
 def deal_events(filings, after):
     """최신 분기 말 뒤에 나온, 돈 흐름을 바꿀 수 있는 8-K와 주식·채권 발행 서류."""
-    out, offered = [], set()
+    out, offered = [], {}
     for x in filings:
-        if x.form in OFFERING_FORMS and x.filed > after and x.filed not in offered:
-            offered.add(x.filed)         # 같은 날 여러 장을 내도 한 번만
-            out.append(dict(date=x.filed, filed=x.filed, form=x.form, items=[OFFERING],
-                            labels=["새 주식·채권 발행 서류 제출"], url=x.primary_url))
+        if x.form in OFFERING_FORMS and x.filed > after:
+            if x.filed in offered:       # 같은 날 여러 장을 내면 한 줄로 보이고 나머지 주소만 남긴다
+                offered[x.filed].setdefault("others", []).append(x.primary_url)
+                continue
+            offered[x.filed] = row = dict(date=x.filed, filed=x.filed, form=x.form, items=[OFFERING],
+                                          labels=["새 주식·채권 발행 서류 제출"], url=x.primary_url)
+            out.append(row)
         hit = [i for i in x.items if i in DEAL_ITEMS]
         if x.form.startswith("8-K") and hit and (x.report_date or x.filed) > after:
             out.append(dict(date=x.report_date or x.filed, filed=x.filed, form=x.form, items=hit,

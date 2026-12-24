@@ -354,6 +354,7 @@ function home(all, failed) {
     if (found.length) list.append(el('details', {class:'card'}, el('summary', {}, '무엇을 크게 달라졌다고 보나요?'),
       el('p', {class:'soft'}, '1년 전 같은 분기와 비교해 네 가지를 세요. ① 매출이 1.5배 이상이거나 절반 이하 ② 영업이익이나 영업손실이 2배 이상이거나 절반 이하, 또는 이익과 손실이 서로 바뀜 ③ 남은 일감이 1.5배 이상이거나 절반 이하 ④ 분기가 끝난 뒤 인수나 매각을 마쳤거나 새 빚이 생김. 개수가 같으면 분기 뒤 소식이 최근인 회사가 먼저예요.')));
     if (!found.length) list.append(el('p', {class:'card'}, '찾는 회사가 자료에 없어요.'));
+    list.append(el('p', {class:'card'}, el('a', {href:'jump/index.html', style:'font-weight:700'}, '실적 급증 순위 보기'), ' 미국 회사 505곳 가운데 이익이 매출에 견줘 크게 뛴 곳을 모았어요.'));
   };
   search.oninput = () => { query = search.value; draw(); };
   app.replaceChildren(search, checked() || '', failed.length ? el('p', {class:'card'}, failed.join(', ') + ' 자료는 불러오지 못했어요.') : '', list);

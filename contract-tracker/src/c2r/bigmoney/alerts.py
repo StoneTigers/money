@@ -10,12 +10,14 @@ from pathlib import Path
 
 import yaml
 
+from ..collectors.http import HttpError
 from ..timeutil import now_utc
-from . import build
+from . import build, issuance
 
 DEALS = {"2.01": "인수나 매각을 마쳤어요", "2.03": "새 빚이 생겼어요", "2.04": "빚을 일찍 갚아야 할 사유가 생겼어요"}
 LAG_DAYS = 5            # 새 보고서가 숫자 자료에 이만큼 늦으면 알린다
 REMIND_DAYS = 7         # 같은 문제가 이어지면 이 간격으로 다시 알린다
+SAME_DEAL_DAYS = 7      # 같은 종류의 발행 서류가 이 안에 또 나오면 같은 발행의 뒤 절차로 본다(가안, 확정안, 완료 보고)
 FOOT = "공개된 공시를 정리한 것이고 투자 권유가 아니에요."
 ODDS = {
     "earnings_drop": "과거 이런 회사 100곳 중 47곳은 1년 안에 실적이 크게 나빠졌고 53곳은 아니었어요. 비슷한 회사는 22곳이었어요.",
@@ -107,13 +109,44 @@ def deals(d):
     return out
 
 
+def share_issues(d, seen, read):
+    """주식 수를 늘리는 발행 공시. [(글, 주소)], 새 열쇠, {종류: 마지막 날}, 읽지 못한 주소. seen이 None이면 읽지 않고 기록만 한다."""
+    keys, last = set(seen["keys"]) if seen else set(), dict(seen.get("issued", {})) if seen else {}
+    news, unread = [], []
+    for e in reversed(d["events_after_period"]):
+        item = next((i for i in ("3.02", "424B") if i in e["items"]), None)
+        for url in [e["url"], *e.get("others", [])] if item else []:
+            key = f"{e['date']}|{item}|{url.split('/')[-2]}"
+            if key in keys:
+                continue
+            if not seen:
+                keys.add(key)
+                continue
+            try:
+                kinds = issuance.kinds(e["form"], read(url))
+            except HttpError:
+                unread.append(url)      # 열쇠를 남기지 않아 다음에 다시 읽는다
+                continue
+            keys.add(key)
+            _, m, day = e["date"].split("-")
+            start = (date.fromisoformat(e["date"]) - timedelta(days=SAME_DEAL_DAYS)).isoformat()
+            fresh = [k for k in kinds if last.get(k, "") < start]
+            last.update({k: max(e["date"], last.get(k, "")) for k in kinds})
+            if fresh:
+                news.append((f"{int(m)}월 {int(day)}일: " + ". ".join(issuance.NAMES[k] for k in fresh), url))
+            elif item == "3.02" and not kinds and not e["form"].endswith("/A"):
+                news.append((f"{int(m)}월 {int(day)}일: 새 주식을 따로 내줬거나 내주기로 했어요. 인수 대가 같은 이유는 원문에 있어요", url))
+    return news, keys, last, unread
+
+
 def _told(key, keys):
     return key in keys or key.endswith("|") and any(k.startswith(key) for k in keys)
 
 
-def company(d, seen, name, app_url):
-    """(보낼 글 또는 None, 새 기록). seen이 None이면 처음 보는 회사라 기록만 한다."""
-    keys, last = set(seen["keys"]) if seen else set(), dict(seen["flags"]) if seen else {}
+def company(d, seen, name, app_url, read):
+    """(보낼 글 또는 None, 새 기록, 읽지 못한 공시). seen이 None이면 처음 보는 회사라 기록만 한다."""
+    issues, keys, issued, unread = share_issues(d, seen, read)
+    last = dict(seen["flags"]) if seen else {}
     end = d["period"]["end"]
     numbers, care, links = [], [], []
     for k, text in big_numbers(d).items():
@@ -138,19 +171,23 @@ def company(d, seen, name, app_url):
             keys.update(new)
             happened.append(text)
             links.append(url)
-    record = {"keys": sorted(keys), "flags": last}
-    if not seen or not (numbers or care or happened):
-        return None, record
+    links += [u for _, u in issues]
+    record = {"keys": sorted(keys), "flags": last, "issued": issued}
+    if not seen or not (numbers or care or happened or issues):
+        return None, record, unread
     _, m, day = end.split("-")
+    shares = [t for t, _ in issues]
+    if shares:
+        shares[-1] += "\n  주식 수가 늘면 내 몫이 작아질 수 있어요. 공시 문장을 자동으로 읽은 것이라 종류는 틀릴 수 있어요."
     lines = [f"[큰돈 추적] {name}"]
     for title, rows in ((f"크게 달라진 것 ({int(m)}월 {int(day)}일에 끝난 분기)", numbers),
-                        ("분기가 끝난 뒤 소식", happened), ("눈여겨볼 변화", care)):
+                        ("분기가 끝난 뒤 소식", happened), ("주식 수가 늘 수 있는 소식", shares), ("눈여겨볼 변화", care)):
         if rows:
             lines += ["", title, *(f"• {r}" for r in rows)]
     lines += [""] + [f"공시 원문(영어): {u}" for u in dict.fromkeys(u for u in links if u)]
     if app_url:
         lines.append(f"앱에서 보기: {app_url}#{d['ticker']}")
-    return "\n".join([*lines, "", FOOT]), record
+    return "\n".join([*lines, "", FOOT]), record, unread
 
 
 def expired_notes(d, *periods):
@@ -166,9 +203,10 @@ def _page_periods(root):
     return dict(re.findall(r"^  ([A-Z0-9.\-]+): \{period:'(\d{4}-\d\d-\d\d)'", page, re.M))
 
 
-def troubles(failed, companies, late, today, name):
+def troubles(failed, companies, late, unread, today, name):
     """{열쇠: 글}. late: {회사: 새 보고서가 숫자 자료에 없는 것을 처음 본 날} (여기서 고친다)."""
     out = {f"{tk}|failed": f"{name(tk)}: {why}" for tk, why in failed.items()}
+    out.update({f"{tk}|unread": f"{name(tk)}: 주식 발행 공시 원문을 열지 못했어요" for tk in unread})
     for tk, d in companies.items():
         text = " ".join(d["warnings"])
         if "더 새로운 보고서" not in text:
@@ -227,12 +265,14 @@ def update(root, client, out=None, log=print, now=None):
 
     data = {tk: json.loads((folder / f"{tk}.json").read_text(encoding="utf-8"))
             for tk in cfg["companies"] if (folder / f"{tk}.json").exists()}
-    page, expired = _page_periods(root), []
+    page, expired, unread = _page_periods(root), [], []
     for tk, d in data.items():
         if tk in failed:
             continue
         seen = state["companies"].get(tk)
-        text, record = company(d, seen, name(tk), app_url)
+        text, record, missed = company(d, seen, name(tk), app_url, client.get_text)
+        if missed:
+            unread.append(tk)
         stated = (cfg["overrides"].get(tk, {}).get("stated") or {}).get("period")
         old = expired_notes(d, stated, page.get(tk))
         if old and f"{old}|notes" not in record["keys"]:
@@ -248,7 +288,7 @@ def update(root, client, out=None, log=print, now=None):
             "보고서 본문을 읽고 적어 둔 설명이나 금액이 지난 분기 것이라 앱에서 자동으로 빠졌어요. "
             "틀린 값이 보이지는 않지만 빈칸이 생길 수 있어요. Claude에게 '새 분기 확인해 줘'라고 하면 다시 채울 수 있어요."]))
     messages, state["troubles"] = _trouble_messages(
-        troubles(failed, {t: d for t, d in data.items() if t not in failed}, state["late"], today, name),
+        troubles(failed, {t: d for t, d in data.items() if t not in failed}, state["late"], unread, today, name),
         state["troubles"], today)
     state["queue"] += messages
     if len(failed) < len(cfg["companies"]):

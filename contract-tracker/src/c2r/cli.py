@@ -251,6 +251,11 @@ def cmd_bigmoney_send(a, cfg, led):
     print(f"알림 {send(cfg.root, notify.from_env())}건 처리")
 
 
+def cmd_jump_update(a, cfg, led):
+    from .jump.run import update
+    update(cfg.root, _sec_client(cfg), a.all, log=lambda m: print(m, flush=True))
+
+
 def cmd_notify(a, cfg, led):
     notify.from_env().send({"test": "[큰돈 추적] 시험 알림이에요. 이 글이 보이면 연결이 잘 된 거예요.",
                             "failed": "[큰돈 추적] 자동 확인이 중간에 멈췄어요. 앱에는 전에 받은 자료가 보여요. "
@@ -301,6 +306,8 @@ def parser():
     b.add_argument("--out")
     u = s.add_parser("bigmoney-update", help="큰돈 추적 자료를 새로 만들고 새로 생긴 큰 변화를 알림 글로 적기")
     u.add_argument("--send", action="store_true", help="적은 글을 바로 보내기")
+    ju = s.add_parser("jump-update", help="새 분기보고서가 나온 회사의 실적 급증 순위를 고치고 알림 글로 적기")
+    ju.add_argument("--all", action="store_true", help="모든 회사를 다시 계산하기 (알림 없음)")
     s.add_parser("bigmoney-send", help="적어 둔 알림 글 보내기")
     n = s.add_parser("notify", help="시험 알림이나 실패 알림 한 건 보내기")
     n.add_argument("kind", choices=["test", "failed"])

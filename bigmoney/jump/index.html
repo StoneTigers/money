@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실적 변화 순위</title>
+<meta name="claude:search" content="미국 회사 약 500곳의 이미 발표된 분기 실적을 1년 전과 비교해, 이익이 매출에 견줘 유난히 크게 늘어난 순서로 보여 주는 순위표. 회사를 누르면 점수 이유, 일회성 항목, 이어질 만한지 보는 사실, 분기별 이익 막대, 공시 원문 링크가 열린다. 보라색 머리와 노란 막대의 화면. 실적 급증 순위, earnings change ranking.">
+<style>
+:root{color-scheme:light dark;--hero:#4d3da8;--yel:#ffc83d;--bg:light-dark(#f0eef9,#15131f);--card:light-dark(#fff,#211e30);--ink:light-dark(#16132a,#eeecf8);--mute:light-dark(#5c5775,#aaa5c4);--line:light-dark(#dcd8ee,#37334b);--ac:light-dark(#4d3da8,#b3a6ff);--soft:light-dark(#e9e5fa,#2d2845);--bar:light-dark(#8f82d6,#7467c4);--up:light-dark(#0b7350,#4fd0a0);--dn:light-dark(#b8322a,#ff8d80);--warn:light-dark(#fff3d0,#3b3115);--wink:light-dark(#6b4a00,#ffd879)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--hero);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.w{max-width:960px;margin:0 auto;padding-inline:20px}
+header{color:#fff;padding-block:36px 40px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.18;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+header p{margin:0;max-width:36em;color:#e4dffb}
+.top{margin-top:28px;display:grid;gap:8px}
+.top button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center;min-height:36px;color:#fff}
+.top button:focus-visible{outline:3px solid var(--yel);outline-offset:3px;border-radius:6px}
+.top b{font-weight:600;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top i{display:flex;align-items:center;gap:10px;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top i::before{content:"";height:26px;border-radius:0 7px 7px 0;background:#9d90e6;width:calc((100% - 5em)*var(--p))}
+.top button:first-child i::before{background:var(--yel)}
+.cap{font-size:14px;color:#cfc8f5!important;margin-top:14px!important}
+main{background:var(--bg);border-radius:24px 24px 0 0;padding-block:32px 64px}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;letter-spacing:-.01em}section{margin-top:56px}
+.s{color:var(--mute);margin:0 0 16px;max-width:44em}
+.ctl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 10px}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;width:100%}
+:is(input,select,summary,a,.more):focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.li{display:grid;gap:8px}
+details.r{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.r>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 12px;padding:14px 16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.rk{font-weight:800;font-size:20px;color:var(--ac);font-variant-numeric:tabular-nums;text-align:center}
+.nm{font-weight:700;font-size:17px}.nm small{font-weight:500;color:var(--mute);font-size:14px;margin-left:6px}
+.ln{color:var(--mute);font-size:15px;line-height:1.45}.ln b{color:var(--ink)}
+.pt{text-align:right;font-weight:800;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.pt small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.cho{display:inline-block;background:var(--yel);color:#2b2100;border-radius:7px;padding:0 8px;font-size:13px;font-weight:800;margin-left:6px;vertical-align:2px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.tg span{font-size:13px;border-radius:7px;padding:1px 8px;background:var(--soft);color:var(--ink)}.tg .w1{background:var(--warn);color:var(--wink)}
+.bd{border-top:1px solid var(--line);padding:18px 16px 20px;display:grid;gap:20px}
+h3{font-size:16px;margin:0 0 8px}.bd p{margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px}
+.mt{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px;margin-bottom:6px}
+.mt i{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.mt i::before{content:"";display:block;height:100%;width:var(--p);background:var(--ac)}
+.mt span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}li.y::before,li.n::before,li.u::before{font-weight:800;display:inline-block;width:3.2em}li.y::before{content:"예";color:var(--up)}li.n::before{content:"아니오";color:var(--dn)}li.u::before{content:"모름";color:var(--mute)}
+li{display:flex}li::before{flex:none}
+.qs{display:flex;gap:3px;height:150px;align-items:stretch}.qs div{flex:1;display:grid;grid-template-rows:var(--a) var(--b);position:relative}.qs u{align-self:end;background:var(--bar);border-radius:4px 4px 0 0;height:var(--h)}.qs u.m{grid-row:2;align-self:start;background:var(--dn);border-radius:0 0 4px 4px}.qs .l u{background:var(--ac)}.qs .l u.m{background:var(--dn)}.qs .k u:not(.m){outline:2px solid var(--yel);outline-offset:-2px}
+.qx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.note{background:var(--warn);color:var(--wink);border-radius:12px;padding:10px 14px;font-size:15px}
+.src{font-size:14px;color:var(--mute)}a{color:var(--ac)}
+.more{font:inherit;font-weight:700;width:100%;min-height:48px;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ac);cursor:pointer}
+.lk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.lk .mt{grid-template-columns:9em minmax(0,1fr) 4.4em;margin:6px 0 0}.lk .mt.b i::before{background:var(--yel)}
+#mu{display:flex;gap:2px;height:170px;align-items:end}#mu div{flex:1;height:100%;display:flex;align-items:end;background:var(--soft);border-radius:4px;overflow:hidden}#mu u{width:100%;background:var(--bar)}#mu .t u{background:var(--yel)}
+.rt{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}.rt th,.rt td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rt th:first-child{text-align:left}.rt thead{color:var(--mute);font-size:14px}
+.how p{max-width:44em;margin:0 0 12px}
+@media(max-width:640px){.w{padding-inline:16px}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl label:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}.top button{grid-template-columns:5.6em minmax(0,1fr)}.r>summary{padding:12px;grid-template-columns:1.7em minmax(0,1fr) auto;gap:4px 8px}.pt{font-size:21px}.lk .mt{grid-template-columns:7.4em minmax(0,1fr) 4em}.rt th,.rt td{padding:8px 6px;font-size:14px}}
+</style></head><body>
+<header><div class="w"><p style="margin:0 0 10px"><a href="../index.html" style="color:#fff">← 큰돈 추적</a></p><h1>이익이 유난히 크게 뛴 회사</h1>
+<p>이미 발표된 최근 분기 실적을 1년 전 같은 분기와 견줬어요. 막대는 1년 전 매출 100원마다 본업 이익이 몇 원 늘었는지예요.</p>
+<div class="top" id="top"></div><p class="cap" id="cap"></p></div></header>
+<main><div class="w">
+<h2>실적 변화 순위</h2><p class="s" id="sub"></p>
+<div class="ctl"><label><input id="find" type="search" placeholder="회사 이름이나 종목 기호" aria-label="회사 찾기"></label><label><select id="sec" aria-label="업종"></select></label><label><select id="sort" aria-label="정렬"><option value="t">종합 점수순</option><option value="j">급증 크기순</option><option value="d">이어질 힘순</option><option value="p">이익 증가율순(작년 이익이 아주 작은 곳은 뒤로)</option></select></label></div>
+<div class="li" id="list" aria-live="polite"></div><button class="more" id="more">더 보기</button>
+<section><h2>이익은 뛰었지만 본업은 아닌 곳</h2><p class="s">최종 이익(순이익)이 크게 늘었는데, 사업을 팔아 생긴 이익처럼 한 번뿐인 돈이나 1년 전의 큰 비용 때문인 회사예요. 그래서 순위에서 뺐어요.</p><div class="li" id="look"></div></section>
+<section><h2>마이크론은 2024년 초부터 계속 10위 안에 있었어요</h2><p class="s">같은 점수를 과거 분기에도 매겨 봤어요. 막대가 높을수록 순위가 높고, 노란 막대가 10위 안이에요. 빈칸은 이익이 줄었거나 적자라 순위에 없던 때예요.</p><div id="mu" role="img" aria-label="마이크론의 분기별 순위"></div><div class="qx"><span>2016년</span><span>2021년</span><span>2026년</span></div><p class="s" style="margin-top:12px">2017~2018년에도 1위까지 올랐다가 2019년에는 순위에서 사라졌어요. 메모리 반도체는 값이 오르내리는 데 따라 이익이 크게 출렁여요. 과거 순위는 자동 계산이라 원문과 대조하지 않았고, 지금 목록에 있는 회사끼리만 견준 값이에요.</p></section>
+<section><h2>크게 뛴 이익일수록 덜 이어졌어요</h2><p class="s">2019~2025년에 이익이 크게 는 분기를 모아, 1년 뒤 같은 분기에도 그 수준 이상을 지킨 비율을 봤어요. 네 가지 사실(매출 증가, 연속 증가, 현금, 이익률)을 모두 채운 곳이 더 잘 지켰지만, 보장은 아니에요.</p><table class="rt" id="rt"></table><p class="s" style="margin-top:12px">지금 목록에 있는 회사만 본 값이라, 실제보다 조금 좋게 나왔을 수 있어요. 석유·가스, 소재, 전기·가스, 생활필수품은 네 가지를 채워도 비율이 낮았어요.</p></section>
+<section class="how"><h2>점수는 이렇게 매겨요</h2>
+<p><b>크기 50점.</b> 본업 이익(영업이익)이 1년 전보다 늘어난 금액을 1년 전 매출로 나눠요. 100원당 2원이면 0점, 100원 이상이면 50점이에요. 은행이나 보험처럼 영업이익을 따로 내지 않는 회사는 세금 내기 전 이익이나 순이익으로 봐요.</p>
+<p><b>본업 25점.</b> 늘어난 이익에서 자산 매각, 소송, 손상 처리처럼 한 번뿐인 항목이 차지하는 만큼 깎아요. 절반 이상이면 순위에서 빼요.</p>
+<p><b>이어질 힘 25점.</b> 매출도 10% 이상 늘었는지, 앞선 두 분기도 늘었는지, 이익만큼 현금이 들어왔는지, 이익률이 직전 분기까지 5년 최고보다 5%포인트 넘게 높지는 않은지를 같은 무게로 봐요.</p>
+<p><b>한계.</b> 매출로 나누기 때문에 유통이나 식품처럼 남는 비율이 얇은 업종은 위로 오르기 어려워요. "원문 확인" 표시가 있는 회사만 발표문과 하나씩 대조했고, 나머지는 공시 숫자를 자동으로 계산했어요.</p>
+<p id="na"></p><p>정보 제공용이며 특정 종목을 사거나 팔라는 뜻이 아니에요. 자료: 미국 증권거래위원회(SEC) 공시. <span id="asof">2026년 12월 23일</span>까지 나온 보고서 기준.</p></section>
+</div></main>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=x=>x>=10?Math.round(x):Math.round(x*10)/10;
+const J=s=>{const c=String(s).charCodeAt(String(s).length-1);return c>=0xac00&&(c-0xac00)%28>0};
+const money=(x,cur)=>{if(x==null)return '모름';const a=Math.abs(x)/1e8,n=a>=1e4?(Math.floor(a/1e4)+'조 '+(Math.round(a%1e4)?Math.round(a%1e4).toLocaleString()+'억':'')).trim():a>=100?Math.round(a).toLocaleString()+'억':a>=1?(Math.round(a*10)/10)+'억':Math.round(a*1e4).toLocaleString()+'만';return (x<0?'−':'')+n+(cur=='NT$'?' 대만달러':' 달러')};
+const M={op:'영업이익',pt:'세금 내기 전 이익',ni:'순이익'};
+const F=['매출도 10% 이상 늘었나요?','앞선 두 분기도 이익이 늘었나요?','최근 1년, 순이익만큼 현금이 들어왔나요?','이익률이 직전 분기까지 5년 최고를 크게 넘지 않나요?','계약해 둔 남은 일감이 10% 이상 늘었나요? (점수에는 안 넣어요)'];
+const cho=j=>j>=50?'초초초':j>=20?'초초':j>=10?'초':'';
+const ch=y=>{const[,,a,b]=y.v;return a<=0?(b>0?'적자에서 흑자로':'적자'):b>=10*a?'10배 넘게(작년 이익이 작았어요)':b>=2*a?(Math.round(b/a*10)/10)+'배':'+'+Math.round((b/a-1)*100)+'%'};
+const bars=y=>{const q=y.q.filter(a=>a[2]!=null);if(q.length<3)return '<p class="src">분기별 과거 자료가 부족해요.</p>';const v=q.map(a=>a[2]),hi=Math.max(0,...v),lo=Math.min(0,...v),s=hi-lo||1;const n=q.length;return `<div class="qs" style="--a:${hi/s*100}%;--b:${-lo/s*100}%" role="img" aria-label="분기별 ${M[y.m]}">${q.map((a,i)=>`<div class="${i==n-1?'l':''}" title="${E(a[0])} ${money(a[2]*1e6,y.cur)}"><u class="${a[2]<0?'m':''}" style="--h:${(a[2]<0?a[2]/lo:hi?a[2]/hi:0)*100}%"></u></div>`).join('')}</div><div class="qx"><span>${q[0][0].replace('-','년 ')}월</span><span>${q[n-1][0].replace('-','년 ')}월에 끝난 분기</span></div>`};
+const it=(l,y)=>l.map(x=>`<li><span>${E(x[0])}: ${x[1]>0?'이익을 늘림':'이익을 줄임'} ${money(Math.abs(x[1]),y.cur)}</span></li>`).join('');
+const body=y=>{const[r0,r1,p0,p1,,,n0,n1]=y.v;return `<div class="bd">
+<div><p><b>${M[y.m]}</b> ${money(p0,y.cur)} → <b>${money(p1,y.cur)}</b> (${ch(y)}), <b>매출</b> ${money(r0,y.cur)} → <b>${money(r1,y.cur)}</b> (${r1>=r0?'+':'−'}${Math.abs(Math.round((r1/r0-1)*100))}%)</p>${y.why?`<p><b>늘어난 이유:</b> ${E(y.why)}</p>`:''}${y.dur?`<p><b>앞으로에 대해 회사가 밝힌 것:</b> ${E(y.dur)}</p>`:''}${y.acq?`<p class="note">1년 전과 똑같은 조건이 아니에요. ${E(y.acq)}</p>`:''}${n1!=null&&n1<0?'<p class="note">본업은 흑자지만 이자 등을 낸 뒤의 최종 이익은 아직 적자예요.</p>':''}</div>
+<div class="two"><div><h3>점수</h3>${[['크기',50],['본업',25],['이어질 힘',25]].map(([n,m],i)=>`<div class="mt"><span>${n}</span><i style="--p:${(y.sc[i]||0)/m*100}%"></i><span>${Math.round(y.sc[i]||0)} / ${m}</span></div>`).join('')}</div>
+<div><h3>분기별 ${M[y.m]}</h3>${bars(y)}</div></div>
+<div class="two"><div><h3>이어질 만한지 보는 사실</h3><ul>${F.map((t,i)=>i==4&&y.f[4]==null?'':`<li class="${y.f[i]==null?'u':y.f[i]?'y':'n'}"><span>${t}</span></li>`).join('')}</ul></div>
+<div><h3>한 번뿐인 항목</h3>${!y.ok?'<p class="src">자동 계산만 했고 원문은 아직 확인하지 않았어요.</p>':(y.on?.length||y.oa?.length)?`<ul>${y.on.length?`<li><b>이번 분기</b></li>${it(y.on,y)}`:''}${y.oa.length?`<li><b>1년 전</b></li>${it(y.oa,y)}`:''}</ul>`:'<p class="src">발표문과 보고서에서 눈에 띄는 항목을 찾지 못했어요.</p>'}</div></div>
+<div>${y.rate?`<p><b>과거 비슷한 경우:</b> 100번 중 ${y.rate[0]}번은 1년 뒤에도 이익이 그 수준 이상이었어요. (${y.rate[1]}건)</p>`:''}${y.rec&&y.rec[1]>=4?`<p><b>이 회사의 기록:</b> 크게 뛴 ${y.rec[1]}번 중 ${y.rec[0]}번 1년 뒤에도 지켰어요.</p>`:''}${y.cy?'<p class="note">원자재 값이나 경기에 따라 이익이 출렁이는 업종이에요. 과거에 네 가지 사실을 채워도 절반 넘게 못 지켰어요.</p>':''}</div>
+<p class="src"><a href="${E(y.u)}" target="_blank" rel="noopener">${y.ok?'원문 확인':'공시 원문 보기'}: ${y.rep?'분기·연간 보고서':'실적 발표문'}</a>${y.filed?' · '+E(y.filed)+' 발표':''}</p></div>`};
+const row=y=>`<details class="r" id="c-${E(y.tk.replace(/\W/g,'-'))}" data-tk="${E(y.tk)}"><summary><span class="rk">${y.rk}</span><span><span class="nm">${E(y.ko)}<small>${E(y.tk)}</small>${cho(y.j)?`<span class="cho">${cho(y.j)}</span>`:''}</span><div class="ln">매출 100원당 이익 <b>+${won(y.j)}원</b> · 이익 ${ch(y)}</div><div class="tg"><span>이어질 힘 ${y.lv}</span>${y.ok?'<span>원문 확인</span>':''}${y.acq?'<span class="w1">인수·매각 영향</span>':''}${y.cy?'<span class="w1">값 따라 출렁임</span>':''}${y.sc[1]<22?'<span class="w1">일회성 일부</span>':''}</div></span><span class="pt">${y.tot}<small>점</small></span></summary></details>`;
+fetch('data.json').then(r=>r.json()).then(D=>{
+const R=D.rows,by=Object.fromEntries(R.map(y=>[y.tk,y]));let n=20;
+const T=[...R].slice(0,8),mx=Math.log(1+Math.max(...T.map(y=>y.j)));const mj=Math.max(...T.map(y=>y.j));
+$('top').innerHTML=T.map(y=>`<button data-go="${E(y.tk)}"><b>${E(y.ko)}</b><i style="--p:${y.j/mj}">+${won(y.j)}원</i></button>`).join('');
+$('cap').textContent='종합 점수 1~8위예요. 누르면 이유가 열려요.';
+$('sub').textContent=`Earning Lens의 ${D.out.total}곳 중 본업 이익이 늘어난 ${R.length}곳이에요. "초"는 매출 100원당 10원, "초초"는 20원, "초초초"는 50원 넘게 늘어난 곳이에요. 2010년부터 보면 초초초는 100번 중 약 ${Math.round(D.rare['50'])}번뿐이었어요.`;
+$('sec').innerHTML='<option value="">모든 업종</option>'+[...new Set(R.map(y=>y.sec))].sort().map(s=>`<option>${E(s)}</option>`).join('');
+const gr=y=>y.v[2]>=.05*y.v[0]?y.v[3]/y.v[2]:-1;
+const S={t:(a,b)=>a.rk-b.rk,j:(a,b)=>b.j-a.j,d:(a,b)=>b.sc[2]-a.sc[2]||b.j-a.j,p:(a,b)=>gr(b)-gr(a)};
+const draw=()=>{const q=$('find').value.trim().toLowerCase(),s=$('sec').value;const L=R.filter(y=>(!s||y.sec==s)&&(!q||(y.ko+' '+y.tk).toLowerCase().includes(q))).sort(S[$('sort').value]);
+$('list').innerHTML=L.slice(0,n).map(row).join('')||'<p class="s">순위에 없어요. 이익이 줄었거나, 한 번뿐인 이익이 절반을 넘거나, Earning Lens 목록에 없는 회사예요.</p>';$('more').hidden=L.length<=n;$('more').textContent=`더 보기 (${Math.min(n,L.length)} / ${L.length})`};
+$('list').addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.querySelector('.bd'))d.insertAdjacentHTML('beforeend',body(by[d.dataset.tk]))},true);
+for(const i of['find','sec','sort'])$(i).addEventListener('input',()=>{n=20;draw()});
+$('more').addEventListener('click',()=>{n+=40;draw()});
+$('top').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('find').value='';$('sec').value='';$('sort').value='t';draw();const d=$('c-'+b.dataset.go);d.open=true;d.scrollIntoView({block:'start'})});
+if(D.asof)$('asof').textContent=D.asof.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1년 $2월 $3일');
+draw();
+const mxl=Math.max(...D.look.map(y=>y.nj));
+$('look').innerHTML=D.look.slice(0,12).map(y=>{const big=[...(y.on||[]).filter(x=>x[1]>0).map(x=>[...x,'이번 분기']),...(y.oa||[]).filter(x=>x[1]<0).map(x=>[...x,'1년 전']),...(y.bl||[]).filter(x=>x[2]=='ago'?x[1]<0:x[1]>0).map(x=>[x[0],x[1],x[2]=='ago'?'1년 전':'이번 분기'])].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2);
+return `<div class="lk"><span class="nm">${E(y.ko)}<small>${E(y.tk)}</small></span><div class="ln">순이익 ${money(y.v[6],y.cur)} → <b>${money(y.v[7],y.cur)}</b></div><div class="mt b"><span>순이익</span><i style="--p:${Math.min(100,y.nj)}%"></i><span>+${y.nj}원</span></div><div class="mt"><span>본업(일회성 뺌)</span><i style="--p:${Math.max(0,Math.min(100,y.cj))}%"></i><span>${y.cj>=0?'+':'−'}${won(Math.abs(y.cj))}원</span></div>${big.length?`<div class="ln" style="margin-top:8px">${big.map(x=>`${x[2]} ${E(x[0])} ${money(Math.abs(x[1]),y.cur)}`).join(', ')}</div>`:''} <a class="src" href="${E(y.u)}" target="_blank" rel="noopener">실적 발표문</a></div>`}).join('');
+$('mu').innerHTML=D.mu.map(([b,i,N])=>`<div class="${i&&i<=10?'t':''}" title="${b} ${i?i+'위':'순위 없음'}">${i?`<u style="height:${Math.max(3,(1-(i-1)/N)*100)}%"></u>`:''}</div>`).join('');
+$('rt').innerHTML='<thead><tr><th>1년 전 매출 100원당</th><th>강함</th><th>보통</th><th>약함</th></tr></thead><tbody>'+[['5','5~10원 증가'],['10','10~20원 증가'],['20','20원 넘게 증가']].map(([k,t])=>`<tr><th>${t}</th>${['강함','보통','약함'].map(l=>`<td>${D.rates[k+l][0]}%</td>`).join('')}</tr>`).join('')+'</tbody>';
+$('na').innerHTML=`<b>순위에 없는 회사.</b> 본업 이익이 줄어든 ${D.out.down}곳, 적자 ${D.out.loss}곳, 늘어난 이익의 절반 이상이 한 번뿐인 ${D.out.one}곳은 뺐어요. 비교할 자료가 모자란 ${D.out.na.length}곳(${D.out.na.map(E).join(', ')})도 빠져 있어요. 삼성전자와 SK하이닉스는 Earning Lens 목록에 없어서 들어 있지 않아요.`;
+}).catch(e=>{$('list').innerHTML='<p class="s">자료를 읽지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';console.error(e)});
+}</script></body></html>

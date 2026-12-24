@@ -445,7 +445,10 @@
    "labels": [
     "새 주식·채권 발행 서류 제출"
    ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm",
+   "others": [
+    "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077540/coreweave-prelimprosupp.htm"
+   ]
   }
  ],
  "trend": [
@@ -693,5 +696,5 @@
   "reason": "short_history"
  },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T04:16:05Z"
+ "generated_at": "2026-12-24T06:40:29Z"
 }

@@ -36,8 +36,8 @@ def event(day, items, accession, form="8-K"):
     return dict(date=day, filed=day, form=form, items=items, labels=[], url=URL % accession)
 
 
-def told(d, seen):
-    return alerts.company(d, seen, "알파(AAA)", "https://app/")
+def told(d, seen, papers=None):
+    return alerts.company(d, seen, "알파(AAA)", "https://app/", (papers or {}).__getitem__)[:2]
 
 
 def test_first_sight_is_silent_then_only_news_is_told_once():
@@ -61,6 +61,58 @@ def test_amendment_is_not_news_but_another_filing_is():
     assert told(d, seen)[0] is None
     d["events_after_period"] = [event("2026-12-01", ["2.01"], "two")]
     assert told(d, seen)[0]
+
+
+STOCK = "<p>We are offering 5,000,000 shares of our common stock. Public offering price $10. The underwriters may buy more.</p>"
+WARRANT = STOCK + "<p>and accompanying common warrants to purchase 5,000,000 shares</p>"
+BOND = "<p>$500,000,000 5.25% senior notes due 2031. We are offering the notes.</p>"
+SELLER = "<p>424B5 The selling stockholders may offer up to 100 shares of common stock.</p>"
+
+
+def test_share_issues_are_told_by_kind_and_once_per_deal():
+    d = sample()
+    _, seen = told(d, None)
+    d["events_after_period"] = [event("2026-12-01", ["424B"], "one", "424B5")]
+    text, seen = told(d, seen, {URL % "one": STOCK})
+    assert "12월 1일: 새 주식을 팔아요(유상증자)" in text and "워런트" not in text and URL % "one" in text
+    d["events_after_period"].insert(0, event("2026-12-03", ["424B"], "two", "424B5"))
+    text, seen = told(d, seen, {URL % "two": WARRANT})      # 같은 발행의 확정안에 워런트가 더해졌다
+    assert "12월 3일: 주식을 정한 값에 살 권리(워런트)를 줘요" in text and "유상증자" not in text
+    d["events_after_period"].insert(0, event("2026-12-05", ["424B"], "three", "424B5"))
+    text, seen = told(d, seen, {URL % "three": WARRANT})
+    assert text is None
+    d["events_after_period"].insert(0, event("2026-12-20", ["424B"], "four", "424B5"))
+    assert "유상증자" in told(d, seen, {URL % "four": STOCK})[0]
+
+
+def test_bonds_and_holders_selling_are_quiet_but_second_paper_of_the_day_is_read():
+    d = sample()
+    _, seen = told(d, None)
+    d["events_after_period"] = [event("2026-12-01", ["424B"], "bond", "424B5"), event("2026-12-02", ["424B"], "sell", "424B5")]
+    papers = {URL % "bond": BOND, URL % "sell": SELLER, URL % "stock": STOCK}
+    assert told(d, seen, papers)[0] is None
+    d["events_after_period"][0]["others"] = [URL % "stock"]
+    assert "유상증자" in told(d, seen, papers)[0]
+
+
+def test_private_share_issue_without_known_kind_is_still_told():
+    d = sample()
+    _, seen = told(d, None)
+    d["events_after_period"] = [event("2026-12-01", ["3.02"], "deal")]
+    text, seen = told(d, seen, {URL % "deal": "<p>Item 3.02 The shares were issued as consideration for the acquisition.</p>"})
+    assert "새 주식을 따로 내줬거나 내주기로 했어요" in text
+    assert told(d, seen)[0] is None
+
+
+def test_unreadable_issue_paper_is_reported_and_tried_again(root):
+    ok = Book().g
+    go(root, Client(ok), "2026-12-01")
+    c = Client(ok, [("424B5", "2026-12-02", "")])
+    assert "주식 발행 공시 원문을 열지 못했어요" in go(root, c, "2026-12-02")[1][0]
+    c.get_text = lambda url, ttl=None: STOCK
+    got = go(root, c, "2026-12-03")[1]
+    assert len(got) == 2 and "유상증자" in got[0] and "다시 정상" in got[1]
+    assert go(root, c, "2026-12-04")[1] == []
 
 
 def test_new_quarter_numbers():
@@ -146,6 +198,10 @@ class Client(FakeClient):
                                  primaryDocument="b.htm", acceptanceDateTime=day + "T21:00:00Z", items=items).items():
                     r.setdefault(k, [""]).append(v)
         return d
+
+
+    def get_text(self, url, ttl=None):
+        raise HttpError("HTTP 503: " + url, 503)
 
 
 class Box:
