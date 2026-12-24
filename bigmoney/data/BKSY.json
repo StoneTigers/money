@@ -1,5 +1,5 @@
 {
- "schema_version": "1.2.0",
+ "schema_version": "1.3.0",
  "ticker": "BKSY",
  "name": "BlackSky Technology Inc.",
  "cik": "0001753539",
@@ -615,6 +615,36 @@
   "calculated_at": "2026-12-24",
   "events": []
  },
+ "caution": {
+  "status": "ok",
+  "period_end": "2026-09-30",
+  "filed": "2026-11-05",
+  "accession": "0001753539-26-000161",
+  "earnings_drop": {
+   "on": false,
+   "revenue_growth": 1.1839127332042003,
+   "revenue_growth_prev_quarter": 0.5007883237983692,
+   "operating_income": 405000,
+   "operating_income_year_ago": -16826000
+  },
+  "unpaid_or_stock": {
+   "on": false,
+   "receivables": false,
+   "inventory": null,
+   "receivable_days": 111.0232471291196,
+   "receivable_days_change": -75.07223915898317,
+   "inventory_days": null,
+   "inventory_days_change": null,
+   "skipped_for_acquisition": false
+  },
+  "advance_payments": {
+   "on": null,
+   "growth": null,
+   "revenue_growth": 1.1839127332042003,
+   "balance": null
+  },
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm"
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:53:21Z"
+ "generated_at": "2026-12-24T04:16:05Z"
 }

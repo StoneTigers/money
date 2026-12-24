@@ -11,7 +11,7 @@ from ..collectors.sec import ARCHIVES_URL, SUBMISSIONS_URL, SUBMISSIONS_TTL, lis
 from ..collectors.xbrl import fetch_facts
 from ..config import ConfigError
 from ..timeutil import now_utc
-from . import dilution
+from . import caution, dilution
 from .compute import OFFERING_FORMS, SCHEMA_VERSION, STATED_KEYS, Company, NoData, deal_events
 from .facts import Facts
 
@@ -86,7 +86,7 @@ def _find_cik(client, ticker):
     raise NoData("SEC 목록에서 티커를 찾지 못했습니다. 설정에 cik를 적어 주세요")
 
 
-def make(raw_facts, filings, ticker, cik, name, cfg, today):
+def make(raw_facts, filings, ticker, cik, name, cfg, today, sic=None):
     """받은 자료로 회사 한 곳의 JSON 내용을 만든다."""
     docs = {x.accession: x.primary_url for x in filings if x.primary_doc}
 
@@ -101,6 +101,10 @@ def make(raw_facts, filings, ticker, cik, name, cfg, today):
     body = co.build(deal_events(filings, end))
     body["dilution"] = dilution.make(body, facts, dilution.public_float(raw_facts),
                                      cfg.get("dilution", {}).get(ticker), link)
+    care = caution.evaluate(raw_facts, sic)
+    if care["status"] == "ok":
+        care["report_url"] = link(care["accession"])
+    body["caution"] = care
     reports = [x.report_date for x in filings if x.form in ("10-Q", "10-K") and x.report_date]
     warnings = []
     if reports and max(reports) > end:
@@ -155,8 +159,9 @@ def run(root, client, only=None, out=None, log=print, now=None):
             continue
         try:
             cik = cik or _find_cik(client, tk)
-            name = client.get_json(SUBMISSIONS_URL + f"CIK{cik}.json", ttl=SUBMISSIONS_TTL)["name"]
-            data = make(fetch_facts(client, cik), list_filings(client, tk, cik, since, FORMS), tk, cik, name, cfg, today)
+            about = client.get_json(SUBMISSIONS_URL + f"CIK{cik}.json", ttl=SUBMISSIONS_TTL)
+            data = make(fetch_facts(client, cik), list_filings(client, tk, cik, since, FORMS), tk, cik, about["name"],
+                        cfg, today, about.get("sic"))
         except (HttpError, NoData, KeyError, ValueError) as e:
             failed.append(tk)      # 전에 만든 파일은 그대로 둔다
             log(f"{tk}: 실패했습니다. {e}")

@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from .facts import OCF, FlowRule, Value, day
 
-SCHEMA_VERSION = "1.2.0"
+SCHEMA_VERSION = "1.3.0"
 
 RPO = "RevenueRemainingPerformanceObligation"
 RPO_PCT = "RevenueRemainingPerformanceObligationPercentage"

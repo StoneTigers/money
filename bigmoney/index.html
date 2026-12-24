@@ -86,6 +86,7 @@ input[type=search]{width:100%;font:inherit;color:inherit;background:var(--card);
 .legend span{position:absolute;top:0;white-space:nowrap}
 .pills{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
 .pill{font-size:13px;line-height:20px;padding:0 7px;border-radius:99px;background:var(--tint);color:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.pill.care{border:2px solid var(--yellow);color:var(--ink);font-weight:700;line-height:18px}
 .pill.up{color:var(--up);border-color:currentColor}.pill.down{color:var(--down);border-color:currentColor}
 .ev{font-size:13px;line-height:18px;margin-top:5px;border-left:3px solid var(--yellow);padding-left:7px}
 .cmp{padding:12px 0;border-top:1px solid var(--line)}
@@ -237,6 +238,15 @@ function bigChanges(d) {
   return out;
 }
 
+/* ---------- 실적 조심: 비율 문구는 시험 결과(2026-12-24) 그대로다. 규칙을 바꾸면 쓸 수 없다. ---------- */
+const CARE = [
+  {key:'earnings_drop', pill:'실적 조심: 급락',
+    odds:'과거에 이런 회사 100곳 중 47곳은 1년 안에 실적이 크게 나빠졌고, 53곳은 그렇지 않았어요. 비슷한 회사는 100곳 중 22곳이었어요.'},
+  {key:'unpaid_or_stock', pill:'실적 조심: 외상·재고',
+    odds:'과거에 외상값이나 재고가 이렇게 는 회사 100곳 중 30곳은 1년 안에 실적이 크게 나빠졌고, 70곳은 그렇지 않았어요. 비슷한 회사는 100곳 중 19곳이었어요.'}
+];
+const careOn = (d, key) => !!(d.caution && d.caution.status === 'ok' && d.caution[key].on === true);
+
 /* ---------- 첫 화면 카드: 큰 한 문장, 매출 막대, 알약 ---------- */
 const times = k => k.toFixed(1) + '배';
 const percent = k => Math.abs((k - 1) * 100).toFixed(0) + '%';
@@ -280,7 +290,8 @@ function pills(d, kind) {
   if (after.length) add('분기 뒤 ' + after.join('·'));
   else if (items.has('424B')) add('새 주식·채권 서류');
   const dil = d.dilution && d.dilution.status === 'caution';
-  const shown = out.slice(0, dil ? 3 : 4);
+  const care = CARE.filter(x => careOn(d, x.key)).map(x => el('span', {class:'pill care'}, x.pill));
+  const shown = [...care, ...out.slice(0, 4 - care.length - (dil ? 1 : 0))];
   if (dil) shown.push(el('span', {class:'pill'}, '주식 늘 수 있음'));
   return el('div', {class:'pills'}, shown);
 }
@@ -488,6 +499,74 @@ function afford(d) {
   ];
 }
 
+/* ---------- 실적이 꺾일 조짐이 있나 ---------- */
+const NOT_COVERED = {
+  financial:'금융회사와 리츠는 시험한 적이 없어서 보지 않아요.',
+  short_history:'분기 자료가 9개보다 적어서 보지 않아요.',
+  revenue_missing:'최근 1년 매출을 숫자 자료에서 다 확인하지 못해 계산하지 않았어요.',
+  revenue_under_50m:'최근 1년 매출이 5천만 달러보다 적어서 보지 않아요.'
+};
+const UNSEEN = '자료가 부족해 확인하지 못했어요.';
+const grew = g => Math.abs(g) < 0.005 ? '거의 같음' : Math.round(Math.abs(g) * 100) + '% ' + (g > 0 ? '늘어남' : '줄어듦');
+const dayShift = n => Math.round(n) === 0 ? '1년 전과 거의 같아요' : `1년 전보다 ${Math.abs(Math.round(n))}일 ${n > 0 ? '늘었어요' : '줄었어요'}`;
+const profitAmount = v => (v < 0 ? '손실 ' : '이익 ') + money(Math.abs(v));
+function care(d) {
+  const c = d.caution;
+  if (!c) return el('p', {}, UNSEEN);
+  if (c.status !== 'ok') return [
+    el('p', {}, el('b', {}, '이 회사는 이 표시의 대상이 아니에요.')),
+    el('p', {}, NOT_COVERED[c.reason] || '시험한 범위 밖이에요.'),
+    el('p', {class:'soft'}, '조짐이 없다는 뜻이 아니에요.')];
+  const e = c.earnings_drop, u = c.unpaid_or_stock, skipped = u.skipped_for_acquisition;
+  const item = (name, on, state, ...lines) => el('div', {class:'change'},
+    el('b', {}, name + ' · ' + (state || (on == null ? '확인 못 함' : on ? '해당해요' : '해당 안 해요'))),
+    lines.filter(Boolean).map(t => el('div', {}, t)));
+  const box = (x, names) => el('div', {class:'warn'},
+    names.map(t => el('strong', {}, el('span', {class:'mark'}, t))), el('p', {}, x.odds));
+  const unpaidNames = [
+    u.receivables && `실적 조심: 물건을 팔고 돈을 받는 데 걸리는 날이 1년 전보다 ${Math.round(u.receivable_days_change)}일 늘었어요.`,
+    u.inventory && `실적 조심: 재고가 팔리는 데 걸리는 날이 1년 전보다 ${Math.round(u.inventory_days_change)}일 늘었어요.`
+  ].filter(Boolean);
+  const unseen = [e.on == null && '실적 급락', !skipped && u.receivables == null && '외상값', !skipped && u.inventory == null && '재고'].filter(Boolean);
+  const quiet = e.on === false && u.on === false;
+  if (skipped) unseen.push('외상값·재고');
+  /* 뜬 것이 없을 때의 첫 줄. 확인하지 못한 것이 있으면 '해당 없음'으로 뭉뚱그리지 않는다 */
+  const summary = e.on || u.on ? null : quiet ? '이번 보고서에서는 두 가지 모두 해당 없음'
+    : e.on == null && u.on == null ? '자료가 부족해 확인하지 못했어요' : '확인한 것 가운데는 해당 없음';
+  const part = (on, have, shift, extra) => on == null || !has(have) || !has(shift) ? [UNSEEN]
+    : [`지금 ${Math.round(have)}일, ${dayShift(shift)}`, extra];
+  return [
+    el('p', {class:'soft', style:'margin-bottom:10px'}, '분기보고서 숫자에서 장사가 나빠질 조짐 두 가지를 봐요. 실적 급락, 그리고 외상값·재고 급증이에요.'),
+    e.on ? box(CARE[0], ['실적 조심: 매출 증가세가 꺾이고 본업 이익이 줄었어요.']) : null,
+    u.on ? box(CARE[1], unpaidNames) : null,
+    summary ? el('p', {style:'margin-bottom:10px'}, el('b', {}, summary),
+      unseen.length ? el('span', {class:'soft', style:'display:block'}, `확인하지 못한 것: ${unseen.join(', ')}`) : null) : null,
+    item('실적 급락', e.on, null, ...(e.on == null ? [UNSEEN] : [
+      `매출의 1년 전 대비 변화: 직전 분기 ${grew(e.revenue_growth_prev_quarter)}, 이번 분기 ${grew(e.revenue_growth)}`,
+      `영업손익: 1년 전 ${profitAmount(e.operating_income_year_ago)}, 이번 ${profitAmount(e.operating_income)}`])),
+    skipped ? item('외상값·재고 급증', null, '판단 안 함', '큰 인수가 있어 앞뒤를 비교하기 어려워서 판단하지 않았어요.') : [
+      item('외상값 (팔고 돈 받는 데 걸리는 날)', u.receivables, null, ...part(u.receivables, u.receivable_days, u.receivable_days_change,
+        u.receivables === false && u.receivable_days_change >= 15 ? '두 분기 연속으로 15일 이상 늘어야 해당해요. 직전 분기는 그렇지 않았어요.' : null)),
+      item('재고 (팔리는 데 걸리는 날)', u.inventory, null, ...part(u.inventory, u.inventory_days, u.inventory_days_change,
+        u.inventory === false && u.inventory_days_change >= 30 ? '재고가 매출보다 빨리 늘지는 않았어요.' : null))],
+    el('details', {}, el('summary', {}, '이 표시는 무엇을 뜻하나요?'),
+      el('p', {class:'soft'}, '"크게 나빠짐"은 다음 1년 매출이 10% 이상 줄거나, 본업 이익이 흑자에서 적자로 바뀐 경우예요. 2022~2025년 미국 회사로 확인했어요. 이 회사가 나빠질 확률은 아니고, 주가가 떨어진다는 뜻도 아니에요.'),
+      el('p', {class:'soft', style:'margin-top:6px'}, '이미 숫자에 보이는 흐름이 이어진 경우가 많았어요. 남들이 모르는 일을 먼저 알려 주는 표시는 아니에요.'),
+      el('p', {class:'soft', style:'margin-top:6px'}, '실적 급락은 매출의 1년 증가율이 직전 분기보다 10%포인트 이상 낮아지고, 영업이익이 1년 전보다 최근 1년 매출의 2% 이상 줄면 떠요. 외상값·재고 급증은 돈 받는 날이 두 분기 연속 15일 이상 늘었거나, 재고가 팔리는 날이 30일 이상 늘고 재고가 매출보다 빨리 늘면 떠요.')),
+    el('p', {class:'src'}, `${date(c.period_end)} 기준 보고서, ${date(c.filed)} 공시로 계산했어요. 다음 보고서가 나오면 다시 계산해요. 원문(영어): `,
+      link(reportName(c.report_url), c.report_url))
+  ];
+}
+/* 선수금은 좋고 나쁨을 말하지 않는 사실 한 줄 */
+function advance(d) {
+  const c = d.caution, x = c && c.status === 'ok' && c.advance_payments;
+  if (!x || x.on === false) return null;
+  const moved = g => Math.abs(g) < 0.005 ? '거의 같았어요' : Math.round(Math.abs(g) * 100) + '% ' + (g > 0 ? '늘었어요' : '줄었어요');
+  return el('p', {style:'padding:9px 0;border-top:1px solid var(--line)'}, x.on == null
+    ? '고객에게 미리 받은 돈의 변화는 자료가 부족해 확인하지 못했어요.'
+    : `고객에게 미리 받은 돈이 1년 전보다 ${moved(x.growth)}. 같은 기간 매출은 ${moved(x.revenue_growth)}.`);
+}
+
 /* ---------- 주식 수가 늘어 내 몫이 줄 수 있나 ---------- */
 const DIL_TITLE = {caution:'주식 수가 늘어 내 몫이 줄 수 있어요', none:'지금은 주의 신호가 없어요', unknown:'자료가 모자라 판단하지 못했어요'};
 const dilOf = d => d.dilution || {status:'unknown', events:[]};
@@ -562,7 +641,8 @@ function incoming(d) {
     row('남은 일감', r, {hint:'계약했지만 아직 매출로 잡지 않은 돈이에요. 통장에 들어온 돈과는 달라요.' +
       (has(r.within_12m_pct) ? ` 회사는 이 중 약 ${Math.round(r.within_12m_pct * 100)}%가 1년 안에 매출이 된다고 적었어요.` : '')}),
     row('앞으로 받을 임대료', lease, {scheduleName:'해마다 받을 돈 보기'})),
-    src(r, lease)];
+    advance(d),
+    src(r, lease, d.caution && d.caution.advance_payments && d.caution.advance_payments.on && {url:d.caution.report_url})];
 }
 
 /* 금액이 있는 항목은 칸 전체에서 같은 눈금의 가로 막대로. */
@@ -644,6 +724,7 @@ function trend(d) {
 
 const SECTIONS = [
   {title:'무엇이 달라졌나', render:changed},
+  {title:'실적이 꺾일 조짐이 있나', render:care},
   {title:'감당할 수 있을까', render:afford},
   {title:d => DIL_TITLE[dilOf(d).status], render:dilution},
   {title:'들어올 돈', render:incoming},

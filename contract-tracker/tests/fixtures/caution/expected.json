@@ -1,0 +1,272 @@
+{
+ "RKLB": {
+  "sic": "3760",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-30",
+   "filed": "2026-11-09",
+   "accession": "0001819994-26-000074",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 0.7270698994067577,
+    "revenue_growth_prev_quarter": 0.6198563301914213,
+    "operating_income": -79189000,
+    "operating_income_year_ago": -58969000
+   },
+   "unpaid_or_stock": {
+    "on": false,
+    "receivables": false,
+    "inventory": false,
+    "receivable_days": 82.67740466109605,
+    "receivable_days_change": 16.851838824108683,
+    "inventory_days": 144.18498928348419,
+    "inventory_days_change": 8.850018537007912,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": true,
+    "growth": 1.034065971005028,
+    "revenue_growth": 0.7270698994067577,
+    "balance": 423580000
+   }
+  }
+ },
+ "CRWV": {
+  "sic": "7372",
+  "result": {
+   "status": "not_covered",
+   "reason": "short_history"
+  }
+ },
+ "IONQ": {
+  "sic": "7373",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-30",
+   "filed": "2026-11-05",
+   "accession": "0001193125-26-449829",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 3.3603822806401444,
+    "revenue_growth_prev_quarter": 2.8682709964240845,
+    "operating_income": -433075000,
+    "operating_income_year_ago": -168813000
+   },
+   "unpaid_or_stock": {
+    "on": false,
+    "receivables": false,
+    "inventory": null,
+    "receivable_days": 86.65419286548429,
+    "receivable_days_change": 2.1656562678823263,
+    "inventory_days": null,
+    "inventory_days_change": null,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": null,
+    "growth": null,
+    "revenue_growth": 3.3603822806401444,
+    "balance": 109291000
+   }
+  }
+ },
+ "ASTS": {
+  "sic": "4899",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-30",
+   "filed": "2026-11-09",
+   "accession": "0001193125-26-453759",
+   "earnings_drop": {
+    "on": null,
+    "revenue_growth": 1.871361693466314,
+    "revenue_growth_prev_quarter": 26.26643598615917,
+    "operating_income": null,
+    "operating_income_year_ago": null
+   },
+   "unpaid_or_stock": {
+    "on": null,
+    "receivables": null,
+    "inventory": null,
+    "receivable_days": 224.37223836865857,
+    "receivable_days_change": 153.2307939015984,
+    "inventory_days": null,
+    "inventory_days_change": null,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": false,
+    "growth": -0.5137208999869944,
+    "revenue_growth": 1.871361693466314,
+    "balance": 11217000
+   }
+  }
+ },
+ "LUNR": {
+  "sic": "3812",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-30",
+   "filed": "2026-11-13",
+   "accession": "0001628280-26-073512",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 4.28087551728872,
+    "revenue_growth_prev_quarter": 3.042931250372667,
+    "operating_income": -34249000,
+    "operating_income_year_ago": -15419000
+   },
+   "unpaid_or_stock": {
+    "on": null,
+    "receivables": null,
+    "inventory": null,
+    "receivable_days": 79.2296689767359,
+    "receivable_days_change": null,
+    "inventory_days": null,
+    "inventory_days_change": null,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": false,
+    "growth": 3.436440037486018,
+    "revenue_growth": 4.28087551728872,
+    "balance": 293506000
+   }
+  }
+ },
+ "RDW": {
+  "sic": "3760",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-30",
+   "filed": "2026-11-05",
+   "accession": "0001819810-26-000142",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 0.05417085621471118,
+    "revenue_growth_prev_quarter": 0.8956282383419689,
+    "operating_income": -26269000,
+    "operating_income_year_ago": -41852000
+   },
+   "unpaid_or_stock": {
+    "on": true,
+    "receivables": false,
+    "inventory": true,
+    "receivable_days": 95.13315678451873,
+    "receivable_days_change": 21.996059464540394,
+    "inventory_days": 123.34876647744979,
+    "inventory_days_change": 66.99987416371886,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": true,
+    "growth": 0.20906863970404443,
+    "revenue_growth": 0.05417085621471118,
+    "balance": 72555000
+   }
+  }
+ },
+ "PL": {
+  "sic": "3663",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-10-31",
+   "filed": "2026-12-10",
+   "accession": "0001193125-26-493236",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 0.31771974302803563,
+    "revenue_growth_prev_quarter": 0.5813915460714578,
+    "operating_income": -22121000,
+    "operating_income_year_ago": -18340000
+   },
+   "unpaid_or_stock": {
+    "on": false,
+    "receivables": false,
+    "inventory": null,
+    "receivable_days": 51.30095965256375,
+    "receivable_days_change": -0.7308787800057246,
+    "inventory_days": 32.12846262721574,
+    "inventory_days_change": null,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": true,
+    "growth": 0.6224589837992005,
+    "revenue_growth": 0.31771974302803563,
+    "balance": 236647000
+   }
+  }
+ },
+ "KTOS": {
+  "sic": "3760",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-27",
+   "filed": "2026-11-05",
+   "accession": "0001069258-26-000088",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 0.3573072497123131,
+    "revenue_growth_prev_quarter": 0.3052631578947369,
+    "operating_income": -4900000,
+    "operating_income_year_ago": 7100000
+   },
+   "unpaid_or_stock": {
+    "on": false,
+    "receivables": false,
+    "inventory": null,
+    "receivable_days": 36.97965239508266,
+    "receivable_days_change": 1.1989418082011838,
+    "inventory_days": null,
+    "inventory_days_change": null,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": false,
+    "growth": 0.4750778816199377,
+    "revenue_growth": 0.3573072497123131,
+    "balance": 94700000
+   }
+  }
+ },
+ "APLD": {
+  "sic": "7374",
+  "result": {
+   "status": "not_covered",
+   "reason": "revenue_missing"
+  }
+ },
+ "BKSY": {
+  "sic": "3663",
+  "result": {
+   "status": "ok",
+   "period_end": "2026-09-30",
+   "filed": "2026-11-05",
+   "accession": "0001753539-26-000161",
+   "earnings_drop": {
+    "on": false,
+    "revenue_growth": 1.1839127332042003,
+    "revenue_growth_prev_quarter": 0.5007883237983692,
+    "operating_income": 405000,
+    "operating_income_year_ago": -16826000
+   },
+   "unpaid_or_stock": {
+    "on": false,
+    "receivables": false,
+    "inventory": null,
+    "receivable_days": 111.0232471291196,
+    "receivable_days_change": -75.07223915898317,
+    "inventory_days": null,
+    "inventory_days_change": null,
+    "skipped_for_acquisition": false
+   },
+   "advance_payments": {
+    "on": null,
+    "growth": null,
+    "revenue_growth": 1.1839127332042003,
+    "balance": null
+   }
+  }
+ }
+}

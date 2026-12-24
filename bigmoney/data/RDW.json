@@ -1,5 +1,5 @@
 {
- "schema_version": "1.2.0",
+ "schema_version": "1.3.0",
  "ticker": "RDW",
  "name": "Redwire Corp",
  "cik": "0001819810",
@@ -640,6 +640,36 @@
   "calculated_at": "2026-12-24",
   "events": []
  },
+ "caution": {
+  "status": "ok",
+  "period_end": "2026-09-30",
+  "filed": "2026-11-05",
+  "accession": "0001819810-26-000142",
+  "earnings_drop": {
+   "on": false,
+   "revenue_growth": 0.05417085621471118,
+   "revenue_growth_prev_quarter": 0.8956282383419689,
+   "operating_income": -26269000,
+   "operating_income_year_ago": -41852000
+  },
+  "unpaid_or_stock": {
+   "on": true,
+   "receivables": false,
+   "inventory": true,
+   "receivable_days": 95.13315678451873,
+   "receivable_days_change": 21.996059464540394,
+   "inventory_days": 123.34876647744979,
+   "inventory_days_change": 66.99987416371886,
+   "skipped_for_acquisition": false
+  },
+  "advance_payments": {
+   "on": true,
+   "growth": 0.20906863970404443,
+   "revenue_growth": 0.05417085621471118,
+   "balance": 72555000
+  },
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1819810/000181981026000142/rdw-20260930.htm"
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:53:21Z"
+ "generated_at": "2026-12-24T04:16:05Z"
 }

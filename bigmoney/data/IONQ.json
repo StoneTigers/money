@@ -1,5 +1,5 @@
 {
- "schema_version": "1.2.0",
+ "schema_version": "1.3.0",
  "ticker": "IONQ",
  "name": "IonQ, Inc.",
  "cik": "0001824920",
@@ -731,6 +731,36 @@
    }
   ]
  },
+ "caution": {
+  "status": "ok",
+  "period_end": "2026-09-30",
+  "filed": "2026-11-05",
+  "accession": "0001193125-26-449829",
+  "earnings_drop": {
+   "on": false,
+   "revenue_growth": 3.3603822806401444,
+   "revenue_growth_prev_quarter": 2.8682709964240845,
+   "operating_income": -433075000,
+   "operating_income_year_ago": -168813000
+  },
+  "unpaid_or_stock": {
+   "on": false,
+   "receivables": false,
+   "inventory": null,
+   "receivable_days": 86.65419286548429,
+   "receivable_days_change": 2.1656562678823263,
+   "inventory_days": null,
+   "inventory_days_change": null,
+   "skipped_for_acquisition": false
+  },
+  "advance_payments": {
+   "on": null,
+   "growth": null,
+   "revenue_growth": 3.3603822806401444,
+   "balance": 109291000
+  },
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/ionq-20260930.htm"
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:53:21Z"
+ "generated_at": "2026-12-24T04:16:05Z"
 }

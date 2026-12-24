@@ -90,6 +90,7 @@ copy .env.example .env        (Mac, Linux는 cp)
 - `debt_due_soon.basis`가 `maturity_table`이면 1년이 넘을 수 있으니 `through` 날짜를 그대로 보여 주세요.
 - `events_after_period`의 `424B`는 새 주식·채권 발행 서류(424B2, 424B5)입니다. 분기 뒤 계산이 바뀌었다는 표시(`changed_after_period`)에는 넣지 않습니다.
 - 화면의 `HAND`(index.html)는 사람이 본문에서 확인한 글입니다. 적힌 분기에만 나타나므로 새 분기가 나오면 다시 확인해 적어야 합니다.
+- `caution`은 "실적 조심"(`earnings_drop`, `unpaid_or_stock`)과 선수금 사실(`advance_payments`)입니다. 규칙은 `bigmoney/caution.py`이고 시험에서 고정한 숫자라 바꾸지 않습니다. `status`가 `not_covered`면 대상이 아니고, `on`이 `null`이면 확인하지 못한 것입니다. `false`와 다르게 보여 주세요. 미국 회사에만 씁니다.
 - `big`은 총자산의 10% 이상이라는 뜻이고 위험하다는 뜻이 아닙니다. `null`이면 판단할 수 없음입니다.
 - `obligations`의 `is_latest_quarter`가 `false`이면 작년 말 표입니다. `partial_total`은 보이는 칸만 더한 값입니다.
 - `affordability.status`: `covered`(남음), `short`(모자람), `covered_debt_unknown`(곧 갚을 빚을 몰라서 빚 빼기 전까지만 남음), `unknown`(판단 불가).
