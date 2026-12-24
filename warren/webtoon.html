@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>워렌석핏 웹툰 엔터테인먼트</title>
+<meta name="claude:search" content="네이버웹툰 본사인 웹툰 엔터테인먼트(WBTN)에 돈이 어디서 얼마나 들어오는지 보여 주는 회사 분석 서비스 화면. 분기 매출 막대를 종류나 나라별로 나눠 보고, 이미 받아 둔 돈과 큰돈이 오간 날을 찾아본다. 보라색 바탕에 노란 강조색, 회사 검색과 관심 표시가 있는 실적, 수주, 현금흐름 화면.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0eef8,#0c0a14);--card:light-dark(#fff,#16131f);--soft:light-dark(#e9e5f5,#272138);--ink:light-dark(#17132b,#ece9f7);--dim:light-dark(#5a5570,#aaa3c4);--line:light-dark(#dfdaee,#322b4a);--top:light-dark(#4d3da8,#2b2168);--a:light-dark(#4d3da8,#9d8cff);--b:light-dark(#e2467f,#f2769f);--c:light-dark(#f2b01e,#ffc83d);--out:light-dark(#b04a00,#eb9440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+.w{max-width:1080px;margin:0 auto;padding-inline:16px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #ffc83d;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--top);color:#fff;padding:10px 0 96px}
+.bar{display:flex;align-items:center;gap:12px;min-height:48px}.logo{font-weight:900;font-size:20px;letter-spacing:-.03em;flex:none}
+#open{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#ffffff24;flex:0 1 300px;text-align:left}
+#open svg{flex:none}
+.co{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:22px}
+h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.2;font-weight:900;letter-spacing:-.02em}.co p{margin:4px 0 0;font-size:15px;opacity:.9}
+#fav{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#ffffff24;font-weight:700;white-space:nowrap}#fav[aria-pressed=true]{background:#ffc83d;color:#17132b}
+nav{position:sticky;top:0;z-index:3;background:var(--card);margin-top:-72px;border-radius:18px 18px 0 0;border-bottom:1px solid var(--line)}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:8px}nav a{flex:none;padding:14px 12px;color:var(--dim);text-decoration:none;font-weight:700}nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px var(--a)}
+main{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+section{background:var(--card);border-radius:18px;padding:24px 20px}#sum{border-radius:0 0 18px 18px}
+h2{font-size:clamp(25px,4.6vw,38px);line-height:1.25;margin:0;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:clamp(20px,3vw,25px);line-height:1.35;margin:0;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+p{margin:8px 0 0;max-width:66ch}.dim{color:var(--dim);font-size:14.5px;line-height:1.55}
+a.src{color:var(--a);font-weight:600;font-size:14.5px;white-space:nowrap;display:inline-block;padding-block:4px}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;margin-top:20px;max-width:100%}.seg button{min-height:44px;padding:0 16px;border-radius:9px;font-weight:700;color:var(--dim)}.seg [aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+#view{display:grid;gap:20px 36px}
+#ch{display:flex;align-items:stretch;gap:clamp(5px,1.4vw,16px);height:300px;margin-top:18px}
+#ch button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0;border-radius:8px;text-align:center}
+#ch em{font-style:normal;font-weight:800;font-size:14px;line-height:1.3}#ch small{font-size:13px;line-height:1.3;color:var(--dim);height:38px;padding-top:4px}
+#ch .st{display:flex;flex-direction:column;gap:2px;border-radius:6px;overflow:hidden;opacity:.55;transition:height .25s}#ch [aria-pressed=true] .st,#ch button:hover .st{opacity:1}#ch [aria-pressed=true] small{color:var(--ink);font-weight:800}
+#ch i{display:block}#ch s{text-decoration:none}#ch small{white-space:nowrap;letter-spacing:-.04em}#ch .nx{opacity:1;border:2px dashed var(--a);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--a) 35%,var(--card)) 0 5px,var(--card) 5px 10px)}
+#rd{font-weight:600;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:14px;max-width:none}
+#ways{display:grid;gap:10px;align-content:start}
+#ways button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:14px;border-radius:14px;border:2px solid var(--line)}#ways [aria-pressed=true]{border-color:var(--k)}
+#ways b{font-size:17px}#ways b::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--k);margin-right:8px}#ways .n{font-weight:800;font-size:17px;text-align:right;white-space:nowrap}#ways .dim{grid-column:1/-1}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.big{font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1.2;letter-spacing:-.02em;margin-top:14px}
+.hun{display:flex;gap:2px;height:44px;margin-top:18px}.hun i{border-radius:5px;background:var(--k)}
+.ls{list-style:none;margin:12px 0 0;padding:0}.ls li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.ls li:first-child{border:0}.ls b{flex:none;white-space:nowrap}.ls .k::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--k);margin-right:8px}
+.new{display:grid;gap:12px;margin-top:18px}.new article{background:var(--soft);border-radius:14px;padding:16px}.new h4{margin:0;font-size:18px;line-height:1.4}
+.tag{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--dim);border-radius:6px;padding:0 7px;margin-right:6px;color:var(--ink)}
+.gd{margin-top:18px;display:grid;gap:16px}.gd .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}.gd .r{position:relative;height:18px;border-radius:9px;background:var(--soft);margin-top:6px}.gd .r i{position:absolute;inset-block:0;border-radius:9px;background:color-mix(in srgb,var(--a) 40%,var(--card))}.gd .r u{position:absolute;top:-4px;width:10px;height:26px;margin-left:-5px;border-radius:5px;background:var(--ink);border:2px solid var(--card)}
+#ev{list-style:none;margin:16px 0 0;padding:0}#ev li{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}#ev time{font-weight:700;font-size:15px;line-height:1.5}#ev time small{display:block;font-size:13px;color:var(--dim);font-weight:600}#ev .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}#ev .h b{font-size:17px;line-height:1.45}#ev .m{font-weight:800;font-size:17px;white-space:nowrap;color:var(--k)}#ev p{margin-top:2px}#ev .now{display:block;border-top:2px solid var(--a);padding:8px 0;color:var(--a);font-weight:800;font-size:14.5px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}th:first-child{text-align:left}
+footer{padding-block:26px 48px}
+dialog{border:0;padding:0;width:min(520px,100%);max-width:none;max-height:86dvh;border-radius:20px;background:var(--card);color:var(--ink);margin:8vh auto auto}dialog::backdrop{background:#0b0817a0}dialog .in{padding:18px}
+#qf{display:flex;gap:8px}#q{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--a);background:var(--bg);padding:0 14px}#close{min-height:48px;padding:0 12px;font-weight:700}
+#res{margin-top:10px}#res a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:6px;border-top:1px solid var(--line);color:inherit;text-decoration:none}#res span{color:var(--dim);font-size:14px}
+@media(min-width:860px){#view{grid-template-columns:1.55fr 1fr}#ways{padding-top:18px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.new{grid-template-columns:repeat(3,minmax(0,1fr))}section{padding:32px}#ev li{grid-template-columns:130px 1fr}}
+@media(max-width:560px){#ch s{display:none}#more li{display:block;position:relative}#more li b{position:absolute;top:11px;right:0}.co{align-items:flex-start}#ev li{grid-template-columns:1fr}#ev time small{display:inline;margin-left:8px}dialog{margin-top:0;border-radius:0 0 20px 20px}#ch em{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w">
+ <div class="bar"><span class="logo">워렌석핏</span><button id="open" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5"/><path d="M12 12l4 4"/></svg>다른 회사 찾기</button></div>
+ <div class="co"><div><h1>웹툰 엔터테인먼트</h1><p>네이버웹툰 본사, 미국 나스닥 WBTN</p></div><button id="fav" aria-pressed="false">관심 등록</button></div>
+</div></header>
+<div class="w">
+<nav aria-label="화면 안 이동"><div><a href="#sum">버는 돈</a><a href="#next">들어올 돈</a><a href="#spend">쓰는 돈</a><a href="#log">큰돈 기록</a><a href="#more">함께 볼 것</a></div></nav>
+<main>
+<section id="sum">
+ <h2>10~12월에는 매출이 12~15% 늘 거라고 회사가 말했어요</h2>
+ <p>7~9월 매출은 1년 전보다 4% 줄었어요. 10~12월 전망에는 새로 산 게임 회사 매출과, 7~9월에서 넘어온 영상 제작 매출도 들어 있어요.</p>
+ <div class="seg" role="group" aria-label="나눠 보기"><button data-m="k" aria-pressed="true">무엇으로 버나</button><button data-m="r" aria-pressed="false">어디서 버나</button></div>
+ <div id="view"><div><div id="ch"></div><p id="rd" aria-live="polite"></p></div><div id="ways"></div></div>
+ <p class="dim">막대 하나가 석 달 매출이에요. 막대나 항목을 누르면 그것만 볼 수 있어요. 달러로 바꾼 값이라 원화와 엔화가 약해지면 줄어 보여요. 환율을 빼고 보면 7~9월은 0.2% 늘었고, 10~12월 전망은 9~12%예요. <a class="src" data-s="rel">실적 발표 보기</a></p>
+ <details><summary>석 달마다 숫자로 보기</summary><div class="sc"><table id="tb"></table></div><p class="dim">단위는 만 달러예요. 2025년 10~12월은 1년 값에서 아홉 달 값을 뺀 값이에요. <a class="src" data-s="q3n">올해 3분기 표</a> <a class="src" data-s="q2">2분기 표</a> <a class="src" data-s="q1">1분기 표</a> <a class="src" data-s="fyg">2025년 표</a></p></details>
+</section>
+<section id="next">
+ <h3>계약으로 새로 받을 돈은 공시에 없고, 먼저 받아 둔 돈이 1억 144만 달러 있어요</h3>
+ <p>웹툰은 큰 공사를 따내는 회사가 아니에요. 독자가 미리 산 이용권처럼 돈을 먼저 받고, 작품을 보여 주면 매출이 돼요. 통장에는 이미 들어온 돈이라 새로 들어올 돈으로 세면 안 돼요.</p>
+ <ul class="ls"><li><span>지난해 12월 말</span><b>8,999만 달러</b></li><li><span>올해 9월 말</span><b>1억 144만 달러</b></li><li><span>아홉 달 사이</span><b>13% 늘어남</b></li><li><span>매출이 되는 때</span><b>모두 1년 안</b></li></ul>
+ <a class="src" data-s="rpo">공시 보기</a>
+ <h3 style="margin-top:26px">10월 이후 새로 열린 돈길</h3>
+ <div class="new">
+  <article><h4>마블 만화 앱</h4><p>11월 16일에 열었어요. 한 달 9.99달러 또는 12.49달러예요. 예전 마블 앱은 12월 28일에 닫혀요.</p><p class="dim"><span class="tag">금액 비공개</span>매출은 웹툰이 잡고 디즈니에 작품값을 낸다고 해요. 언론 보도이고, 공시에서는 확인 못 했어요.</p><a class="src" data-s="mar">공시 내용</a> <a class="src" data-s="beat">앱 전환 보도</a> <a class="src" data-s="ubs">매출 관련 보도</a></article>
+  <article><h4>RI 게임즈</h4><p>웹툰이 약 60%를 가진 게임 회사예요. 11월 26일부터 이 회사 매출이 웹툰 매출에 합쳐져요.</p><p class="dim"><span class="tag">금액 비공개</span>합쳐져서 늘어난 매출은 원래 장사가 잘된 것과 달라요. 이익의 약 40%는 다른 주주 몫이에요.</p><a class="src" data-s="ri">공시 보기</a></article>
+  <article><h4>밀린 영상 제작 매출</h4><p>7~9월에 잡힐 매출 일부가 10~12월로 넘어갔다고 회사가 말했어요.</p><p class="dim"><span class="tag">금액 비공개</span>한 번 넘어온 돈이라 다음 석 달에도 이어진다는 뜻은 아니에요.</p><a class="src" data-s="call">실적 전화 내용</a></article>
+ </div>
+</section>
+<div class="two">
+<section id="spend"><h3>100달러를 벌면 102.5달러를 써요</h3><p>7~9월 기준이에요. 장사에서 923만 달러 적자였고, 1년 전 적자 1,488만 달러보다는 줄었어요.</p><div class="hun" id="hun"></div><ul class="ls" id="cl"></ul><a class="src" data-s="q3is">손익 표 보기</a></section>
+<section><h3>올해 회사가 말한 매출은 세 번 모두 맞았어요</h3><p>연한 막대가 회사가 말한 범위, 진한 점이 실제 매출이에요.</p><div class="gd" id="gd"></div><p class="dim">10~12월 결과는 아직 안 나왔어요. 지난해 4분기 결과는 3월 3일에 나왔어요.</p></section>
+</div>
+<section id="log"><h3>큰돈이 오간 날</h3>
+ <div class="seg" role="group" aria-label="사건 고르기"><button data-f="" aria-pressed="true">전체</button><button data-f="in" aria-pressed="false">들어온 돈</button><button data-f="out" aria-pressed="false">나간 돈</button></div>
+ <ol id="ev"></ol></section>
+<section id="more"><h3>함께 봐야 할 사실</h3>
+ <ul class="ls">
+ <li><span>통장에 있는 돈<br><span class="dim">9월 말 기준. 이 뒤에 RI 게임즈 지분값 약 7,360만 달러가 나갔어요. 지난해 12월 말에는 5억 8,181만 달러였어요.</span></span><b>5억 4,844만 달러</b></li>
+ <li><span>장사하면서 빠져나간 현금<br><span class="dim">올해 1~9월이에요. 1년 전 같은 때는 358만 달러가 들어왔어요. 7~9월만 보면 621만 달러가 들어왔어요.</span></span><b>1,189만 달러</b></li>
+ <li><span>빌린 돈<br><span class="dim">9월 말 재무상태표에 빌린 돈 항목이 없어요.</span></span><b>없음</b></li>
+ <li><span>늘어난 주식 수<br><span class="dim">1억 3,078만 주에서 1억 3,573만 주가 됐어요. 디즈니에 판 주식과 직원에게 준 주식이 들어 있어요. 기존 주주 몫은 그만큼 줄어요.</span></span><b>올해 3.8%</b></li>
+ <li><span>관계 회사에서 번 매출<br><span class="dim">네이버처럼 웹툰과 묶인 회사들이에요. 1년 전 7~9월에는 1,703만 달러였어요. 어느 회사인지는 표에 나뉘어 있지 않아요.</span></span><b>2,581만 달러</b></li>
+ <li><span>주주 소송<br><span class="dim">상장 때 일로 낸 소송은 1,005만 달러에 합의했고, 회사가 낸 돈은 25만 달러예요. 경영진을 상대로 한 다른 소송은 2027년 2월 18일에 법원이 합의안을 심사해요.</span></span><b>합의 진행 중</b></li>
+ </ul>
+ <a class="src" data-s="q3bs">재무상태표</a> <a class="src" data-s="q3cf">현금흐름표</a> <a class="src" data-s="com">약속한 돈과 소송</a> <a class="src" data-s="der">12월 소송 공시</a>
+</section>
+</main>
+<footer class="dim">워렌석핏은 네이버웹툰이나 웹툰 엔터테인먼트와 관계없는 분석 화면이에요. 2026년 9월까지의 공시와 12월 24일까지 찾은 소식으로 만들었고, 저절로 새로 고쳐지지 않아요. 주식을 사거나 팔라는 뜻이 아니에요.</footer>
+</div>
+<dialog id="dl" aria-label="회사 찾기"><div class="in"><form id="qf"><input id="q" type="search" placeholder="회사 이름이나 기호" aria-label="회사 이름이나 기호" autocomplete="off"><button type="button" id="close">닫기</button></form><div id="res"></div></div></dialog>
+<script>{
+const D={"q": [{"e": "2025-03-31", "t": 325.707, "k": [260.226, 39.898, 25.583], "r": [117.741, 164.258, 43.708]}, {"e": "2025-06-30", "t": 348.271, "k": [274.913, 45.22, 28.138], "r": [125.746, 177.881, 44.644]}, {"e": "2025-09-30", "t": 378.041, "k": [286.814, 39.367, 51.86], "r": [152.827, 179.624, 45.59]}, {"e": "2025-12-31", "t": 330.686, "k": [265.543, 39.772, 25.371], "r": [125.719, 160.058, 44.909]}, {"e": "2026-03-31", "t": 320.872, "k": [261.438, 39.682, 19.752], "r": [120.421, 154.291, 46.16]}, {"e": "2026-06-30", "t": 338.465, "k": [263.941, 47.124, 27.4], "r": [138.49, 150.403, 49.572]}, {"e": "2026-09-30", "t": 362.775, "k": [275.514, 49.682, 37.579], "r": [169.307, 147.293, 46.175]}], "next": [371, 381], "guide": [["2026년 1~3월", 317, 327, 320.872, "g1"], ["2026년 4~6월", 332, 342, 338.465, "g2"], ["2026년 7~9월", 358, 368, 362.775, "g3"]], "cost": [["매출에 바로 드는 돈", 74.48308180001378], ["광고와 홍보", 10.781062642133554], ["회사 운영", 17.27930535455861]], "ev": [{"d": "2026-01-08", "k": "주식 발행", "a": 32.774444, "o": "in", "s": "done", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000004/wbtn-20260108.htm", "t": "디즈니가 웹툰 주식을 샀어요", "n": "새 주식 266만 6,757주를 팔아 받은 돈이에요. 디즈니 몫은 약 2%예요."}, {"d": "2026-01-08", "k": "계약", "a": null, "o": "in", "s": "planned", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000004/wbtn-20260108.htm", "t": "디즈니 만화 앱을 만들기로 정식 계약했어요", "n": "웹툰이 받을 금액은 공시에 없어요."}, {"d": "2026-08-06", "k": "인수", "a": 10.0, "o": "out", "s": "done", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R15.htm", "t": "웹툰 영상화 펀드에 첫 돈을 넣었어요", "n": "네 번에 나눠 모두 4,000만 달러를 넣기로 했어요."}, {"d": "2026-08-14", "k": "인수", "a": 35.3, "o": "out", "s": "done", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R15.htm", "t": "게임 회사 RI 게임즈 지분을 처음 샀어요", "n": "2,999주, 약 20%예요. 원화로는 약 500억 원이에요."}, {"d": "2026-10-08", "k": "본업 외", "a": 5.8, "o": "in", "s": "done", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R26.htm", "t": "투자한 회사가 합쳐지며 현금을 받았어요", "n": "탭 퓨처가 드라마박스와 합치기 전에 나눠 준 돈이에요. 정확히 받은 날은 공시에 없어 합친 날에 표시했어요."}, {"d": "2026-11-16", "k": "본업", "a": null, "o": "in", "s": "done", "u": "https://www.stocktitan.net/sec-filings/WBTN/8-k-webtoon-entertainment-inc-reports-material-event-cc377737c6e2.html", "t": "마블 만화 앱을 열었어요", "n": "한 달 9.99달러부터예요. 웹툰이 얼마를 벌지는 공시에 없어요."}, {"d": "2026-11-26", "k": "인수", "a": 73.6, "o": "out", "s": "done", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000102/wbtn-20261126.htm", "t": "RI 게임즈 지분을 약 60%까지 늘렸어요", "n": "6,001주를 약 1,000억 원에 샀어요. 이날부터 게임 회사 매출이 웹툰 매출에 합쳐져요. 달러 금액은 9월 말 환율로 바꾼 값이에요."}, {"d": "2027-08-06", "k": "인수", "a": 10.0, "o": "out", "s": "planned", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R15.htm", "t": "웹툰 영상화 펀드에 두 번째 돈을 넣어요", "n": "2028년과 2029년에도 1,000만 달러씩 넣기로 했어요."}, {"d": "2030-06-30", "k": "인수", "a": 36.8, "o": "out", "s": "planned", "u": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R15.htm", "t": "RI 게임즈에 돈을 더 넣을 수 있어요", "n": "이날까지 네 번에 걸쳐 최대 500억 원이에요. 꼭 다 넣는다는 뜻은 아니에요."}], "s": {"q3n": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R44.htm", "rpo": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R45.htm", "q3bs": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R2.htm", "q3is": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R4.htm", "q3cf": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R7.htm", "eq": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R17.htm", "com": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R15.htm", "sub": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000099/R26.htm", "q2": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000089/R9.htm", "q1": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000072/R9.htm", "fyg": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000028/R55.htm", "fys": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000028/R11.htm", "rel": "https://ir.webtoon.com/news-releases/news-release-details/webtoon-entertainment-inc-reports-third-quarter-2026-financial", "g1": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000015/wbtn-2026033xexx991.htm", "g2": "https://ir.webtoon.com/news-releases/news-release-details/webtoon-entertainment-inc-reports-first-quarter-2026-financial", "g3": "https://ir.webtoon.com/node/8076/html", "call": "https://www.fool.com/earnings/call-transcripts/2026/11/10/webtoon-wbtn-q3-2026-earnings-call-transcript/", "dis": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000004/wbtn-20260108.htm", "ri": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000102/wbtn-20261126.htm", "der": "https://www.sec.gov/Archives/edgar/data/1997859/000199785926000106/wbtn-20261204.htm", "mar": "https://www.stocktitan.net/sec-filings/WBTN/8-k-webtoon-entertainment-inc-reports-material-event-cc377737c6e2.html", "beat": "https://www.comicsbeat.com/marvel-and-webtoon-replace-marvel-unlimited-with-the-launch-of-new-digital-comics-subscription-app/", "ubs": "https://za.investing.com/news/stock-market-news/webtoon-at-ubs-tech-conference-ai-games-and-direct-deals-93CH-4604279"}},$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=m=>{const v=Math.round(m*100);return(v>=10000?Math.floor(v/10000)+'억 '+(v%10000?(v%10000).toLocaleString():''):v.toLocaleString()).trim()+(v%10000||v<10000?'만':'')+' 달러'};
+document.querySelectorAll('[data-s]').forEach(a=>{a.href=D.s[a.dataset.s];a.target='_blank';a.rel='noopener'});
+const Cs=['var(--a)','var(--b)','var(--c)'],G={k:[['작품 보는 값','일본에서 17.9% 줄고 한국에서 23.7% 늘었어요. 일본은 엔화가 약해졌고, 시장이 느리게 크고 있다고 회사가 말했어요.'],['광고','한국과 다른 나라에서 광고가 늘었어요. 일본에서는 줄었어요.'],['영상, 책, 상품','일부 작품의 매출이 10~12월로 넘어갔다고 회사가 말했어요.']],r:[['한국','작품 보는 값이 23.7% 늘었어요. 2025년 이후로는 처음 일본보다 많이 벌었어요.'],['일본','엔화가 약해진 영향을 빼도 11.4% 줄었어요.'],['그 밖의 나라','북미를 포함한 나머지 나라예요.']]};
+let mode='k',pick=null,sel=6;const Q=D.q,L=Q.length-1;
+const per=e=>{const m=+e.slice(5,7);return[e.slice(0,4)+'년',`${m-2}~${m}월`]};
+const val=(q,i)=>i==null?q.t:q[mode][i],pc=(a,b)=>(a/b-1)*100,ch=p=>Math.abs(p)<.05?'그대로':Math.abs(p).toFixed(1).replace(/\.0$/,'')+'% '+(p>0?'늘었어요':'줄었어요');
+function read(){const n=pick==null?'매출':G[mode][pick][0];let s;
+ if(sel>L)s=`2026년 10~12월 매출은 ${usd(D.next[0])}에서 ${usd(D.next[1])} 사이일 거라고 회사가 말했어요. 1년 전은 ${usd(Q[3].t)}였어요.`;
+ else{const q=Q[sel],p=per(q.e),y=Q[sel-4];s=`${p.join(' ')} ${n}: ${usd(val(q,pick))}.`+(y?` 1년 전보다 ${ch(pc(val(q,pick),val(y,pick)))}.`:'')}
+ $('rd').textContent=s}
+function draw(){const nx=pick==null,mx=Math.max(...Q.map(q=>val(q,pick)),nx?D.next[1]:0);if(!nx&&sel>L)sel=L;
+ const col=(i,v,l,st,p)=>`<button data-i="${i}" aria-pressed="${i==sel}" aria-label="${p.join(' ')} ${l}">${`<em>${l}</em>`}<span class="st ${i>L?'nx':''}" style="height:${v/mx*225}px">${st}</span><small>${p[1].replace('월','<s>월</s>')}<br>${i%4==0||i==0?p[0].slice(2):''}</small></button>`;
+ const lab=v=>v>=100?(v/100).toFixed(1)+'억':Math.round(v*100).toLocaleString()+'만';
+ $('ch').innerHTML=Q.map((q,i)=>col(i,val(q,pick),lab(val(q,pick)),pick==null?[2,1,0].map(j=>`<i style="flex:${q[mode][j]};background:${Cs[j]}"></i>`).join(''):`<i style="flex:1;background:${Cs[pick]}"></i>`,per(q.e))).join('')+(nx?col(7,D.next[1],'전망',' ',['2026년','10~12월']):'');
+ $('ways').innerHTML=G[mode].map((g,j)=>{const v=Q[L][mode][j];return`<button data-j="${j}" aria-pressed="${pick==j}" style="--k:${Cs[j]}"><b>${g[0]}</b><span class="n">${Math.round(v/Q[L].t*100)}%</span><span class="dim">${usd(v)}, 1년 전보다 ${ch(pc(v,Q[L-4][mode][j]))}. ${g[1]}</span></button>`}).join('');read()}
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;press($('ch'),b);read()}};
+$('ways').onclick=e=>{const b=e.target.closest('button');if(b){const j=+b.dataset.j;pick=pick==j?null:j;draw();$('ways').children[j].focus({preventScroll:true})}};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;pick=null;press(b.parentNode,b);draw()});draw();
+$('tb').innerHTML='<tr>'+['석 달','매출',...G.k.map(g=>g[0]),...G.r.map(g=>g[0])].map(x=>`<th>${x}</th>`).join('')+'</tr>'+[...Q].reverse().map(q=>`<tr><th>${q.e.slice(2,4)}년 ${per(q.e)[1]}</th>${[q.t,...q.k,...q.r].map(v=>`<td>${Math.round(v*100).toLocaleString()}</td>`).join('')}</tr>`).join('');
+$('hun').innerHTML=D.cost.map((c,i)=>`<i style="--k:${Cs[i]};flex:${c[1]}"></i>`).join('');$('cl').innerHTML=D.cost.map((c,i)=>`<li><span class="k" style="--k:${Cs[i]}">${c[0]}</span><b>${c[1].toFixed(1)}달러</b></li>`).join('');
+$('gd').innerHTML=D.guide.map(([n,lo,hi,v,s])=>{const x=a=>(a-310)/(375-310)*100;return`<div><div class="t"><b>${n}</b><span>실제 ${usd(v)}</span></div><div class="r"><i style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></i><u style="left:${x(v)}%"></u></div><div class="dim">${usd(lo)}~${usd(hi)} <a class="src" href="${D.s[s]}" target="_blank" rel="noopener">전망 원문</a></div></div>`}).join('');
+function log(f){const E=D.ev.filter(e=>!f||e.o==f),d=new Date(),t=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+ const li=e=>{const[y,m,a]=e.d.split('-');return`<li style="--k:var(--${e.o=='in'?'a':'out'})"><time datetime="${e.d}">${y}년 ${+m}월 ${+a}일<small>${e.s=='planned'?(e.d>t?'예정':'계약'):e.k=='본업 외'?'투자 회수':e.k=='인수'?'투자':e.k=='본업'?'새 서비스':e.k}</small></time><div><div class="h"><b>${esc(e.t)}</b><span class="m">${e.a?(e.d=='2030-06-30'?'최대 ':'')+(e.o=='in'?'+':'-')+usd(e.a):'금액 비공개'}</span></div><p class="dim">${esc(e.n)} <a class="src" href="${e.u}" target="_blank" rel="noopener">공시 보기</a></p></div></li>`};
+ const past=E.filter(e=>e.d<=t).reverse(),fut=E.filter(e=>e.d>t);$('ev').innerHTML=(fut.length?'<li class="now">앞으로</li>'+fut.map(li).join(''):'')+(past.length?'<li class="now">지금까지</li>'+past.map(li).join(''):'')}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{press(b.parentNode,b);log(b.dataset.f)});log('');
+const KEY='warren-fav';let fav=false;try{fav=localStorage.getItem(KEY)=='WBTN'}catch{}
+const pf=()=>{$('fav').setAttribute('aria-pressed',fav);$('fav').textContent=fav?'관심 회사예요':'관심 등록'};pf();
+$('fav').onclick=()=>{fav=!fav;try{fav?localStorage.setItem(KEY,'WBTN'):localStorage.removeItem(KEY)}catch{}pf()};
+const C=[['WBTN','웹툰 엔터테인먼트','네이버웹툰'],['RKLB','로켓랩'],['CRWV','코어위브'],['APLD','어플라이드 디지털'],['IONQ','아이온큐'],['ASTS','AST 스페이스모바일'],['LUNR','인튜이티브 머신스'],['KTOS','크라토스'],['PL','플래닛랩스'],['RDW','레드와이어'],['BKSY','블랙스카이']];
+const find=()=>{const s=$('q').value.replace(/\s/g,'').toLowerCase(),r=C.filter(c=>c.join('').replace(/\s/g,'').toLowerCase().includes(s));$('res').innerHTML=r.map(c=>`<a ${c[0]=='WBTN'?'href="#sum" data-x':`href="incoming.html#${c[0]}"`}><b>${c[1]}</b><span>${c[0]}${c[0]=='WBTN'?', 지금 보는 회사':''}</span></a>`).join('')||'<p>아직 없는 회사예요. 지금은 11곳을 볼 수 있어요.</p>'};
+$('open').onclick=()=>{$('q').value='';find();$('dl').showModal()};$('q').oninput=find;$('qf').onsubmit=e=>{e.preventDefault();$('res').querySelector('a')?.click()};$('close').onclick=()=>$('dl').close();$('dl').onclick=e=>{if(e.target==$('dl')||e.target.closest('[data-x]'))$('dl').close()};
+const links=[...document.querySelectorAll('nav a')],mark=()=>{let c=links[0];for(const a of links)if(document.querySelector(a.hash).getBoundingClientRect().top<140)c=a;if(innerHeight+scrollY>=document.body.scrollHeight-4)c=links[links.length-1];links.forEach(a=>a==c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};addEventListener('scroll',mark,{passive:true});mark();
+}</script></body></html>
