@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>네이버웹툰 유증 확률</title>
+<meta name="claude:search" content="미국에 상장된 회사가 앞으로 1년 안에 유상증자 같은 자금조달로 주식 수를 크게 늘릴 확률을 보여 주는 화면. 네이버웹툰(WBTN, 웹툰 엔터테인먼트) 한 곳을 자세히 보여 준다. 보라색 머리띠에 큰 확률 숫자와 점 100개, 아래에 점수 구간 막대, 현금과 주식 수 그림, 공시 일정이 이어진다. 희석주의보, 유증 예보, 주주 몫 희석 경고.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  /* 배치: 보라 머리띠에 확률 숫자 하나와 점 100개, 아래로 흰 카드에 이유를 차례로 쌓는다.
+     색은 프로젝트 공용 규칙(color-rules.md)을 따른다. 초록 = 회사 자기 돈(진함: 번 돈, 연함: 가진 돈), 자주 = 새로 낸 주식,
+     글자색 = 쓴 돈, 회보라 = 계산 결과, 붉은색 = 주의 표시에만(금액에는 안 씀), 노랑 = 지금 보는 회사에만. 보라(--acc)는 링크와 머리띠에만 쓴다 */
+  color-scheme:light;
+  --bg:#f0eef8;--card:#ffffff;--soft:#e9e5f5;--ink:#17132b;--dim:#5e5975;--line:#e0dbef;
+  --acc:#4d3da8;--hot:#d2382f;--hot-soft:#efb9b4;--sun:#e9a900;
+  --own:#0a7452;--own-soft:#83c5aa;--eq:#c4559f;--eq-soft:#e9bcd9;--mute:#8b86a3;
+  --hero:#4d3da8;--hero-dot:rgba(255,255,255,.2);--hero-on:#ffffff;
+  --display:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --body:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0c0a14;--card:#15121f;--soft:#272138;--ink:#ece9f7;--dim:#a8a1c2;--line:#2f2946;
+    --acc:#9887ef;--hot:#e8506e;--hot-soft:#6e2c3b;--sun:#c8940c;
+    --own:#178760;--own-soft:#6fb598;--eq:#d873ae;--eq-soft:#6f3d5c;--mute:#8a84a6;
+    --hero:#2c2364;--hero-dot:rgba(255,255,255,.16);--hero-on:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c0a14;--card:#15121f;--soft:#272138;--ink:#ece9f7;--dim:#a8a1c2;--line:#2f2946;
+  --acc:#9887ef;--hot:#e8506e;--hot-soft:#6e2c3b;--sun:#c8940c;
+    --own:#178760;--own-soft:#6fb598;--eq:#d873ae;--eq-soft:#6f3d5c;--mute:#8a84a6;
+  --hero:#2c2364;--hero-dot:rgba(255,255,255,.16);--hero-on:#ffffff;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+.dim{color:var(--dim)}
+.sm{font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+
+/* 머리띠 */
+.top{background:var(--hero);color:#fff;padding:18px 0 34px}
+.bar{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.brand{font:900 22px/1 var(--display);letter-spacing:-.02em;color:#fff;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand small{font:500 13px/1 var(--body);opacity:.8;letter-spacing:0}
+.find{position:relative;flex:1 1 280px;max-width:460px;margin-left:auto}
+.find input{width:100%;border:0;border-radius:14px;padding:12px 14px 12px 42px;font:500 16px/1.3 var(--body);background:#fff;color:#17132b}
+.find input::placeholder{color:#7a7591}
+.find svg{position:absolute;left:14px;top:50%;translate:0 -50%;pointer-events:none}
+.res{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 12px 34px rgba(15,10,40,.28);padding:6px;display:none;max-height:min(60vh,420px);overflow:auto}
+.res.on{display:block}
+.res button{display:grid;grid-template-columns:62px minmax(0,1fr) 92px 44px;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer}
+.res button:hover,.res button.cur{background:var(--soft)}
+.res b{font-weight:800}
+.res .sec{font-size:12px;color:var(--dim);line-height:1.3}
+.res .pp{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.res p{margin:8px 10px;font-size:14px;color:var(--dim)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 40px;align-items:center;margin-top:30px}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.who .tk{font:900 15px/1 var(--display);background:#fff;color:#4d3da8;border-radius:8px;padding:6px 9px;letter-spacing:.02em}
+.who .nm{font:800 19px/1.25 var(--display)}
+.who .sc{font:600 13px/1 var(--body);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 10px}
+.eyebrow{margin:0;font:600 16px/1.4 var(--body);opacity:.9}
+.big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:2px 0 12px}
+.big strong{font:900 clamp(68px,17vw,112px)/.95 var(--display);letter-spacing:-.04em}
+.big strong small{font:800 .32em/1 var(--display);letter-spacing:0;margin-right:.18em;opacity:.9}
+.pill{display:inline-flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.pill b{align-self:flex-start;font:800 15px/1 var(--display);border-radius:99px;padding:7px 12px;border:1.5px solid rgba(255,255,255,.7)}
+.pill.on b{background:#fff;color:#c22d25;border-color:#fff}
+.pill span{font-size:13px;opacity:.85}
+.hero p{margin:0 0 10px;max-width:34em}
+.hero .lead{font:600 18px/1.55 var(--body)}
+.hero .meta{font-size:13px;opacity:.8;margin-top:14px}
+.hero .meta a{color:#fff}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:300px;width:100%;margin:0 auto}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--hero-dot)}
+.dots i.y{background:var(--hero-on)}
+.dcap{text-align:center;font-size:13px;opacity:.85;margin:12px auto 0!important}
+
+/* 본문 */
+main.w{padding:26px 16px 30px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dim);margin:0 0 14px;padding:0;list-style:none}
+.key li{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;flex:none;background:var(--mute)}
+.sw.s{background:var(--sun)}.sw.h{background:var(--hot)}.sw.hs{background:var(--hot-soft)}.sw.o{background:var(--own)}.sw.os{background:var(--own-soft)}.sw.e{background:var(--eq)}.sw.es{background:var(--eq-soft)}.sw.k{background:var(--ink)}
+.sw.g{background:none;border:2px dashed var(--ink)}
+section.card{background:var(--card);border-radius:22px;padding:24px 22px;margin:0 0 14px}
+h2{font:900 clamp(21px,4.2vw,26px)/1.3 var(--display);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
+h3{font:800 16px/1.4 var(--display);margin:22px 0 4px}
+section.card>p{margin:6px 0;max-width:66ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:14px}
+.grp h3{margin-top:0;display:flex;align-items:center;gap:8px}
+.grp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+.grp li{border-left:4px solid var(--mute);padding:2px 0 2px 12px}
+.grp.up li{border-color:var(--hot)}
+.grp li b{display:block;font-weight:800}
+.grp li span{display:block;font-size:15px;color:var(--dim)}
+.grp li em{font-style:normal;display:inline-block;margin-top:4px;font-size:13px;font-weight:700;background:var(--soft);border-radius:8px;padding:2px 8px;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+.tile{background:var(--soft);border-radius:14px;padding:12px 14px}
+.tile span{display:block;font-size:13px;color:var(--dim)}
+.tile b{display:block;font:900 clamp(20px,5vw,28px)/1.2 var(--display);letter-spacing:-.02em}
+.tile i{font-style:normal;font-size:13px;color:var(--dim)}
+
+/* 막대 그림 */
+.ch{display:grid;grid-template-columns:46px minmax(0,1fr);margin-top:16px;max-width:780px}
+.ch-y{position:relative;font-size:12px;color:var(--dim)}
+.ch-y span{position:absolute;right:8px;translate:0 50%;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ch-p{position:relative}
+.ch-p i.g{position:absolute;left:0;right:0;height:1px;background:var(--line)}
+.ch-p i.g.z{background:var(--dim);opacity:.55}
+.ch-c{position:absolute;inset:0;display:flex}
+.col{flex:1;position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:6px}
+.col:hover,.col.sel{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.col .b{position:absolute;left:50%;translate:-50% 0;width:min(24px,62%);background:var(--mute);border-radius:4px 4px 0 0;min-height:2px}
+.col .b.neg{border-radius:0 0 4px 4px}
+.col .b.hs{background:var(--hot-soft)}.col .b.s{background:var(--sun)}.col .b.o{background:var(--own)}.col .b.os{background:var(--own-soft)}.col .b.k{background:var(--ink)}
+.col .b.ghost{outline:2px dashed var(--ink);outline-offset:2px}
+.col .v{position:absolute;left:50%;translate:-50% 0;font-size:11.5px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.col .v.on{color:var(--ink);font-weight:800;font-size:13px}
+.col .flag{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;background:var(--ink);color:var(--card);font:800 12px/1 var(--display);padding:5px 8px;border-radius:7px;pointer-events:none}
+.col .flag::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:5px solid transparent;border-top-color:var(--ink)}
+.dv{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--dim);pointer-events:none}
+.dv span{position:absolute;top:0;right:8px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink);background:var(--card);padding:0 2px}
+.ch-x{grid-column:2;position:relative;display:flex;font-size:11.5px;color:var(--dim);padding-top:6px;min-height:36px}
+.ch-x span{flex:1;text-align:center;line-height:1.25}
+.ch-x span small{display:block;font-size:11px;opacity:.85;white-space:nowrap}
+.ch-x.bd{display:block}
+.ch-x.bd span{position:absolute;top:6px;translate:-50% 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-x.bd span:first-child{translate:0 0}.ch-x.bd span:last-child{translate:-100% 0}
+.ch-r{grid-column:1/-1;margin:8px 0 0;font-size:14px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.ax{grid-column:2;margin:0;font-size:12px;color:var(--dim);text-align:center}
+details{margin-top:10px}
+summary{cursor:pointer;font-size:14px;color:var(--acc);font-weight:700;width:max-content}
+.x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+th{text-align:left;color:var(--dim);font-weight:600;font-size:13px}
+th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{white-space:nowrap}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--soft)}
+
+/* 주식 수 띠 */
+.meter{position:relative;height:14px;background:var(--soft);border-radius:99px;margin:44px 0 26px}
+.meter i{position:absolute;top:0;bottom:0}
+.meter i.a{background:var(--eq);border-radius:99px 0 0 99px}
+.meter i.b{background:var(--eq-soft);border-radius:0 99px 99px 0;border-left:2px solid var(--card)}
+.meter u{position:absolute;top:-10px;bottom:-10px;border-left:1.5px dashed var(--dim);text-decoration:none}
+.meter u span{position:absolute;bottom:calc(100% + 2px);right:-4px;white-space:nowrap;font-size:12px;font-weight:700}
+.meter em{position:absolute;top:calc(100% + 6px);font-style:normal;font-size:12px;color:var(--dim);translate:-50% 0;white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.rows li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center}
+.rows li b{font-variant-numeric:tabular-nums}
+
+/* 일정 */
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:104px 18px minmax(0,1fr);gap:0 10px;padding-bottom:18px;position:relative}
+.tl time{font:700 14px/1.5 var(--body);color:var(--dim);font-variant-numeric:tabular-nums}
+.tl .d{position:relative}
+.tl .d::before{content:"";position:absolute;left:50%;top:5px;width:12px;height:12px;border-radius:50%;translate:-50% 0;background:var(--mute)}
+.tl .d::after{content:"";position:absolute;left:50%;top:22px;bottom:-22px;width:2px;translate:-50% 0;background:var(--line)}
+.tl li:last-child .d::after{display:none}
+.tl li.e .d::before{background:var(--eq)}.tl li.k .d::before{background:var(--ink)}
+.tl li.o .d::before{background:var(--card);border:2.5px solid var(--dim)}
+.tl b{display:block;font-weight:800}
+.tl p{margin:2px 0 0;font-size:15px;color:var(--dim);max-width:60ch}
+.tag{display:inline-block;font:700 12px/1 var(--body);background:var(--soft);color:var(--ink);border-radius:99px;padding:4px 8px;margin-left:6px;vertical-align:2px}
+
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+ul.note{padding-left:1.15em;margin:10px 0 0;max-width:70ch}
+ul.note li{margin:6px 0}
+.alert{border-left:4px solid var(--hot);background:var(--soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
+footer.w{color:var(--dim);font-size:13px;padding:6px 16px 40px}
+footer p{margin:6px 0;max-width:80ch}
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  section.card{padding:20px 16px;border-radius:18px}
+  .tiles,.trust{grid-template-columns:1fr 1fr}
+  .tiles .tile:first-child,.trust .tile:first-child{grid-column:1/-1}
+  .tl li{grid-template-columns:18px minmax(0,1fr)}
+  .tl time{grid-column:2;grid-row:1}
+  .tl .d{grid-column:1;grid-row:1/3}
+  .tl .c{grid-column:2}
+  .find{margin-left:0;max-width:none}
+  .res button{grid-template-columns:56px minmax(0,1fr) 40px}
+  .res .sec{grid-column:2;grid-row:2}
+  .res .pp{grid-row:1/3;grid-column:3}
+  .hide-s{display:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .dots i.y{animation:pop .5s both}
+  @keyframes pop{from{scale:.4}to{scale:1}}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="w">
+    <div class="bar">
+      <a class="brand" href="#WBTN">희석주의보 <small>유상증자 확률 예보</small></a>
+      <form class="find" id="find" role="search" autocomplete="off">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4d3da8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="티커나 회사 이름 (예: WBTN, 웹툰)" aria-label="회사 찾기" aria-controls="res" aria-expanded="false" role="combobox" aria-autocomplete="list">
+        <div class="res" id="res" role="listbox" aria-label="찾은 회사"></div>
+      </form>
+    </div>
+    <div id="hero"></div>
+  </div>
+</header>
+<main class="w" id="app"></main>
+<footer class="w">
+  <p>정보를 주려고 만든 화면이에요. 특정 종목을 사거나 팔라고 권하지 않아요. 확률은 지난 공시로 시험한 결과이고, 앞으로도 같다고 약속하지 않아요.</p>
+  <p>숫자는 미국 증권거래위원회(SEC)에 회사가 낸 공시에서 가져왔어요. 2026년 12월 22일까지 나온 공시로 2026년 12월 24일에 계산했어요. 은행, 리츠, 스팩, 외국 회사용 보고서를 내는 회사는 빠져 있어요.</p>
+</footer>
+
+<script>
+/* ───── 자료 ───── */
+// 점수 구간마다 시험에서 실제로 일어난 비율 (점수를 만들 때 쓰지 않은 932곳, 보고서 5,414건)
+const BANDS=[
+ {lo:0,hi:.05,rows:2262,co:432,ev:32,rate:.0141,ci:[.0073,.0226]},
+ {lo:.05,hi:.1,rows:499,co:209,ev:35,rate:.0701,ci:[.0415,.1014]},
+ {lo:.1,hi:.15,rows:322,co:169,ev:44,rate:.1366,ci:[.0917,.189]},
+ {lo:.15,hi:.2,rows:144,co:103,ev:29,rate:.2014,ci:[.1282,.2838]},
+ {lo:.2,hi:.3,rows:290,co:162,ev:72,rate:.2483,ci:[.1825,.319]},
+ {lo:.3,hi:.418,rows:358,co:188,ev:124,rate:.3464,ci:[.2814,.4171]},
+ {lo:.418,hi:.6,rows:593,co:242,ev:308,rate:.5194,ci:[.4615,.5722]},
+ {lo:.6,hi:.8,rows:572,co:234,ev:353,rate:.6171,ci:[.5651,.6673]},
+ {lo:.8,hi:1,rows:374,co:130,ev:326,rate:.8717,ci:[.8243,.913]}];
+const LINE=.418;            // 주의보 기준 (시험 전에 고정한 문턱)
+const TOTAL=2352;           // 같은 날 점수를 매긴 회사 수
+const SECTORS=['바이오·제약','의료기기·의료서비스','소프트웨어·인터넷','전자·반도체','에너지·광업·유틸리티','소비재·유통·여가','금융·부동산','산업재·운송·기타'];
+const COLS=['k','t','n','s','c','f','e','a','p','cap','fl','liq','ocf','cx','debt','mo','n12','gc','no','s3','otc','fin'];
+const toObj=r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]]));
+// 첫 화면이 자료 파일을 기다리지 않도록 WBTN 한 줄은 여기에 둔다 (data.json의 같은 줄과 같은 값)
+const WBTN=toObj(['WBTN','WBTN','WEBTOON Entertainment Inc.',7,1997859,'2026-11-09','2026-09-30','0001997859-26-000099',.1559,1313029162,154600000,561695000,-4254000,8179000,0,36,1,0,0,0,0,[]]);
+// 공시 원문을 읽어 따로 확인한 회사만 자세한 화면이 나온다
+const E='https://www.sec.gov/Archives/edgar/data/1997859/';
+const DEEP={WBTN:{
+  ko:'웹툰 엔터테인먼트',alias:'네이버웹툰',sector:'미디어·콘텐츠',rank:926,
+  doc:E+'000199785926000099/wbtn-20260930.htm',
+  lead:'현금 5.6억 달러에 빚이 없어 급하게 주식을 팔 처지는 아니에요. 올해 1월 디즈니에 새 주식을 판 기록과 조금씩 새는 영업 현금이 점수를 올렸어요.',
+  ghost:{p:.077,label:'디즈니 투자를 빼고 계산하면 8점'},
+  q:[['2024-06-30',572305000,-1462000],['2024-09-30',585516000,4145000],['2024-12-31',572402000,-8656000],['2025-03-31',550136000,-18652000],['2025-06-30',581546000,5701000],['2025-09-30',584575000,16529000],['2025-12-31',581806000,7638000],['2026-03-31',594852000,-11847000],['2026-06-30',583145000,-6250000],['2026-09-30',548438000,6205000]],
+  cash:548438000,deposit:13257000,ttmOcf:-4254000,ttmRev:1352798000,
+  shNow:135730939,sh1y:130727747,shIpo:126886102,disneySh:2666757,disneyUsd:32774443.53
+}};
+const TYPES={T1:'공모·직접 발행',T2:'워런트 붙은 발행',T3:'시장에서 조금씩 팔기(ATM)',T4:'약정 매각',T5:'전환사채·전환우선주',T6:'사모 발행',T7:'워런트 값 낮추기'};
+const DATA_URL='';   // 비우면 회사 찾기 없이 자세한 화면이 있는 회사만 보여 준다
+let ROWS=null,BYKEY=null,loadErr=false;
+
+/* ───── 작은 도구 ───── */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const comma=n=>Math.round(n).toLocaleString('ko-KR');
+function usd(v){            // 5.62억 달러, 3,277만 달러
+  const a=Math.abs(v);
+  if(a>=1e10)return (a/1e8).toFixed(0).replace(/\B(?=(\d{3})+$)/g,',')+'억 달러';
+  if(a>=1e9)return (a/1e8).toFixed(1)+'억 달러';
+  if(a>=1e8)return (a/1e8).toFixed(2)+'억 달러';
+  if(a>=1e4)return comma(a/1e4)+'만 달러';
+  return comma(a)+'달러';
+}
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
+const band=p=>BANDS.find((b,i)=>p<=b.hi||i===BANDS.length-1);
+const pts=p=>Math.round(p*100);
+const pct=r=>Math.max(1,Math.round(r*100));
+const bandName=b=>`${Math.round(b.lo*100)}~${Math.round(b.hi*100)}점`;
+const folder=o=>`https://www.sec.gov/Archives/edgar/data/${o.c}/${o.a.replace(/-/g,'')}/`;
+
+/* ───── 막대 그림 하나로 세 군데에 쓴다 ───── */
+function chart(o){
+  const span=o.max-o.min,zero=(0-o.min)/span*100,n=o.items.length,H=o.h||200;
+  const y=o.ticks.map(t=>`<span style="bottom:${(t.v-o.min)/span*100}%">${t.t}</span>`).join('');
+  const g=o.ticks.map(t=>`<i class="g${t.v===0?' z':''}" style="bottom:${(t.v-o.min)/span*100}%"></i>`).join('');
+  const cols=o.items.map((it,i)=>{
+    const h=Math.abs(it.v)/span*100,neg=it.v<0,bot=neg?zero-h:zero;
+    const cap=it.cap?`<span class="v${it.on?' on':''}" style="${neg?`top:calc(${100-bot}% + 3px)`:`bottom:calc(${bot+h}% + 3px)`}">${it.cap}</span>`:'';
+    const flag=it.flag?`<span class="flag" style="bottom:calc(${bot+h}% + 30px)">${esc(it.flag)}</span>`:'';
+    return `<button type="button" class="col${it.on?' sel':''}" data-tip="${esc(it.tip)}" aria-label="${esc(it.tip)}"><span class="b ${it.cls||''}${neg?' neg':''}" style="bottom:${bot}%;height:${h}%"></span>${cap}${flag}</button>`}).join('');
+  const dv=o.divider?`<div class="dv" style="left:${o.divider.after/n*100}%"><span>${o.divider.label}</span></div>`:'';
+  const xs=o.bounds?`<div class="ch-x bd">${o.bounds.map((t,i)=>`<span style="left:${i/n*100}%">${t}</span>`).join('')}</div>`
+                   :`<div class="ch-x">${o.items.map(it=>`<span>${it.x}${it.x2?`<small>${it.x2}</small>`:''}</span>`).join('')}</div>`;
+  const first=(o.items.find(it=>it.on)||o.items[n-1]).tip;
+  return `<div class="ch" role="group" aria-label="${esc(o.label)}"><div class="ch-y" aria-hidden="true">${y}</div><div class="ch-p" style="height:${H}px">${g}<div class="ch-c">${cols}</div>${dv}</div>${xs}${o.axis?`<p class="ax">${o.axis}</p>`:''}<p class="ch-r" aria-live="polite">${esc(first)}</p></div>`;
+}
+document.addEventListener('pointerover',e=>pick(e.target.closest('.col')));
+document.addEventListener('focusin',e=>pick(e.target.closest('.col')));
+document.addEventListener('click',e=>pick(e.target.closest('.col')));
+function pick(c){
+  if(!c)return;const ch=c.closest('.ch');
+  ch.querySelectorAll('.col.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+  ch.querySelector('.ch-r').textContent=c.dataset.tip;
+}
+
+/* ───── 화면 ───── */
+function hero(o,d){
+  const b=band(o.p),n=pct(b.rate),on=o.p>LINE;
+  const who=`<div class="who"><span class="tk">${esc(o.t||'티커 없음')}</span><span class="nm">${esc(d?`${d.ko} · ${d.alias}`:o.n)}</span><span class="sc">${esc(d?d.sector:SECTORS[o.s])}</span></div>`;
+  const lead=d?d.lead:(on?'지금 재무 상태와 공시 기록이, 1년 안에 주식을 크게 늘린 회사들과 닮았어요.':'지금 재무 상태와 공시 기록으로는 주의보 기준에 못 미쳐요. 안전하다는 뜻은 아니에요.');
+  $('hero').innerHTML=`<div class="hero"><div>${who}
+    <p class="eyebrow">앞으로 1년 안에 유상증자 등으로 주식 수가 크게 늘 확률</p>
+    <div class="big"><strong><small>약</small>${n}%</strong>
+      <div class="pill${on?' on':''}"><b>${on?'주의보':'주의보 없음'}</b><span>위험 점수 ${pts(o.p)}점 · 주의보 기준 42점</span></div></div>
+    <p class="lead">${esc(lead)}</p>
+    <p>점수가 비슷했던 보고서 100건 가운데 ${n}건에서, 1년 안에 새 자금조달 소식이 나오고 주식 수가 10% 넘게 늘었어요. 시험 자료의 오차를 생각하면 ${pct(b.ci[0])}~${pct(b.ci[1])}%로 보는 편이 안전해요.</p>
+    <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${d?d.doc:folder(o)}" rel="noopener">보고서 원문</a></p></div>
+    <div><div class="dots" role="img" aria-label="점 100개 중 ${n}개가 밝은 색">${Array.from({length:100},(_,i)=>`<i${i<n?` class="y" style="animation-delay:${i*12}ms"`:''}></i>`).join('')}</div>
+    <p class="dcap">비슷한 점수의 보고서 100건 중 밝은 ${n}건</p></div></div>`;
+}
+
+function ladder(o,d){
+  const cur=BANDS.indexOf(band(o.p)),gi=d&&d.ghost?BANDS.indexOf(band(d.ghost.p)):-1;
+  const items=BANDS.map((b,i)=>({v:b.rate*100,cap:pct(b.rate)+'%',on:i===cur,
+    cls:(i===cur?'s':b.lo>=LINE?'hs':'')+(i===gi?' ghost':''),flag:i===cur?`${o.t||'이 회사'} ${pts(o.p)}점`:'',
+    tip:`${bandName(b)}: 보고서 ${comma(b.rows)}건 중 ${comma(b.ev)}건(${(b.rate*100).toFixed(1)}%)에서 일어났어요. 회사 ${comma(b.co)}곳, 오차 범위 ${pct(b.ci[0])}~${pct(b.ci[1])}%`}));
+  const rank=d?d.rank:(ROWS?ROWS.findIndex(r=>r.k===o.k)+1:0);
+  return `<section class="card"><h2>${pts(o.p)}점은 어디쯤일까요</h2>
+  <p>재무와 공시 단서 21가지를 합쳐 0~100점으로 매겨요. 점수가 높은 칸일수록 실제로 주식 수가 크게 늘어난 비율도 높았어요.${rank?` 같은 날 계산한 ${comma(TOTAL)}곳 가운데 ${comma(rank)}번째로 높은 점수예요.`:''}</p>
+  ${chart({label:'점수 구간별 실제로 일어난 비율',items,min:0,max:100,h:230,ticks:[0,25,50,75,100].map(v=>({v,t:v+'%'})),divider:{after:6,label:'주의보 기준 42점'},bounds:[0,5,10,15,20,30,42,60,80,100],axis:'위험 점수 (칸 너비는 같게 그렸어요)'})}
+  <ul class="key" style="margin-top:12px"><li><i class="sw s"></i>지금 보는 회사</li><li><i class="sw"></i>주의보 기준 아래</li><li><i class="sw hs"></i>주의보 구간</li>${gi>=0?`<li><i class="sw g"></i>${esc(d.ghost.label)}</li>`:''}</ul>
+  <details><summary>표로 보기</summary><div class="x"><table><thead><tr><th>점수 구간</th><th class="n">보고서</th><th class="n">일어난 건</th><th class="n">실제 비율</th><th class="n">오차 범위</th></tr></thead><tbody>${BANDS.map(b=>`<tr><td>${bandName(b)}</td><td class="n">${comma(b.rows)}</td><td class="n">${comma(b.ev)}</td><td class="n">${(b.rate*100).toFixed(1)}%</td><td class="n">${pct(b.ci[0])}~${pct(b.ci[1])}%</td></tr>`).join('')}</tbody></table></div></details></section>`;
+}
+
+function whyWbtn(o,d){
+  return `<section class="card"><h2>점수를 올린 것 둘, 내린 것 셋</h2>
+  <p>하나씩 바꿔 계산해 보니 점수를 움직인 것은 아래 다섯 가지였어요.</p>
+  <div class="two"><div class="grp up"><h3><i class="sw h"></i>점수를 올렸어요</h3><ul>
+    <li><b>지난 1년에 새 주식을 팔았어요</b><span>2026년 1월 8일, 디즈니 자회사에 ${comma(d.disneySh)}주(약 2%)를 ${usd(d.disneyUsd)}에 팔았어요. 같은 날 새 만화 플랫폼을 함께 만드는 계약도 맺어서, 돈이 급해서라기보다 제휴 투자에 가까워 보여요.</span><em>이 한 건을 빼면 16점이 8점으로, 확률 칸은 20%에서 7%로</em> <a class="sm" href="${E}000199785926000004/wbtn-20260108.htm" rel="noopener">공시 원문</a></li>
+    <li><b>영업에서 현금이 조금 나갔어요</b><span>최근 1년 영업 현금흐름이 -${usd(d.ttmOcf)}예요. 같은 기간 매출 ${usd(d.ttmRev)}의 0.3%라 크기는 작지만, 나갔다는 사실만으로 점수가 올라요.</span><em>들어온 해였다면 약 7점 (참고 계산)</em></li>
+  </ul></div>
+  <div class="grp"><h3><i class="sw"></i>점수를 내렸어요</h3><ul>
+    <li><b>쓸 수 있는 현금이 ${usd(o.liq)}</b><span>현금 ${usd(d.cash)}에 정기예금 ${usd(d.deposit)}을 더한 값이에요. 지금처럼 쓰면 3년 넘게 버텨요.</span></li>
+    <li><b>1년 안에 갚을 빚이 없어요</b><span>9월 말 재무상태표에 빌린 돈이 없어요. 사무실 임차료처럼 나눠 내는 약속은 따로 있어요.</span></li>
+    <li><b>주식을 팔 준비를 해 두지 않았어요</b><span>언제든 새 주식을 팔 수 있게 미리 내는 등록 서류(S‑3)가 없어요. 거래소 경고나 워런트, 전환사채도 없어요.</span></li>
+  </ul></div></div>
+  <p class="sm dim" style="margin-top:14px">네이버가 59.7%, 라인야후가 23.3%를 갖고 있어요(2026년 4월 10일). 시장에 풀린 주식의 값은 ${usd(o.fl)}이고 회사 전체 값은 약 ${usd(o.cap)}예요. 회사 크기는 점수를 거의 움직이지 않았어요.</p></section>`;
+}
+
+function whyAuto(o){
+  const burn=o.ocf<0,need=Math.max(0,o.debt-o.liq-1.5*(o.ocf-Math.abs(o.cx)));
+  const up=[],dn=[];
+  (burn?up:dn).push(burn?`<b>영업에서 현금이 나갔어요</b><span>최근 1년 영업 현금흐름이 -${usd(o.ocf)}예요.</span>`:`<b>영업에서 현금이 들어왔어요</b><span>최근 1년 영업 현금흐름이 +${usd(o.ocf)}예요.</span>`);
+  if(need>0)up.push(`<b>18개월 안에 돈이 모자라요</b><span>쓸 수 있는 현금 ${usd(o.liq)}, 1년 안에 갚을 빚 ${usd(o.debt)}. 지금처럼 쓰면 ${usd(need)}가 모자라요.${o.mo<36?` 약 ${Math.round(o.mo)}개월 버틸 수 있어요.`:''}</span>`);
+  else dn.push(`<b>18개월을 버틸 돈이 있어요</b><span>쓸 수 있는 현금 ${usd(o.liq)}, 1년 안에 갚을 빚 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 약 ${Math.round(o.mo)}개월 버텨요.`:' 지금처럼 써도 3년 넘게 버텨요.'}</span>`);
+  if(o.s3||o.n12)up.push(`<b>주식을 팔 준비가 돼 있어요</b><span>${[o.s3?'새 주식을 팔 수 있게 미리 내는 등록 서류(S‑3)가 있어요.':'',o.n12?`지난 1년에 자금조달을 ${o.n12}번 했어요.`:''].filter(Boolean).join(' ')}</span>`);
+  else dn.push('<b>주식을 팔 준비를 해 두지 않았어요</b><span>최근 등록 서류나 자금조달 기록이 없어요.</span>');
+  if(o.gc)up.push('<b>회사가 스스로 위험을 적었어요</b><span>보고서에 "계속 영업할 수 있을지 의심된다"는 문구가 있어요.</span>');
+  if(o.no)up.push('<b>거래소 경고를 받았어요</b><span>상장 유지 기준에 못 미친다는 통지를 받았어요.</span>');
+  const li=a=>a.length?a.map(x=>`<li>${x}</li>`).join(''):'<li><span>해당하는 것이 없어요.</span></li>';
+  const fin=o.fin.length?`<div class="alert"><b>보고서 뒤에 이미 발행 소식이 나왔어요.</b> ${[...new Map(o.fin.map(f=>[f[0]+f[1],f])).values()].map(f=>`${day(f[0])} ${TYPES[f[1]]||f[1]}`).join(', ')}</div>`:'';
+  return `<section class="card"><h2>점수를 올린 것과 내린 것</h2>
+  <p>보고서와 공시 목록에서 기계로 읽은 값이에요. 원문을 사람이 따로 확인한 회사는 아니에요.</p>${fin}${o.otc?'<div class="alert">거래소에서 빠졌거나 장외에서 거래되는 회사예요.</div>':''}
+  <div class="two"><div class="grp up"><h3><i class="sw h"></i>점수를 올렸어요</h3><ul>${li(up)}</ul></div><div class="grp"><h3><i class="sw"></i>점수를 내렸어요</h3><ul>${li(dn)}</ul></div></div>
+  <p class="sm dim" style="margin-top:14px">회사 전체 값은 약 ${usd(o.cap)}, 시장에 풀린 주식의 값은 ${usd(o.fl)}예요. 1년 안에 갚을 빚은 회사마다 적는 이름이 달라 0으로 잡힌 곳이 있을 수 있어요.</p></section>`;
+}
+
+function cashWbtn(o,d){
+  const lab=e=>{const[y,m]=e.split('-');return{x:+m+'월',x2:(m==='06'&&y==='2024')||m==='03'?y:''}};
+  const cash=d.q.map(([e,c],i)=>({v:c/1e8,cls:'os',cap:i===d.q.length-1?(c/1e8).toFixed(2)+'억':'',on:i===d.q.length-1,...lab(e),tip:`${day(e)}: 가진 현금 ${usd(c)}`}));
+  const flow=d.q.map(([e,,f],i)=>({v:f/1e4,cls:f<0?'k':'o',cap:i===d.q.length-1?'+'+comma(f/1e4)+'만':'',on:i===d.q.length-1,...lab(e),tip:`${day(e)}에 끝난 석 달: 영업에서 ${f<0?usd(f)+'를 썼어요':usd(f)+'를 벌었어요'}`}));
+  return `<section class="card"><h2>현금은 상장 때 그대로예요</h2>
+  <p>2024년 6월 상장으로 들어온 돈이 2년 넘게 거의 줄지 않았어요. 영업 현금은 분기마다 들어왔다 나갔다 하는데, 많아야 현금의 3%쯤이에요.</p>
+  <div class="tiles"><div class="tile"><span>쓸 수 있는 현금</span><b>${usd(o.liq)}</b><i>2026년 9월 말</i></div><div class="tile"><span>최근 1년 영업 현금</span><b>-${usd(d.ttmOcf)}</b><i>매출의 0.3%</i></div><div class="tile"><span>1년 안에 갚을 빚</span><b>0</b><i>2026년 9월 말</i></div></div>
+  <h3>분기 말에 가진 현금</h3>
+  <ul class="key"><li><i class="sw os"></i>회사 돈: 가진 돈</li></ul>
+  ${chart({label:'분기 말 현금',items:cash,min:0,max:6,h:170,ticks:[0,2,4,6].map(v=>({v,t:v?v+'억':'0'})),axis:'단위: 달러'})}
+  <h3>분기마다 영업에서 벌거나 쓴 현금</h3>
+  <ul class="key"><li><i class="sw o"></i>회사 돈: 번 돈</li><li><i class="sw k"></i>쓴 돈</li></ul>
+  ${chart({label:'분기별 영업 현금흐름',items:flow,min:-2000,max:2000,h:190,ticks:[-2000,-1000,0,1000,2000].map(v=>({v,t:v?(v>0?'+':'')+comma(v)+'만':'0'})),axis:'단위: 달러'})}
+  <details><summary>표로 보기</summary><div class="x"><table><thead><tr><th>분기 말</th><th class="n">현금</th><th class="n">석 달 영업 현금</th></tr></thead><tbody>${d.q.map(([e,c,f])=>`<tr><td>${day(e)}</td><td class="n">${usd(c)}</td><td class="n">${f<0?'-':'+'}${usd(f)}</td></tr>`).join('')}</tbody></table></div></details>
+  <div class="alert"><b>보고서 뒤에 나간 큰돈이 있어요.</b> 11월 26일에 게임 개발사 인수 대금 1,000억 원(9월 말 환율로 약 7,360만 달러)을 현금으로 냈어요. 이 돈을 빼도 쓸 수 있는 현금은 약 4.9억 달러예요(어림).</div></section>`;
+}
+
+function sharesWbtn(o,d){
+  const g=d.shNow/d.sh1y-1,a=d.disneySh/d.sh1y,b=g-a,S=12;
+  return `<section class="card"><h2>주식 수는 1년 동안 ${(g*100).toFixed(1)}% 늘었어요</h2>
+  <p>이 화면이 말하는 "크게 늘었다"는 1년에 10%를 넘는 경우예요. 내 몫이 9% 넘게 줄어드는 크기예요. 웹툰은 그 선의 40%쯤이에요.</p>
+  <div class="meter" role="img" aria-label="1년 주식 수 증가 ${(g*100).toFixed(1)}%, 기준 10%"><i class="a" style="left:0;width:${a*100/S*100}%"></i><i class="b" style="left:${a*100/S*100}%;width:${b*100/S*100}%"></i><u style="left:${10/S*100}%"><span>10% 선</span></u><em style="left:0;translate:0 0">0%</em><em style="left:${g*100/S*100}%">${(g*100).toFixed(1)}%</em></div>
+  <ul class="rows"><li><i class="sw e"></i><span>디즈니에 판 새 주식 ${comma(d.disneySh)}주</span><b>+${(a*100).toFixed(1)}%</b></li><li><i class="sw es"></i><span>직원 주식 보상 등 ${comma(d.shNow-d.sh1y-d.disneySh)}주</span><b>+${(b*100).toFixed(1)}%</b></li></ul>
+  <p class="sm dim" style="margin-top:12px">${comma(d.sh1y)}주(2025년 9월 말)에서 ${comma(d.shNow)}주(2026년 9월 말)가 됐어요. 10%를 넘으려면 1년에 약 ${comma(d.sh1y*.1/1e4)}만 주가 늘어야 해요. 상장 직후(2024년 6월 말)와 견주면 2년 3개월 동안 ${((d.shNow/d.shIpo-1)*100).toFixed(1)}% 늘었어요.</p></section>`;
+}
+
+function timelineWbtn(){
+  const L=[
+   ['e','2026년 1월 8일','디즈니에 새 주식을 팔았어요','새 주식','2,666,757주를 3,277만 달러에 팔았고, 같은 날 새 디지털 만화 플랫폼을 함께 만드는 계약을 맺었어요.',E+'000199785926000004/wbtn-20260108.htm'],
+   ['k','2026년 8월 14일','게임 개발사 지분을 처음 샀어요','나간 돈','웹툰 원작 게임을 만드는 한국 회사 RI Games Holdings의 지분 19.99%를 약 500억 원(3,530만 달러)에 샀어요.',E+'000199785926000087/wbtn-20260810.htm'],
+   ['','2026년 11월 9일','3분기 보고서를 냈어요','점수 기준','이 화면의 점수는 이 보고서로 계산했어요. 회사는 가진 현금으로 앞으로 12개월 이상 버틸 수 있다고 적었어요.',E+'000199785926000099/wbtn-20260930.htm'],
+   ['k','2026년 11월 26일','게임 개발사 지분을 60%로 늘렸어요','보고서 뒤 · 나간 돈','남은 6,001주를 약 1,000억 원에 현금으로 샀어요. 9월 말 현금에는 아직 빠지지 않은 돈이에요.',E+'000199785926000102/wbtn-20261126.htm'],
+   ['o','2030년 6월까지','새 주식이 나올 수 있는 약속이 남아 있어요','앞으로 볼 것','게임 회사를 판 쪽이 요청하면 최대 500억 원(약 3,680만 달러)을 더 넣어야 해요. 게임 회사 매출이 2,500억 원 이상이 되면 남은 지분을 1,000억 원 이상에 사 줘야 하고, 그 일부를 웹툰 주식으로 줄 수 있어요. 주주 승인 없이 줄 수 있는 주식은 발행 주식의 19.9%까지예요. 매출은 빨라야 게임 출시일이나 2027년 1월부터 세요. 이와 별도로 네이버와 함께 만든 콘텐츠 투자 펀드에 2027년 8월부터 3년 동안 해마다 1,000만 달러를 넣기로 했어요.',E+'000199785926000099/wbtn-20260930.htm']];
+  return `<section class="card"><h2>공시로 본 올해의 돈과 주식</h2>
+  <p>보고서가 나온 뒤에 생긴 일은 점수에 아직 들어 있지 않아요.</p>
+  <ol class="tl">${L.map(([c,t,h,tag,p,u])=>`<li class="${c}"><time>${t}</time><span class="d"></span><div class="c"><b>${h}<span class="tag">${tag}</span></b><p>${p} <a href="${u}" rel="noopener">원문</a></p></div></li>`).join('')}</ol></section>`;
+}
+
+function trust(d){
+  return `<section class="card"><h2>이 예보는 얼마나 맞았나요</h2>
+  <p>점수를 만들 때 쓰지 않은 미국 회사 932곳의 보고서 5,414건으로 시험했어요. 주의보가 뜬 뒤 1년 동안 실제로 어떻게 됐는지 셌어요.</p>
+  <div class="trust"><div class="tile"><span>주의보가 맞은 비율 (정밀도)</span><b>64%</b><i>주의보 100번 중 64번은 실제로 일어났어요</i></div><div class="tile"><span>미리 잡아낸 비율 (재현율)</span><b>75%</b><i>실제로 일어난 일 4건 중 3건</i></div><div class="tile"><span>아무 회사나 찍으면</span><b>24%</b><i>시험한 보고서 전체의 평균</i></div></div>
+  <ul class="note">
+    <li><b>확률 숫자는 주의보만큼 단단하지 않아요.</b> 주의보 기준(42점)은 합격선을 미리 정해 두고 시험했지만, 칸마다의 확률은 그 시험에서 나온 실제 비율을 그대로 옮긴 거예요.</li>
+    <li><b>작은 발행은 세지 않아요.</b> 새 자금조달 소식이 있고 주식 수가 10% 넘게 늘어야 "일어났다"고 쳐요.</li>
+    ${d?'<li><b>웹툰 같은 회사는 따로 시험하지 못했어요.</b> 큰 주주 둘이 80% 넘게 가진 회사만 모아 본 적은 없어요. 15~20점 칸은 보고서가 144건뿐이라 오차도 커요.</li>':''}
+    <li><b>누가 할지는 보여도 언제 할지는 잘 안 보여요.</b> 기간을 한 달로 줄이면 정밀도가 7%까지 떨어졌어요.</li>
+    <li><b>주가가 떨어진다는 뜻이 아니에요.</b> 주의보가 없다고 안전한 것도 아니에요. 돈이 넉넉한데도 주식을 파는 회사는 못 맞혀요.</li>
+    <li>시험한 회사들은 6개월 시험에 한 번 쓴 적이 있어 완전히 새로운 시험은 아니에요. 오늘 저장한 점수로 2027년 말에 다시 채점해요.</li>
+  </ul></section>`;
+}
+
+function others(o){
+  if(!DATA_URL)return '';
+  if(loadErr)return '<section class="card"><h2>다른 회사도 찾아보세요</h2><p>회사 목록을 불러오지 못했어요. 화면을 새로 고치면 다시 시도해요.</p></section>';
+  if(!ROWS)return '<section class="card"><h2>다른 회사도 찾아보세요</h2><p class="dim">회사 목록을 불러오는 중이에요.</p></section>';
+  const top=ROWS.filter(r=>!r.otc&&!r.fin.length&&r.t&&r.k!==o.k).slice(0,5);
+  return `<section class="card"><h2>다른 회사도 찾아보세요</h2>
+  <p>맨 위 찾기 칸에 티커나 회사 이름을 넣으면 ${comma(TOTAL)}곳을 같은 방법으로 볼 수 있어요. 아래는 지금 점수가 가장 높은 다섯 곳이에요. 보고서 뒤에 이미 발행 소식이 나온 곳과 장외 종목은 뺐어요.</p>
+  <div class="x"><table><thead><tr><th>티커</th><th>회사</th><th class="hide-s">섹터</th><th class="n">점수</th><th class="n">확률</th></tr></thead><tbody>${top.map(r=>`<tr class="go" data-k="${esc(r.k)}"><td><a href="#${esc(r.k)}"><b>${esc(r.t)}</b></a></td><td>${esc(r.n)}</td><td class="hide-s">${SECTORS[r.s]}</td><td class="n">${pts(r.p)}</td><td class="n">약 ${pct(band(r.p).rate)}%</td></tr>`).join('')}</tbody></table></div>
+  ${o.k!=='WBTN'?'<p><a href="#WBTN">네이버웹툰(WBTN)으로 돌아가기</a></p>':''}</section>`;
+}
+
+function render(){
+  const k=(location.hash.slice(1)||'WBTN').toUpperCase();
+  let o=k==='WBTN'?WBTN:BYKEY&&BYKEY.get(k);
+  if(!o){
+    if(DATA_URL&&!ROWS&&!loadErr){$('hero').innerHTML='<p style="margin-top:30px">회사 자료를 불러오는 중이에요.</p>';$('app').innerHTML='';return}
+    $('hero').innerHTML=`<div class="hero"><div><p class="lead" style="margin-top:20px">${esc(k)} 화면은 아직 없어요.</p><p><a href="#WBTN" style="color:#fff">네이버웹툰 보기</a></p></div></div>`;
+    $('app').innerHTML=others({k:''});return;
+  }
+  const d=DEEP[o.k];
+  hero(o,d);
+  $('app').innerHTML=`<ul class="key" aria-label="색 읽는 법"><li><b>색 읽는 법</b></li><li><i class="sw s"></i>지금 보는 회사</li><li><i class="sw h"></i>주의</li>${d?'<li><i class="sw o"></i><i class="sw os"></i>회사 돈: 번 돈, 가진 돈</li><li><i class="sw e"></i>밖에서 구한 돈: 새로 낸 주식</li><li><i class="sw k"></i>쓴 돈</li>':''}</ul>`
+    +ladder(o,d)+(d?whyWbtn(o,d)+cashWbtn(o,d)+sharesWbtn(o,d)+timelineWbtn():whyAuto(o))+trust(d)+others(o);
+  document.title=(d?d.alias:o.t||o.n)+' 유증 확률';
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const r=e.target.closest('tr.go');if(r&&!e.target.closest('a'))location.hash=r.dataset.k});
+
+/* ───── 찾기 ───── */
+const q=$('q'),res=$('res');let hits=[],cur=-1;
+function search(){
+  const s=q.value.trim().toUpperCase();
+  if(!s){close();return}
+  if(!ROWS){res.innerHTML=`<p>${loadErr?'회사 목록을 불러오지 못했어요.':'회사 목록을 불러오는 중이에요.'}</p>`;open();return}
+  const ko=r=>DEEP[r.k]?DEEP[r.k].ko+DEEP[r.k].alias:'';
+  const a=ROWS.filter(r=>r.t.startsWith(s)||ko(r).includes(s)),b=ROWS.filter(r=>!a.includes(r)&&r.n.toUpperCase().includes(s));
+  hits=a.sort((x,y)=>x.t.length-y.t.length).concat(b).slice(0,8);cur=-1;
+  res.innerHTML=hits.length?hits.map((r,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(r.t||'-')}</b><span>${esc(DEEP[r.k]?DEEP[r.k].ko+' · '+DEEP[r.k].alias:r.n)}</span><span class="sec">${DEEP[r.k]?DEEP[r.k].sector:SECTORS[r.s]}</span><span class="pp">${pct(band(r.p).rate)}%</span></button>`).join('')
+    :'<p>찾는 회사가 없어요. 큰 회사와 은행, 리츠, 외국 회사는 빠져 있어요.</p>';
+  open();
+}
+const open=()=>{res.classList.add('on');q.setAttribute('aria-expanded','true')};
+const close=()=>{res.classList.remove('on');q.setAttribute('aria-expanded','false')};
+function go(i){const r=hits[i];if(!r)return;q.value='';close();q.blur();location.hash=r.k}
+q.addEventListener('input',search);
+q.addEventListener('focus',()=>{if(q.value.trim())search()});
+q.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){close();return}
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+  e.preventDefault();if(!hits.length)return;
+  cur=(cur+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
+  res.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('cur',i===cur));
+});
+$('find').addEventListener('submit',e=>{e.preventDefault();go(cur<0?0:cur)});
+res.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.addEventListener('click',e=>{if(!e.target.closest('#find'))close()});
+
+/* ───── 시작 ───── */
+render();
+if(DATA_URL)fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  ROWS=j.rows.map(toObj);BYKEY=new Map(ROWS.map(r=>[r.k.toUpperCase(),r]));render();
+}).catch(()=>{loadErr=true;render()});
+else $('find').hidden=true;
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
