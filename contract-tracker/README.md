@@ -124,7 +124,7 @@ GitHub 자동 실행은 `.github/workflows/bigmoney.yml`입니다. main에 병�
 
 | 이름 | 종류 | 값 |
 |---|---|---|
-| `SEC_USER_AGENT` | Variable | SEC가 요구하는 연락처. 이미 `SEC_UA`가 있으면 그것을 씀 |
+| `SEC_USER_AGENT` | Variable | SEC가 요구하는 연락처(선택). 없으면 `SEC_UA`, 그것도 없으면 일반 주소를 씀 |
 | `NOTIFY_ENABLED` | Variable | `true` |
 | `TELEGRAM_BOT_TOKEN` | Secret | BotFather가 준 봇 토큰 |
 | `TELEGRAM_CHAT_ID` | Secret | 알림을 받을 대화방 번호 |

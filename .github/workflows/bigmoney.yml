@@ -1,7 +1,7 @@
 # 큰돈 추적과 주식 발행(10곳), 실적 급증(505곳): 새 공시를 받아 앱 자료를 고치고, 새로 생긴 것만 알린다 (AI 토큰 0)
 # 주의: GitHub의 예약 실행은 몇 분에서 몇십 분 늦거나 가끔 한 번 건너뛴다. 건너뛰어도 다음 실행 때 빠짐없이 따라잡는다.
 # 저장소에 60일 동안 아무 변화가 없으면 GitHub가 예약 실행을 끈다. 예약은 기본 브랜치(main)에 있을 때만 돈다.
-# 필요한 값: 변수 SEC_USER_AGENT(없으면 SEC_UA), NOTIFY_ENABLED / 비밀값 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+# 필요한 값: 변수 NOTIFY_ENABLED(true일 때만 보냄), SEC_USER_AGENT(SEC에 알리는 연락처, 없으면 일반 주소) / 비밀값 TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 name: bigmoney
 on:
   schedule:
@@ -26,7 +26,7 @@ defaults:
     working-directory: contract-tracker
 env:
   PYTHONPATH: src
-  SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || vars.SEC_UA }}
+  SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || vars.SEC_UA || 'bigmoney-data-check admin@example.com' }}
   NOTIFY_ENABLED: ${{ vars.NOTIFY_ENABLED || 'false' }}
   RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 jobs:
