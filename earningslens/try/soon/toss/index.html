@@ -3348,8 +3348,9 @@ const ALLC=[...ORDER.map(k=>({tk:k,deep:1,ko:DATA[k].ko.replace(/\s*\(.*\)$/,'')
 const revOf=c=>{if(!c.deep){const Q=S5BY[c.tk].Q||[],q=Q[Q.length-1];return q&&q[3]||0}const o=((window.V4||{})[c.tk]||{}).hook||{},R=o.rows||[],m=/^매출 \$([\d.,]+)([TBM])/.exec(((((o.last||{}).cols||[])[0]||{}).items||[{}])[0].t||'')||/\$([\d.,]+)([TBM])/.exec((R[R.length-1]||{}).revt||'');return m?+m[1].replace(/,/g,'')*{T:1e12,B:1e9,M:1e6}[m[2]]:0};
 ALLC.forEach(c=>{c.rev=revOf(c)});
 const BIG=[...ALLC].sort((a,b)=>b.rev-a.rev),bigT=v=>'$'+(v>=1e9?(v/1e9).toFixed(1)+'B':Math.round(v/1e6)+'M');
+const usDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}),rlLive=c=>!!c.next&&(dday(c.next)>=0||c.next>=usDay.format(new Date()));
 const C_BY=Object.fromEntries(ALLC.map(c=>[c.tk,c])),BYDATE=[...ALLC].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.deep||0)-(a.deep||0)||(a.tk<b.tk?-1:1)),
- SOON=ALLC.filter(c=>c.next&&dday(c.next)>=0).sort((a,b)=>a.next<b.next?-1:a.next>b.next?1:(b.ok?1:0)-(a.ok?1:0)||b.rev-a.rev),SECS=[...new Set(ALLC.map(c=>c.sec))].map(s=>[s,ALLC.filter(c=>c.sec===s).length]).sort((a,b)=>b[1]-a[1]);
+ SOON=ALLC.filter(rlLive).sort((a,b)=>a.next<b.next?-1:a.next>b.next?1:(b.ok?1:0)-(a.ok?1:0)||b.rev-a.rev),SECS=[...new Set(ALLC.map(c=>c.sec))].map(s=>[s,ALLC.filter(c=>c.sec===s).length]).sort((a,b)=>b[1]-a[1]);
 /* 검색: 기호가 똑같은 곳, 이름이 그 말로 시작하는 곳, 이름에 들어 있는 곳 차례 */
 const findAll=q=>{const k=hkey(q);if(!k)return[];
  return ALLC.map(c=>{const t=hkey(c.tk),n=[c.ko,c.name,...(ALIAS[c.tk]||'').split(' ')].filter(Boolean).map(hkey),all=hkey(ALIAS[c.tk]);
@@ -3370,7 +3371,7 @@ const Hits=({q})=>{const h=findAll(q);const[n,setN]=useState(20);
 const HS={toList:0,y:0,tab:'b',n:10,sec:'',q:'',seen:false};
 const TABS=[['b','큰 회사'],['r','최근 발표'],['s','곧 발표'],['c','업종별']];
 const List=()=>{const[,up]=useState(0);const set=o=>{Object.assign(HS,o);up(x=>x+1)};const{tab,n,sec}=HS;
- const src=tab==='b'?BIG:tab==='s'?SOON:tab==='c'?BYDATE.filter(c=>c.sec===sec):BYDATE,side=c=>tab==='b'?(c.rev?'매출 '+bigT(c.rev):''):tab==='s'?ddLabel(dday(c.next))+' · '+mdDay(c.next)+(c.ok?'':' 추정'):mdDay(c.date)+' 발표';
+ const src=tab==='b'?BIG:tab==='s'?SOON:tab==='c'?BYDATE.filter(c=>c.sec===sec):BYDATE,side=c=>tab==='b'?(c.rev?'매출 '+bigT(c.rev):''):tab==='s'?ddLabel(Math.max(0,dday(c.next)))+' · '+mdDay(c.next)+(c.ok?'':' 추정'):mdDay(c.date)+' 발표';
  return html`<section id="co-list" aria-label="회사 고르기"><h2 className="hm-h">회사 ${ALLC.length}곳</h2>
   <div className="hm-tabs" role="tablist" aria-label="보는 순서">${TABS.filter(t=>HS.v!==1||t[0]!=='c').map(([id,t])=>html`<button type="button" role="tab" key=${id} aria-selected=${tab===id} onClick=${()=>set({tab:id,n:10,sec:''})}>${t}</button>`)}</div>
   ${tab==='b'?html`<p className="hm-n">지난 분기에 매출이 컸던 순서예요.</p>`:tab==='s'?html`<p className="hm-n">‘추정’이 붙은 날짜는 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 거예요.</p>`:null}
@@ -3465,21 +3466,22 @@ HS.v=1;
 const RLN=10,RLMS=4000;
 const rlDay=c=>+c.next.slice(5,7)+'월 '+(+c.next.slice(8,10))+'일';
 const rlKo=c=>c.tm==='AMC'?'한국 다음 날 새벽':c.tm==='BMO'?'한국 그날 밤':'';
+const rlDD=c=>ddLabel(Math.max(0,dday(c.next)));
 const Roll=()=>{
- const L=SOON.filter(c=>dday(c.next)>=0).slice(0,RLN),[st,setSt]=useState({i:0,p:-1}),[open,setOpen]=useState(false),box=React.useRef(null),hold=React.useRef(false);
+ const L=SOON.filter(rlLive).slice(0,RLN),[st,setSt]=useState({i:0,p:-1}),[open,setOpen]=useState(false),box=React.useRef(null),hold=React.useRef(false);
  useEffect(()=>{if(open||L.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const t=setInterval(()=>{if(!hold.current&&!document.hidden)setSt(s=>({i:(s.i+1)%L.length,p:s.i}))},RLMS);return()=>clearInterval(t)},[open,L.length]);
  useEffect(()=>{if(!open)return;const f=e=>{if(box.current&&!box.current.contains(e.target))setOpen(false)},k=e=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('click',f);document.addEventListener('keydown',k);return()=>{document.removeEventListener('click',f);document.removeEventListener('keydown',k)}},[open]);
  if(!L.length)return null;
  const h=v=>()=>{hold.current=v},all=()=>{setOpen(false);Object.assign(HS,{tab:'s',n:10,sec:'',q:'',y:0,toList:1});if(location.hash.length>1)location.hash='';else dispatchEvent(new Event('rl-all'))};
- const line=(c,cls)=>html`<span key=${c.tk} className=${'rl-i '+cls} aria-hidden=${cls==='out'?'true':undefined}><b>${c.ko}</b><span className="rl-d">${rlDay(c)}${c.ok?'':html` <i>추정</i>`}</span><em>${ddLabel(dday(c.next))}</em></span>`;
+ const line=(c,cls)=>html`<span key=${c.tk} className=${'rl-i '+cls} aria-hidden=${cls==='out'?'true':undefined}><b>${c.ko}</b><span className="rl-d">${rlDay(c)}${c.ok?'':html` <i>추정</i>`}</span><em>${rlDD(c)}</em></span>`;
  const c=L[st.i%L.length],p=st.p>=0&&st.p!==st.i?L[st.p]:null;
- return html`<div className=${'rl'+(open?' open':'')} ref=${box} onMouseEnter=${h(true)} onMouseLeave=${h(false)} onFocus=${h(true)} onBlur=${h(false)}>
+ return html`<div className=${'rl'+(open?' open':'')} ref=${box} onMouseEnter=${h(true)} onMouseLeave=${h(false)} onFocus=${h(true)} onBlur=${h(false)} onTouchStart=${h(true)} onTouchEnd=${h(false)} onTouchCancel=${h(false)}>
   <div className="rl-b"><span className="rl-t">곧 발표</span>
    <button type="button" className="rl-w" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}>${p?line(p,'out'):null}${line(c,p?'in':'')}</button>
    <button type="button" className="rl-x" aria-expanded=${open} aria-label=${open?'목록 접기':'곧 발표하는 회사 모두 보기'} onClick=${()=>setOpen(!open)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-  ${open?html`<div className="rl-p"><p>발표가 가까운 순서 · 미국 날짜</p><ol>${L.map(c=>html`<li key=${c.tk}><button type="button" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}><em>${ddLabel(dday(c.next))}</em><b>${c.ko}</b><span>${rlDay(c)}${c.ok?'':html` <i>추정</i>`}${rlKo(c)?html`<small>${rlKo(c)}</small>`:null}</span></button></li>`)}</ol>
-   <p>‘추정’은 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 날짜예요.</p><button type="button" className="rl-a" onClick=${all}>${SOON.length}곳 모두 보기</button></div>`:null}</div>`};
+  ${open?html`<div className="rl-p"><p>발표가 가까운 순서 · 날짜는 미국 기준</p><ol>${L.map(c=>html`<li key=${c.tk}><button type="button" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}><em>${rlDD(c)}</em><b>${c.ko}</b><span>${rlDay(c)}${c.ok?'':html` <i>추정</i>`}${rlKo(c)?html`<small>${rlKo(c)}</small>`:null}</span></button></li>`)}</ol>
+   <p>‘추정’은 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 날짜예요.</p><button type="button" className="rl-a" onClick=${all}>발표 예정 ${SOON.length}곳 보기</button></div>`:null}</div>`};
 /* ----- 처음 화면 ----- */
 const RECENT=()=>(store.get('el-recent',[])||[]).filter(k=>C_BY[k]);
 const Home=()=>{
