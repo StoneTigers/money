@@ -1,0 +1,39 @@
+# "큰돈 추적" 설정. 매출 예측(scoring.yaml)과는 따로 쓴다.
+# 새 회사는 companies에 "- 티커" 한 줄만 더하면 된다. cik를 비우면 SEC 목록에서 찾는다.
+# ON, NO 같은 티커는 따옴표로 감싼다.
+version: 1
+out_dir: ../bigmoney/data
+big_pct_of_assets: 0.10     # 총자산의 10% 이상이면 "큰 돈" 표시
+quarters: 12                # 추이에 담을 분기 수
+
+companies:
+  - {ticker: RKLB, cik: "0001819994"}
+  - {ticker: CRWV, cik: "0001769628"}
+  - {ticker: IONQ, cik: "0001824920"}
+  - {ticker: ASTS, cik: "0001780312"}
+  - {ticker: LUNR, cik: "0001844452"}
+  - {ticker: RDW, cik: "0001819810"}
+  - {ticker: PL, cik: "0001836833"}
+  - {ticker: KTOS, cik: "0001069258"}
+  - {ticker: APLD, cik: "0001144879"}
+  - {ticker: BKSY, cik: "0001753539"}
+
+# 특정 회사만의 예외. 없어도 돌아간다. 2026년 12월에 최신 10-Q 원문과 대조해 정했다.
+overrides:
+  RKLB:
+    debt_sum: [LongTermDebt, LongTermDebtNoncurrent, LongTermDebtCurrent]   # LongTermDebt가 전환사채 한 줄에만 붙어 있다
+    notes: {total_debt: "전환사채와 장기 차입금 두 줄을 더한 값"}
+  CRWV:
+    notes:
+      purchase: "데이터센터 공사 약정만 들어 있음. 그 밖의 구매 약정은 꼬리표가 없음"
+      total_debt: "장부 금액이 아니라 갚아야 할 원금 기준"
+  IONQ:
+    notes: {purchase: "고객이 권리를 쓸 때만 생기는 조건부 구매 약정"}
+  ASTS:
+    exclude_tags: [RepaymentsOfConvertibleDebt, ProceedsFromConvertibleDebt]   # 주식을 팔아 전환사채를 되산 거래의 양쪽
+    notes: {debt_repaid: "새 주식을 팔아 되산 전환사채는 빠져 있음"}
+  LUNR:
+    notes: {debt_repaid: "외상값 담보 대출을 정리한 돈은 회사 고유 꼬리표라 빠져 있음"}
+  BKSY:
+    other_investing_is_capex: true   # 위성 제작비가 회사 고유 꼬리표라 투자 현금흐름 합계에서 거꾸로 구한다
+    notes: {capex: "위성 제작비 포함. 투자 현금흐름 합계에서 유가증권 매매를 빼서 구함"}

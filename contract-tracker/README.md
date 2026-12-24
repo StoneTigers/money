@@ -79,6 +79,18 @@ copy .env.example .env        (Mac, Linux는 cp)
 | `P12_DEFAULT` | 배울 과거도 없어 시작값 40%를 씀. 믿기 어려움 |
 | `NO_RPO` | 수주잔고를 밝히지 않아 승인된 계약으로만 계산 |
 
+## 큰돈 추적 자료 (매출 예측과 별개)
+
+`python -m c2r bigmoney`를 실행하면 저장소 최상위 `bigmoney/data/`에 `index.json`과 `{티커}.json`이 생깁니다. 한 회사만은 `--ticker RKLB`, 다른 폴더에 만들려면 `--out 폴더`입니다. SEC의 재무제표 숫자 자료와 공시 목록만 쓰고 AI는 부르지 않습니다.
+
+- 새 회사는 `config/outflow.yaml`의 `companies`에 `- 티커` 한 줄을 더합니다.
+- `value`가 `null`이면 모르는 값입니다. 이유는 `reason_text`, 예전 값은 `last_known`에 있습니다. `last_known`을 지금 값처럼 보여 주면 안 됩니다.
+- `big`은 총자산의 10% 이상이라는 뜻이고 위험하다는 뜻이 아닙니다. `null`이면 판단할 수 없음입니다.
+- `obligations`의 `is_latest_quarter`가 `false`이면 작년 말 표입니다. `partial_total`은 보이는 칸만 더한 값입니다.
+- `affordability.status`: `covered`(남음), `short`(모자람), `covered_debt_unknown`(곧 갚을 빚을 몰라서 빚 빼기 전까지만 남음), `unknown`(판단 불가).
+- `changed_after_period`가 `true`이면 분기 말 뒤에 인수 완료나 새 빚 공시가 있어 계산이 이미 옛것일 수 있습니다. 꼭 함께 보여 주세요. 공시는 `events_after_period`에 있습니다.
+- 회사가 본문에만 적은 약정이나 회사 고유 꼬리표는 잡지 못합니다.
+
 ## 고칠 곳
 
 종목은 `config/watchlist.yaml`, 가중치와 병합 점수는 `config/scoring.yaml`, 모델과 수집 설정은 `config/settings.yaml`, LLM 지시문은 `config/prompts/`입니다.

@@ -1,0 +1,578 @@
+{
+ "schema_version": "1.0.0",
+ "ticker": "CRWV",
+ "name": "CoreWeave, Inc.",
+ "cik": "0001769628",
+ "currency": "USD",
+ "unit": "dollar",
+ "big_pct_of_assets": 0.1,
+ "warnings": [],
+ "period": {
+  "label": "FY2026 Q3",
+  "start": "2026-07-01",
+  "end": "2026-09-30"
+ },
+ "incoming": {
+  "rpo": {
+   "value": 132300000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "RevenueRemainingPerformanceObligation"
+   ],
+   "derived": false,
+   "pct_of_assets": 1.4462,
+   "big": true,
+   "within_12m_pct": null
+  },
+  "lease_receipts": {
+   "value": 300000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "LessorOperatingLeasePaymentsToBeReceived"
+   ],
+   "derived": false,
+   "pct_of_assets": 0.0033,
+   "big": false,
+   "schedule": [],
+   "partial_total": 300000000,
+   "is_latest_quarter": true
+  }
+ },
+ "position": {
+  "liquid": {
+   "value": 4184000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "CashAndCashEquivalentsAtCarryingValue",
+    "MarketableSecuritiesCurrent"
+   ],
+   "derived": true,
+   "cash": 4122000000,
+   "short_term_investments": 62000000
+  },
+  "total_assets": {
+   "value": 91481000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "Assets"
+   ],
+   "derived": false
+  },
+  "total_debt": {
+   "value": 47505000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "DebtInstrumentCarryingAmount"
+   ],
+   "derived": false,
+   "pct_of_assets": 0.5193,
+   "big": true,
+   "note": "장부 금액이 아니라 갚아야 할 원금 기준",
+   "long_term_part_only": false
+  }
+ },
+ "last_year": {
+  "operating_cash_flow": {
+   "value": 7197000000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "NetCashProvidedByUsedInOperatingActivities"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0787
+  },
+  "capex": {
+   "value": 27618000000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "PaymentsToAcquirePropertyPlantAndEquipment"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.3019,
+   "big": true
+  },
+  "acquisitions": {
+   "value": 52000000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "PaymentsToAcquireBusinessesNetOfCashAcquired"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0006,
+   "big": false
+  },
+  "debt_repaid": {
+   "value": 7983000000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "RepaymentsOfLongTermDebt"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0873,
+   "big": false
+  },
+  "new_borrowing": {
+   "value": 31360000000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "ProceedsFromIssuanceOfLongTermDebt"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.3428
+  },
+  "other_investing": {
+   "value": 1005000000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "NetCashProvidedByUsedInInvestingActivities"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.011,
+   "big": false
+  }
+ },
+ "obligations": {
+  "debt_maturities": {
+   "value": 47505000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.5193,
+   "big": true,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 2433000000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 10974000000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 5479000000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 4727000000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 4247000000
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 19645000000
+    }
+   ],
+   "partial_total": 27860000000,
+   "first_label_inferred": false,
+   "later_derived": true,
+   "is_latest_quarter": true
+  },
+  "operating_leases": {
+   "value": 32954000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.3602,
+   "big": true,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 580000000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 2375000000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 2591000000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 2700000000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 2628000000
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 22080000000
+    }
+   ],
+   "partial_total": 10874000000,
+   "first_label_inferred": false,
+   "later_derived": true,
+   "is_latest_quarter": true
+  },
+  "finance_leases": {
+   "value": 822000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "FinanceLeaseLiabilityPaymentsDueNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.009,
+   "big": false,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 17000000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 361000000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 69000000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 71000000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 73000000
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 231000000
+    }
+   ],
+   "partial_total": 591000000,
+   "first_label_inferred": false,
+   "later_derived": true,
+   "is_latest_quarter": true
+  },
+  "purchase": {
+   "value": 2100000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "filed": "2026-11-12",
+   "tags": [
+    "ContractualObligation"
+   ],
+   "derived": false,
+   "pct_of_assets": 0.023,
+   "big": false,
+   "note": "데이터센터 공사 약정만 들어 있음. 그 밖의 구매 약정은 꼬리표가 없음",
+   "schedule": [],
+   "partial_total": 2100000000,
+   "is_latest_quarter": true
+  }
+ },
+ "debt_due_soon": {
+  "value": 13407000000,
+  "as_of": "2026-09-30",
+  "start": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+  "filed": "2026-11-12",
+  "tags": [
+   "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"
+  ],
+  "derived": true,
+  "basis": "maturity_table",
+  "through": "2027-12-31"
+ },
+ "affordability": {
+  "status": "short",
+  "remaining": -29644000000,
+  "remaining_before_debt": -16237000000,
+  "remaining_if_all_debt_repaid": null,
+  "steps": [
+   {
+    "key": "liquid",
+    "sign": 1,
+    "value": 4184000000
+   },
+   {
+    "key": "operating_cash_flow",
+    "sign": 1,
+    "value": 7197000000
+   },
+   {
+    "key": "capex",
+    "sign": -1,
+    "value": 27618000000
+   },
+   {
+    "key": "debt_due",
+    "sign": -1,
+    "value": 13407000000
+   }
+  ],
+  "missing": [],
+  "debt_due_through": "2027-12-31",
+  "assumption": "지난 1년과 똑같이 벌고 쓴다면. 예측이 아니며, 이미 끝난 인수와 임대·구매 약정은 빼지 않았음",
+  "changed_after_period": true
+ },
+ "events_after_period": [
+  {
+   "date": "2026-12-11",
+   "filed": "2026-12-14",
+   "form": "8-K",
+   "items": [
+    "1.01",
+    "2.03"
+   ],
+   "labels": [
+    "중요한 계약 체결",
+    "새 빚 발생"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+  }
+ ],
+ "trend": [
+  {
+   "label": "FY2023 Q4",
+   "start": null,
+   "end": "2023-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+   "rpo": null,
+   "liquid": 217000000,
+   "total_debt": null,
+   "total_assets": null,
+   "operating_cash_flow": null,
+   "capex": null,
+   "acquisitions": null,
+   "debt_repaid": null,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2024 Q1",
+   "start": "2024-01-01",
+   "end": "2024-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm",
+   "rpo": null,
+   "liquid": 1306872000,
+   "total_debt": null,
+   "total_assets": null,
+   "operating_cash_flow": 2039038000,
+   "capex": 1741935000,
+   "acquisitions": null,
+   "debt_repaid": 4956000,
+   "new_borrowing": 931647000
+  },
+  {
+   "label": "FY2024 Q2",
+   "start": "2024-04-01",
+   "end": "2024-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000041/crwv-20250630.htm",
+   "rpo": null,
+   "liquid": 1028044000,
+   "total_debt": null,
+   "total_assets": null,
+   "operating_cash_flow": -117824000,
+   "capex": 2247161000,
+   "acquisitions": null,
+   "debt_repaid": 69460000,
+   "new_borrowing": 889894000
+  },
+  {
+   "label": "FY2024 Q3",
+   "start": "2024-07-01",
+   "end": "2024-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/crwv-20250930.htm",
+   "rpo": null,
+   "liquid": 1355216000,
+   "total_debt": null,
+   "total_assets": null,
+   "operating_cash_flow": 641222000,
+   "capex": 1215155000,
+   "acquisitions": 0,
+   "debt_repaid": 289711000,
+   "new_borrowing": 1507580000
+  },
+  {
+   "label": "FY2024 Q4",
+   "start": "2024-10-01",
+   "end": "2024-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+   "rpo": null,
+   "liquid": 1361000000,
+   "total_debt": 7926000000,
+   "total_assets": 17833000000,
+   "operating_cash_flow": 186564000,
+   "capex": 3497749000,
+   "acquisitions": 0,
+   "debt_repaid": 224873000,
+   "new_borrowing": 3688879000
+  },
+  {
+   "label": "FY2025 Q1",
+   "start": "2025-01-01",
+   "end": "2025-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000014/crwv-20250331.htm",
+   "rpo": 14700000000,
+   "liquid": 1276000000,
+   "total_debt": 8711666000,
+   "total_assets": 21860383000,
+   "operating_cash_flow": 61000000,
+   "capex": 1407000000,
+   "acquisitions": null,
+   "debt_repaid": 271000000,
+   "new_borrowing": 785000000
+  },
+  {
+   "label": "FY2025 Q2",
+   "start": "2025-04-01",
+   "end": "2025-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000041/crwv-20250630.htm",
+   "rpo": 30100000000,
+   "liquid": 1153000000,
+   "total_debt": 11051501000,
+   "total_assets": 26241363000,
+   "operating_cash_flow": -251000000,
+   "capex": 2453000000,
+   "acquisitions": null,
+   "debt_repaid": 1304000000,
+   "new_borrowing": 3611000000
+  },
+  {
+   "label": "FY2025 Q3",
+   "start": "2025-07-01",
+   "end": "2025-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962825000062/crwv-20250930.htm",
+   "rpo": 50000000000,
+   "liquid": 1941449000,
+   "total_debt": 14034934000,
+   "total_assets": 32910498000,
+   "operating_cash_flow": 1689000000,
+   "capex": 2389000000,
+   "acquisitions": 10000000,
+   "debt_repaid": 1404000000,
+   "new_borrowing": 3121000000
+  },
+  {
+   "label": "FY2025 Q4",
+   "start": "2025-10-01",
+   "end": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "rpo": 60700000000,
+   "liquid": 3161000000,
+   "total_debt": 21373000000,
+   "total_assets": 49302000000,
+   "operating_cash_flow": 1559000000,
+   "capex": 4060000000,
+   "acquisitions": 52000000,
+   "debt_repaid": 420000000,
+   "new_borrowing": 4312000000
+  },
+  {
+   "label": "FY2026 Q1",
+   "start": "2026-01-01",
+   "end": "2026-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000222/crwv-20260331.htm",
+   "rpo": 98800000000,
+   "liquid": 2266000000,
+   "total_debt": 24859000000,
+   "total_assets": 55573000000,
+   "operating_cash_flow": 2984000000,
+   "capex": 7695000000,
+   "acquisitions": null,
+   "debt_repaid": 1335000000,
+   "new_borrowing": 3290000000
+  },
+  {
+   "label": "FY2026 Q2",
+   "start": "2026-04-01",
+   "end": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000366/crwv-20260630.htm",
+   "rpo": 103700000000,
+   "liquid": 5539000000,
+   "total_debt": 35551000000,
+   "total_assets": 77070000000,
+   "operating_cash_flow": 679000000,
+   "capex": 6422000000,
+   "acquisitions": null,
+   "debt_repaid": 3884000000,
+   "new_borrowing": 13457000000
+  },
+  {
+   "label": "FY2026 Q3",
+   "start": "2026-07-01",
+   "end": "2026-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+   "rpo": 132300000000,
+   "liquid": 4184000000,
+   "total_debt": 47505000000,
+   "total_assets": 91481000000,
+   "operating_cash_flow": 1975000000,
+   "capex": 9441000000,
+   "acquisitions": 0,
+   "debt_repaid": 2344000000,
+   "new_borrowing": 10301000000
+  }
+ ],
+ "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
+ "generated_at": "2026-12-24T03:33:53Z"
+}

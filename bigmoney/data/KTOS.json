@@ -1,0 +1,534 @@
+{
+ "schema_version": "1.0.0",
+ "ticker": "KTOS",
+ "name": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",
+ "cik": "0001069258",
+ "currency": "USD",
+ "unit": "dollar",
+ "big_pct_of_assets": 0.1,
+ "warnings": [],
+ "period": {
+  "label": "FY2026 Q3",
+  "start": "2026-06-29",
+  "end": "2026-09-27"
+ },
+ "incoming": {
+  "rpo": {
+   "value": 2650000000,
+   "as_of": "2026-09-27",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "RevenueRemainingPerformanceObligation"
+   ],
+   "derived": false,
+   "pct_of_assets": 0.6329,
+   "big": true,
+   "within_12m_pct": null
+  },
+  "lease_receipts": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "not_tagged",
+   "reason_text": "회사가 이 항목을 표준 꼬리표로 신고한 적이 없어요",
+   "last_known": null,
+   "schedule": [],
+   "pct_of_assets": null,
+   "big": null
+  }
+ },
+ "position": {
+  "liquid": {
+   "value": 1404300000,
+   "as_of": "2026-09-27",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "CashAndCashEquivalentsAtCarryingValue"
+   ],
+   "derived": false,
+   "cash": 1404300000,
+   "short_term_investments": null
+  },
+  "total_assets": {
+   "value": 4187200000,
+   "as_of": "2026-09-27",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "Assets"
+   ],
+   "derived": false
+  },
+  "total_debt": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "stopped",
+   "reason_text": "예전에는 있었지만 최신 보고서에는 없어요",
+   "last_known": {
+    "value": 0,
+    "as_of": "2025-12-28",
+    "start": null,
+    "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm"
+   },
+   "pct_of_assets": null,
+   "big": null,
+   "long_term_part_only": false
+  }
+ },
+ "last_year": {
+  "operating_cash_flow": {
+   "value": -31500000,
+   "as_of": "2026-09-27",
+   "start": "2025-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "NetCashProvidedByUsedInOperatingActivities"
+   ],
+   "derived": true,
+   "pct_of_assets": -0.0075
+  },
+  "capex": {
+   "value": 91500000,
+   "as_of": "2026-09-27",
+   "start": "2025-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "PaymentsToAcquireProductiveAssets"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0219,
+   "big": false
+  },
+  "acquisitions": {
+   "value": 346800000,
+   "as_of": "2026-09-27",
+   "start": "2025-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "PaymentsToAcquireBusinessesNetOfCashAcquired"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0828,
+   "big": false
+  },
+  "debt_repaid": {
+   "value": 0,
+   "as_of": "2026-09-27",
+   "start": "2025-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "RepaymentsOfLongTermLinesOfCredit"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0,
+   "big": false
+  },
+  "new_borrowing": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "stopped",
+   "reason_text": "예전에는 있었지만 최신 보고서에는 없어요",
+   "last_known": {
+    "value": 0,
+    "as_of": "2025-12-28",
+    "start": "2024-12-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm"
+   },
+   "pct_of_assets": null
+  },
+  "other_investing": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "cannot_split",
+   "reason_text": "투자 현금흐름을 나눌 자료가 부족해요",
+   "last_known": null,
+   "pct_of_assets": null,
+   "big": null
+  }
+ },
+ "obligations": {
+  "debt_maturities": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "stopped",
+   "reason_text": "예전에는 있었지만 최신 보고서에는 없어요",
+   "last_known": null,
+   "schedule": [],
+   "pct_of_assets": null,
+   "big": null
+  },
+  "operating_leases": {
+   "value": 66800000,
+   "as_of": "2026-09-27",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.016,
+   "big": false,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 3900000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 16400000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 13600000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 8000000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 5300000
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 19600000
+    }
+   ],
+   "partial_total": 47200000,
+   "first_label_inferred": false,
+   "later_derived": true,
+   "is_latest_quarter": true
+  },
+  "finance_leases": {
+   "value": 320400000,
+   "as_of": "2026-09-27",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "FinanceLeaseLiabilityPaymentsDueNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0765,
+   "big": false,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 3900000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 17000000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 17400000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 17700000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 17400000
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 247000000
+    }
+   ],
+   "partial_total": 73400000,
+   "first_label_inferred": false,
+   "later_derived": true,
+   "is_latest_quarter": true
+  },
+  "purchase": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "not_tagged",
+   "reason_text": "회사가 이 항목을 표준 꼬리표로 신고한 적이 없어요",
+   "last_known": null,
+   "schedule": [],
+   "pct_of_assets": null,
+   "big": null
+  }
+ },
+ "debt_due_soon": {
+  "value": null,
+  "as_of": null,
+  "start": null,
+  "url": null,
+  "tags": [],
+  "derived": false,
+  "reason": "stopped",
+  "reason_text": "예전에는 있었지만 최신 보고서에는 없어요",
+  "last_known": null,
+  "basis": null,
+  "through": null,
+  "at_most": null
+ },
+ "affordability": {
+  "status": "covered_debt_unknown",
+  "remaining": null,
+  "remaining_before_debt": 1281300000,
+  "remaining_if_all_debt_repaid": null,
+  "steps": [
+   {
+    "key": "liquid",
+    "sign": 1,
+    "value": 1404300000
+   },
+   {
+    "key": "operating_cash_flow",
+    "sign": 1,
+    "value": -31500000
+   },
+   {
+    "key": "capex",
+    "sign": -1,
+    "value": 91500000
+   },
+   {
+    "key": "debt_due",
+    "sign": -1,
+    "value": null
+   }
+  ],
+  "missing": [
+   "debt_due"
+  ],
+  "debt_due_through": null,
+  "assumption": "지난 1년과 똑같이 벌고 쓴다면. 예측이 아니며, 이미 끝난 인수와 임대·구매 약정은 빼지 않았음",
+  "changed_after_period": false
+ },
+ "events_after_period": [],
+ "trend": [
+  {
+   "label": "FY2023 Q4",
+   "start": "2023-10-02",
+   "end": "2023-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925825000008/ktos-20241229.htm",
+   "rpo": 1243900000,
+   "liquid": 72800000,
+   "total_debt": 219300000,
+   "total_assets": 1632500000,
+   "operating_cash_flow": 67400000,
+   "capex": 19300000,
+   "acquisitions": -300000,
+   "debt_repaid": 33200000,
+   "new_borrowing": 15000000
+  },
+  {
+   "label": "FY2024 Q1",
+   "start": "2024-01-01",
+   "end": "2024-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925825000028/ktos-20250330.htm",
+   "rpo": 1272800000,
+   "liquid": 338900000,
+   "total_debt": 179400000,
+   "total_assets": 1950900000,
+   "operating_cash_flow": 700000,
+   "capex": 16600000,
+   "acquisitions": null,
+   "debt_repaid": 46300000,
+   "new_borrowing": 10000000
+  },
+  {
+   "label": "FY2024 Q2",
+   "start": "2024-04-01",
+   "end": "2024-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925824000051/ktos-20240630.htm",
+   "rpo": 1302700000,
+   "liquid": 308200000,
+   "total_debt": 179500000,
+   "total_assets": 1914200000,
+   "operating_cash_flow": -2700000,
+   "capex": 12700000,
+   "acquisitions": null,
+   "debt_repaid": 1200000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2024 Q3",
+   "start": "2024-07-01",
+   "end": "2024-09-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925824000061/ktos-20240929.htm",
+   "rpo": 1294000000,
+   "liquid": 301500000,
+   "total_debt": 177000000,
+   "total_assets": 1912400000,
+   "operating_cash_flow": 6100000,
+   "capex": 15300000,
+   "acquisitions": 0,
+   "debt_repaid": 2500000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2024 Q4",
+   "start": "2024-09-30",
+   "end": "2024-12-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000013/ktos-20251228.htm",
+   "rpo": 1445100000,
+   "liquid": 329300000,
+   "total_debt": 185000000,
+   "total_assets": 1950900000,
+   "operating_cash_flow": 45600000,
+   "capex": 13600000,
+   "acquisitions": 0,
+   "debt_repaid": 2500000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2025 Q1",
+   "start": "2024-12-30",
+   "end": "2025-03-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925825000028/ktos-20250330.htm",
+   "rpo": 1508100000,
+   "liquid": 263700000,
+   "total_debt": 172200000,
+   "total_assets": 2004900000,
+   "operating_cash_flow": -29200000,
+   "capex": 22600000,
+   "acquisitions": 0,
+   "debt_repaid": 2500000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2025 Q2",
+   "start": "2025-03-31",
+   "end": "2025-06-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925825000048/ktos-20250629.htm",
+   "rpo": 1413600000,
+   "liquid": 783600000,
+   "total_debt": 169800000,
+   "total_assets": 2585700000,
+   "operating_cash_flow": -11700000,
+   "capex": 20500000,
+   "acquisitions": 0,
+   "debt_repaid": 2500000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2025 Q3",
+   "start": "2025-06-30",
+   "end": "2025-09-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925825000058/ktos-20250928.htm",
+   "rpo": 1480000000,
+   "liquid": 565900000,
+   "total_debt": 0,
+   "total_assets": 2423300000,
+   "operating_cash_flow": -13300000,
+   "capex": 28000000,
+   "acquisitions": 0,
+   "debt_repaid": 180000000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2025 Q4",
+   "start": "2025-09-29",
+   "end": "2025-12-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "rpo": 1573400000,
+   "liquid": 560600000,
+   "total_debt": 0,
+   "total_assets": 2467200000,
+   "operating_cash_flow": 12100000,
+   "capex": 24200000,
+   "acquisitions": 0,
+   "debt_repaid": 0,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2026 Q1",
+   "start": "2025-12-29",
+   "end": "2026-03-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000053/ktos-20260329.htm",
+   "rpo": 2011000000,
+   "liquid": 1464300000,
+   "total_debt": null,
+   "total_assets": 4042700000,
+   "operating_cash_flow": -27400000,
+   "capex": 19900000,
+   "acquisitions": 347400000,
+   "debt_repaid": 0,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2026 Q2",
+   "start": "2026-03-30",
+   "end": "2026-06-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000077/ktos-20260628.htm",
+   "rpo": 2084000000,
+   "liquid": 1437600000,
+   "total_debt": null,
+   "total_assets": 4089800000,
+   "operating_cash_flow": -11000000,
+   "capex": 17200000,
+   "acquisitions": -600000,
+   "debt_repaid": 0,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2026 Q3",
+   "start": "2026-06-29",
+   "end": "2026-09-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069258/000106925826000088/ktos-20260927.htm",
+   "rpo": 2650000000,
+   "liquid": 1404300000,
+   "total_debt": null,
+   "total_assets": 4187200000,
+   "operating_cash_flow": -5200000,
+   "capex": 30200000,
+   "acquisitions": 0,
+   "debt_repaid": 0,
+   "new_borrowing": null
+  }
+ ],
+ "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
+ "generated_at": "2026-12-24T03:33:53Z"
+}

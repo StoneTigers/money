@@ -221,6 +221,17 @@ def cmd_export(a, cfg, led):
         con.close()
 
 
+def cmd_bigmoney(a, cfg, led):
+    from .bigmoney.build import run
+    from .collectors.http import HttpClient
+    sec = cfg.settings["sec"]
+    client = HttpClient(sec_user_agent(), sec["max_requests_per_second"], cfg.root / sec["cache_dir"], sec["retries"])
+    failed = run(cfg.root, client, a.ticker, a.out, log=lambda m: print(m, flush=True))
+    if failed:
+        print("실패한 종목: " + ", ".join(failed))
+        return 1
+
+
 def cmd_rebuild(a, cfg, led):
     print(f"다시 만들었습니다: {rebuild(cfg, led)}")
 
@@ -259,6 +270,9 @@ def parser():
         q.add_argument("--ticker", action="append")
     for q in (f, k, x):
         q.add_argument("--include-pending", action="store_true", help="승인 전 분기 기준값도 써서 미리보기")
+    b = s.add_parser("bigmoney", help="큰돈 추적 자료 만들기 (매출 예측과 별개)")
+    b.add_argument("--ticker", action="append")
+    b.add_argument("--out")
     s.add_parser("rebuild", help="원본 기록으로 SQLite 다시 만들기")
     return p
 

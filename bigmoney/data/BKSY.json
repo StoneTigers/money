@@ -1,0 +1,527 @@
+{
+ "schema_version": "1.0.0",
+ "ticker": "BKSY",
+ "name": "BlackSky Technology Inc.",
+ "cik": "0001753539",
+ "currency": "USD",
+ "unit": "dollar",
+ "big_pct_of_assets": 0.1,
+ "warnings": [],
+ "period": {
+  "label": "FY2026 Q3",
+  "start": "2026-07-01",
+  "end": "2026-09-30"
+ },
+ "incoming": {
+  "rpo": {
+   "value": 355000000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "RevenueRemainingPerformanceObligation"
+   ],
+   "derived": false,
+   "pct_of_assets": 0.6755,
+   "big": true,
+   "within_12m_pct": null
+  },
+  "lease_receipts": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "not_tagged",
+   "reason_text": "회사가 이 항목을 표준 꼬리표로 신고한 적이 없어요",
+   "last_known": null,
+   "schedule": [],
+   "pct_of_assets": null,
+   "big": null
+  }
+ },
+ "position": {
+  "liquid": {
+   "value": 212789000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "CashAndCashEquivalentsAtCarryingValue",
+    "ShortTermInvestments"
+   ],
+   "derived": true,
+   "cash": 27419000,
+   "short_term_investments": 185370000
+  },
+  "total_assets": {
+   "value": 525511000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "Assets"
+   ],
+   "derived": false
+  },
+  "total_debt": {
+   "value": 219865000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "DebtCurrent",
+    "LongTermDebtNoncurrent"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.4184,
+   "big": true,
+   "long_term_part_only": false
+  }
+ },
+ "last_year": {
+  "operating_cash_flow": {
+   "value": -11644000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "NetCashProvidedByUsedInOperatingActivities"
+   ],
+   "derived": true,
+   "pct_of_assets": -0.0222
+  },
+  "capex": {
+   "value": 59193000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+    "NetCashProvidedByUsedInInvestingActivities"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.1126,
+   "big": true,
+   "note": "위성 제작비 포함. 투자 현금흐름 합계에서 유가증권 매매를 빼서 구함"
+  },
+  "acquisitions": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "not_tagged",
+   "reason_text": "회사가 이 항목을 표준 꼬리표로 신고한 적이 없어요",
+   "last_known": null,
+   "pct_of_assets": null,
+   "big": null
+  },
+  "debt_repaid": {
+   "value": 7313000,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "RepaymentsOfDebt"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0139,
+   "big": false
+  },
+  "new_borrowing": {
+   "value": 0,
+   "as_of": "2026-09-30",
+   "start": "2025-10-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "ProceedsFromIssuanceOfDebt"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0
+  },
+  "other_investing": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "in_capex",
+   "reason_text": "이 회사는 설비투자 값에 합쳐 두었어요",
+   "last_known": null,
+   "pct_of_assets": null,
+   "big": null
+  }
+ },
+ "obligations": {
+  "debt_maturities": {
+   "value": 225950000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.43,
+   "big": true,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 2888000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 16650000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 13838000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 7574000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 0
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 185000000
+    }
+   ],
+   "partial_total": 40950000,
+   "first_label_inferred": true,
+   "later_derived": false,
+   "is_latest_quarter": true
+  },
+  "operating_leases": {
+   "value": 19155000,
+   "as_of": "2026-09-30",
+   "start": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "LesseeOperatingLeaseLiabilityPaymentsDueNextTwelveMonths"
+   ],
+   "derived": true,
+   "pct_of_assets": 0.0365,
+   "big": false,
+   "schedule": [
+    {
+     "label": "FY2026 남은 기간",
+     "through": "2026-12-31",
+     "value": 417000
+    },
+    {
+     "label": "FY2027",
+     "through": "2027-12-31",
+     "value": 1885000
+    },
+    {
+     "label": "FY2028",
+     "through": "2028-12-31",
+     "value": 1872000
+    },
+    {
+     "label": "FY2029",
+     "through": "2029-12-31",
+     "value": 1924000
+    },
+    {
+     "label": "FY2030",
+     "through": "2030-12-31",
+     "value": 1979000
+    },
+    {
+     "label": "그 뒤",
+     "through": null,
+     "value": 11078000
+    }
+   ],
+   "partial_total": 8077000,
+   "first_label_inferred": true,
+   "later_derived": false,
+   "is_latest_quarter": true
+  },
+  "finance_leases": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "not_tagged",
+   "reason_text": "회사가 이 항목을 표준 꼬리표로 신고한 적이 없어요",
+   "last_known": null,
+   "schedule": [],
+   "pct_of_assets": null,
+   "big": null
+  },
+  "purchase": {
+   "value": 22600000,
+   "as_of": "2026-09-30",
+   "start": "2026-01-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "filed": "2026-11-05",
+   "tags": [
+    "LongTermPurchaseCommitmentAmount"
+   ],
+   "derived": false,
+   "pct_of_assets": 0.043,
+   "big": false,
+   "schedule": [],
+   "partial_total": 22600000,
+   "is_latest_quarter": true
+  }
+ },
+ "debt_due_soon": {
+  "value": 15361000,
+  "as_of": "2026-09-30",
+  "start": null,
+  "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+  "filed": "2026-11-05",
+  "tags": [
+   "DebtCurrent"
+  ],
+  "derived": false,
+  "basis": "balance_sheet_current",
+  "through": "2027-09-30"
+ },
+ "affordability": {
+  "status": "covered",
+  "remaining": 126591000,
+  "remaining_before_debt": 141952000,
+  "remaining_if_all_debt_repaid": null,
+  "steps": [
+   {
+    "key": "liquid",
+    "sign": 1,
+    "value": 212789000
+   },
+   {
+    "key": "operating_cash_flow",
+    "sign": 1,
+    "value": -11644000
+   },
+   {
+    "key": "capex",
+    "sign": -1,
+    "value": 59193000
+   },
+   {
+    "key": "debt_due",
+    "sign": -1,
+    "value": 15361000
+   }
+  ],
+  "missing": [],
+  "debt_due_through": "2027-09-30",
+  "assumption": "지난 1년과 똑같이 벌고 쓴다면. 예측이 아니며, 이미 끝난 인수와 임대·구매 약정은 빼지 않았음",
+  "changed_after_period": false
+ },
+ "events_after_period": [],
+ "trend": [
+  {
+   "label": "FY2023 Q4",
+   "start": "2023-10-01",
+   "end": "2023-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353925000030/bksy-20241231.htm",
+   "rpo": null,
+   "liquid": 52512000,
+   "total_debt": 83502000,
+   "total_assets": 224066000,
+   "operating_cash_flow": -1623000,
+   "capex": null,
+   "acquisitions": null,
+   "debt_repaid": 0,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2024 Q1",
+   "start": "2024-01-01",
+   "end": "2024-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353924000063/bksy-20240331.htm",
+   "rpo": null,
+   "liquid": 35393000,
+   "total_debt": 84999000,
+   "total_assets": 210113000,
+   "operating_cash_flow": -3810000,
+   "capex": 14644000,
+   "acquisitions": null,
+   "debt_repaid": null,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2024 Q2",
+   "start": "2024-04-01",
+   "end": "2024-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353924000095/bksy-20240630.htm",
+   "rpo": 260600000,
+   "liquid": 41232000,
+   "total_debt": 108582000,
+   "total_assets": 224296000,
+   "operating_cash_flow": -1792000,
+   "capex": 12916000,
+   "acquisitions": null,
+   "debt_repaid": null,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2024 Q3",
+   "start": "2024-07-01",
+   "end": "2024-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353924000136/bksy-20240930.htm",
+   "rpo": 250500000,
+   "liquid": 63249000,
+   "total_debt": 98751000,
+   "total_assets": 245455000,
+   "operating_cash_flow": 1035000,
+   "capex": null,
+   "acquisitions": null,
+   "debt_repaid": 10000000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2024 Q4",
+   "start": "2024-10-01",
+   "end": "2024-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000032/bksy-20251231.htm",
+   "rpo": 261700000,
+   "liquid": 52462000,
+   "total_debt": 107663000,
+   "total_assets": 254146000,
+   "operating_cash_flow": -1817000,
+   "capex": 8996000,
+   "acquisitions": null,
+   "debt_repaid": 0,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2025 Q1",
+   "start": "2025-01-01",
+   "end": "2025-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353925000053/bksy-20250331.htm",
+   "rpo": 366100000,
+   "liquid": 75824000,
+   "total_debt": 115348000,
+   "total_assets": 284865000,
+   "operating_cash_flow": 27245000,
+   "capex": 8883000,
+   "acquisitions": null,
+   "debt_repaid": 0,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2025 Q2",
+   "start": "2025-04-01",
+   "end": "2025-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353925000094/bksy-20250630.htm",
+   "rpo": 356300000,
+   "liquid": 93786000,
+   "total_debt": 122469000,
+   "total_assets": 310798000,
+   "operating_cash_flow": -7280000,
+   "capex": 9985000,
+   "acquisitions": null,
+   "debt_repaid": 563000,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2025 Q3",
+   "start": "2025-07-01",
+   "end": "2025-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353925000107/bksy-20250930.htm",
+   "rpo": 322700000,
+   "liquid": 146489000,
+   "total_debt": 195061000,
+   "total_assets": 380857000,
+   "operating_cash_flow": -38957000,
+   "capex": 15033000,
+   "acquisitions": null,
+   "debt_repaid": 82814000,
+   "new_borrowing": 185000000
+  },
+  {
+   "label": "FY2025 Q4",
+   "start": "2025-10-01",
+   "end": "2025-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "rpo": 345300000,
+   "liquid": 124451000,
+   "total_debt": 201117000,
+   "total_assets": 386246000,
+   "operating_cash_flow": -9319000,
+   "capex": 12659000,
+   "acquisitions": null,
+   "debt_repaid": 1125000,
+   "new_borrowing": 0
+  },
+  {
+   "label": "FY2026 Q1",
+   "start": "2026-01-01",
+   "end": "2026-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000064/bksy-20260331.htm",
+   "rpo": 351600000,
+   "liquid": 115521000,
+   "total_debt": 202659000,
+   "total_assets": 371748000,
+   "operating_cash_flow": -2356000,
+   "capex": 15751000,
+   "acquisitions": null,
+   "debt_repaid": 1688000,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2026 Q2",
+   "start": "2026-04-01",
+   "end": "2026-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000124/bksy-20260630.htm",
+   "rpo": 378100000,
+   "liquid": 234180000,
+   "total_debt": 210838000,
+   "total_assets": 517026000,
+   "operating_cash_flow": -3525000,
+   "capex": 15428000,
+   "acquisitions": null,
+   "debt_repaid": 2250000,
+   "new_borrowing": null
+  },
+  {
+   "label": "FY2026 Q3",
+   "start": "2026-07-01",
+   "end": "2026-09-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1753539/000175353926000161/bksy-20260930.htm",
+   "rpo": 355000000,
+   "liquid": 212789000,
+   "total_debt": 219865000,
+   "total_assets": 525511000,
+   "operating_cash_flow": 3556000,
+   "capex": 15355000,
+   "acquisitions": null,
+   "debt_repaid": 2250000,
+   "new_borrowing": null
+  }
+ ],
+ "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
+ "generated_at": "2026-12-24T03:33:53Z"
+}

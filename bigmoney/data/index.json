@@ -1,0 +1,226 @@
+{
+ "schema_version": "1.0.0",
+ "big_pct_of_assets": 0.1,
+ "companies": [
+  {
+   "ticker": "RKLB",
+   "name": "Rocket Lab Corp",
+   "file": "RKLB.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": 3572965000,
+   "lease_receipts": null,
+   "liquid": 4607955000,
+   "total_assets": 6568707000,
+   "total_debt": 3005000,
+   "status": "covered",
+   "remaining": null,
+   "changed_after_period": true,
+   "big_items": [],
+   "warnings": []
+  },
+  {
+   "ticker": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "file": "CRWV.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": 132300000000,
+   "lease_receipts": 300000000,
+   "liquid": 4184000000,
+   "total_assets": 91481000000,
+   "total_debt": 47505000000,
+   "status": "short",
+   "remaining": -29644000000,
+   "changed_after_period": true,
+   "big_items": [
+    "capex",
+    "debt_maturities",
+    "operating_leases"
+   ],
+   "warnings": []
+  },
+  {
+   "ticker": "IONQ",
+   "name": "IonQ, Inc.",
+   "file": "IONQ.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": 1168000000,
+   "lease_receipts": null,
+   "liquid": 997912000,
+   "total_assets": 7852952000,
+   "total_debt": 65610000,
+   "status": "covered",
+   "remaining": 300522000,
+   "changed_after_period": true,
+   "big_items": [
+    "acquisitions"
+   ],
+   "warnings": []
+  },
+  {
+   "ticker": "ASTS",
+   "name": "AST SpaceMobile, Inc.",
+   "file": "ASTS.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": null,
+   "lease_receipts": null,
+   "liquid": 2798911000,
+   "total_assets": 6770248000,
+   "total_debt": 4092497000,
+   "status": "covered",
+   "remaining": 990723000,
+   "changed_after_period": false,
+   "big_items": [
+    "capex"
+   ],
+   "warnings": []
+  },
+  {
+   "ticker": "LUNR",
+   "name": "Intuitive Machines, Inc.",
+   "file": "LUNR.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": 1000000000,
+   "lease_receipts": null,
+   "liquid": 463810000,
+   "total_assets": 2235401000,
+   "total_debt": 336860000,
+   "status": "covered",
+   "remaining": 328521000,
+   "changed_after_period": false,
+   "big_items": [
+    "acquisitions",
+    "operating_leases"
+   ],
+   "warnings": []
+  },
+  {
+   "ticker": "RDW",
+   "name": "Redwire Corp",
+   "file": "RDW.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": 501700000,
+   "lease_receipts": null,
+   "liquid": 488121000,
+   "total_assets": 1898603000,
+   "total_debt": 47002000,
+   "status": "covered",
+   "remaining": 346936000,
+   "changed_after_period": false,
+   "big_items": [
+    "debt_repaid"
+   ],
+   "warnings": []
+  },
+  {
+   "ticker": "PL",
+   "name": "Planet Labs PBC",
+   "file": "PL.json",
+   "period": {
+    "label": "FY2027 Q3",
+    "start": "2026-08-01",
+    "end": "2026-10-31"
+   },
+   "rpo": 715400000,
+   "lease_receipts": null,
+   "liquid": 784600000,
+   "total_assets": 1377015000,
+   "total_debt": 448944000,
+   "status": "covered",
+   "remaining": null,
+   "changed_after_period": false,
+   "big_items": [],
+   "warnings": []
+  },
+  {
+   "ticker": "KTOS",
+   "name": "KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",
+   "file": "KTOS.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-06-29",
+    "end": "2026-09-27"
+   },
+   "rpo": 2650000000,
+   "lease_receipts": null,
+   "liquid": 1404300000,
+   "total_assets": 4187200000,
+   "total_debt": null,
+   "status": "covered_debt_unknown",
+   "remaining": null,
+   "changed_after_period": false,
+   "big_items": [],
+   "warnings": []
+  },
+  {
+   "ticker": "APLD",
+   "name": "Applied Digital Corp.",
+   "file": "APLD.json",
+   "period": {
+    "label": "FY2027 Q1",
+    "start": "2026-06-01",
+    "end": "2026-08-31"
+   },
+   "rpo": null,
+   "lease_receipts": 35731035000,
+   "liquid": 2949909000,
+   "total_assets": 11707176000,
+   "total_debt": 6376592000,
+   "status": "short",
+   "remaining": -1618148000,
+   "changed_after_period": true,
+   "big_items": [
+    "capex"
+   ],
+   "warnings": []
+  },
+  {
+   "ticker": "BKSY",
+   "name": "BlackSky Technology Inc.",
+   "file": "BKSY.json",
+   "period": {
+    "label": "FY2026 Q3",
+    "start": "2026-07-01",
+    "end": "2026-09-30"
+   },
+   "rpo": 355000000,
+   "lease_receipts": null,
+   "liquid": 212789000,
+   "total_assets": 525511000,
+   "total_debt": 219865000,
+   "status": "covered",
+   "remaining": 126591000,
+   "changed_after_period": false,
+   "big_items": [
+    "capex",
+    "debt_maturities"
+   ],
+   "warnings": []
+  }
+ ],
+ "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
+ "generated_at": "2026-12-24T03:33:53Z"
+}
