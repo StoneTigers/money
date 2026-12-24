@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0.0",
+ "schema_version": "1.1.0",
  "ticker": "LUNR",
  "name": "Intuitive Machines, Inc.",
  "cik": "0001844452",
@@ -11,6 +11,52 @@
   "label": "FY2026 Q3",
   "start": "2026-07-01",
   "end": "2026-09-30"
+ },
+ "income": {
+  "revenue": {
+   "value": 269348000,
+   "as_of": "2026-09-30",
+   "start": "2026-07-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm",
+   "filed": "2026-11-13",
+   "tags": [
+    "Revenues"
+   ],
+   "derived": false,
+   "year_ago": {
+    "value": 52437000,
+    "as_of": "2025-09-30",
+    "start": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm",
+    "filed": "2026-11-13",
+    "tags": [
+     "Revenues"
+    ],
+    "derived": false
+   }
+  },
+  "operating_income": {
+   "value": -34249000,
+   "as_of": "2026-09-30",
+   "start": "2026-07-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm",
+   "filed": "2026-11-13",
+   "tags": [
+    "OperatingIncomeLoss"
+   ],
+   "derived": false,
+   "year_ago": {
+    "value": -15419000,
+    "as_of": "2025-09-30",
+    "start": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026073512/lunr-20260930.htm",
+    "filed": "2026-11-13",
+    "tags": [
+     "OperatingIncomeLoss"
+    ],
+    "derived": false
+   }
+  }
  },
  "incoming": {
   "rpo": {
@@ -370,7 +416,9 @@
    "capex": 2243000,
    "acquisitions": null,
    "debt_repaid": 12000000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 30591000,
+   "operating_income": -7491000
   },
   {
    "label": "FY2024 Q1",
@@ -385,7 +433,9 @@
    "capex": 1588000,
    "acquisitions": null,
    "debt_repaid": 10000000,
-   "new_borrowing": 10000000
+   "new_borrowing": 10000000,
+   "revenue": 73219000,
+   "operating_income": -2775000
   },
   {
    "label": "FY2024 Q2",
@@ -400,7 +450,9 @@
    "capex": 2205000,
    "acquisitions": null,
    "debt_repaid": 5000000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 41641000,
+   "operating_income": -27500000
   },
   {
    "label": "FY2024 Q3",
@@ -415,7 +467,9 @@
    "capex": 1392000,
    "acquisitions": null,
    "debt_repaid": 3000000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 58478000,
+   "operating_income": -13724000
   },
   {
    "label": "FY2024 Q4",
@@ -430,7 +484,9 @@
    "capex": 4926000,
    "acquisitions": null,
    "debt_repaid": 0,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 54662000,
+   "operating_income": -13397000
   },
   {
    "label": "FY2025 Q1",
@@ -445,7 +501,9 @@
    "capex": 6122000,
    "acquisitions": 0,
    "debt_repaid": 0,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 62524000,
+   "operating_income": -10077000
   },
   {
    "label": "FY2025 Q2",
@@ -460,7 +518,9 @@
    "capex": 8054000,
    "acquisitions": 0,
    "debt_repaid": 0,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 50313000,
+   "operating_income": -28640000
   },
   {
    "label": "FY2025 Q3",
@@ -475,7 +535,9 @@
    "capex": 11811000,
    "acquisitions": 0,
    "debt_repaid": 0,
-   "new_borrowing": 335513000
+   "new_borrowing": 335513000,
+   "revenue": 52437000,
+   "operating_income": -15419000
   },
   {
    "label": "FY2025 Q4",
@@ -490,7 +552,9 @@
    "capex": 15647000,
    "acquisitions": 14883000,
    "debt_repaid": 0,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 44785000,
+   "operating_income": -33095000
   },
   {
    "label": "FY2026 Q1",
@@ -505,7 +569,9 @@
    "capex": 9876000,
    "acquisitions": 444779000,
    "debt_repaid": null,
-   "new_borrowing": null
+   "new_borrowing": null,
+   "revenue": 186730000,
+   "operating_income": -39201000
   },
   {
    "label": "FY2026 Q2",
@@ -520,7 +586,9 @@
    "capex": 24065000,
    "acquisitions": 2283000,
    "debt_repaid": null,
-   "new_borrowing": null
+   "new_borrowing": null,
+   "revenue": 206168000,
+   "operating_income": -47136000
   },
   {
    "label": "FY2026 Q3",
@@ -535,9 +603,11 @@
    "capex": 32700000,
    "acquisitions": 17825000,
    "debt_repaid": null,
-   "new_borrowing": null
+   "new_borrowing": null,
+   "revenue": 269348000,
+   "operating_income": -34249000
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:33:53Z"
+ "generated_at": "2026-12-24T03:36:03Z"
 }

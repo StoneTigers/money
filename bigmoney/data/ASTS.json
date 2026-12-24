@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0.0",
+ "schema_version": "1.1.0",
  "ticker": "ASTS",
  "name": "AST SpaceMobile, Inc.",
  "cik": "0001780312",
@@ -11,6 +11,42 @@
   "label": "FY2026 Q3",
   "start": "2026-07-01",
   "end": "2026-09-30"
+ },
+ "income": {
+  "revenue": {
+   "value": 42321000,
+   "as_of": "2026-09-30",
+   "start": "2026-07-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+   "filed": "2026-11-09",
+   "tags": [
+    "RevenueFromContractWithCustomerIncludingAssessedTax"
+   ],
+   "derived": false,
+   "year_ago": {
+    "value": 14739000,
+    "as_of": "2025-09-30",
+    "start": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+    "filed": "2026-11-09",
+    "tags": [
+     "RevenueFromContractWithCustomerIncludingAssessedTax"
+    ],
+    "derived": false
+   }
+  },
+  "operating_income": {
+   "value": null,
+   "as_of": null,
+   "start": null,
+   "url": null,
+   "tags": [],
+   "derived": false,
+   "reason": "stopped",
+   "reason_text": "예전에는 있었지만 최신 보고서에는 없어요",
+   "last_known": null,
+   "year_ago": null
+  }
  },
  "incoming": {
   "rpo": {
@@ -325,7 +361,9 @@
    "capex": 22345000,
    "acquisitions": null,
    "debt_repaid": 62000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 0,
+   "operating_income": null
   },
   {
    "label": "FY2024 Q1",
@@ -340,7 +378,9 @@
    "capex": 39568000,
    "acquisitions": null,
    "debt_repaid": 62000,
-   "new_borrowing": 110000000
+   "new_borrowing": 110000000,
+   "revenue": 500000,
+   "operating_income": null
   },
   {
    "label": "FY2024 Q2",
@@ -355,7 +395,9 @@
    "capex": 22202000,
    "acquisitions": null,
    "debt_repaid": 62000,
-   "new_borrowing": 35000000
+   "new_borrowing": 35000000,
+   "revenue": 900000,
+   "operating_income": null
   },
   {
    "label": "FY2024 Q3",
@@ -370,7 +412,9 @@
    "capex": 30325000,
    "acquisitions": null,
    "debt_repaid": 63000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 1100000,
+   "operating_income": null
   },
   {
    "label": "FY2024 Q4",
@@ -385,7 +429,9 @@
    "capex": 82032000,
    "acquisitions": null,
    "debt_repaid": 48565000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 1900000,
+   "operating_income": null
   },
   {
    "label": "FY2025 Q1",
@@ -400,7 +446,9 @@
    "capex": 120456000,
    "acquisitions": null,
    "debt_repaid": 65000,
-   "new_borrowing": 449248000
+   "new_borrowing": 449248000,
+   "revenue": 718000,
+   "operating_income": null
   },
   {
    "label": "FY2025 Q2",
@@ -415,7 +463,9 @@
    "capex": 310166000,
    "acquisitions": null,
    "debt_repaid": 861000,
-   "new_borrowing": 24250000
+   "new_borrowing": 24250000,
+   "revenue": 1156000,
+   "operating_income": null
   },
   {
    "label": "FY2025 Q3",
@@ -430,7 +480,9 @@
    "capex": 238423000,
    "acquisitions": null,
    "debt_repaid": 2014000,
-   "new_borrowing": 570281000
+   "new_borrowing": 570281000,
+   "revenue": 14739000,
+   "operating_income": null
   },
   {
    "label": "FY2025 Q4",
@@ -445,7 +497,9 @@
    "capex": 395696000,
    "acquisitions": null,
    "debt_repaid": 2180000,
-   "new_borrowing": 1567744000
+   "new_borrowing": 1567744000,
+   "revenue": 54305000,
+   "operating_income": null
   },
   {
    "label": "FY2026 Q1",
@@ -460,7 +514,9 @@
    "capex": 261599000,
    "acquisitions": null,
    "debt_repaid": 18213000,
-   "new_borrowing": 1060608000
+   "new_borrowing": 1060608000,
+   "revenue": 14735000,
+   "operating_income": null
   },
   {
    "label": "FY2026 Q2",
@@ -475,7 +531,9 @@
    "capex": 597616000,
    "acquisitions": null,
    "debt_repaid": 1965000,
-   "new_borrowing": 0
+   "new_borrowing": 0,
+   "revenue": 31520000,
+   "operating_income": null
   },
   {
    "label": "FY2026 Q3",
@@ -490,9 +548,11 @@
    "capex": 294981000,
    "acquisitions": null,
    "debt_repaid": 11184000,
-   "new_borrowing": 1134605000
+   "new_borrowing": 1134605000,
+   "revenue": 42321000,
+   "operating_income": null
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:33:53Z"
+ "generated_at": "2026-12-24T03:36:03Z"
 }

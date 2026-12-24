@@ -84,6 +84,7 @@ copy .env.example .env        (Mac, Linux는 cp)
 `python -m c2r bigmoney`를 실행하면 저장소 최상위 `bigmoney/data/`에 `index.json`과 `{티커}.json`이 생깁니다. 한 회사만은 `--ticker RKLB`, 다른 폴더에 만들려면 `--out 폴더`입니다. SEC의 재무제표 숫자 자료와 공시 목록만 쓰고 AI는 부르지 않습니다.
 
 - 새 회사는 `config/outflow.yaml`의 `companies`에 `- 티커` 한 줄을 더합니다.
+- `income`은 최신 분기의 매출(`revenue`)과 영업이익(`operating_income`, 음수면 영업손실)이고 `year_ago`는 1년 전 같은 분기입니다. 같은 꼬리표의 값이 없으면 `year_ago`는 `null`입니다.
 - `value`가 `null`이면 모르는 값입니다. 이유는 `reason_text`, 예전 값은 `last_known`에 있습니다. `last_known`을 지금 값처럼 보여 주면 안 됩니다.
 - `big`은 총자산의 10% 이상이라는 뜻이고 위험하다는 뜻이 아닙니다. `null`이면 판단할 수 없음입니다.
 - `obligations`의 `is_latest_quarter`가 `false`이면 작년 말 표입니다. `partial_total`은 보이는 칸만 더한 값입니다.

@@ -272,5 +272,29 @@ def test_shipped_config_and_separation_from_forecast():
         assert "bigmoney" not in p.read_text(encoding="utf-8")
 
 
+def test_income_is_quarter_value_with_year_ago():
+    b = Book().flow("Revenues", {2025: [10, 22, 36, 52], 2026: [20, 45, 75]})
+    b.flow("OperatingIncomeLoss", {2025: [-1, -3, -6, -10], 2026: [1, 3, 6]})
+    d = b.out()
+    r = d["income"]["revenue"]
+    assert (r["value"], r["year_ago"]["value"]) == (30, 14)
+    assert (d["income"]["operating_income"]["value"], d["income"]["operating_income"]["year_ago"]["value"]) == (3, -3)
+    assert [x["revenue"] for x in d["trend"]] == [10, 12, 14, 16, 20, 25, 30]
+
+
+def test_reported_three_month_income_is_used_directly():
+    b = Book().flow("Revenues", {2026: [20, 45, 75]})
+    b._put("Revenues", dict(start="2026-07-01", end="2026-09-30", val=31), 2026, 3)
+    assert b.out()["income"]["revenue"]["value"] == 31
+
+
+def test_income_missing_is_null_and_tags_are_not_mixed():
+    d = Book().out()
+    assert d["income"]["revenue"]["value"] is None and d["income"]["revenue"]["year_ago"] is None
+    b = Book().flow("RevenueFromContractWithCustomerExcludingAssessedTax", {2025: [1, 2, 3, 4]}).flow("Revenues", {2026: [5, 10, 15]})
+    r = b.out()["income"]["revenue"]
+    assert r["value"] == 5 and r["year_ago"] is None
+
+
 def test_rule_without_excluded_tags():
     assert FlowRule(("A", "B"), ("C",)).without({"B", "C"}) == FlowRule(("A",), ())

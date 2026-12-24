@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from .facts import OCF, FlowRule, Value, day
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
 
 RPO = "RevenueRemainingPerformanceObligation"
 RPO_PCT = "RevenueRemainingPerformanceObligationPercentage"
@@ -32,6 +32,12 @@ FLOWS = {
         "ProceedsFromNotesPayable", "ProceedsFromIssuanceOfMediumTermNotes", "ProceedsFromBankDebt",
         "ProceedsFromLinesOfCredit", "ProceedsFromLongTermLinesOfCredit", "ProceedsFromConstructionLoansPayable",
         "ProceedsFromRelatedPartyDebt", "ProceedsFromOtherDebt"), one_way=True),
+}
+# 손익계산서. 3개월 값을 직접 적는 것이 보통이다
+INCOME = {
+    "revenue": FlowRule(first=("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                               "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet")),
+    "operating_income": FlowRule(first=("OperatingIncomeLoss",)),
 }
 INVESTING = FlowRule(first=("NetCashProvidedByUsedInInvestingActivities",
                             "NetCashProvidedByUsedInInvestingActivitiesContinuingOperations"))
@@ -108,6 +114,7 @@ class Company:
         self.notes = ov.get("notes") or {}
         skip = set(ov.get("exclude_tags") or [])
         self.flows = {k: r.without(skip) for k, r in FLOWS.items()}
+        self.income_rules = {k: r.without(skip) for k, r in INCOME.items()}
         if not facts.quarters:
             raise NoData("분기 현금흐름 자료가 없습니다")
         self.now = facts.quarters[-1]
@@ -194,6 +201,24 @@ class Company:
                 return None      # 일부만 있는 값을 전체처럼 내지 않는다
             return Value(v.value + rest.value, v.tags + rest.tags, v.end, v.start, rest.accession, rest.filed, True)
         return v
+
+    # 손익
+    def quarter_income(self, rule, q):
+        """3개월 값을 직접 쓰고, 없으면(대개 4분기) 누적끼리 뺀다."""
+        if q is None or q.prev_end == "":     # 앞 분기 자료가 없으면 분기 시작일을 모른다
+            return None
+        return self.f.span(rule, q.start, q.end) or self.f.quarter(rule, q)
+
+    def income(self, key):
+        """최신 분기 값과 1년 전 같은 분기 값. 1년 전 값은 같은 꼬리표일 때만 낸다."""
+        q, rule = self.now, self.income_rules[key]
+        v = self.quarter_income(rule, q)
+        if v is None:
+            tags = list(rule.first)
+            seen = any(t in self.f.tags() for t in tags)
+            return {**self.missing("stopped" if seen else "not_tagged"), "year_ago": None}
+        old = self.quarter_income(FlowRule(first=v.tags), self.f.prior_year(q))
+        return {**self.item(v, key=key), "year_ago": self.item(old, key=key) if old else None}
 
     # 출력
     def item(self, v, assets=None, key=None, **more):
@@ -417,6 +442,7 @@ class Company:
             bal = dict(rpo=self.f.at(RPO, q.end), liquid=self.liquid(q.end)[0], total_debt=self.total_debt(q.end)[0],
                        total_assets=self.f.at("Assets", q.end))
             src = bal["total_assets"] or self.f.span(self.flows["operating_cash_flow"], q.fy_start, q.end)
+            flows.update({k: self.quarter_income(r, q) for k, r in self.income_rules.items()})
             rows.append(dict(label=q.label, start=q.start if q.prev_end != "" else None, end=q.end,
                              url=self.link(src.accession) if src else None,
                              **{k: v.value if v else None for k, v in {**bal, **flows}.items()}))
@@ -446,6 +472,7 @@ class Company:
         debt_item["long_term_part_only"] = bool(debt and len(debt.tags) == 1 and debt.tags[0] in DEBT_NONCURRENT)
         return dict(
             period=dict(label=q.label, start=q.start, end=q.end),
+            income={k: self.income(k) for k in INCOME},
             incoming=dict(rpo={**self.balance_item(rpo, [RPO], assets, "rpo"), "within_12m_pct": share},
                           lease_receipts=lease_receipts),
             position=dict(liquid=money, total_assets=self.balance_item(assets, ["Assets"], None, "total_assets"),
