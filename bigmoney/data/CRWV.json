@@ -654,6 +654,40 @@
    "operating_income": 207000000
   }
  ],
+ "dilution": {
+  "status": "none",
+  "leaking": false,
+  "short_18m": true,
+  "ready": true,
+  "left_after_18m": -37019500000.0,
+  "operating_cash_flow": 7197000000,
+  "capex": 27618000000,
+  "cash": 4184000000,
+  "long_term_securities": 0,
+  "debt_due": 10572000000,
+  "debt_due_at_most": null,
+  "s3_within_3y": true,
+  "raised_within_12m": true,
+  "public_float": 39600000000,
+  "mid_size": false,
+  "outside_tested_size": true,
+  "period_end": "2026-09-30",
+  "report_filed": "2026-11-12",
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+  "calculated_at": "2026-12-24",
+  "events": [
+   {
+    "date": "2026-12-07",
+    "text": "12월 7일에 새 주식과 워런트를 함께 파는 발행을 알렸어요. 워런트 5,000만 개는 2031년까지 한 주를 95달러에 살 수 있는 권리라, 주식 수가 더 늘 수 있어요.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
+   },
+   {
+    "date": "2026-12-09",
+    "text": "12월 9일에 이 발행으로 약 29억 6천만 달러를 받았어요. 아래 계산에는 안 들어 있어요.",
+    "url": null
+   }
+  ]
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:44:39Z"
+ "generated_at": "2026-12-24T03:53:21Z"
 }

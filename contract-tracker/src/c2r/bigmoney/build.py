@@ -11,6 +11,7 @@ from ..collectors.sec import ARCHIVES_URL, SUBMISSIONS_URL, SUBMISSIONS_TTL, lis
 from ..collectors.xbrl import fetch_facts
 from ..config import ConfigError
 from ..timeutil import now_utc
+from . import dilution
 from .compute import OFFERING_FORMS, SCHEMA_VERSION, STATED_KEYS, Company, NoData, deal_events
 from .facts import Facts
 
@@ -51,7 +52,24 @@ def load(root):
         said = ov.get("stated")
         if said is not None and not _good_stated(said):
             raise ConfigError(f"outflow.yaml overrides {tk}: stated는 따옴표로 감싼 period와 항목마다 정수 value, note가 필요합니다")
-    return dict(big=big, quarters=n, out_dir=out, companies=companies, overrides=overrides)
+    return dict(big=big, quarters=n, out_dir=out, companies=companies, overrides=overrides,
+                dilution=_load_dilution(root))
+
+
+def _load_dilution(root):
+    """config/dilution.yaml. 없으면 모든 회사가 "판단 못 함"이 된다."""
+    p = Path(root) / "config" / "dilution.yaml"
+    if not p.exists():
+        return {}
+    need = {"period_end", "report_filed", "report_accession", "calculated_at", "s3_within_3y", "raised_within_12m"}
+    try:
+        rows = yaml.safe_load(p.read_text(encoding="utf-8"))["companies"]
+        for tk, x in rows.items():
+            if need - set(x) or not all(type(x[k]) is bool for k in ("s3_within_3y", "raised_within_12m")):
+                raise ConfigError(f"dilution.yaml {tk}: 항목이 빠졌거나 참/거짓이 아닙니다")
+    except (OSError, yaml.YAMLError, KeyError, TypeError, AttributeError) as e:
+        raise ConfigError(f"dilution.yaml을 읽지 못했습니다: {e}") from e
+    return rows
 
 
 def _good_stated(said):
@@ -77,9 +95,12 @@ def make(raw_facts, filings, ticker, cik, name, cfg, today):
             return None
         return docs.get(accn) or "%s%d/%s/%s-index.htm" % (ARCHIVES_URL, int(cik), accn.replace("-", ""), accn)
 
-    co = Company(Facts(raw_facts), link, cfg["overrides"].get(ticker), cfg["big"], cfg["quarters"])
+    facts = Facts(raw_facts)
+    co = Company(facts, link, cfg["overrides"].get(ticker), cfg["big"], cfg["quarters"])
     end = co.now.end
     body = co.build(deal_events(filings, end))
+    body["dilution"] = dilution.make(body, facts, dilution.public_float(raw_facts),
+                                     cfg.get("dilution", {}).get(ticker), link)
     reports = [x.report_date for x in filings if x.form in ("10-Q", "10-K") and x.report_date]
     warnings = []
     if reports and max(reports) > end:

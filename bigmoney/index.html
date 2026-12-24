@@ -279,7 +279,10 @@ function pills(d, kind) {
   const after = [['2.01','인수'], ['2.03','새 빚'], ['3.02','새 주식']].filter(x => items.has(x[0])).map(x => x[1]);
   if (after.length) add('분기 뒤 ' + after.join('·'));
   else if (items.has('424B')) add('새 주식·채권 서류');
-  return el('div', {class:'pills'}, out.slice(0, 4));
+  const dil = d.dilution && d.dilution.status === 'caution';
+  const shown = out.slice(0, dil ? 3 : 4);
+  if (dil) shown.push(el('span', {class:'pill'}, '주식 늘 수 있음'));
+  return el('div', {class:'pills'}, shown);
 }
 function spark(d) {
   const rows = d.trend, ago = rows.indexOf(yearAgoRow(d)), now = rows.length - 1;
@@ -485,6 +488,47 @@ function afford(d) {
   ];
 }
 
+/* ---------- 주식 수가 늘어 내 몫이 줄 수 있나 ---------- */
+const DIL_TITLE = {caution:'주식 수가 늘어 내 몫이 줄 수 있어요', none:'지금은 주의 신호가 없어요', unknown:'자료가 모자라 판단하지 못했어요'};
+const dilOf = d => d.dilution || {status:'unknown', events:[]};
+function dilution(d) {
+  const x = dilOf(d), ev = x.events || [];
+  const reason = (name, on, ...lines) => el('div', {class:'change'},
+    el('b', {}, name, on == null ? '' : on ? ' · 해당해요' : ' · 해당 안 해요'), lines.filter(Boolean).map(t => el('div', {}, t)));
+  const unknown = '자료가 없어 알 수 없어요';
+  const leak = x.leaking == null ? unknown
+    : x.leaking ? `지난 1년 영업에서 현금이 ${money(-x.operating_cash_flow)} 나갔어요` : '지난 1년 영업에서 현금이 들어왔어요';
+  const short18 = x.short_18m == null ? unknown : !x.short_18m ? '지금처럼 써도 18개월을 버틸 돈이 있어요'
+    : has(x.left_after_18m) ? `지금처럼 쓰면 18개월 안에 ${money(-x.left_after_18m)} 모자라요` : '지금처럼 쓰면 18개월 안에 돈이 모자라요';
+  const ready = x.ready == null ? [unknown]
+    : x.ready ? [x.s3_within_3y && '주식 발행을 미리 등록해 뒀어요', x.raised_within_12m && '지난 1년 안에 자금조달을 했어요']
+    : ['최근 등록이나 자금조달 기록이 없어요'];
+  const small = t => el('p', {class:'soft', style:'margin-top:6px'}, t);
+  return [
+    x.status === 'none' ? el('p', {class:'soft'}, '안전하다는 뜻은 아니에요') : null,
+    el('p', {class:'soft', style:'margin:4px 0 10px'}, '회사가 새 주식을 팔거나(유상증자) 워런트(정한 값에 주식을 살 권리)를 주면 주식 수가 늘 수 있어요. 아래 세 가지가 모두 해당할 때만 주의예요.'),
+    ev.length ? el('div', {class:'warn'},
+      el('strong', {}, el('span', {class:'mark'}, '분기가 끝난 뒤 주식 소식이 있었어요')),
+      ev.map(e => el('p', {}, e.text, e.url ? [' ', link('공시 보기', e.url)] : null))) : null,
+    reason('돈이 새고 있나', x.leaking, leak),
+    reason('18개월을 버틸 돈이 있나', x.short_18m, short18,
+      x.short_18m && x.leaking === false ? el('span', {class:'soft'}, '영업은 흑자인데 설비에 크게 쓰는 회사는 이 표시가 놓칠 수 있어요.') : null,
+      x.long_term_securities > 0 ? el('span', {class:'soft'}, `여기서는 1년 넘게 둘 유가증권 ${money(x.long_term_securities)}도 쓸 수 있는 돈에 넣었어요. 그래서 위 칸의 금액과 달라요.`) : null,
+      x.short_18m != null && !has(x.debt_due) && has(x.debt_due_at_most)
+        ? el('span', {class:'soft'}, `1년 안에 갚을 빚은 따로 안 적혀 있어요. 빚 전체 ${money(x.debt_due_at_most)}를 넣어도 빼도 답은 같아요.`) : null),
+    reason('주식을 팔 준비가 됐나', x.ready, ...ready),
+    el('div', {class:'change'},
+      el('b', {}, '이 표시를 읽을 때'),
+      el('div', {}, '지난 공시로 시험해 보니 주의 10번 중 4번만 실제로 일어났어요. 6번은 헛경고였어요.'),
+      small('여기서 일어났다는 건 180일 안에 새로 돈을 모으면서 주식 수가 10% 넘게 늘어난 것을 말해요.'),
+      x.mid_size ? el('div', {}, '이 정도 크기의 회사에서는 잘 맞지 않았어요. 주의 100번 중 14번만 일어났어요.') : null,
+      x.outside_tested_size ? el('div', {}, '시험한 회사들보다 커서 맞는지 확인하지 못했어요.') : null,
+      el('div', {}, '주가가 떨어진다는 뜻은 아니에요.')),
+    x.report_filed ? el('p', {class:'src'}, `${date(x.period_end)} 기준 보고서, ${date(x.report_filed)} 공시. ${date(x.calculated_at)}에 확인했어요. 원문(영어): `,
+      link(reportName(x.report_url), x.report_url)) : null
+  ];
+}
+
 function row(name, x, opts = {}) {
   const notes = [];
   let value;
@@ -601,6 +645,7 @@ function trend(d) {
 const SECTIONS = [
   {title:'무엇이 달라졌나', render:changed},
   {title:'감당할 수 있을까', render:afford},
+  {title:d => DIL_TITLE[dilOf(d).status], render:dilution},
   {title:'들어올 돈', render:incoming},
   {title:'나간 돈과 낼 돈', render:outgoing},
   {title:'분기별 흐름', render:trend}
@@ -617,7 +662,7 @@ function company(d) {
   app.replaceChildren(
     ...(d.warnings || []).map(w => el('p', {class:'card'}, w)),
     ...SECTIONS.map((s, i) => el('section', {class:'card'},
-      el('h2', {}, el('span', {class:'no'}, i + 1), s.title), s.render(d))));
+      el('h2', {}, el('span', {class:'no'}, i + 1), typeof s.title === 'function' ? s.title(d) : s.title), s.render(d))));
 }
 function message(title, text) {
   head(el('div', {class:'top'}, el('a', {class:'brand', href:'#'}, '큰돈 추적')), el('h1', {}, title));

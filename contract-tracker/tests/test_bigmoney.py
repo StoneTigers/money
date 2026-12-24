@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from c2r.bigmoney import build, compute
+from c2r.bigmoney import build, compute, dilution
 from c2r.bigmoney.compute import FLOWS, Company, deal_events
 from c2r.bigmoney.facts import Facts, FlowRule
 from c2r.collectors.sec import Filing
@@ -352,3 +352,39 @@ def test_bad_stated_is_rejected(tmp_path, said):
     write_config(tmp_path, "  - AAA", "overrides: {AAA: {stated: %s}}" % said)
     with pytest.raises(ConfigError):
         build.load(tmp_path)
+
+
+@pytest.mark.parametrize("args, caution", [
+    ((-100, 10, 100, 0, True, False), True),      # 100 - 110 * 1.5 < 0
+    ((-100, 10, 100, 0, False, True), True),
+    ((-100, 10, 100, 0, False, False), False),    # 팔 준비가 없음
+    ((-100, 10, 165, 0, True, True), False),      # 딱 18개월 치
+    ((-100, 10, 165, 1, True, True), True),       # 1년 안 빚
+    ((100, 900, 100, 0, True, True), False),      # 영업 흑자는 설비가 커도 주의가 아님
+])
+def test_dilution_rule(args, caution):
+    assert dilution.warn(*args)["caution"] is caution
+
+
+@pytest.mark.parametrize("i", range(6))
+def test_dilution_unknown_when_any_value_is_missing(i):
+    args = [-100, 10, 100, 0, True, True]
+    args[i] = None
+    assert dilution.warn(*args) is None
+
+
+def test_dilution_unknown_debt_is_judged_only_when_both_ends_agree():
+    assert dilution.judge(-100, 10, 500, None, 50, True, True)["caution"] is False
+    assert dilution.judge(-100, 10, 100, None, 50, True, True)["caution"] is True
+    assert dilution.judge(-100, 10, 180, None, 50, True, True) is None      # 빚에 따라 답이 갈림
+    assert dilution.judge(-100, 10, 500, None, None, True, True) is None
+
+
+def test_dilution_entry_from_another_quarter_is_not_used():
+    facts = Book().flow(CAPEX, {2025: [5, 12, 20, 32], 2026: [10, 25, 45]}).bal("LongTermDebtCurrent", 0).facts()
+    body = Company(facts, str, None).build([])
+    old = dict(period_end="2026-06-30", s3_within_3y=True, raised_within_12m=True)
+    d = dilution.make(body, facts, None, old, str)
+    assert d["status"] == "unknown" and d["ready"] is None and d["events"] == []
+    now = dict(old, period_end="2026-09-30", report_filed="2026-11-05", report_accession="a", calculated_at="2026-12-24")
+    assert dilution.make(body, facts, None, now, str)["status"] in ("caution", "none")

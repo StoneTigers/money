@@ -609,6 +609,35 @@
    "operating_income": -79189000
   }
  ],
+ "dilution": {
+  "status": "none",
+  "leaking": true,
+  "short_18m": false,
+  "ready": true,
+  "left_after_18m": null,
+  "operating_cash_flow": -191785000,
+  "capex": 133839000,
+  "cash": 4703849000,
+  "long_term_securities": 95894000,
+  "debt_due": null,
+  "debt_due_at_most": 3005000,
+  "s3_within_3y": true,
+  "raised_within_12m": true,
+  "public_float": 14900000000,
+  "mid_size": false,
+  "outside_tested_size": true,
+  "period_end": "2026-09-30",
+  "report_filed": "2026-11-09",
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000074/rklb-20260930.htm",
+  "calculated_at": "2026-12-24",
+  "events": [
+   {
+    "date": "2026-12-17",
+    "text": "12월 17일 Iridium 인수를 마치며 Iridium 1주마다 현금 27달러와 로켓랩 새 주식 0.4주를 줬어요. 주식 수가 이미 늘었어요. 이 현금(30억 달러 넘게)은 아래 계산에 안 들어 있지만, 30억 달러를 빼도 18개월을 버틸 돈은 있어요.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"
+   }
+  ]
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:44:39Z"
+ "generated_at": "2026-12-24T03:53:21Z"
 }

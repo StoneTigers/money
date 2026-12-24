@@ -663,6 +663,29 @@
    "operating_income": -62379000
   }
  ],
+ "dilution": {
+  "status": "none",
+  "leaking": false,
+  "short_18m": true,
+  "ready": true,
+  "left_after_18m": -3845854000.0,
+  "operating_cash_flow": 235137000,
+  "capex": 4690549000,
+  "cash": 2949909000,
+  "long_term_securities": 0,
+  "debt_due": 112645000,
+  "debt_due_at_most": null,
+  "s3_within_3y": true,
+  "raised_within_12m": true,
+  "public_float": 6900000000,
+  "mid_size": false,
+  "outside_tested_size": true,
+  "period_end": "2026-08-31",
+  "report_filed": "2026-10-07",
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm",
+  "calculated_at": "2026-12-24",
+  "events": []
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:44:39Z"
+ "generated_at": "2026-12-24T03:53:21Z"
 }

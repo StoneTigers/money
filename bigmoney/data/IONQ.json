@@ -702,6 +702,35 @@
    "operating_income": -433075000
   }
  ],
+ "dilution": {
+  "status": "caution",
+  "leaking": true,
+  "short_18m": true,
+  "ready": true,
+  "left_after_18m": -43748500.0,
+  "operating_cash_flow": -644828000,
+  "capex": 43713000,
+  "cash": 997912000,
+  "long_term_securities": 0,
+  "debt_due": 8849000,
+  "debt_due_at_most": null,
+  "s3_within_3y": true,
+  "raised_within_12m": true,
+  "public_float": 11500000000,
+  "mid_size": false,
+  "outside_tested_size": true,
+  "period_end": "2026-09-30",
+  "report_filed": "2026-11-05",
+  "report_url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449829/ionq-20260930.htm",
+  "calculated_at": "2026-12-24",
+  "events": [
+   {
+    "date": "2026-10-16",
+    "text": "10월 16일에 새 주식과 워런트를 팔아 약 19억 9천만 달러를 받았어요. 이 돈은 아래 계산에 안 들어 있어요. 넣어서 셈하면 18개월을 버틸 돈은 있어요. 이렇게 셈하는 방식은 시험하지 않았어요.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421072/d162787d424b5.htm"
+   }
+  ]
+ },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:44:39Z"
+ "generated_at": "2026-12-24T03:53:21Z"
 }

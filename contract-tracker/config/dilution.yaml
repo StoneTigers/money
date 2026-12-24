@@ -1,0 +1,95 @@
+# "주식 수가 늘어 내 몫이 줄 수 있어요" 칸에 쓰는 값. 숫자 자료에 없어 공시 원문에서 확인한 것만 적는다.
+# s3_within_3y, raised_within_12m: 보고서 공시일 기준 3년 안 S-3 등록, 12개월 안 새 자금조달 공시.
+# source: tracked = 2026-12-24 시험 때 만든 추적 종목 값, same-method = 그 표에 없던 회사를 같은 방법으로 계산.
+# period_end가 앱 자료의 분기와 다르면 쓰지 않고 "판단하지 못했어요"가 된다. 새 분기마다 다시 확인해야 한다.
+companies:
+  RKLB:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-09"
+    report_accession: "0001819994-26-000074"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
+    events:
+      - {date: "2026-12-17", text: "12월 17일 Iridium 인수를 마치며 Iridium 1주마다 현금 27달러와 로켓랩 새 주식 0.4주를 줬어요. 주식 수가 이미 늘었어요. 이 현금(30억 달러 넘게)은 아래 계산에 안 들어 있지만, 30억 달러를 빼도 18개월을 버틸 돈은 있어요.", url: "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"}
+  CRWV:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-12"
+    report_accession: "0001769628-26-000465"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
+    events:
+      - {date: "2026-12-07", text: "12월 7일에 새 주식과 워런트를 함께 파는 발행을 알렸어요. 워런트 5,000만 개는 2031년까지 한 주를 95달러에 살 수 있는 권리라, 주식 수가 더 늘 수 있어요.", url: "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"}
+      - {date: "2026-12-09", text: "12월 9일에 이 발행으로 약 29억 6천만 달러를 받았어요. 아래 계산에는 안 들어 있어요.", url: null}
+  IONQ:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-05"
+    report_accession: "0001193125-26-449829"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
+    events:
+      - {date: "2026-10-16", text: "10월 16일에 새 주식과 워런트를 팔아 약 19억 9천만 달러를 받았어요. 이 돈은 아래 계산에 안 들어 있어요. 넣어서 셈하면 18개월을 버틸 돈은 있어요. 이렇게 셈하는 방식은 시험하지 않았어요.", url: "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421072/d162787d424b5.htm"}
+  ASTS:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-09"
+    report_accession: "0001193125-26-453759"
+    calculated_at: "2026-12-24"
+    source: same-method
+    s3_within_3y: true
+    raised_within_12m: true
+    events:
+      - {date: "2026-11-17", text: "11월 17일과 18일에 새 주식을 Firefly와 Ligado에 내줬어요(1,000만 주와 78만 주). 사용권 등의 대가라 새로 들어온 현금은 없어요.", url: "https://www.sec.gov/Archives/edgar/data/1780312/000149315226052716/form424b5.htm"}
+      - {date: "2026-11-17", text: "Firefly에는 현금 4억 달러도 주기로 했어요. 아래 계산에는 안 들어 있고, 빼면 결과가 달라질 수 있어요.", url: null}
+  LUNR:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-13"
+    report_accession: "0001628280-26-073512"
+    calculated_at: "2026-12-24"
+    source: same-method
+    s3_within_3y: true
+    raised_within_12m: true
+  RDW:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-05"
+    report_accession: "0001819810-26-000142"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
+  PL:
+    period_end: "2026-10-31"
+    report_filed: "2026-12-10"
+    report_accession: "0001193125-26-493236"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
+  KTOS:
+    period_end: "2026-09-27"
+    report_filed: "2026-11-05"
+    report_accession: "0001069258-26-000088"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
+  APLD:
+    period_end: "2026-08-31"
+    report_filed: "2026-10-07"
+    report_accession: "0001144879-26-000059"
+    calculated_at: "2026-12-24"
+    source: same-method
+    s3_within_3y: true
+    raised_within_12m: true
+  BKSY:
+    period_end: "2026-09-30"
+    report_filed: "2026-11-05"
+    report_accession: "0001753539-26-000161"
+    calculated_at: "2026-12-24"
+    source: tracked
+    s3_within_3y: true
+    raised_within_12m: true
