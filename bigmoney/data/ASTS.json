@@ -1,5 +1,5 @@
 {
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "ticker": "ASTS",
  "name": "AST SpaceMobile, Inc.",
  "cik": "0001780312",
@@ -36,32 +36,43 @@
    }
   },
   "operating_income": {
-   "value": null,
-   "as_of": null,
-   "start": null,
-   "url": null,
-   "tags": [],
-   "derived": false,
-   "reason": "stopped",
-   "reason_text": "예전에는 있었지만 최신 보고서에는 없어요",
-   "last_known": null,
-   "year_ago": null
+   "value": -168705000,
+   "as_of": "2026-09-30",
+   "start": "2026-07-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+   "filed": "2026-11-09",
+   "tags": [
+    "RevenueFromContractWithCustomerIncludingAssessedTax",
+    "OperatingExpenses"
+   ],
+   "derived": true,
+   "year_ago": {
+    "value": -79676000,
+    "as_of": "2025-09-30",
+    "start": "2025-07-01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+    "filed": "2026-11-09",
+    "tags": [
+     "RevenueFromContractWithCustomerIncludingAssessedTax",
+     "OperatingExpenses"
+    ],
+    "derived": true
+   }
   }
  },
  "incoming": {
   "rpo": {
-   "value": null,
-   "as_of": null,
+   "value": 1300000000,
+   "as_of": "2026-09-30",
    "start": null,
-   "url": null,
+   "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
+   "filed": "2026-11-09",
    "tags": [],
-   "derived": false,
-   "reason": "not_tagged",
-   "reason_text": "회사가 이 항목을 표준 꼬리표로 신고한 적이 없어요",
-   "last_known": null,
-   "pct_of_assets": null,
-   "big": null,
-   "within_12m_pct": null
+   "derived": true,
+   "pct_of_assets": 0.192,
+   "big": true,
+   "note": "보고서 본문에 약 13억 달러라고 적힌 값",
+   "within_12m_pct": 0.101
   },
   "lease_receipts": {
    "value": null,
@@ -346,7 +357,32 @@
   "assumption": "지난 1년과 똑같이 벌고 쓴다면. 예측이 아니며, 이미 끝난 인수와 임대·구매 약정은 빼지 않았음",
   "changed_after_period": false
  },
- "events_after_period": [],
+ "events_after_period": [
+  {
+   "date": "2026-11-18",
+   "filed": "2026-11-18",
+   "form": "424B5",
+   "items": [
+    "424B"
+   ],
+   "labels": [
+    "새 주식·채권 발행 서류 제출"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226053004/form424b5.htm"
+  },
+  {
+   "date": "2026-11-17",
+   "filed": "2026-11-17",
+   "form": "424B5",
+   "items": [
+    "424B"
+   ],
+   "labels": [
+    "새 주식·채권 발행 서류 제출"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226052716/form424b5.htm"
+  }
+ ],
  "trend": [
   {
    "label": "FY2023 Q4",
@@ -363,7 +399,7 @@
    "debt_repaid": 62000,
    "new_borrowing": 0,
    "revenue": 0,
-   "operating_income": null
+   "operating_income": -60878000
   },
   {
    "label": "FY2024 Q1",
@@ -380,7 +416,7 @@
    "debt_repaid": 62000,
    "new_borrowing": 110000000,
    "revenue": 500000,
-   "operating_income": null
+   "operating_income": -55500000
   },
   {
    "label": "FY2024 Q2",
@@ -397,7 +433,7 @@
    "debt_repaid": 62000,
    "new_borrowing": 35000000,
    "revenue": 900000,
-   "operating_income": null
+   "operating_income": -62993000
   },
   {
    "label": "FY2024 Q3",
@@ -414,7 +450,7 @@
    "debt_repaid": 63000,
    "new_borrowing": 0,
    "revenue": 1100000,
-   "operating_income": null
+   "operating_income": -65546000
   },
   {
    "label": "FY2024 Q4",
@@ -431,7 +467,7 @@
    "debt_repaid": 48565000,
    "new_borrowing": 0,
    "revenue": 1900000,
-   "operating_income": null
+   "operating_income": -58742000
   },
   {
    "label": "FY2025 Q1",
@@ -448,7 +484,7 @@
    "debt_repaid": 65000,
    "new_borrowing": 449248000,
    "revenue": 718000,
-   "operating_income": null
+   "operating_income": -62963000
   },
   {
    "label": "FY2025 Q2",
@@ -465,7 +501,7 @@
    "debt_repaid": 861000,
    "new_borrowing": 24250000,
    "revenue": 1156000,
-   "operating_income": null
+   "operating_income": -72797000
   },
   {
    "label": "FY2025 Q3",
@@ -482,7 +518,7 @@
    "debt_repaid": 2014000,
    "new_borrowing": 570281000,
    "revenue": 14739000,
-   "operating_income": null
+   "operating_income": -79676000
   },
   {
    "label": "FY2025 Q4",
@@ -499,7 +535,7 @@
    "debt_repaid": 2180000,
    "new_borrowing": 1567744000,
    "revenue": 54305000,
-   "operating_income": null
+   "operating_income": -72277000
   },
   {
    "label": "FY2026 Q1",
@@ -516,7 +552,7 @@
    "debt_repaid": 18213000,
    "new_borrowing": 1060608000,
    "revenue": 14735000,
-   "operating_income": null
+   "operating_income": -149412000
   },
   {
    "label": "FY2026 Q2",
@@ -533,14 +569,14 @@
    "debt_repaid": 1965000,
    "new_borrowing": 0,
    "revenue": 31520000,
-   "operating_income": null
+   "operating_income": -297577000
   },
   {
    "label": "FY2026 Q3",
    "start": "2026-07-01",
    "end": "2026-09-30",
    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000119312526453759/asts-20260930.htm",
-   "rpo": null,
+   "rpo": 1300000000,
    "liquid": 2798911000,
    "total_debt": 4092497000,
    "total_assets": 6770248000,
@@ -550,9 +586,9 @@
    "debt_repaid": 11184000,
    "new_borrowing": 1134605000,
    "revenue": 42321000,
-   "operating_income": null
+   "operating_income": -168705000
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:36:03Z"
+ "generated_at": "2026-12-24T03:44:39Z"
 }

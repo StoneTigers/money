@@ -11,13 +11,13 @@ from ..collectors.sec import ARCHIVES_URL, SUBMISSIONS_URL, SUBMISSIONS_TTL, lis
 from ..collectors.xbrl import fetch_facts
 from ..config import ConfigError
 from ..timeutil import now_utc
-from .compute import SCHEMA_VERSION, Company, NoData, deal_events
+from .compute import OFFERING_FORMS, SCHEMA_VERSION, STATED_KEYS, Company, NoData, deal_events
 from .facts import Facts
 
 TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
-FORMS = ["10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "8-K", "8-K/A"]
+FORMS = ["10-Q", "10-K", "10-Q/A", "10-K/A", "10-KT", "8-K", "8-K/A", *sorted(OFFERING_FORMS)]
 STALE_AFTER = 200       # 최신 분기 말이 이보다 오래됐으면 경고
-OVERRIDE_KEYS = {"debt_sum", "exclude_tags", "other_investing_is_capex", "notes"}
+OVERRIDE_KEYS = {"debt_sum", "exclude_tags", "other_investing_is_capex", "notes", "operating_expenses_tag", "stated"}
 DISCLAIMER = "정보 제공용이며 투자 권유가 아닙니다"
 
 
@@ -48,7 +48,17 @@ def load(root):
     for tk, ov in overrides.items():
         if tk not in companies or set(ov) - OVERRIDE_KEYS:
             raise ConfigError(f"outflow.yaml overrides {tk}: 회사 목록에 없거나 모르는 항목이 있습니다")
+        said = ov.get("stated")
+        if said is not None and not _good_stated(said):
+            raise ConfigError(f"outflow.yaml overrides {tk}: stated는 따옴표로 감싼 period와 항목마다 정수 value, note가 필요합니다")
     return dict(big=big, quarters=n, out_dir=out, companies=companies, overrides=overrides)
+
+
+def _good_stated(said):
+    rows = {k: v for k, v in said.items() if k != "period"} if isinstance(said, dict) else {}
+    return bool(rows and isinstance(said.get("period"), str) and not set(rows) - STATED_KEYS
+                and all(isinstance(v, dict) and type(v.get("value")) is int and isinstance(v.get("note"), str)
+                        for v in rows.values()))
 
 
 def _find_cik(client, ticker):
@@ -89,7 +99,7 @@ def summary(d):
                 total_assets=d["position"]["total_assets"]["value"], total_debt=d["position"]["total_debt"]["value"],
                 status=d["affordability"]["status"], remaining=d["affordability"]["remaining"],
                 changed_after_period=d["affordability"]["changed_after_period"],
-                big_items=big(d["last_year"]) + big(d["obligations"]), warnings=d["warnings"])
+                big_items=big(d["last_year"]) + big({"total_debt": d["position"]["total_debt"]}) + big(d["obligations"]), warnings=d["warnings"])
 
 
 def _read(p):

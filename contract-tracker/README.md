@@ -86,6 +86,10 @@ copy .env.example .env        (Mac, Linux는 cp)
 - 새 회사는 `config/outflow.yaml`의 `companies`에 `- 티커` 한 줄을 더합니다.
 - `income`은 최신 분기의 매출(`revenue`)과 영업이익(`operating_income`, 음수면 영업손실)이고 `year_ago`는 1년 전 같은 분기입니다. 같은 꼬리표의 값이 없으면 `year_ago`는 `null`입니다.
 - `value`가 `null`이면 모르는 값입니다. 이유는 `reason_text`, 예전 값은 `last_known`에 있습니다. `last_known`을 지금 값처럼 보여 주면 안 됩니다.
+- 숫자 자료에 없고 본문이나 재무상태표에만 있는 값은 `overrides`의 `stated`에 분기 말 날짜(`period`)와 함께 적습니다. 다음 분기 자료가 나오면 저절로 안 쓰입니다. 영업손실 줄이 없는 회사는 `operating_expenses_tag`로 매출에서 총영업비용을 뺍니다.
+- `debt_due_soon.basis`가 `maturity_table`이면 1년이 넘을 수 있으니 `through` 날짜를 그대로 보여 주세요.
+- `events_after_period`의 `424B`는 새 주식·채권 발행 서류(424B2, 424B5)입니다. 분기 뒤 계산이 바뀌었다는 표시(`changed_after_period`)에는 넣지 않습니다.
+- 화면의 `HAND`(index.html)는 사람이 본문에서 확인한 글입니다. 적힌 분기에만 나타나므로 새 분기가 나오면 다시 확인해 적어야 합니다.
 - `big`은 총자산의 10% 이상이라는 뜻이고 위험하다는 뜻이 아닙니다. `null`이면 판단할 수 없음입니다.
 - `obligations`의 `is_latest_quarter`가 `false`이면 작년 말 표입니다. `partial_total`은 보이는 칸만 더한 값입니다.
 - `affordability.status`: `covered`(남음), `short`(모자람), `covered_debt_unknown`(곧 갚을 빚을 몰라서 빚 빼기 전까지만 남음), `unknown`(판단 불가).

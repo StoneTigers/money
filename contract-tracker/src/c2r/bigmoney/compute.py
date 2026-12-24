@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from .facts import OCF, FlowRule, Value, day
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 
 RPO = "RevenueRemainingPerformanceObligation"
 RPO_PCT = "RevenueRemainingPerformanceObligationPercentage"
@@ -97,7 +97,12 @@ REASONS = {
 }
 DEAL_ITEMS = {"1.01": "중요한 계약 체결", "1.02": "중요한 계약 해지", "2.01": "인수·매각 완료", "2.03": "새 빚 발생",
               "2.04": "빚 조기 상환 사유 발생", "3.02": "주식 추가 발행"}
+OFFERING_FORMS = {"424B2", "424B5"}      # 새 주식·채권을 팔거나 내주려고 내는 서류
+OFFERING = "424B"
 CHANGES_PICTURE = {"2.01", "2.03", "2.04"}
+
+
+STATED_KEYS = {"rpo", "total_debt", "debt_due"}
 
 
 class NoData(Exception):
@@ -111,13 +116,23 @@ class Company:
         ov = override or {}
         self.debt_sum = ov.get("debt_sum")
         self.residual_capex = bool(ov.get("other_investing_is_capex"))
-        self.notes = ov.get("notes") or {}
+        self.notes = dict(ov.get("notes") or {})
+        self.opex_tag = ov.get("operating_expenses_tag")
         skip = set(ov.get("exclude_tags") or [])
         self.flows = {k: r.without(skip) for k, r in FLOWS.items()}
         self.income_rules = {k: r.without(skip) for k, r in INCOME.items()}
         if not facts.quarters:
             raise NoData("분기 현금흐름 자료가 없습니다")
         self.now = facts.quarters[-1]
+        # 본문에만 있는 값을 사람이 읽어 적은 것. 그 분기에만 쓴다
+        said = ov.get("stated") or {}
+        self.stated = {}
+        if said.get("period") == self.now.end:
+            src = facts.at("Assets", self.now.end)
+            for k in STATED_KEYS & set(said):
+                self.stated[k] = Value(said[k]["value"], (), self.now.end, None, src and src.accession,
+                                       src.filed if src else "", True)
+                self.notes[k] = said[k]["note"]
         sec = sorted(facts.tags())
         self.sec_in = [t for t in sec if SECURITIES_IN.fullmatch(t)]
         self.sec_out = [t for t in sec if SECURITIES_OUT.fullmatch(t)]
@@ -146,8 +161,13 @@ class Company:
             return cash, cash, None
         return Value(cash.value + inv.value, cash.tags + inv.tags, end, None, cash.accession, cash.filed, True), cash, inv
 
+    def rpo(self, end):
+        return self.f.at(RPO, end) or (self.stated.get("rpo") if end == self.now.end else None)
+
     def total_debt(self, end):
         """임대는 넣지 않는다. 돌려주는 값: (총액, 1년 안에 갚을 몫 또는 None)."""
+        if "total_debt" in self.stated and end == self.now.end:
+            return self.stated["total_debt"], None
         at = lambda tags: self.f.first_at(tags, end)
         cur, non = at(DEBT_CURRENT), at(DEBT_NONCURRENT)
         if self.debt_sum:
@@ -203,6 +223,18 @@ class Company:
         return v
 
     # 손익
+    def operating_from_expenses(self, q):
+        """영업손익 줄이 없는 회사: 매출 - 총영업비용. 비용 합계에 매출원가가 든 회사만 설정에 적는다."""
+        sales = self.quarter_income(self.income_rules["revenue"], q)
+        cost = sales and self.quarter_income(FlowRule(first=(self.opex_tag,)), q)
+        if not cost or (sales.start, sales.end) != (cost.start, cost.end):
+            return None
+        return Value(sales.value - cost.value, sales.tags + cost.tags, cost.end, cost.start, cost.accession, cost.filed, True)
+
+    def income_at(self, key, q):
+        v = self.quarter_income(self.income_rules[key], q)
+        return self.operating_from_expenses(q) if v is None and key == "operating_income" and self.opex_tag else v
+
     def quarter_income(self, rule, q):
         """3개월 값을 직접 쓰고, 없으면(대개 4분기) 누적끼리 뺀다."""
         if q is None or q.prev_end == "":     # 앞 분기 자료가 없으면 분기 시작일을 모른다
@@ -212,12 +244,15 @@ class Company:
     def income(self, key):
         """최신 분기 값과 1년 전 같은 분기 값. 1년 전 값은 같은 꼬리표일 때만 낸다."""
         q, rule = self.now, self.income_rules[key]
-        v = self.quarter_income(rule, q)
+        v = self.income_at(key, q)
         if v is None:
             tags = list(rule.first)
             seen = any(t in self.f.tags() for t in tags)
             return {**self.missing("stopped" if seen else "not_tagged"), "year_ago": None}
-        old = self.quarter_income(FlowRule(first=v.tags), self.f.prior_year(q))
+        if self.opex_tag in v.tags:
+            old = self.operating_from_expenses(self.f.prior_year(q))
+        else:
+            old = self.quarter_income(FlowRule(first=v.tags), self.f.prior_year(q))
         return {**self.item(v, key=key), "year_ago": self.item(old, key=key) if old else None}
 
     # 출력
@@ -397,8 +432,9 @@ class Company:
     # 1년 안에 갚을 빚
     def debt_due(self, current, maturities, total):
         q = self.now
+        current = self.stated.get("debt_due") or current
         if current:
-            return self.item(current, basis="balance_sheet_current",
+            return self.item(current, key="debt_due", basis="balance_sheet_current",
                              through=(day(q.end) + timedelta(days=365)).isoformat())
         rows = maturities["schedule"][:2]
         if maturities.get("is_latest_quarter") and len(rows) == 2 and all(r["value"] is not None for r in rows):
@@ -439,10 +475,10 @@ class Company:
         for q in self.f.quarters[-self.n:]:
             get = lambda r, q=q: self.f.quarter(r, q)
             flows = {k: self.flow(k, get) for k in ("operating_cash_flow", "capex", "acquisitions", "debt_repaid", "new_borrowing")}
-            bal = dict(rpo=self.f.at(RPO, q.end), liquid=self.liquid(q.end)[0], total_debt=self.total_debt(q.end)[0],
+            bal = dict(rpo=self.rpo(q.end), liquid=self.liquid(q.end)[0], total_debt=self.total_debt(q.end)[0],
                        total_assets=self.f.at("Assets", q.end))
             src = bal["total_assets"] or self.f.span(self.flows["operating_cash_flow"], q.fy_start, q.end)
-            flows.update({k: self.quarter_income(r, q) for k, r in self.income_rules.items()})
+            flows.update({k: self.income_at(k, q) for k in self.income_rules})
             rows.append(dict(label=q.label, start=q.start if q.prev_end != "" else None, end=q.end,
                              url=self.link(src.accession) if src else None,
                              **{k: v.value if v else None for k, v in {**bal, **flows}.items()}))
@@ -453,7 +489,7 @@ class Company:
         assets = f.at("Assets", q.end)
         liquid, cash, inv = self.liquid(q.end)
         debt, current = self.total_debt(q.end)
-        rpo = f.at(RPO, q.end)
+        rpo = self.rpo(q.end)
         pct = f.at(RPO_PCT, q.end)
         share = None
         if rpo and pct:
@@ -483,9 +519,13 @@ class Company:
 
 
 def deal_events(filings, after):
-    """최신 분기 말 뒤에 나온, 돈 흐름을 바꿀 수 있는 8-K."""
-    out = []
+    """최신 분기 말 뒤에 나온, 돈 흐름을 바꿀 수 있는 8-K와 주식·채권 발행 서류."""
+    out, offered = [], set()
     for x in filings:
+        if x.form in OFFERING_FORMS and x.filed > after and x.filed not in offered:
+            offered.add(x.filed)         # 같은 날 여러 장을 내도 한 번만
+            out.append(dict(date=x.filed, filed=x.filed, form=x.form, items=[OFFERING],
+                            labels=["새 주식·채권 발행 서류 제출"], url=x.primary_url))
         hit = [i for i in x.items if i in DEAL_ITEMS]
         if x.form.startswith("8-K") and hit and (x.report_date or x.filed) > after:
             out.append(dict(date=x.report_date or x.filed, filed=x.filed, form=x.form, items=hit,

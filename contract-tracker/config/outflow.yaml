@@ -19,6 +19,7 @@ companies:
   - {ticker: BKSY, cik: "0001753539"}
 
 # 특정 회사만의 예외. 없어도 돌아간다. 2026년 12월에 최신 10-Q 원문과 대조해 정했다.
+# stated는 숫자 자료에 없고 본문이나 재무상태표에만 있는 값을 읽어 적은 것이다. period가 최신 분기와 다르면 저절로 안 쓰인다.
 overrides:
   RKLB:
     debt_sum: [LongTermDebt, LongTermDebtNoncurrent, LongTermDebtCurrent]   # LongTermDebt가 전환사채 한 줄에만 붙어 있다
@@ -27,13 +28,25 @@ overrides:
     notes:
       purchase: "데이터센터 공사 약정만 들어 있음. 그 밖의 구매 약정은 꼬리표가 없음"
       total_debt: "장부 금액이 아니라 갚아야 할 원금 기준"
+    stated:                  # 재무상태표 줄이 회사 고유 꼬리표다. 91억 8,300만 + 13억 8,900만
+      period: "2026-09-30"
+      debt_due: {value: 10572000000, note: "재무상태표에 1년 안에 갚을 빚으로 적힌 두 줄을 더한 값"}
   IONQ:
     notes: {purchase: "고객이 권리를 쓸 때만 생기는 조건부 구매 약정"}
   ASTS:
     exclude_tags: [RepaymentsOfConvertibleDebt, ProceedsFromConvertibleDebt]   # 주식을 팔아 전환사채를 되산 거래의 양쪽
+    operating_expenses_tag: OperatingExpenses     # 영업손실 줄이 없다. 총영업비용에 매출원가가 들어 있어 매출에서 빼면 된다
     notes: {debt_repaid: "새 주식을 팔아 되산 전환사채는 빠져 있음"}
+    stated:                  # 매출 주석: approximately $1.3 billion
+      period: "2026-09-30"
+      rpo: {value: 1300000000, note: "보고서 본문에 약 13억 달러라고 적힌 값"}
   LUNR:
     notes: {debt_repaid: "외상값 담보 대출을 정리한 돈은 회사 고유 꼬리표라 빠져 있음"}
+  KTOS:
+    stated:                  # 주석 9: no amounts outstanding under the Revolving Credit Facility
+      period: "2026-09-27"
+      total_debt: {value: 0, note: "보고서 본문에 대출 잔액이 없다고 적힌 값"}
+      debt_due: {value: 0, note: "대출 잔액이 없어서 0인 값"}
   BKSY:
     other_investing_is_capex: true   # 위성 제작비가 회사 고유 꼬리표라 투자 현금흐름 합계에서 거꾸로 구한다
     notes: {capex: "위성 제작비 포함. 투자 현금흐름 합계에서 유가증권 매매를 빼서 구함"}

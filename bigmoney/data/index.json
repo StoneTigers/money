@@ -1,5 +1,5 @@
 {
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "big_pct_of_assets": 0.1,
  "companies": [
   {
@@ -37,10 +37,11 @@
    "total_assets": 91481000000,
    "total_debt": 47505000000,
    "status": "short",
-   "remaining": -29644000000,
+   "remaining": -26809000000,
    "changed_after_period": true,
    "big_items": [
     "capex",
+    "total_debt",
     "debt_maturities",
     "operating_leases"
    ],
@@ -77,7 +78,7 @@
     "start": "2026-07-01",
     "end": "2026-09-30"
    },
-   "rpo": null,
+   "rpo": 1300000000,
    "lease_receipts": null,
    "liquid": 2798911000,
    "total_assets": 6770248000,
@@ -86,7 +87,8 @@
    "remaining": 990723000,
    "changed_after_period": false,
    "big_items": [
-    "capex"
+    "capex",
+    "total_debt"
    ],
    "warnings": []
   },
@@ -109,6 +111,7 @@
    "changed_after_period": false,
    "big_items": [
     "acquisitions",
+    "total_debt",
     "operating_leases"
    ],
    "warnings": []
@@ -152,7 +155,9 @@
    "status": "covered",
    "remaining": null,
    "changed_after_period": false,
-   "big_items": [],
+   "big_items": [
+    "total_debt"
+   ],
    "warnings": []
   },
   {
@@ -168,9 +173,9 @@
    "lease_receipts": null,
    "liquid": 1404300000,
    "total_assets": 4187200000,
-   "total_debt": null,
-   "status": "covered_debt_unknown",
-   "remaining": null,
+   "total_debt": 0,
+   "status": "covered",
+   "remaining": 1281300000,
    "changed_after_period": false,
    "big_items": [],
    "warnings": []
@@ -193,7 +198,8 @@
    "remaining": -1618148000,
    "changed_after_period": true,
    "big_items": [
-    "capex"
+    "capex",
+    "total_debt"
    ],
    "warnings": []
   },
@@ -216,11 +222,12 @@
    "changed_after_period": false,
    "big_items": [
     "capex",
+    "total_debt",
     "debt_maturities"
    ],
    "warnings": []
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:36:03Z"
+ "generated_at": "2026-12-24T03:45:40Z"
 }

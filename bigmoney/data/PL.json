@@ -1,5 +1,5 @@
 {
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "ticker": "PL",
  "name": "Planet Labs PBC",
  "cik": "0001836833",
@@ -587,5 +587,5 @@
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:36:03Z"
+ "generated_at": "2026-12-24T03:44:39Z"
 }

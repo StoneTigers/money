@@ -1,5 +1,5 @@
 {
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "ticker": "CRWV",
  "name": "CoreWeave, Inc.",
  "cik": "0001769628",
@@ -377,21 +377,20 @@
   }
  },
  "debt_due_soon": {
-  "value": 13407000000,
+  "value": 10572000000,
   "as_of": "2026-09-30",
   "start": null,
   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
   "filed": "2026-11-12",
-  "tags": [
-   "LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"
-  ],
+  "tags": [],
   "derived": true,
-  "basis": "maturity_table",
-  "through": "2027-12-31"
+  "note": "재무상태표에 1년 안에 갚을 빚으로 적힌 두 줄을 더한 값",
+  "basis": "balance_sheet_current",
+  "through": "2027-09-30"
  },
  "affordability": {
   "status": "short",
-  "remaining": -29644000000,
+  "remaining": -26809000000,
   "remaining_before_debt": -16237000000,
   "remaining_if_all_debt_repaid": null,
   "steps": [
@@ -413,11 +412,11 @@
    {
     "key": "debt_due",
     "sign": -1,
-    "value": 13407000000
+    "value": 10572000000
    }
   ],
   "missing": [],
-  "debt_due_through": "2027-12-31",
+  "debt_due_through": "2027-09-30",
   "assumption": "지난 1년과 똑같이 벌고 쓴다면. 예측이 아니며, 이미 끝난 인수와 임대·구매 약정은 빼지 않았음",
   "changed_after_period": true
  },
@@ -435,6 +434,18 @@
     "새 빚 발생"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+  },
+  {
+   "date": "2026-12-07",
+   "filed": "2026-12-07",
+   "form": "424B2",
+   "items": [
+    "424B"
+   ],
+   "labels": [
+    "새 주식·채권 발행 서류 제출"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
   }
  ],
  "trend": [
@@ -644,5 +655,5 @@
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:36:03Z"
+ "generated_at": "2026-12-24T03:44:39Z"
 }

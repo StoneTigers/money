@@ -1,5 +1,5 @@
 {
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "ticker": "IONQ",
  "name": "IonQ, Inc.",
  "cik": "0001824920",
@@ -470,6 +470,18 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526449779/ionq-20261103.htm"
   },
   {
+   "date": "2026-10-14",
+   "filed": "2026-10-14",
+   "form": "424B5",
+   "items": [
+    "424B"
+   ],
+   "labels": [
+    "새 주식·채권 발행 서류 제출"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526421074/d165327d424b5.htm"
+  },
+  {
    "date": "2026-10-09",
    "filed": "2026-10-13",
    "form": "8-K",
@@ -691,5 +703,5 @@
   }
  ],
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다",
- "generated_at": "2026-12-24T03:36:03Z"
+ "generated_at": "2026-12-24T03:44:39Z"
 }

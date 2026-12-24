@@ -192,6 +192,14 @@ def test_unknown_debt_due_uses_worst_case_or_says_so():
     assert a["status"] == "covered" and a["remaining"] is None and a["remaining_if_all_debt_repaid"] == 273
 
 
+def test_big_debt_is_in_summary_even_without_maturity_table(tmp_path):
+    write_config(tmp_path, "  - AAA")
+    b = Book().bal("LongTermDebtCurrent", 40).bal("LongTermDebtNoncurrent", 60)
+    build.run(tmp_path, FakeClient(b.g), log=lambda m: None, now="2026-12-24T00:00:00Z")
+    row = json.loads((tmp_path / "out" / "index.json").read_text(encoding="utf-8"))["companies"][0]
+    assert row["big_items"] == ["total_debt"]
+
+
 def test_big_flag_at_ten_percent_of_assets():
     d = Book().flow(CAPEX, {2025: [0, 0, 0, 0], 2026: [10, 50, 100]}).out()
     assert d["last_year"]["capex"]["big"] is True
@@ -298,3 +306,49 @@ def test_income_missing_is_null_and_tags_are_not_mixed():
 
 def test_rule_without_excluded_tags():
     assert FlowRule(("A", "B"), ("C",)).without({"B", "C"}) == FlowRule(("A",), ())
+
+
+def test_operating_loss_from_total_expenses_only_when_configured():
+    b = Book().flow("Revenues", {2025: [10, 22, 36, 52], 2026: [20, 45, 75]})
+    b.flow("OperatingExpenses", {2025: [15, 30, 50, 80], 2026: [40, 90, 160]})
+    assert b.out()["income"]["operating_income"]["value"] is None
+    d = b.out({"operating_expenses_tag": "OperatingExpenses"})
+    x = d["income"]["operating_income"]
+    assert (x["value"], x["year_ago"]["value"]) == (30 - 70, 14 - 20) and x["derived"] is True
+    assert d["trend"][-1]["operating_income"] == -40
+    b.flow("OperatingIncomeLoss", {2026: [-1, -2, -3]})      # 회사가 직접 적으면 그 값
+    assert b.out({"operating_expenses_tag": "OperatingExpenses"})["income"]["operating_income"]["value"] == -1
+
+
+def test_stated_values_apply_only_to_their_own_quarter():
+    said = {"period": "2026-09-30", "total_debt": {"value": 0, "note": "본문 값"}, "debt_due": {"value": 0, "note": "본문 값"},
+            "rpo": {"value": 1300, "note": "본문 값"}}
+    b = Book().flow(CAPEX, {2025: [5, 12, 20, 32], 2026: [10, 25, 45]})
+    d = b.out({"stated": said})
+    assert d["position"]["total_debt"]["value"] == 0 and d["incoming"]["rpo"]["value"] == 1300
+    assert d["incoming"]["rpo"]["note"] == "본문 값" and d["trend"][-1]["rpo"] == 1300 and d["trend"][-2]["rpo"] is None
+    assert d["affordability"]["remaining"] == 500 - 70 - 57 and d["affordability"]["status"] == "covered"
+    d = b.out({"stated": {**said, "period": "2026-06-30"}})
+    assert d["position"]["total_debt"]["value"] is None and d["incoming"]["rpo"]["value"] is None
+
+
+def test_balance_sheet_debt_due_wins_over_fifteen_month_table():
+    b = maturities(Book(), 5, 50, 20)
+    assert b.out()["debt_due_soon"]["basis"] == "maturity_table" and b.out()["debt_due_soon"]["value"] == 55
+    x = b.out({"stated": {"period": "2026-09-30", "debt_due": {"value": 41, "note": "합"}}})["debt_due_soon"]
+    assert x["value"] == 41 and x["through"] == "2027-09-30"
+
+
+def test_offering_papers_are_listed_once_a_day_and_do_not_change_the_flag():
+    ev = deal_events([filing("424B5", "2026-10-14"), filing("424B5", "2026-10-14"), filing("424B7", "2026-10-15"),
+                      filing("424B5", "2026-08-01")], "2026-09-30")
+    assert [(e["date"], e["items"]) for e in ev] == [("2026-10-14", ["424B"])]
+    assert Book().out(events=ev)["affordability"]["changed_after_period"] is False
+
+
+@pytest.mark.parametrize("said", ["{period: 2026-09-30, rpo: {value: 1, note: a}}", "{period: '2026-09-30'}",
+                                  "{period: '2026-09-30', rpo: {value: 1.5, note: a}}", "{period: '2026-09-30', cash: {value: 1, note: a}}"])
+def test_bad_stated_is_rejected(tmp_path, said):
+    write_config(tmp_path, "  - AAA", "overrides: {AAA: {stated: %s}}" % said)
+    with pytest.raises(ConfigError):
+        build.load(tmp_path)
