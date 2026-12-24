@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>네이버웹툰 유증 확률</title>
-<meta name="claude:search" content="미국에 상장된 회사가 앞으로 1년 안에 유상증자 같은 자금조달로 주식 수를 크게 늘릴 확률을 보여 주는 화면. 네이버웹툰(WBTN, 웹툰 엔터테인먼트) 한 곳을 자세히 보여 준다. 보라색 머리띠에 큰 확률 숫자와 점 100개, 아래에 점수 구간 막대, 현금과 주식 수 그림, 공시 일정이 이어진다. 희석주의보, 유증 예보, 주주 몫 희석 경고.">
+<meta name="claude:search" content="미국에 상장된 회사가 앞으로 1년 안에 유상증자 같은 자금조달로 주식 수를 크게 늘릴 확률을 보여 주는 화면. 네이버웹툰(WBTN, 웹툰 엔터테인먼트) 한 곳을 자세히 보여 준다. 보라색 머리띠에 큰 확률 숫자와 점 100개, 아래에 점수 구간 막대, 현금과 주식 수 그림, 공시 일정이 이어진다. 주주가치 희석이 무엇인지 그림으로 설명하는 창도 있다. 희석주의보, 유증 예보, 주주가치 희석 경고.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -86,6 +86,12 @@ button{font:inherit;color:inherit}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--hero-dot)}
 .dots i.y{background:var(--hero-on)}
 .dcap{text-align:center;font-size:13px;opacity:.85;margin:12px auto 0!important}
+
+/* 그림 설명창 여는 단추 (창은 explain/explain.js) */
+.ask{display:inline-flex;align-items:center;gap:12px;margin-top:8px;min-height:48px;padding:8px 20px 8px 16px;border:0;border-radius:99px;background:#fff;color:#2c2364;font-weight:800;cursor:pointer}
+.ask .nw{fill:#c4559f}
+.ask:hover{background:#efeafc}
+.term{border:0;background:none;padding:0;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* 본문 */
 main.w{padding:26px 16px 30px}
@@ -309,12 +315,13 @@ function hero(o,d){
   const who=`<div class="who"><span class="tk">${esc(o.t||'티커 없음')}</span><span class="nm">${esc(d?`${d.ko} · ${d.alias}`:o.n)}</span><span class="sc">${esc(d?d.sector:SECTORS[o.s])}</span></div>`;
   const lead=d?d.lead:(on?'지금 재무 상태와 공시 기록이, 1년 안에 주식을 크게 늘린 회사들과 닮았어요.':'지금 재무 상태와 공시 기록으로는 주의보 기준에 못 미쳐요. 안전하다는 뜻은 아니에요.');
   $('hero').innerHTML=`<div class="hero"><div>${who}
-    <p class="eyebrow">앞으로 1년 안에 유상증자 등으로 주식 수가 크게 늘 확률</p>
+    <p class="eyebrow">앞으로 1년 안에 유상증자 등으로 주주가치가 크게 희석될 확률</p>
     <div class="big"><strong><small>약</small>${n}%</strong>
       <div class="pill${on?' on':''}"><b>${on?'주의보':'주의보 없음'}</b><span>위험 점수 ${pts(o.p)}점 · 주의보 기준 42점</span></div></div>
     <p class="lead">${esc(lead)}</p>
     <p>점수가 비슷했던 보고서 100건 가운데 ${n}건에서, 1년 안에 새 자금조달 소식이 나오고 주식 수가 10% 넘게 늘었어요. 시험 자료의 오차를 생각하면 ${pct(b.ci[0])}~${pct(b.ci[1])}%로 보는 편이 안전해요.</p>
-    <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${d?d.doc:folder(o)}" rel="noopener">보고서 원문</a></p></div>
+    <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${d?d.doc:folder(o)}" rel="noopener">보고서 원문</a></p>
+    <button type="button" class="ask" data-dx="what"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect width="9" height="22" rx="2.5" fill="currentColor"/><rect x="11" width="12" height="22" rx="2.5" fill="currentColor" opacity=".45"/><rect class="nw" x="25" width="9" height="22" rx="2.5"/></svg>주주가치 희석, 그림으로 보기</button></div>
     <div><div class="dots" role="img" aria-label="점 100개 중 ${n}개가 밝은 색">${Array.from({length:100},(_,i)=>`<i${i<n?` class="y" style="animation-delay:${i*12}ms"`:''}></i>`).join('')}</div>
     <p class="dcap">비슷한 점수의 보고서 100건 중 밝은 ${n}건</p></div></div>`;
 }
@@ -336,13 +343,13 @@ function whyWbtn(o,d){
   return `<section class="card"><h2>점수를 올린 것 둘, 내린 것 셋</h2>
   <p>하나씩 바꿔 계산해 보니 점수를 움직인 것은 아래 다섯 가지였어요.</p>
   <div class="two"><div class="grp up"><h3><i class="sw h"></i>점수를 올렸어요</h3><ul>
-    <li><b>지난 1년에 새 주식을 팔았어요</b><span>2026년 1월 8일, 디즈니 자회사에 ${comma(d.disneySh)}주(약 2%)를 ${usd(d.disneyUsd)}에 팔았어요. 같은 날 새 만화 플랫폼을 함께 만드는 계약도 맺어서, 돈이 급해서라기보다 제휴 투자에 가까워 보여요.</span><em>이 한 건을 빼면 16점이 8점으로, 확률 칸은 20%에서 7%로</em> <a class="sm" href="${E}000199785926000004/wbtn-20260108.htm" rel="noopener">공시 원문</a></li>
+    <li><b>지난 1년에 새 주식을 팔았어요</b><span>2026년 1월 8일, 디즈니 자회사에 ${comma(d.disneySh)}주(약 2%)를 ${usd(d.disneyUsd)}에 팔았어요(<button type="button" class="term" data-dx="private">사모 발행</button>). 같은 날 새 만화 플랫폼을 함께 만드는 계약도 맺어서, 돈이 급해서라기보다 제휴 투자에 가까워 보여요.</span><em>이 한 건을 빼면 16점이 8점으로, 확률 칸은 20%에서 7%로</em> <a class="sm" href="${E}000199785926000004/wbtn-20260108.htm" rel="noopener">공시 원문</a></li>
     <li><b>영업에서 현금이 조금 나갔어요</b><span>최근 1년 영업 현금흐름이 -${usd(d.ttmOcf)}예요. 같은 기간 매출 ${usd(d.ttmRev)}의 0.3%라 크기는 작지만, 나갔다는 사실만으로 점수가 올라요.</span><em>들어온 해였다면 약 7점 (참고 계산)</em></li>
   </ul></div>
   <div class="grp"><h3><i class="sw"></i>점수를 내렸어요</h3><ul>
     <li><b>쓸 수 있는 현금이 ${usd(o.liq)}</b><span>현금 ${usd(d.cash)}에 정기예금 ${usd(d.deposit)}을 더한 값이에요. 지금처럼 쓰면 3년 넘게 버텨요.</span></li>
     <li><b>1년 안에 갚을 빚이 없어요</b><span>9월 말 재무상태표에 빌린 돈이 없어요. 사무실 임차료처럼 나눠 내는 약속은 따로 있어요.</span></li>
-    <li><b>주식을 팔 준비를 해 두지 않았어요</b><span>언제든 새 주식을 팔 수 있게 미리 내는 등록 서류(S‑3)가 없어요. 거래소 경고나 워런트, 전환사채도 없어요.</span></li>
+    <li><b>주식을 팔 준비를 해 두지 않았어요</b><span>언제든 새 주식을 팔 수 있게 미리 내는 등록 서류(S‑3)가 없어요. 거래소 경고나 <button type="button" class="term" data-dx="warrant">워런트</button>, <button type="button" class="term" data-dx="convert">전환사채</button>도 없어요.</span></li>
   </ul></div></div>
   <p class="sm dim" style="margin-top:14px">네이버가 59.7%, 라인야후가 23.3%를 갖고 있어요(2026년 4월 10일). 시장에 풀린 주식의 값은 ${usd(o.fl)}이고 회사 전체 값은 약 ${usd(o.cap)}예요. 회사 크기는 점수를 거의 움직이지 않았어요.</p></section>`;
 }
@@ -385,7 +392,7 @@ function cashWbtn(o,d){
 function sharesWbtn(o,d){
   const g=d.shNow/d.sh1y-1,a=d.disneySh/d.sh1y,b=g-a,S=12;
   return `<section class="card"><h2>주식 수는 1년 동안 ${(g*100).toFixed(1)}% 늘었어요</h2>
-  <p>이 화면이 말하는 "크게 늘었다"는 1년에 10%를 넘는 경우예요. 내 몫이 9% 넘게 줄어드는 크기예요. 웹툰은 그 선의 40%쯤이에요.</p>
+  <p>이 화면이 말하는 "크게 늘었다"는 1년에 10%를 넘는 경우예요. 기존 주주의 주주가치가 9% 넘게 희석되는 크기예요. 웹툰은 그 선의 40%쯤이에요. <button type="button" class="term" data-dx="what">왜 희석되는지 그림으로 보기</button></p>
   <div class="meter" role="img" aria-label="1년 주식 수 증가 ${(g*100).toFixed(1)}%, 기준 10%"><i class="a" style="left:0;width:${a*100/S*100}%"></i><i class="b" style="left:${a*100/S*100}%;width:${b*100/S*100}%"></i><u style="left:${10/S*100}%"><span>10% 선</span></u><em style="left:0;translate:0 0">0%</em><em style="left:${g*100/S*100}%">${(g*100).toFixed(1)}%</em></div>
   <ul class="rows"><li><i class="sw e"></i><span>디즈니에 판 새 주식 ${comma(d.disneySh)}주</span><b>+${(a*100).toFixed(1)}%</b></li><li><i class="sw es"></i><span>직원 주식 보상 등 ${comma(d.shNow-d.sh1y-d.disneySh)}주</span><b>+${(b*100).toFixed(1)}%</b></li></ul>
   <p class="sm dim" style="margin-top:12px">${comma(d.sh1y)}주(2025년 9월 말)에서 ${comma(d.shNow)}주(2026년 9월 말)가 됐어요. 10%를 넘으려면 1년에 약 ${comma(d.sh1y*.1/1e4)}만 주가 늘어야 해요. 상장 직후(2024년 6월 말)와 견주면 2년 3개월 동안 ${((d.shNow/d.shIpo-1)*100).toFixed(1)}% 늘었어요.</p></section>`;
@@ -429,7 +436,7 @@ function others(o){
 }
 
 function render(){
-  const k=(location.hash.slice(1)||'WBTN').toUpperCase();
+  const k=(/^#dilution/.test(location.hash)?'WBTN':location.hash.slice(1)||'WBTN').toUpperCase();   // #dilution은 그림 설명창을 여는 주소
   let o=k==='WBTN'?WBTN:BYKEY&&BYKEY.get(k);
   if(!o){
     if(DATA_URL&&!ROWS&&!loadErr){$('hero').innerHTML='<p style="margin-top:30px">회사 자료를 불러오는 중이에요.</p>';$('app').innerHTML='';return}
@@ -481,6 +488,221 @@ if(DATA_URL)fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>
 }).catch(()=>{loadErr=true;render()});
 else $('find').hidden=true;
 </script>
+<script>/*dx:start*/
+/* 주주가치 희석 그림 설명창. 혼자 도는 부품: 이 파일 하나를 <script>로 넣으면 끝.
+   여는 법: <button data-dx="atm">처럼 data-dx를 단 것을 누르거나, dilutionExplain('atm'), 또는 주소 끝 #dilution-atm
+   장면 이름: what offering atm warrant convert private reverse check
+   색은 color-rules.md: 새 주식만 자주색, 내 주식은 글자색, 다른 주주는 옅은 회보라 */
+(()=>{
+const css=`
+.dx{--c:light-dark(#fff,#15121f);--s:light-dark(#f0eef8,#211b31);--i:light-dark(#17132b,#ece9f7);--d:light-dark(#5e5975,#a8a1c2);--l:light-dark(#e0dbef,#2f2946);--o:light-dark(#c3bdda,#524a70);--n:light-dark(#c4559f,#d873ae);--ns:light-dark(#e9bcd9,#6f3d5c);--a:light-dark(#4d3da8,#b6a9ff);
+ color:var(--i);background:var(--c);border:0;padding:0;margin:auto;width:min(980px,calc(100vw - 32px));max-width:none;height:min(790px,calc(100dvh - 32px));max-height:none;border-radius:24px;overflow:hidden;font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.dx[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.dx::backdrop{background:rgba(12,8,30,.62)}
+.dx *{box-sizing:border-box;min-width:0}
+.dx button{font:inherit;color:inherit;cursor:pointer}
+.dx :focus-visible{outline:3px solid #e9a900;outline-offset:2px}
+.dx-h{display:flex;align-items:center;gap:12px;padding:16px 14px 6px 24px}
+.dx-h h2{flex:1;margin:0;font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.dx-x{width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.dx-x:hover{background:var(--s)}
+.dx-n{display:flex;gap:6px;overflow-x:auto;padding:4px 24px 14px;scrollbar-width:none;border-bottom:1px solid var(--l)}
+.dx-n::-webkit-scrollbar{display:none}
+.dx-n button{flex:none;border:0;border-radius:99px;background:var(--s);padding:0 15px;min-height:40px;font-size:15px;font-weight:600;white-space:nowrap}
+.dx-n button[aria-selected=true]{background:var(--i);color:var(--c)}
+.dx-b{overflow-y:auto;overscroll-behavior:contain;padding:26px 24px 24px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"p t" "p x";grid-template-rows:auto 1fr;gap:12px 40px}
+.dx-t{grid-area:t}.dx-p{grid-area:p}.dx-e{grid-area:x}
+.dx-t h3{font-size:clamp(23px,3.1vw,31px);line-height:1.25;font-weight:900;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.dx-e p{margin:0 0 12px}
+.dx-k{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 14px;padding:0;list-style:none;font-size:14px;color:var(--d)}
+.dx-k li{display:flex;align-items:center;gap:6px}
+.dx-k i,.dx-led i{width:12px;height:12px;border-radius:3px;flex:none;background:var(--o)}
+.dx-k i.gh{background:none;border:2px dashed var(--n)}
+.dx .m{background:var(--i)}.dx .n{background:var(--n)}.dx .ns{background:var(--ns)}
+.dx{--k:1.3}
+.dx-g{aspect-ratio:calc(20*var(--k)/var(--r));display:grid;grid-template-columns:repeat(20,1fr);gap:3px;align-content:start}
+.dx-g i{aspect-ratio:var(--k);border-radius:3px;background:var(--o)}
+.dx-g.mg{aspect-ratio:auto;grid-template-columns:repeat(10,1fr);gap:8px;transition:gap .35s}
+.dx-g.mg>span{display:grid;grid-template-columns:1fr 1fr;gap:3px;position:relative;transition:gap .35s}
+.dx-g.mg b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--c);opacity:0;transition:opacity .3s .15s}
+.dx-g.mg.on>span{gap:0;border-radius:6px;overflow:hidden}.dx-g.mg.on i{border-radius:0}.dx-g.mg.on b{opacity:1}
+.dx-g.mg>span:not(:first-child) b{color:var(--i)}
+.dx-sh{margin:20px 0 0;position:relative}
+.dx-sh p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 5px;font-size:14px;color:var(--d)}
+.dx-sh p b{font-size:16px;color:var(--i)}
+.dx-bar{display:flex;gap:2px;height:28px;border-radius:7px;overflow:hidden}
+.dx-bar i{background:var(--o);transition:width .3s}
+.dx-r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.dx-r li{background:var(--s);border-radius:12px;padding:9px 12px}
+.dx-r span{display:block;font-size:13px;color:var(--d);line-height:1.35}
+.dx-r b{display:block;font-size:clamp(19px,2.2vw,24px);font-weight:900;line-height:1.25;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dx-r small{display:block;font-size:13px;color:var(--d);font-variant-numeric:tabular-nums}
+.dx-c{margin:16px 0 0}
+.dx-c label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:700}
+.dx-c label output{font-variant-numeric:tabular-nums}
+.dx-c input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.dx-c input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(to right,var(--i) var(--v,50%),var(--l) 0)}
+.dx-c input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(to right,var(--i) var(--v,50%),var(--l) 0)}
+.dx-c input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--i);border:4px solid var(--c);box-shadow:0 0 0 2px var(--i)}
+.dx-c input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--i);border:4px solid var(--c);box-shadow:0 0 0 2px var(--i)}
+.dx-c .end{display:flex;justify-content:space-between;font-size:13px;color:var(--d);margin-top:-6px}
+.dx-o{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--s);border-radius:14px;padding:4px;margin-top:6px}
+.dx-o button{border:0;background:none;border-radius:11px;min-height:44px;padding:4px 6px;font-size:15px;font-weight:600;line-height:1.25}
+.dx-o button[aria-pressed=true]{background:var(--i);color:var(--c)}
+/* 가로는 주식 수, 세로는 한 주 값인 네모 */
+.dx-m{position:relative;height:212px;margin:22px 0 28px;border-bottom:1px solid var(--d)}
+.dx-m>i{position:absolute;bottom:0;background:var(--o);border-radius:4px 4px 0 0;transition:height .3s,left .3s,width .3s}
+.dx-m>i.gh{background:none;border:2px dashed var(--n);border-bottom:0}
+.dx-m>span{position:absolute;font-size:14px;line-height:1.2;white-space:nowrap;font-weight:700;transition:bottom .3s}
+.dx-m>span.x{top:calc(100% + 6px);font-weight:500;color:var(--d);translate:-50% 0}
+.dx-m>span.v{translate:-50% 0;padding-bottom:4px}
+.dx-m>u{position:absolute;left:0;right:0;border-top:2px dashed var(--i);text-decoration:none;transition:bottom .3s}
+.dx-m>u b{position:absolute;left:12%;top:7px;font-size:14px;line-height:1.2;background:var(--c);border-radius:6px;padding:4px 8px;white-space:nowrap}
+.dx-led{list-style:none;margin:0 0 14px;padding:0;font-size:15px;font-variant-numeric:tabular-nums}
+.dx-led li{display:grid;grid-template-columns:14px 14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0}
+.dx-led li:last-child{border-top:1.5px solid var(--i);font-weight:800;margin-top:4px;padding-top:8px}
+/* 계단 */
+.dx-s{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:212px}
+.dx-s div{display:flex;flex-direction:column-reverse;gap:2px}
+.dx-s i{height:13.5px;border-radius:3px;background:var(--ns)}
+.dx-s i:last-of-type{background:var(--n)}
+.dx-s .off i{background:var(--s)}
+.dx-sx{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-size:13px;color:var(--d);text-align:center;margin-top:5px;font-variant-numeric:tabular-nums}
+.dx-q{display:flex;flex-wrap:wrap;align-items:end;gap:6px 12px;margin:0 0 16px;font-size:14px;color:var(--d)}
+.dx-q b{display:block;font-size:22px;line-height:1.2;font-weight:900;color:var(--i);font-variant-numeric:tabular-nums}
+.dx-q em{font-style:normal;font-size:22px;line-height:1.2;color:var(--i)}
+.dx-real{background:var(--s);border-radius:14px;padding:12px 16px;margin:16px 0 0;font-size:15px}
+.dx-real b{display:block;font-weight:800;margin-bottom:2px}
+.dx-real a{color:var(--a)}
+.dx-w{font-size:14px;color:var(--d);margin:12px 0 0!important}
+.dx-cmp{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.dx-cmp p{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin:0 0 5px;font-size:15px}
+.dx-cmp p span small{color:var(--d);font-size:14px;margin-left:6px}
+.dx-cmp p b{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums}
+.dx-cmp div{height:18px;border-radius:5px;background:var(--ns);overflow:hidden}
+.dx-cmp div i{display:block;height:100%;background:var(--i);border-right:2px solid var(--c)}
+.dx-3{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.dx-3 b{display:block;font-size:17px;font-weight:800}
+.dx-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--l)}
+.dx-f button{border:0;border-radius:99px;min-height:46px;padding:0 20px;font-weight:700;background:var(--s)}
+.dx-f button.go{background:light-dark(#4d3da8,#5b4bcb);color:#fff}
+.dx-f button[disabled]{visibility:hidden}
+@media(max-width:720px){
+ .dx{--k:1;width:100vw;height:100dvh;border-radius:0}
+ .dx-h{padding:8px 8px 2px 16px}.dx-n{padding:2px 16px 10px}
+ .dx-b{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "x";grid-template-rows:auto;gap:14px;padding:18px 16px 22px}
+ .dx-m,.dx-s{height:176px}.dx-s i{height:11.5px}
+ .dx-r li{padding:8px 10px}.dx-f{padding-inline:16px}
+}
+@media(prefers-reduced-motion:reduce){.dx *{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){.dx-g i.n{animation:dxp .28s both}@keyframes dxp{from{scale:.2;opacity:0}to{scale:1;opacity:1}}}
+`;
+const S='https://www.sec.gov/Archives/edgar/data/';
+const f1=n=>(Math.round(n*10)/10).toString(),won=n=>(Number.isInteger(n)?n:n.toFixed(2))+'달러';
+const own=n=>f1(1000/(100+n))+'%';
+/* 그림 조각 */
+const key=(name,ghost)=>`<ul class="dx-k"><li><i class="m"></i>내 주식</li><li><i></i>다른 주주</li><li><i class="${ghost?'gh':'n'}"></i>${name||'새로 나온 주식'}</li></ul>`;
+const grid=(n,max)=>`<div class="dx-g" style="--r:${5+Math.ceil(max/20)}" role="img" aria-label="원래 100주 중 내 주식 10주, 새 주식 ${n}주">${Array.from({length:100+n},(_,i)=>`<i class="${i>99?'n':i%20<2?'m':''}"${i>99?` style="animation-delay:${Math.min(i-100,60)*5}ms"`:''}></i>`).join('')}</div>`;
+const share=(n,cap)=>{const t=100+n;return `<div class="dx-sh"><p><span>회사 전체에서 내 지분</span><b>${n?`10%에서 ${own(n)}로`:'10%'}</b></p><div class="dx-bar"><i class="m" style="width:${1000/t}%"></i><i style="width:${9000/t}%"></i>${n?`<i class="n" style="width:${n*100/t}%"></i>`:''}</div>${cap||''}</div>`};
+const read=a=>`<ul class="dx-r">${a.map(([k,b,v,note])=>`<li><span>${k}</span><b>${v}</b><small>${note||(b===v?'그대로':'원래 '+b)}</small></li>`).join('')}</ul>`;
+/* 가로 주식 수, 세로 한 주 값 */
+const mix=({old,n,p,level,top,ghost,line})=>{const W=100+n,w=x=>x*100/W,h=x=>x*100/top;return `<div class="dx-m" role="img" aria-label="원래 100주는 한 주 ${won(old)}, 새 ${n}주는 ${won(p)}">
+<i class="m" style="left:0;width:calc(${w(10)}% - 2px);height:${h(old)}%"></i><i style="left:${w(10)}%;width:calc(${w(90)}% - 2px);height:${h(old)}%"></i><i class="${ghost?'gh':'n'}" style="left:${w(100)}%;width:${w(n)}%;height:${h(p)}%"></i>
+<span class="v" style="left:${w(50)}%;bottom:${h(old)}%">한 주 ${won(old)}</span><span class="v" style="left:${w(100+n/2)}%;bottom:${h(p)}%">${won(p)}</span>
+<span class="x" style="left:${w(50)}%">원래 100주</span><span class="x" style="left:${w(100+n/2)}%">${ghost?`쿠폰 ${n}장`:`새 ${n}주`}</span>
+${level?`<u style="bottom:${h(level)}%"><b>${line||'섞인 뒤 한 주'} ${won(level)}</b></u>`:''}</div>`};
+const slider=(id,label,min,max,step,v,out,a,b)=>`<div class="dx-c"><label for="dx-${id}"><span>${label}</span><output for="dx-${id}">${out}</output></label><input type="range" id="dx-${id}" min="${min}" max="${max}" step="${step}" value="${v}" style="--v:${(v-min)*100/(max-min)}%" aria-valuetext="${out}"><div class="end"><span>${a}</span><span>${b}</span></div></div>`;
+const pick=(label,opts,v)=>`<div class="dx-c"><label><span>${label}</span></label><div class="dx-o">${opts.map(([x,t])=>`<button type="button" data-v="${x}" aria-pressed="${x===v}">${t}</button>`).join('')}</div></div>`;
+const real=(t,p,u,u2)=>`<div class="dx-real"><b>실제로는: ${t}</b>${p} <a href="${u}" target="_blank" rel="noopener">공시 원문</a>${u2?`, <a href="${u2[1]}" target="_blank" rel="noopener">${u2[0]}</a>`:''}</div>`;
+const term=t=>`<p class="dx-w">공시에서는 이렇게 적어요: ${t}</p>`;
+const CONV=[10,8,5,4,2];
+/* 장면: n 이름, h 제목, v 처음 값, pic 그림, txt 글 */
+const SC=[
+{id:'what',n:'희석이란',h:'새 주식이 늘면 내 지분이 작아져요',v:25,
+ pic:v=>key()+grid(v,100)+share(v)+slider('what','회사가 새로 낸 주식',0,100,5,v,v+'주','0주','100주')+read([['전체 주식','100주',100+v+'주'],['내 주식','10주','10주'],['한 주당 이익','1달러',won(100/(100+v))]]),
+ txt:()=>`<p>내 주식은 10주 그대로예요. 하지만 회사가 새 주식을 내면 전체가 늘어서, 내가 가진 비율이 작아져요. 이것을 <b>주주가치 희석</b>이라고 해요.</p><p>회사가 버는 돈이 100달러로 같다면 나눌 주식이 많아진 만큼 한 주당 이익도 줄어요. 받은 돈으로 이익을 더 키우면 되돌릴 수 있어요.</p><p class="dx-w">그림은 100주짜리 회사를 예로 들었어요. 칸 하나가 한 주예요.</p>`},
+{id:'offering',n:'유상증자',h:'새 주식을 싸게 팔면 한 주 값도 내려가요',v:8,
+ pic:v=>{const l=(1000+25*v)/125;return key()+mix({old:10,n:25,p:v,level:l,top:12.5})+pick('새 주식을 얼마에 팔까요',[[10,'10달러<br>제값'],[8,'8달러<br>20% 싸게'],[5,'5달러<br>절반 값']],v)+read([['전체 주식','100주','125주'],['내 지분','10%','8%'],['한 주 값','10달러',won(l)]])},
+ txt:v=>`<p>유상증자는 새 주식을 팔아 돈을 받는 일이에요. ${v===10?'제값에 팔면 받은 돈만큼 회사 값도 커져서 한 주 값은 그대로예요. 지분만 작아져요.':'시장 값보다 싸게 팔면 비싼 주식과 싼 주식이 섞여 한 주 값이 내려가요.'}</p>
+ <ul class="dx-led"><li><span></span><i></i><span>원래 100주 × 10달러</span><span>1,000달러</span></li><li><span>+</span><i class="n"></i><span>새 25주 × ${v}달러</span><span>${25*v}달러</span></li><li><span>÷</span><span></span><span>모두 더한 주식 수</span><span>125주</span></li><li><span>=</span><span></span><span>한 주</span><span>${won((1000+25*v)/125)}</span></li></ul>`
+ +real('CPS 테크놀로지스','2025년 10월, 전날 3.29달러이던 주식을 3달러에 345만 주 팔았어요. 주식 수가 23.7% 늘었어요.',S+'814676/000143774925030673/cpsh20251007_424b5.htm',['다 팔았다는 공시',S+'814676/000143774925030706/cpsh20251008_8k.htm'])+term('public offering, underwritten offering')},
+{id:'atm',n:'조금씩 팔기(ATM)',h:'한 번에 조금씩이라 눈에 잘 안 띄어요',v:12,
+ pic:v=>`<ul class="dx-k"><li><i class="n"></i>그달에 판 새 주식</li><li><i class="ns"></i>그동안 쌓인 새 주식</li><li>칸 하나가 2주</li></ul><div class="dx-s" role="img" aria-label="달마다 2주씩 팔아 ${v}달 뒤 ${v*2}주">${Array.from({length:12},(_,m)=>`<div class="${m<v?'':'off'}">${'<i></i>'.repeat(m+1)}</div>`).join('')}</div><div class="dx-sx">${Array.from({length:12},(_,m)=>`<span>${m+1}</span>`).join('')}</div>`
+  +share(v*2)+slider('atm','달마다 2주씩 팔면',1,12,1,v,v+'달 뒤','1달','12달')+read([['전체 주식','100주',100+v*2+'주'],['내 지분','10%',own(v*2)],['한 달에 파는 양','2주','2주']]),
+ txt:()=>`<p>시장에서 거래되는 값에 새 주식을 조금씩 내다 파는 방법이에요. 시작한다는 공시는 나오지만, 얼마나 팔았는지는 보통 분기 보고서가 나와야 보여요.</p><p>정해 둔 투자자 한 곳에 회사가 원할 때마다 파는 <b>약정 매각</b>도 모양이 비슷해요.</p>`
+ +real('아이온큐','2025년 1분기에 이 방법으로 1,604만 주를 팔아 비용을 빼고 3억 5,826만 달러를 받았어요. 2024년 말 주식 수의 7.2%예요.',S+'1824920/000095017025065699/ionq-20250331.htm')+term('at-the-market offering, ATM, equity line')},
+{id:'warrant',n:'워런트',h:'정해진 값에 새 주식을 살 수 있는 쿠폰이에요',v:18,
+ pic:v=>{const on=v>12,l=on?(100*v+240)/120:0;return key(on?'':'아직 안 쓴 쿠폰',!on)+mix({old:v,n:20,p:12,level:l,top:26,ghost:!on})+slider('war','지금 주가',6,20,1,v,won(v),'6달러','20달러')+read([['전체 주식','100주',on?'120주':'100주'],['내 지분','10%',on?own(20):'10%'],['한 주 값',won(v),on?won(l):won(v)]])},
+ txt:v=>`<p>그림의 쿠폰은 주가가 얼마든 <b>12달러</b>에 새 주식을 살 수 있어요.</p><p>${v>12?`지금은 주가가 ${v}달러라 쿠폰을 쓰면 이득이에요. ${v}달러짜리를 12달러에 가져가니 기존 주주의 한 주 값이 내려가요.`:`지금은 주가가 ${v}달러라 쿠폰을 쓸 까닭이 없어요. 새 주식도 안 나와요.`}</p><p>그래서 워런트는 주가가 오를 때 희석이 시작돼요. 얼마에, 언제까지 살 수 있는지를 봐요.</p>`
+ +real('코어위브','2026년 12월, 95달러에 살 수 있는 워런트 5,000만 장을 주식에 붙여 팔았어요. 그때 주가는 47.94달러였고, 2031년 12월 19일까지 쓸 수 있어요.',S+'1769628/000162828026077548/coreweave-finalprosupp.htm')+term('warrants, exercise price(쿠폰 값)')},
+{id:'convert',n:'전환사채',h:'빌려준 돈이 새 주식으로 바뀌어요',v:2,
+ pic:v=>{const p=CONV[v],n=200/p;return key()+`<div class="dx-q"><span>빌려준 돈<b>200달러</b></span><em>÷</em><span>바꾸는 값<b>${p}달러</b></span><em>=</em><span>새 주식<b>${n}주</b></span></div>`+grid(n,100)+share(n)+slider('conv','주식 한 주로 바꾸는 값',0,4,1,v,p+'달러','10달러','2달러')+read([['전체 주식','100주',100+n+'주'],['내 지분','10%',own(n)],['갚을 빚','200달러','0달러']])},
+ txt:()=>`<p>처음에는 빚이지만, 빌려준 쪽이 원하면 돈 대신 주식으로 받을 수 있어요. 바꾸고 나면 빚은 사라지고 주식이 늘어요.</p><p>바꾸는 값이 정해져 있으면 새 주식 수도 정해져 있어요. <b>주가를 따라 내려가는 조건</b>이라면 주가가 빠질수록 새 주식이 더 많이 나와요. 이 조건이 있는지 꼭 봐요.</p>`
+ +real('비욘드미트','2025년 10월, 전환사채를 새 빚과 새 주식 3억 1,783만 주로 바꿔 줬어요. 원래 있던 7,665만 주의 네 배가 넘어요. 처음 조건대로가 아니라 다시 협상해 바꾼 경우예요.',S+'1655210/000165521025000210/bynd-20250927.htm')+term('convertible notes, conversion price(바꾸는 값)')},
+{id:'private',n:'사모 발행',h:'정해 둔 몇 곳에만 새 주식을 팔아요',v:2,
+ pic:v=>key(v===2?'디즈니가 산 주식':'')+grid(v,40)+share(v)+pick('얼마나 팔까요',[[2,'2%<br>웹툰·디즈니'],[20,'20%<br>예시'],[40,'40%<br>예시']],v)+read([['전체 주식','100주',100+v+'주'],['내 지분','10%',own(v)],['산 곳','','몇 곳만','시장에 안 팔아요']]),
+ txt:()=>`<p>누구나 살 수 있게 파는 것이 공모, 정해 둔 투자자에게만 파는 것이 사모예요. 지분이 작아지는 원리는 같아요.</p><p>함께 사업하려고 들어오는 투자도 있고, 급한 돈을 구하느라 싸게 넘기거나 워런트를 얹어 주는 일도 있어요. <b>누가, 얼마에, 왜 샀는지</b>를 봐요.</p>`
+ +real('웹툰 엔터테인먼트','2026년 1월, 디즈니에 267만 주를 3,277만 달러에 팔았어요. 주식 수의 약 2%라 희석은 작았어요.',S+'1997859/000199785926000004/wbtn-20260108.htm')+term('private placement, PIPE, registered direct')},
+{id:'reverse',n:'주식 병합',h:'주식을 합치기만 하면 희석은 아니에요',v:1,
+ pic:v=>`<ul class="dx-k"><li><i class="m"></i>내 주식</li><li><i></i>다른 주주</li></ul><div class="dx-g mg${v?' on':''}" role="img" aria-label="${v?'10주씩 합쳐 모두 10주, 내 주식 1주':'모두 100주, 내 주식 10주'}">${Array.from({length:10},(_,g)=>`<span>${`<i class="${g?'':'m'}"></i>`.repeat(10)}<b>1주</b></span>`).join('')}</div>`+share(0)+pick('10주를 1주로 합치면',[[0,'합치기 전'],[1,'합친 뒤']],v)+read([['전체 주식','100주',v?'10주':'100주'],['내 주식','10주',v?'1주':'10주'],['한 주 값','1달러',v?'10달러':'1달러']]),
+ txt:()=>`<p>10주를 1주로 묶으면 주식 수는 줄고 한 주 값은 그만큼 올라요. 내 지분과 가진 값은 그대로예요.</p><p>주가가 너무 낮아 거래소에서 빠질 위험이 있을 때 자주 해요. <b>합친 뒤에 새 주식을 내면 그때 희석</b>이 시작되니 이어서 지켜봐요.</p>`
+ +real('워크스포트','2025년 3월에 10주를 1주로 합쳐 약 480만 주가 됐어요. 그 뒤 새 주식이 계속 나와 2026년 11월에는 2,027만 주로 4배 넘게 늘었어요.',S+'1096275/000143774926036143/wksp20260930_10q.htm',['합친다는 공시',S+'1096275/000149315225011167/form8-k.htm'])+term('reverse stock split, 1-for-10')},
+{id:'check',n:'무엇을 볼까',h:'희석이라고 다 나쁜 건 아니에요',v:0,
+ pic:()=>`<p style="margin:0 0 16px;font-weight:700">내 지분이 10%였다면 이렇게 바뀌었어요</p><ul class="dx-cmp">${[['웹툰','디즈니에 사모 발행',2666757/130727747],['아이온큐','조금씩 팔기',16038460/221919191],['CPS 테크놀로지스','유상증자',3450000/14529277],['비욘드미트','전환사채 교환',317834446/76646121]].map(([a,b,g])=>`<li><p><span><strong>${a}</strong><small>${b}</small></span><b>${f1(10/(1+g))}%</b></p><div><i style="width:${100/(1+g)}%"></i></div></li>`).join('')}</ul><ul class="dx-k" style="margin:14px 0 0"><li><i class="m"></i>남은 지분</li><li><i class="ns"></i>줄어든 지분</li></ul>`,
+ txt:()=>`<ul class="dx-3"><li><b>얼마나 늘었나</b>같은 새 주식이라도 2%와 400%는 전혀 달라요. 이 서비스는 1년에 10% 넘게 늘면 크다고 봐요.</li><li><b>얼마나 싸게 팔았나</b>시장 값보다 많이 쌀수록, 워런트를 얹어 줄수록 기존 주주가 더 손해예요.</li><li><b>받은 돈을 어디에 쓰나</b>공장이나 큰 계약처럼 더 벌려는 돈이면 나중에 한 주당 이익이 커질 수 있어요. 적자와 빚을 메우는 돈이면 또 팔 수 있어요.</li></ul><p class="dx-w">각 회사의 발행 한 건만 따져 계산했어요. 비율은 발행 앞뒤의 주식 수로 구했어요.</p>`}
+];
+let D,cur=0;const val=SC.map(s=>s.v);
+const $=q=>D.querySelector(q);
+const X='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+function build(){
+ const st=document.createElement('style');st.textContent=css;document.head.append(st);
+ D=document.createElement('dialog');D.className='dx';D.setAttribute('aria-labelledby','dx-ti');
+ D.innerHTML=`<div class="dx-h"><h2 id="dx-ti">주주가치 희석, 그림으로 보기</h2><button type="button" class="dx-x" aria-label="닫기">${X}</button></div>
+ <div class="dx-n" role="tablist" aria-label="희석 종류">${SC.map((s,i)=>`<button type="button" role="tab" data-i="${i}" id="dx-tab${i}" aria-controls="dx-pan">${s.n}</button>`).join('')}</div>
+ <div class="dx-b" id="dx-pan" role="tabpanel"><div class="dx-t"><h3></h3></div><div class="dx-p"></div><div class="dx-e"></div></div>
+ <div class="dx-f"><button type="button" class="pv">이전</button><button type="button" class="nx go"></button></div>`;
+ document.body.append(D);
+ D.addEventListener('click',e=>{
+  if(e.target===D||e.target.closest('.dx-x'))return shut();
+  const t=e.target.closest('[data-i]');if(t)return show(+t.dataset.i);
+  if(e.target.closest('.pv'))return show(cur-1);
+  if(e.target.closest('.nx'))return cur===SC.length-1?shut():show(cur+1);
+  const o=e.target.closest('[data-v]');if(o){val[cur]=+o.dataset.v;draw();$(`.dx-o [data-v="${o.dataset.v}"]`).focus({preventScroll:true})}
+ });
+ D.addEventListener('input',e=>{if(e.target.type==='range'){val[cur]=+e.target.value;draw(e.target)}});
+ D.addEventListener('keydown',e=>{if(e.target.type==='range'||!/^Arrow(Left|Right)$/.test(e.key))return;const n=cur+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<SC.length){e.preventDefault();show(n);if(e.target.closest('.dx-n'))$('#dx-tab'+n).focus()}});
+ D.addEventListener('close',()=>{document.documentElement.style.overflow='';try{if(history.state&&history.state.dx)history.back()}catch{}});
+}
+/* 그림과 글을 다시 그린다. 막대를 끄는 중이면 그 막대는 바꿔치지 않는다 */
+function draw(live){
+ const s=SC[cur],v=val[cur],p=$('.dx-p');
+ if(live){
+  const t=document.createElement('div');t.innerHTML=s.pic(v);
+  const a=[...p.children],b=[...t.children];
+  a.forEach((x,i)=>{if(x.contains(live)){const y=b[i];x.querySelector('output').textContent=y.querySelector('output').textContent;live.style.setProperty('--v',y.querySelector('input').style.getPropertyValue('--v'));live.setAttribute('aria-valuetext',y.querySelector('input').getAttribute('aria-valuetext'))}else if(x.outerHTML!==b[i].outerHTML)x.replaceWith(b[i])});
+ }else p.innerHTML=s.pic(v);
+ $('.dx-e').innerHTML=s.txt(v);
+}
+function show(i){
+ cur=i;$('.dx-t h3').textContent=SC[i].h;draw();
+ D.querySelectorAll('.dx-n button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ const b=$('#dx-tab'+i),n=$('.dx-n');n.scrollTo({left:b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2});
+ $('.dx-b').setAttribute('aria-labelledby','dx-tab'+i);$('.dx-b').scrollTop=0;
+ $('.pv').disabled=!i;$('.nx').textContent=i===SC.length-1?'닫기':'다음: '+SC[i+1].n;
+}
+function shut(){if(D&&D.open)D.close()}
+function open(id){
+ if(!D)build();
+ if(!D.open){D.showModal();document.documentElement.style.overflow='hidden';try{history.pushState({dx:1},'')}catch{}}
+ show(Math.max(0,SC.findIndex(s=>s.id===id)));
+}
+const byHash=()=>{const m=/^#dilution(?:-([a-z]+))?$/.exec(location.hash);if(m)open(m[1])};
+addEventListener('popstate',()=>{if(!(history.state&&history.state.dx))shut()});
+addEventListener('hashchange',byHash);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b){e.preventDefault();open(b.dataset.dx)}});
+window.dilutionExplain=open;byHash();
+})();
+/*dx:end*/</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
