@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-12-22T14:52:51Z",
+ "generated_at": "2026-12-24T02:27:05Z",
  "is_sample": false,
  "is_preview": false,
  "global": {
@@ -23,8 +23,8 @@
    "mape_vs_guidance": 0.0235,
    "beats_guidance": true,
    "slippage": {
-    "n": 0,
-    "rate": null,
+    "n": 4,
+    "rate": 0.0,
     "avg_quarters": null
    },
    "pr_reliability": {
@@ -35,7 +35,7 @@
     "bias_shift": 0.0213,
     "sigma": 0.0692,
     "width_multiplier": 0.8727,
-    "slip": 0.2,
+    "slip": 0.1111,
     "tier_weights": "기본값"
    }
   }

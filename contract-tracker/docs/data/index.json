@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-12-22T14:52:51Z",
+ "generated_at": "2026-12-24T02:27:05Z",
  "is_sample": false,
  "is_preview": false,
  "tickers": [
@@ -13,7 +13,7 @@
    ],
    "active": true,
    "target_quarter": "2026Q4",
-   "as_of_date": "2026-12-22",
+   "as_of_date": "2026-12-23",
    "forecast": {
     "bear": 264889191,
     "base": 286039282,
@@ -22,10 +22,10 @@
    "guidance_mid_usd": 280000000,
    "base_vs_guidance_pct": 0.0216,
    "ltm_revenue_usd": 881900000,
-   "pending_count": 23,
+   "pending_count": 0,
    "pending_baselines": 0,
    "flags": [
-    "M_AND_A_PENDING"
+    "M_AND_A"
    ],
    "detail_path": "tickers/RKLB.json"
   },
@@ -74,7 +74,7 @@
  ],
  "totals": {
   "active_tickers": 3,
-  "pending_events": 23
+  "pending_events": 0
  },
  "disclaimer": "정보 제공용이며 투자 권유가 아닙니다."
 }

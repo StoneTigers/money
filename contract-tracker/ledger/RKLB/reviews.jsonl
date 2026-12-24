@@ -14,3 +14,26 @@
 {"action": "APPROVE", "channel": "CLI", "note": "결정 카드에서 승인", "review_id": "c0074b03f1c7565e", "reviewed_at": "2026-12-22T07:23:59Z", "target": "baseline:RKLB:2026Q2:2"}
 {"action": "APPROVE", "channel": "CLI", "note": "결정 카드에서 승인", "review_id": "e243c22c517ce612", "reviewed_at": "2026-12-22T07:23:59Z", "target": "baseline:RKLB:2026Q3:1"}
 {"action": "APPROVE", "channel": "CLI", "note": "결정 카드에서 승인", "review_id": "ad704831c7caff6e", "reviewed_at": "2026-12-22T07:23:59Z", "target": "baseline:RKLB:2026Q3:2"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "874bc3ed9142b03c", "reviewed_at": "2026-12-24T02:26:50Z", "target": "75f2f97a99de4dfc"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "7be56062d91b0dd1", "reviewed_at": "2026-12-24T02:26:50Z", "target": "6be54e5717d1a190"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "74287ea26d376fc2", "reviewed_at": "2026-12-24T02:26:51Z", "target": "7f3fbfdba9c02732"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "1504c000aced42f3", "reviewed_at": "2026-12-24T02:26:51Z", "target": "f3cf8bde10a9aec4"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "3ee608e967c141e9", "reviewed_at": "2026-12-24T02:26:51Z", "target": "9ea62f589605444a"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "a6dcd9bfc3c03e80", "reviewed_at": "2026-12-24T02:26:51Z", "target": "37609c2edd8c647b"}
+{"action": "APPROVE", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "acfa7f5376eddc89", "reviewed_at": "2026-12-24T02:26:51Z", "target": "90f3b45e28e858cf"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "8b37148609438b25", "reviewed_at": "2026-12-24T02:26:51Z", "target": "7dcd544b92587152"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "072958da99c9fc9c", "reviewed_at": "2026-12-24T02:26:51Z", "target": "915def35efd559d7"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "03a769c1639a0f37", "reviewed_at": "2026-12-24T02:26:52Z", "target": "be51f7ccaddaa384"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "038c75e93ec1cdb6", "reviewed_at": "2026-12-24T02:26:52Z", "target": "7e6316e124d2636c"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "0f06943af9f9ba61", "reviewed_at": "2026-12-24T02:26:52Z", "target": "88b4ff5932c6fd26"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "fcef95a00a2faa78", "reviewed_at": "2026-12-24T02:26:52Z", "target": "5fe0e0c825846545"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "3341b127dc596133", "reviewed_at": "2026-12-24T02:26:52Z", "target": "c6bb80708ec3c844"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "dbebf98c76f558ae", "reviewed_at": "2026-12-24T02:26:52Z", "target": "8adcef70205b2d05"}
+{"action": "REJECT", "channel": "CLI", "note": "2026-12-24 사용자 결정 카드: 추천대로", "review_id": "4b526356a398dc02", "reviewed_at": "2026-12-24T02:26:52Z", "target": "94e39c278f435459"}
+{"action": "APPROVE", "channel": "CLI", "contract_id": "RKLB-d3a4b9", "note": "2026-12-24 사용자 결정 카드: 추천대로", "parent_contract_id": null, "relation_to_parent": null, "review_id": "ef358c0c21f72871", "reviewed_at": "2026-12-24T02:26:57Z", "target": "d3a4b9093ab1dd08"}
+{"action": "APPROVE", "channel": "CLI", "contract_id": "RKLB-948979", "note": "2026-12-24 사용자 결정 카드: 추천대로", "parent_contract_id": null, "relation_to_parent": null, "review_id": "c4bfd932857cf776", "reviewed_at": "2026-12-24T02:26:58Z", "target": "948979b6aae873ab"}
+{"action": "APPROVE", "channel": "CLI", "contract_id": "RKLB-bc9dcd", "note": "2026-12-24 사용자 결정 카드: 추천대로", "parent_contract_id": null, "relation_to_parent": null, "review_id": "02d0930ad940a0fc", "reviewed_at": "2026-12-24T02:26:58Z", "target": "bc9dcd5b7f8953e3"}
+{"action": "APPROVE", "channel": "CLI", "contract_id": "RKLB-717a93", "note": "2026-12-24 사용자 결정 카드: 추천대로", "parent_contract_id": null, "relation_to_parent": null, "review_id": "e658cc6426c06b94", "reviewed_at": "2026-12-24T02:26:58Z", "target": "717a93cdc67ad9fe"}
+{"action": "APPROVE", "channel": "CLI", "edits": {"event_class": "OTHER"}, "note": "2026-12-24 사용자 결정 카드: 추천대로 (지연은 연결할 계약이 없어 기록만)", "review_id": "39a1eb781abca8f5", "reviewed_at": "2026-12-24T02:27:05Z", "target": "7d4091928a1f30ff"}
+{"action": "APPROVE", "channel": "CLI", "edits": {"event_class": "OTHER"}, "note": "2026-12-24 사용자 결정 카드: 추천대로 (지연은 연결할 계약이 없어 기록만)", "review_id": "ddff9b39ae6b5572", "reviewed_at": "2026-12-24T02:27:05Z", "target": "f2e19e94353cbe20"}
+{"action": "APPROVE", "channel": "CLI", "edits": {"event_class": "OTHER"}, "note": "2026-12-24 사용자 결정 카드: 추천대로 (지연은 연결할 계약이 없어 기록만)", "review_id": "8336d04c797caa8c", "reviewed_at": "2026-12-24T02:27:05Z", "target": "8c72d4d4e3d8b3ed"}

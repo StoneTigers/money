@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0.0",
- "generated_at": "2026-12-22T14:52:51Z",
+ "generated_at": "2026-12-24T02:27:05Z",
  "is_sample": false,
  "is_preview": false,
  "ticker": "RKLB",
@@ -111,7 +111,7 @@
  },
  "forecast": {
   "target_quarter": "2026Q4",
-  "as_of_date": "2026-12-22",
+  "as_of_date": "2026-12-23",
   "anchor_source": "GUIDANCE",
   "range_usd": {
    "bear": 264889191,
@@ -134,7 +134,7 @@
   },
   "guidance_mid_usd": 280000000,
   "flags": [
-   "M_AND_A_PENDING"
+   "M_AND_A"
   ],
   "scoring_hash": "dc4ebeb65535",
   "contracts_not_included": {
@@ -148,40 +148,749 @@
   },
   "reference_backlog_formula": {
    "range_usd": {
-    "bear": 285870255,
-    "base": 321242609,
-    "bull": 368405747
+    "bear": 281814629,
+    "base": 317317617,
+    "bull": 364682551
    },
    "draw_source": "RPO_12M",
    "components_usd": {
     "bear": {
-     "non_rpo": 26472996,
+     "non_rpo": 22375816,
      "backlog_draw": 259397259,
-     "new_contract": 0,
+     "new_contract": 41554,
      "haircut": 0
     },
     "base": {
-     "non_rpo": 26472996,
+     "non_rpo": 22375816,
      "backlog_draw": 294769612,
-     "new_contract": 0,
+     "new_contract": 172188,
      "haircut": 0
     },
     "bull": {
-     "non_rpo": 26472996,
+     "non_rpo": 22375816,
      "backlog_draw": 341932750,
-     "new_contract": 0,
+     "new_contract": 373984,
      "haircut": 0
     }
    },
    "flags": [
-    "M_AND_A_PENDING"
+    "M_AND_A"
    ]
   }
  },
  "no_forecast_reason": null,
- "contracts": [],
- "events": [],
- "capital_events": [],
+ "contracts": [
+  {
+   "contract_id": "RKLB-d3a4b9",
+   "parent_contract_id": null,
+   "counterparty": "international space agencies",
+   "program_name": "Electron",
+   "stage": "DEFINITIVE",
+   "tier": 1,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "funded_usd": null,
+   "pct_of_ltm_revenue": null,
+   "signed_date": null,
+   "service_start": "2025-08-07",
+   "service_end": "2026-08-06",
+   "term_is_assumed": true,
+   "already_in_anchor": true,
+   "allocations": [],
+   "contribution_usd": {
+    "bear": 0,
+    "base": 0,
+    "bull": 0
+   },
+   "cancel_risk": {
+    "can_cancel": "UNKNOWN",
+    "termination_fee_usd": null,
+    "next_quarter_at_risk_usd": 0,
+    "note": null
+   },
+   "event_ids": [
+    1
+   ]
+  },
+  {
+   "contract_id": "RKLB-948979",
+   "parent_contract_id": null,
+   "counterparty": "Space Development Agency (SDA)",
+   "program_name": "Tracking Layer Tranche 3",
+   "stage": "DEFINITIVE",
+   "tier": 1,
+   "amount_type": "CEILING",
+   "amount_usd": 816000000,
+   "funded_usd": 806000000,
+   "pct_of_ltm_revenue": 0.9253,
+   "signed_date": "2025-12-17",
+   "service_start": "2025-12-17",
+   "service_end": "2029-12-31",
+   "term_is_assumed": false,
+   "already_in_anchor": true,
+   "allocations": [
+    {
+     "fiscal_quarter": "2026Q4",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 50861789,
+     "overlap_days": 92,
+     "total_days": 1476
+    },
+    {
+     "fiscal_quarter": "2027Q1",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 49756098,
+     "overlap_days": 90,
+     "total_days": 1476
+    },
+    {
+     "fiscal_quarter": "2027Q2",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 50308943,
+     "overlap_days": 91,
+     "total_days": 1476
+    },
+    {
+     "fiscal_quarter": "2027Q3",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 50861789,
+     "overlap_days": 92,
+     "total_days": 1476
+    }
+   ],
+   "contribution_usd": {
+    "bear": 0,
+    "base": 0,
+    "bull": 0
+   },
+   "cancel_risk": {
+    "can_cancel": "YES",
+    "termination_fee_usd": null,
+    "next_quarter_at_risk_usd": 0,
+    "note": "고객이 해지할 수 있음"
+   },
+   "event_ids": [
+    5
+   ]
+  },
+  {
+   "contract_id": "RKLB-717a93",
+   "parent_contract_id": null,
+   "counterparty": "U.S. Government (Space Systems Command)",
+   "program_name": "geostationary satellites",
+   "stage": "DEFINITIVE",
+   "tier": 1,
+   "amount_type": "TCV",
+   "amount_usd": 160000000,
+   "funded_usd": null,
+   "pct_of_ltm_revenue": 0.1814,
+   "signed_date": null,
+   "service_start": "2026-08-10",
+   "service_end": "2027-08-09",
+   "term_is_assumed": true,
+   "already_in_anchor": true,
+   "allocations": [
+    {
+     "fiscal_quarter": "2026Q4",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 40328767,
+     "overlap_days": 92,
+     "total_days": 365
+    },
+    {
+     "fiscal_quarter": "2027Q1",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 39452055,
+     "overlap_days": 90,
+     "total_days": 365
+    },
+    {
+     "fiscal_quarter": "2027Q2",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 39890411,
+     "overlap_days": 91,
+     "total_days": 365
+    },
+    {
+     "fiscal_quarter": "2027Q3",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 17534247,
+     "overlap_days": 40,
+     "total_days": 365
+    }
+   ],
+   "contribution_usd": {
+    "bear": 0,
+    "base": 0,
+    "bull": 0
+   },
+   "cancel_risk": {
+    "can_cancel": "UNKNOWN",
+    "termination_fee_usd": null,
+    "next_quarter_at_risk_usd": 0,
+    "note": null
+   },
+   "event_ids": [
+    17
+   ]
+  },
+  {
+   "contract_id": "RKLB-bc9dcd",
+   "parent_contract_id": null,
+   "counterparty": "U.S. Space Force",
+   "program_name": "Space-Based Airborne Moving Target Indicator (SB-AMTI)",
+   "stage": "DEFINITIVE",
+   "tier": 1,
+   "amount_type": "CEILING",
+   "amount_usd": 397000000,
+   "funded_usd": null,
+   "pct_of_ltm_revenue": 0.4502,
+   "signed_date": null,
+   "service_start": "2026-08-10",
+   "service_end": "2027-08-09",
+   "term_is_assumed": true,
+   "already_in_anchor": true,
+   "allocations": [
+    {
+     "fiscal_quarter": "2026Q4",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 100065753,
+     "overlap_days": 92,
+     "total_days": 365
+    },
+    {
+     "fiscal_quarter": "2027Q1",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 97890411,
+     "overlap_days": 90,
+     "total_days": 365
+    },
+    {
+     "fiscal_quarter": "2027Q2",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 98978082,
+     "overlap_days": 91,
+     "total_days": 365
+    },
+    {
+     "fiscal_quarter": "2027Q3",
+     "component": "NEW_CONTRACT",
+     "gross_usd": 43506849,
+     "overlap_days": 40,
+     "total_days": 365
+    }
+   ],
+   "contribution_usd": {
+    "bear": 0,
+    "base": 0,
+    "bull": 0
+   },
+   "cancel_risk": {
+    "can_cancel": "UNKNOWN",
+    "termination_fee_usd": null,
+    "next_quarter_at_risk_usd": 0,
+    "note": null
+   },
+   "event_ids": [
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "event_id": 24,
+   "contract_id": null,
+   "event_class": "M_AND_A",
+   "event_type": "RE_MENTION",
+   "event_date": null,
+   "filing_or_pub_date": "2026-12-17T14:24:26Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:58:13Z",
+   "tier": null,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "This Current Report on Form 8-K is being filed in connection with the completion on December 17, 2026 (the “Closing Date”), of the previously announced acquisition of Iridium Communications Inc. (“Iridium”) by Rocket Lab Corporation (“Rocket Lab”), pursuant to the Agreement and Plan of Merger (the “Merger Agreement”), dated as of June 28, 2026, by and among Rocket Lab, Iridium, Ion Merger Sub I, Inc., a Delaware corporation and an indirect wholly owned subsidiary of Rocket Lab (“Merger Sub I”), and Ion Merger Sub II, LLC, a Delaware limited liability company and an indirect wholly owned subsid",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "금액을 규칙으로 확정하지 못함"
+   ],
+   "is_backfill": false,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "1.01",
+     "2.01",
+     "2.03",
+     "7.01",
+     "9.01"
+    ],
+    "accession": "0001753926-26-002444",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"
+   }
+  },
+  {
+   "event_id": 22,
+   "contract_id": null,
+   "event_class": "OTHER",
+   "event_type": "DELAY",
+   "event_date": "2026-10-14",
+   "filing_or_pub_date": "2026-10-14T20:41:32Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:58:07Z",
+   "tier": 2,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "On October 14, 2026, the Company provided an update on the development of its Neutron rocket and its expected launch schedule. As the team continues development and incorporation of process improvements, the first launch is now anticipated to shift into next year.",
+   "confidence": 0.85,
+   "review_status": "EDITED",
+   "assumptions": [
+    "이벤트 날짜는 SEC 8-K 제출 문서의 날짜를 사용함",
+    "첫 발사가 내년으로 연기되었다는 내용으로 DELAY 이벤트로 분류함"
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "7.01",
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001819994-26-000067",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000067/rklb-20261014.htm"
+   }
+  },
+  {
+   "event_id": 19,
+   "contract_id": null,
+   "event_class": "FINANCING",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2026-08-13T11:10:48Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:58:01Z",
+   "tier": null,
+   "amount_type": "CEILING",
+   "amount_usd": 1944369826,
+   "amount_original": "aggregate offering price of up to $1,944,369,826",
+   "quote": "On August 13, 2026, Rocket Lab Corporation (the “Company”) issued a press release announcing the entry into the Equity Distribution Agreement (as defined below).",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "7.01",
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001753926-26-001463",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001463/g085846_8k.htm"
+   }
+  },
+  {
+   "event_id": 17,
+   "contract_id": "RKLB-717a93",
+   "event_class": "CUSTOMER_CONTRACT",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2026-08-10T20:08:45Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:58:01Z",
+   "tier": 1,
+   "amount_type": "TCV",
+   "amount_usd": 160000000,
+   "amount_original": "$160 million",
+   "quote": "Awarded more than $160 million across two contracts to build three geostationary satellites. The deals include a prime contract with the Space Force’s Space Systems Command to build and operate two satellites for space domain awareness, representing Rocket Lab’s first foray into geostationary satellite production and operation for the U.S. Government.",
+   "confidence": 0.5,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "계약 체결일이 명시되지 않아 event_date는 null로 처리함",
+    "두 개의 계약을 묶은 총액으로 처리함",
+    "[자동 검사] 여러 계약의 합계로 보임. 개별 계약이 아니면 제외하세요",
+    "[자동 검사] 상위 모델 재확인 실패"
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "2.02",
+     "9.01"
+    ],
+    "accession": "0001819994-26-000061",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000061/rklb-20260810.htm"
+   }
+  },
+  {
+   "event_id": 16,
+   "contract_id": "RKLB-bc9dcd",
+   "event_class": "CUSTOMER_CONTRACT",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2026-08-10T20:08:45Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:58:01Z",
+   "tier": 1,
+   "amount_type": "CEILING",
+   "amount_usd": 397000000,
+   "amount_original": "$397 million",
+   "quote": "Awarded a $397 million1 contract to deliver multiple Flatellite spacecraft to launch on Neutron for the U.S. Space Force’s Space-Based Airborne Moving Target Indicator (SB-AMTI) program: a critically-important mission for national security detect, track, and monitor airborne threats from space.",
+   "confidence": 0.9,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "원문에 계약 체결일이 없어 event_date를 null로 처리함",
+    "footnote에서 options across various contracts 언급이 있으나 본문에서 기본금액과 옵션금액이 분리되지 않아 funded_usd는 null로 처리함",
+    "[자동 검사] 상위 모델 재확인 실패"
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "2.02",
+     "9.01"
+    ],
+    "accession": "0001819994-26-000061",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000061/rklb-20260810.htm"
+   }
+  },
+  {
+   "event_id": 15,
+   "contract_id": null,
+   "event_class": "M_AND_A",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2026-06-29T12:11:57Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:47Z",
+   "tier": null,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "On June 28, 2026, Rocket Lab Corporation, a Delaware corporation (“Rocket Lab”), entered into an Agreement and Plan of Merger (the “Merger Agreement”) with Iridium Communications Inc., a Delaware corporation (“Iridium”), Ion Merger Sub I, Inc., a Delaware corporation and an indirect wholly owned subsidiary of Rocket Lab (“Merger Sub I”) and Ion Merger Sub II, LLC, a Delaware limited liability company and an indirect wholly owned subsidiary of Rocket Lab (“Merger Sub II”).",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "금액을 규칙으로 확정하지 못함"
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "1.01",
+     "7.01",
+     "9.01"
+    ],
+    "accession": "0001753926-26-001085",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001085/g085783_8k.htm"
+   }
+  },
+  {
+   "event_id": 14,
+   "contract_id": null,
+   "event_class": "FINANCING",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2026-05-20T21:24:42Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:46Z",
+   "tier": null,
+   "amount_type": "CEILING",
+   "amount_usd": 3000000000,
+   "amount_original": "aggregate offering price of up to $3,000,000,000",
+   "quote": "On May 20, 2026, Rocket Lab Corporation (the “Company”) entered into an equity distribution agreement (the “Equity Distribution Agreement”) with BofA Securities, Inc., BTIG, LLC, Cantor Fitzgerald & Co., Citizens JMP Securities, LLC, Craig-Hallum Capital Group LLC, Deutsche Bank Securities Inc., Goldman Sachs & Co.",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001819994-26-000045",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000045/rklb-20260520.htm"
+   }
+  },
+  {
+   "event_id": 9,
+   "contract_id": null,
+   "event_class": "FINANCING",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2026-03-17T20:26:06Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:40Z",
+   "tier": null,
+   "amount_type": "CEILING",
+   "amount_usd": 1000000000,
+   "amount_original": "aggregate offering price of up to $1,000,000,000",
+   "quote": "On March 17, 2026, Rocket Lab Corporation (the “Company”) entered into an equity distribution agreement (the “Equity Distribution Agreement”) with BofA Securities, Inc., BTIG, LLC, Cantor Fitzgerald & Co., Citizens JMP Securities, LLC, Deutsche Bank Securities Inc., Goldman Sachs & Co.",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001628280-26-018789",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026018789/rklb-20260317.htm"
+   }
+  },
+  {
+   "event_id": 7,
+   "contract_id": null,
+   "event_class": "OTHER",
+   "event_type": "DELAY",
+   "event_date": "2026-01-21",
+   "filing_or_pub_date": "2026-01-22T02:03:42Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:33Z",
+   "tier": null,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "Qualification testing of the Stage 1 tank resulted in a rupture during a hydrostatic pressure trial. The team is reviewing the Stage 1 test data, which will determine the extent of the impact to Neutron’s launch schedule.",
+   "confidence": 0.8,
+   "review_status": "EDITED",
+   "assumptions": [
+    "일정 지연(Delay) 사건으로 분류하였으나, 구체적인 지연 분기 수나 고객사 정보 및 계약 금액은 문서에 명시되어 있지 않아 관련 필드를 null로 처리함."
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "7.01",
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001819994-26-000004",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000004/rklb-20260121.htm"
+   }
+  },
+  {
+   "event_id": 5,
+   "contract_id": "RKLB-948979",
+   "event_class": "CUSTOMER_CONTRACT",
+   "event_type": "NEW",
+   "event_date": "2025-12-17",
+   "filing_or_pub_date": "2025-12-19T21:14:10Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:27Z",
+   "tier": 1,
+   "amount_type": "CEILING",
+   "amount_usd": 816000000,
+   "amount_original": "$816 million",
+   "quote": "On December 17, 2025, the Company, through its wholly owned subsidiary Rocket Lab USA, Inc., entered into an agreement with the SDA to design, manufacture and provide operations and sustainment for 18 satellites. The contract with SDA has a total value of $816 million, which includes a base amount of $806 million and options totaling $10 million. Work under the agreement will begin immediately with final delivery of the satellites for launch expected in 2029. The agreement allows either party to terminate the agreement for convenience at any time, subject to certain termination conditions as outlined in the agreement.",
+   "confidence": 0.7,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "서비스 종료일(service_end)은 납품 예상 연도가 2029년으로만 언급되어 해당 연말인 2029-12-31로 추정하였습니다."
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "7.01",
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001819994-25-000024",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000024/rklb-20251217.htm"
+   }
+  },
+  {
+   "event_id": 26,
+   "contract_id": null,
+   "event_class": "OTHER",
+   "event_type": "DELAY",
+   "event_date": null,
+   "filing_or_pub_date": "2025-11-10T21:18:08Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:58:23Z",
+   "tier": null,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "Updating our Neutron schedule that has the rocket arriving at Rocket Lab Launch Complex 3 in Q1, 2026, with the first launch thereafter, pending the successful completion of the vehicle’s qualification testing and acceptance program.",
+   "confidence": 0.8,
+   "review_status": "EDITED",
+   "assumptions": [
+    "Neutron 로켓의 발사 일정이 2026년 1분기로 업데이트되면서 지연 사건으로 판단함",
+    "금액, 계약 상대방, 정확한 지연 분기 수가 원문에 없어 null로 처리함"
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "2.02",
+     "5.02",
+     "9.01"
+    ],
+    "accession": "0001819994-25-000020",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000020/rklb-20251107.htm"
+   }
+  },
+  {
+   "event_id": 4,
+   "contract_id": null,
+   "event_class": "M_AND_A",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2025-09-25T20:05:29Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:17Z",
+   "tier": null,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "On September 25, 2025, Rocket Lab Corporation, a Delaware corporation (the “Company”), entered into a Stock Purchase Agreement (together with the ancillary documents thereto, the “Purchase Agreement”), by and among the Company, Rocket Lab USA, Inc., a Delaware corporation and wholly-owned subsidiary of the Company (“Buyer”), OC III LVS LIII LP, a Delaware limited partnership (“OC III”) and CO Finance II LVS I LLC, a Delaware limited liability company (“COF II” and together with OC III, the “Sellers”), which provides for, among other things, Buyer’s purchase and acquisition of all of the issued",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "금액을 규칙으로 확정하지 못함"
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "3.02",
+     "8.01"
+    ],
+    "accession": "0001819994-25-000010",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000010/rklb-20250925.htm"
+   }
+  },
+  {
+   "event_id": 3,
+   "contract_id": null,
+   "event_class": "FINANCING",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2025-09-15T20:14:29Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:17Z",
+   "tier": null,
+   "amount_type": "CEILING",
+   "amount_usd": 750000000,
+   "amount_original": "aggregate offering price of up to $750,000,000",
+   "quote": "On September 15, 2025, Rocket Lab Corporation (the “Company”) entered into an ATM Equity Offering Sales Agreement (the “Sales Agreement”) with BofA Securities, Inc., Cantor Fitzgerald & Co., BTIG, LLC, KeyBanc Capital Markets Inc., Citizens JMP Securities, LLC, Needham & Company, LLC and Roth Capital Partners, LLC (collectively, the “Sales Agents”), pursuant to which the Company may offer and sell, from time to time, shares of its common stock, par value $0.0001 per share (the “Shares”), having an aggregate offering price of up to $750,000,000 through the Sales Agents, acting as its agents, or",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "8.01",
+     "9.01"
+    ],
+    "accession": "0001753926-25-001488",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392625001488/g084950_8k.htm"
+   }
+  },
+  {
+   "event_id": 1,
+   "contract_id": "RKLB-d3a4b9",
+   "event_class": "CUSTOMER_CONTRACT",
+   "event_type": "NEW",
+   "event_date": null,
+   "filing_or_pub_date": "2025-08-07T20:19:55Z",
+   "fiscal_quarter": null,
+   "recorded_at": "2026-12-22T06:57:17Z",
+   "tier": 1,
+   "amount_type": "UNDISCLOSED",
+   "amount_usd": null,
+   "amount_original": null,
+   "quote": "New Electron launch contracts with international space agencies, reflecting the strength of Rocket Lab’s global reputation as a trusted launch provider for both the U.S. and its allies.",
+   "confidence": 0.8,
+   "review_status": "APPROVED",
+   "assumptions": [
+    "계약 금액이 원문에 명시되지 않아 undisclosed로 처리하고 금액은 null로 둠."
+   ],
+   "is_backfill": true,
+   "source": {
+    "type": "SEC_8K",
+    "form_items": [
+     "2.02",
+     "9.01"
+    ],
+    "accession": "0001628280-25-038900",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828025038900/rklb-20250807.htm"
+   }
+  }
+ ],
+ "capital_events": [
+  {
+   "event_id": 24,
+   "kind": "ACQUISITION",
+   "amount_usd": null,
+   "is_ceiling": false,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2026-12-17T14:24:26Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"
+  },
+  {
+   "event_id": 19,
+   "kind": "ATM",
+   "amount_usd": 1944369826,
+   "is_ceiling": true,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2026-08-13T11:10:48Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001463/g085846_8k.htm"
+  },
+  {
+   "event_id": 15,
+   "kind": "ACQUISITION",
+   "amount_usd": null,
+   "is_ceiling": false,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2026-06-29T12:11:57Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001085/g085783_8k.htm"
+  },
+  {
+   "event_id": 14,
+   "kind": "ATM",
+   "amount_usd": 3000000000,
+   "is_ceiling": true,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2026-05-20T21:24:42Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000045/rklb-20260520.htm"
+  },
+  {
+   "event_id": 9,
+   "kind": "ATM",
+   "amount_usd": 1000000000,
+   "is_ceiling": true,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2026-03-17T20:26:06Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000162828026018789/rklb-20260317.htm"
+  },
+  {
+   "event_id": 4,
+   "kind": "ACQUISITION",
+   "amount_usd": null,
+   "is_ceiling": false,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2025-09-25T20:05:29Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999425000010/rklb-20250925.htm"
+  },
+  {
+   "event_id": 3,
+   "kind": "ATM",
+   "amount_usd": 750000000,
+   "is_ceiling": true,
+   "dilution_pct": null,
+   "filing_or_pub_date": "2025-09-15T20:14:29Z",
+   "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392625001488/g084950_8k.htm"
+  }
+ ],
  "history": [
   {
    "fiscal_quarter": "2025Q1",
