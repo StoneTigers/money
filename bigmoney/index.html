@@ -238,15 +238,15 @@ function bigChanges(d) {
   return out;
 }
 
-/* ---------- 실적 조심: 비율 문구는 시험 결과(2026-12-24) 그대로다. 규칙을 바꾸면 쓸 수 없다. ---------- */
+/* ---------- 실적 신호: 비율 문구는 시험 결과(2026-12-24) 그대로다. 규칙을 바꾸면 쓸 수 없다. ---------- */
 const CARE = [
-  {key:'earnings_drop', pill:'실적 조심: 급락',
+  {key:'earnings_drop', pill:'매출·이익 둔화',
     odds:'과거에 이런 회사 100곳 중 47곳은 1년 안에 실적이 크게 나빠졌고, 53곳은 그렇지 않았어요. 비슷한 회사는 100곳 중 22곳이었어요.'},
-  {key:'unpaid_or_stock', pill:'실적 조심: 외상·재고',
+  {key:'unpaid_or_stock', pill:'외상·재고 부담',
     odds:'과거에 외상값이나 재고가 이렇게 는 회사 100곳 중 30곳은 1년 안에 실적이 크게 나빠졌고, 70곳은 그렇지 않았어요. 비슷한 회사는 100곳 중 19곳이었어요.'}
 ];
 const carePill = (d, x) => { const u = d.caution[x.key];
-  return x.key !== 'unpaid_or_stock' || (u.receivables && u.inventory) ? x.pill : '실적 조심: ' + (u.receivables ? '외상' : '재고'); };
+  return x.key !== 'unpaid_or_stock' || (u.receivables && u.inventory) ? x.pill : (u.receivables ? '외상 부담' : '재고 부담'); };
 const careOn = (d, key) => !!(d.caution && d.caution.status === 'ok' && d.caution[key].on === true);
 
 /* ---------- 첫 화면 카드: 큰 한 문장, 매출 막대, 알약 ---------- */
@@ -294,7 +294,7 @@ function pills(d, kind) {
   const dil = d.dilution && d.dilution.status === 'caution';
   const care = CARE.filter(x => careOn(d, x.key)).map(x => el('span', {class:'pill care'}, carePill(d, x)));
   const shown = [...care, ...out.slice(0, 4 - care.length - (dil ? 1 : 0))];
-  if (dil) shown.push(el('span', {class:'pill'}, '주식 늘 수 있음'));
+  if (dil) shown.push(el('span', {class:'pill'}, '지분 희석 가능성'));
   return el('div', {class:'pills'}, shown);
 }
 function spark(d) {
@@ -341,13 +341,13 @@ function home(all, failed) {
     const latest = d => events(d)[0] ? events(d)[0].date : '';
     found.sort((a, b) => bigChanges(b).length - bigChanges(a).length || latest(b).localeCompare(latest(a)));
     const flagged = found.map(d => [d, [...CARE.filter(x => careOn(d, x.key)).map(x => carePill(d, x)),
-      ...(d.dilution && d.dilution.status === 'caution' ? ['주식 늘 수 있음'] : [])]]).filter(x => x[1].length);
+      ...(d.dilution && d.dilution.status === 'caution' ? ['지분 희석 가능성'] : [])]]).filter(x => x[1].length);
     const mine = found.filter(d => stars.has(d.ticker)), rest = found.filter(d => !stars.has(d.ticker));
     const redraw = () => draw();
     list.replaceChildren();
-    if (flagged.length) list.append(el('div', {class:'card'}, el('b', {}, '조심 표시가 뜬 회사'),
+    if (flagged.length) list.append(el('div', {class:'card'}, el('b', {}, '눈여겨볼 변화'),
       ...flagged.map(([d, t]) => el('p', {style:'margin:6px 0 0'}, el('a', {href:'#' + d.ticker, style:'font-weight:700'}, KO[d.ticker] || d.name), ' ' + t.join(', '))),
-      el('p', {class:'soft', style:'margin:6px 0 0'}, '시험해 보니 절반 넘게는 실제로 일어나지 않았어요. 회사 이름을 누르면 이유가 나와요.')));
+      el('p', {class:'soft', style:'margin:6px 0 0'}, '과거에는 절반 넘게 우려한 일로 이어지지 않았어요. 회사를 누르면 이유를 볼 수 있어요.')));
     if (mine.length) list.append(el('h2', {class:'sec'}, '관심 회사'), ...mine.map((d, i) => companyCard(d, redraw, i === 0)));
     if (rest.length) list.append(el('h2', {class:'sec'}, mine.length ? '다른 회사' : '회사 목록'),
       el('p', {class:'soft', style:'margin:-4px 2px 8px'}, '크게 달라진 것이 많은 회사부터예요. 좋은 회사 순서가 아니에요.'), ...rest.map((d, i) => companyCard(d, redraw, !mine.length && i === 0)));
@@ -506,7 +506,7 @@ function afford(d) {
   ];
 }
 
-/* ---------- 실적이 꺾일 조짐이 있나 ---------- */
+/* ---------- 실적 흐름 ---------- */
 const NOT_COVERED = {
   financial:'금융회사와 리츠는 시험한 적이 없어서 보지 않아요.',
   short_history:'분기 자료가 9개보다 적어서 보지 않아요.',
@@ -523,18 +523,18 @@ function care(d) {
   if (c.status !== 'ok') return [
     el('p', {}, el('b', {}, '이 회사는 이 표시의 대상이 아니에요.')),
     el('p', {}, NOT_COVERED[c.reason] || '시험한 범위 밖이에요.'),
-    el('p', {class:'soft'}, '조짐이 없다는 뜻이 아니에요.')];
+    el('p', {class:'soft'}, '문제가 없다는 뜻은 아니에요.')];
   const e = c.earnings_drop, u = c.unpaid_or_stock, skipped = u.skipped_for_acquisition;
   const item = (name, on, state, ...lines) => el('div', {class:'change'},
     el('b', {}, name + ' · ' + (state || (on == null ? '확인 못 함' : on ? '해당해요' : '해당 안 해요'))),
     lines.filter(Boolean).map(t => el('div', {}, t)));
   const box = (x, names) => el('div', {class:'warn'},
-    names.map(t => el('strong', {}, el('span', {class:'mark'}, t))), el('p', {}, x.odds));
+    names.flatMap(([t, why]) => [el('strong', {}, el('span', {class:'mark'}, t)), el('p', {}, why)]), el('p', {}, x.odds));
   const unpaidNames = [
-    u.receivables && `실적 조심: 물건을 팔고 돈을 받는 데 걸리는 날이 1년 전보다 ${Math.round(u.receivable_days_change)}일 늘었어요.`,
-    u.inventory && `실적 조심: 재고가 팔리는 데 걸리는 날이 1년 전보다 ${Math.round(u.inventory_days_change)}일 늘었어요.`
+    u.receivables && ['대금 회수가 느려졌어요', `팔고 돈을 받기까지 1년 전보다 ${Math.round(u.receivable_days_change)}일 더 걸려요.`],
+    u.inventory && ['재고가 더 오래 머물러요', `다 파는 데 1년 전보다 ${Math.round(u.inventory_days_change)}일 더 걸려요.`]
   ].filter(Boolean);
-  const unseen = [e.on == null && '실적 급락', !skipped && u.receivables == null && '외상값', !skipped && u.inventory == null && '재고'].filter(Boolean);
+  const unseen = [e.on == null && '매출·이익 동반 둔화', !skipped && u.receivables == null && '외상값', !skipped && u.inventory == null && '재고'].filter(Boolean);
   const quiet = e.on === false && u.on === false;
   if (skipped) unseen.push('외상값·재고');
   /* 뜬 것이 없을 때의 첫 줄. 확인하지 못한 것이 있으면 '해당 없음'으로 뭉뚱그리지 않는다 */
@@ -543,15 +543,15 @@ function care(d) {
   const part = (on, have, shift, extra) => on == null || !has(have) || !has(shift) ? [UNSEEN]
     : [`지금 ${Math.round(have)}일, ${dayShift(shift)}`, extra];
   return [
-    el('p', {class:'soft', style:'margin-bottom:10px'}, '분기보고서 숫자에서 장사가 나빠질 조짐 두 가지를 봐요. 실적 급락, 그리고 외상값·재고 급증이에요.'),
-    e.on ? box(CARE[0], ['실적 조심: 매출 증가세가 꺾이고 본업 이익이 줄었어요.']) : null,
+    el('p', {class:'soft', style:'margin-bottom:10px'}, '분기보고서에서 두 가지를 살펴요. 매출과 이익이 함께 둔해졌는지, 외상값이나 재고가 쌓이는지예요.'),
+    e.on ? box(CARE[0], [['매출과 이익이 함께 꺾였어요', '매출이 느는 속도가 떨어지고 본업 이익도 줄었어요.']]) : null,
     u.on ? box(CARE[1], unpaidNames) : null,
     summary ? el('p', {style:'margin-bottom:10px'}, el('b', {}, summary),
       unseen.length ? el('span', {class:'soft', style:'display:block'}, `확인하지 못한 것: ${unseen.join(', ')}`) : null) : null,
-    item('실적 급락', e.on, null, ...(e.on == null ? [UNSEEN] : [
+    item('매출·이익 동반 둔화', e.on, null, ...(e.on == null ? [UNSEEN] : [
       `매출의 1년 전 대비 변화: 직전 분기 ${grew(e.revenue_growth_prev_quarter)}, 이번 분기 ${grew(e.revenue_growth)}`,
       `영업손익: 1년 전 ${profitAmount(e.operating_income_year_ago)}, 이번 ${profitAmount(e.operating_income)}`])),
-    skipped ? item('외상값·재고 급증', null, '판단 안 함', '큰 인수가 있어 앞뒤를 비교하기 어려워서 판단하지 않았어요.') : [
+    skipped ? item('외상·재고 부담', null, '판단 안 함', '큰 인수가 있어 앞뒤를 비교하기 어려워서 판단하지 않았어요.') : [
       item('외상값 (팔고 돈 받는 데 걸리는 날)', u.receivables, null, ...part(u.receivables, u.receivable_days, u.receivable_days_change,
         u.receivables === false && u.receivable_days_change >= 15 ? '두 분기 연속으로 15일 이상 늘어야 해당해요. 직전 분기는 그렇지 않았어요.' : null)),
       item('재고 (팔리는 데 걸리는 날)', u.inventory, null, ...part(u.inventory, u.inventory_days, u.inventory_days_change,
@@ -559,7 +559,7 @@ function care(d) {
     el('details', {}, el('summary', {}, '이 표시는 무엇을 뜻하나요?'),
       el('p', {class:'soft'}, '"크게 나빠짐"은 다음 1년 매출이 10% 이상 줄거나, 본업 이익이 흑자에서 적자로 바뀐 경우예요. 2022~2025년 미국 회사로 확인했어요. 이 회사가 나빠질 확률은 아니고, 주가가 떨어진다는 뜻도 아니에요.'),
       el('p', {class:'soft', style:'margin-top:6px'}, '이미 숫자에 보이는 흐름이 이어진 경우가 많았어요. 남들이 모르는 일을 먼저 알려 주는 표시는 아니에요.'),
-      el('p', {class:'soft', style:'margin-top:6px'}, '실적 급락은 매출의 1년 증가율이 직전 분기보다 10%포인트 이상 낮아지고, 영업이익이 1년 전보다 최근 1년 매출의 2% 이상 줄면 떠요. 외상값·재고 급증은 돈 받는 날이 두 분기 연속 15일 이상 늘었거나, 재고가 팔리는 날이 30일 이상 늘고 재고가 매출보다 빨리 늘면 떠요.')),
+      el('p', {class:'soft', style:'margin-top:6px'}, '매출·이익 동반 둔화는 매출의 1년 증가율이 직전 분기보다 10%포인트 이상 낮아지고, 영업이익이 1년 전보다 최근 1년 매출의 2% 이상 줄면 떠요. 외상·재고 부담은 돈 받는 날이 두 분기 연속 15일 이상 늘었거나, 재고가 팔리는 날이 30일 이상 늘고 재고가 매출보다 빨리 늘면 떠요.')),
     el('p', {class:'src'}, `${date(c.period_end)} 기준 보고서, ${date(c.filed)} 공시로 계산했어요. 다음 보고서가 나오면 다시 계산해요. 원문(영어): `,
       link(reportName(c.report_url), c.report_url))
   ];
@@ -575,7 +575,7 @@ function advance(d) {
 }
 
 /* ---------- 주식 수가 늘어 내 몫이 줄 수 있나 ---------- */
-const DIL_TITLE = {caution:'주식 수가 늘어 내 몫이 줄 수 있어요', none:'지금은 주의 신호가 없어요', unknown:'자료가 모자라 판단하지 못했어요'};
+const DIL_TITLE = {caution:'지분 희석 가능성이 있어요', none:'지금은 지분 희석 신호가 없어요', unknown:'자료가 모자라 판단하지 못했어요'};
 const dilOf = d => d.dilution || {status:'unknown', events:[]};
 function dilution(d) {
   const x = dilOf(d), ev = x.events || [];
@@ -592,11 +592,11 @@ function dilution(d) {
   const small = t => el('p', {class:'soft', style:'margin-top:6px'}, t);
   return [
     x.status === 'none' ? el('p', {class:'soft'}, '안전하다는 뜻은 아니에요') : null,
-    el('p', {class:'soft', style:'margin:4px 0 10px'}, '회사가 새 주식을 팔거나(유상증자) 워런트(정한 값에 주식을 살 권리)를 주면 주식 수가 늘 수 있어요. 아래 세 가지가 모두 해당할 때만 주의예요.'),
+    el('p', {class:'soft', style:'margin:4px 0 10px'}, '회사가 새 주식을 팔거나(유상증자) 워런트(정한 값에 주식을 살 권리)를 주면 주식 수가 늘어 내 몫이 작아져요. 이것을 지분 희석이라고 해요. 아래 세 가지가 모두 해당할 때만 표시해요.'),
     ev.length ? el('div', {class:'warn'},
       el('strong', {}, el('span', {class:'mark'}, '분기가 끝난 뒤 주식 소식이 있었어요')),
       ev.map(e => el('p', {}, e.text, e.url ? [' ', link('공시 보기', e.url)] : null))) : null,
-    reason('돈이 새고 있나', x.leaking, leak),
+    reason('현금이 나가고 있나', x.leaking, leak),
     reason('18개월을 버틸 돈이 있나', x.short_18m, short18,
       x.short_18m && x.leaking === false ? el('span', {class:'soft'}, '영업은 흑자인데 설비에 크게 쓰는 회사는 이 표시가 놓칠 수 있어요.') : null,
       x.long_term_securities > 0 ? el('span', {class:'soft'}, `여기서는 1년 넘게 둘 유가증권 ${money(x.long_term_securities)}도 쓸 수 있는 돈에 넣었어요. 그래서 위 칸의 금액과 달라요.`) : null,
@@ -605,9 +605,9 @@ function dilution(d) {
     reason('주식을 팔 준비가 됐나', x.ready, ...ready),
     el('div', {class:'change'},
       el('b', {}, '이 표시를 읽을 때'),
-      el('div', {}, '지난 공시로 시험해 보니 주의 10번 중 4번만 실제로 일어났어요. 6번은 헛경고였어요.'),
+      el('div', {}, '지난 공시로 시험해 보니 이 표시 10번 중 4번만 실제로 일어났어요. 6번은 헛경고였어요.'),
       small('여기서 일어났다는 건 180일 안에 새로 돈을 모으면서 주식 수가 10% 넘게 늘어난 것을 말해요.'),
-      x.mid_size ? el('div', {}, '이 정도 크기의 회사에서는 잘 맞지 않았어요. 주의 100번 중 14번만 일어났어요.') : null,
+      x.mid_size ? el('div', {}, '이 정도 크기의 회사에서는 잘 맞지 않았어요. 이 표시 100번 중 14번만 일어났어요.') : null,
       x.outside_tested_size ? el('div', {}, '시험한 회사들보다 커서 맞는지 확인하지 못했어요.') : null,
       el('div', {}, '주가가 떨어진다는 뜻은 아니에요.')),
     x.report_filed ? el('p', {class:'src'}, `${date(x.period_end)} 기준 보고서, ${date(x.report_filed)} 공시. ${date(x.calculated_at)}에 확인했어요. 원문(영어): `,
@@ -731,7 +731,7 @@ function trend(d) {
 
 const SECTIONS = [
   {title:'무엇이 달라졌나', render:changed},
-  {title:'실적이 꺾일 조짐이 있나', render:care},
+  {title:'실적 흐름', render:care},
   {title:'감당할 수 있을까', render:afford},
   {title:d => DIL_TITLE[dilOf(d).status], render:dilution},
   {title:'들어올 돈', render:incoming},
