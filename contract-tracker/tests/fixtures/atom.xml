@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>IR</title>
-<entry><title>Atom news</title><link rel="alternate" href="https://example.com/c"/>
-<published>2026-11-09T16:05:00-05:00</published><summary>text</summary><id>tag:c</id></entry>
-</feed>
