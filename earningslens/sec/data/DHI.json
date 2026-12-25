@@ -154,20 +154,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/882184/000088218426000007/dhi-20260120.htm",
    "report_date": "2026-01-20",
    "timing": "DURING"
-  },
-  {
-   "accepted": "2025-11-19T19:30:13.000Z",
-   "accn": "0000882184-25-000081",
-   "desc": "10-K",
-   "ex99_url": null,
-   "filed": "2025-11-19",
-   "form": "10-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/882184/000088218425000081/",
-   "items": null,
-   "kind": "k",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/882184/000088218425000081/dhi-20250930.htm",
-   "report_date": "2025-09-30",
-   "timing": "DURING"
   }
  ],
  "fetched_at": "2026-11-18",

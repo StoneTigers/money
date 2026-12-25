@@ -210,34 +210,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/panw-20251031.htm",
    "report_date": "2025-10-31",
    "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-19T21:16:32.000Z",
-   "accn": "0001327567-25-000032",
-   "desc": "8-K",
-   "ex99_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000032/ex991q126earningsrelease.htm",
-   "filed": "2025-11-19",
-   "form": "8-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000032/",
-   "items": "2.02,7.01,8.01,9.01",
-   "kind": "release",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000032/panw-20251119.htm",
-   "report_date": "2025-11-19",
-   "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-19T21:20:12.000Z",
-   "accn": "0001193125-25-288132",
-   "desc": "8-K",
-   "ex99_url": null,
-   "filed": "2025-11-19",
-   "form": "8-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312525288132/",
-   "items": "5.02,9.01",
-   "kind": "other8k",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312525288132/d851220d8k.htm",
-   "report_date": "2025-11-18",
-   "timing": "AMC"
   }
  ],
  "fetched_at": "2026-12-10",
