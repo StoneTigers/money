@@ -307,7 +307,7 @@ footer{padding:0 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
 <script>
 'use strict';
 /* 시안이라 회사를 누르면 지금 서비스의 회사 화면(../#티커)으로 간다. 회사 화면 시안이 나오면 그쪽으로 바꾼다. */
-const DATA_URL='../scores.json', COMPANY=k=>'../#'+encodeURIComponent(k), SCORE_PAGE='../';
+const DATA_URL='../scores.json', COMPANY=k=>'../#'+encodeURIComponent(k), SCORE_PAGE='score.html';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const comma=n=>Math.round(n).toLocaleString('ko-KR');
