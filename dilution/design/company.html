@@ -327,7 +327,7 @@ function secShares(c,o={}){
 ${o.nolead?'':`<p class="lead">${c.yrs}년 사이 <em>${c.multTxt}</em>${c.multEnd}</p>`}
 ${up?`<p class="say">주가가 1년 새 <em>${up.r>=2?up.r.toFixed(1)+'배</em>가 됐어요':Math.round((up.r-1)*100)+'%</em> 올랐어요'}</p><p class="saysub">이렇게 오른 뒤에도 희석 경고가 켜진 경우, ${RISE_OK}은 1년 안에 주식 수가 크게 늘었어요.</p>`:''}
 ${c.sh.length>=MINPTS?`<div class="ch" data-ch="sh"></div>
-<ul class="key"><li><i style="background:var(--other)"></i>${ym(a[0])}에 있던 주식</li><li><i style="background:var(--eq)"></i>그 뒤 늘어난 주식</li>${on?`<li><i class="ln"></i>주가</li>`:''}</ul>`:`<p class="cap num">${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}</p>`}
+<ul class="key"><li><i style="background:var(--other)"></i>${ym(a[0])}에 있던 주식</li><li><i style="background:var(--eq)"></i>그 뒤 늘어난 주식</li>${on?`<li><i class="ln"></i>주가</li>`:''}</ul>`:`<p class="cap num">${shs(a[1])===shs(b[1])?`${ym(a[0])}부터 ${ym(b[0])}까지 ${shs(b[1])}로 거의 그대로예요`:`${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}`}</p>`}
 ${c.mult>=2?`<p class="keep"><span>${c.yrs}년 전 지분 10%를 그대로 들고 있었다면 지금은 <b class="num">약 ${c.keep.toFixed(1)}%</b></span></p>`:''}
 ${on?`<p class="note">주가는 SEC가 공개한 자료에 적힌 종가예요. 값이 없는 날은 비워 뒀고, 마지막 값은 ${ymd(pb[0])}이에요.</p>`:''}
 ${c.split?`<p class="note">${ym(c.split[0])} 주식 병합(${c.split[2]}) 전의 주식 수${on?'와 주가':''}는 병합 뒤 기준으로 바꿔 적었어요.</p>`:''}</section>`;
@@ -354,13 +354,13 @@ ${led(c)}</section>`;
 const mk=k=>`<i class="mk ${k}"></i>`;
 function evRow(c,e,i,o={}){
   const k=KIND[e[1]],form=e[1]==='split'?e[2]:e[2];
-  return `<li class="ev"><time class="num" datetime="${e[0]}">${md(e[0])}</time>${mk(e[1])}<span><b>${k.n}${e[1]==='split'?` ${e[2]}`:''}</b>${e[1]==='split'?'':`<small>${form}</small>`}</span><a class="lnk" href="${doc(c,e[3])}" target="_blank" rel="noopener" aria-label="${ymd(e[0])} ${k.n} 원문">원문</a></li>`;
+  return `<li class="ev"><time class="num" datetime="${e[0]}">${md(e[0])}</time>${mk(e[1])}<span><b>${k.n}${e[1]==='split'?` ${e[2]}`:''}</b>${e[1]==='split'?'':`<small>${form}</small>`}</span>${e[3]?`<a class="lnk" href="${doc(c,e[3])}" target="_blank" rel="noopener" aria-label="${ymd(e[0])} ${k.n} 원문">원문</a>`:''}</li>`;
 }
 function evList(c,o={}){
   const n=o.n||5,all=c.ev,show=more||o.all?all:all.slice(0,n);
   let y='',h='';
   show.forEach((e,i)=>{const yy=e[0].slice(0,4);if(yy!==y){h+=`<li class="yr num">${yy}년</li>`;y=yy}h+=evRow(c,e,i,o)});
-  return `<ul class="evs">${h}</ul>${all.length>n&&!o.all?`<button type="button" class="more" data-more>${more?'접기':`${all.length-n}건 더 보기`}</button>`:''}`;
+  return `<ul class="evs">${h}</ul>${all.length>n&&!o.all?`<button type="button" class="more" data-more>${more?'접기':c.fin12&&all.length-n===c.fin12.length?'이전 서류 더 보기':`${all.length-n}건 더 보기`}</button>`:''}`;
 }
 function counts(c,list){
   const m={};list.forEach(e=>m[e[1]]=(m[e[1]]||0)+1);
@@ -374,7 +374,7 @@ function secEv(c,o={}){
   const n=c.fin12.length,last=c.fin[0];
   return `<section class="card sec" id="ev"><h3>${o.h||'회사가 낸 서류'}</h3>
 ${o.nolead?'':`<p class="lead">${evLead(c)}</p>`}
-${n?'':`<p class="cap">마지막으로 낸 것은 ${ymd(last[0])}(${KIND[last[1]].n})이에요. 아래는 ${c.ev[c.ev.length-1][0].slice(0,4)}년부터 낸 서류예요.</p>`}
+${n?'':last?`<p class="cap">마지막으로 낸 것은 ${ymd(last[0])}(${KIND[last[1]].n})이에요. 아래는 ${c.ev[c.ev.length-1][0].slice(0,4)}년부터 낸 서류예요.</p>`:`<p class="cap">아래는 ${c.ev[c.ev.length-1][0].slice(0,4)}년부터 낸 다른 서류예요.</p>`}
 ${counts(c,n?c.ev.filter(e=>e[0]>=c.fin12[n-1][0]):c.ev)}
 ${evList(c,{n:o.n||(n?Math.min(6,Math.max(4,n)):3)})}</section>`;
 }
@@ -454,7 +454,7 @@ function shSVG(c,W){
     if(i>0){const x=i*(bw+gap)-gap/2;s+=`<line x1="${x}" x2="${x}" y1="12" y2="${y0}" stroke="var(--faint)" stroke-dasharray="3 4"/><text class="ax" x="${x+5}" y="12">주식 병합</text>`}
   }
   const last=d[n-1][1];
-  const lab=`<text class="vl" x="0" y="${(y0-base/max*h-7).toFixed(1)}">${shs(base)}</text><text class="vb" x="${PW}" y="${(y0-last/max*h-8).toFixed(1)}" text-anchor="end">${shs(last)}</text>`;
+  const lab=`${shs(base)===shs(last)?'':`<text class="vl" x="0" y="${(y0-base/max*h-7).toFixed(1)}">${shs(base)}</text>`}<text class="vb" x="${PW}" y="${(y0-last/max*h-8).toFixed(1)}" text-anchor="end">${shs(last)}</text>`;
   let HH=H,alt='';
   if(pon){
     /* 막대는 보고서마다 하나씩 같은 간격이므로, 날짜를 이웃한 두 막대 사이의 자리로 옮겨 같은 가로축에 놓는다 */
@@ -468,7 +468,7 @@ function shSVG(c,W){
       /* 마지막 값은 점 오른쪽 빈 자리에 적어 선과 겹치지 않게 한다. 처음 값은 점 위에, 그 자리에 선이 지나가면 점 아래에 적는다 */
       const txt=pr(a[1]),tw=txt.length*7.5+8,x0=Math.max(0,f[0]-3),hit=(y0,y1)=>pts.filter(z=>z[0]>=x0-3&&z[0]<=x0+tw+3&&z[1]>y0&&z[1]<y1).length;
       const up=hit(f[1]-24,f[1]-5),dn=f[1]+22<pB?hit(f[1]+5,f[1]+24):1e9;
-      s+=`<text class="vl" x="${x0}" y="${(dn<up?f[1]+19:f[1]-9).toFixed(1)}">${txt}</text><text class="vb" style="font-size:13px" x="${(e[0]+8).toFixed(1)}" y="${(e[1]+4.5).toFixed(1)}">${pr(b[1])}</text>`;
+      s+=`${txt===pr(b[1])?'':`<text class="vl" x="${x0}" y="${(dn<up?f[1]+19:f[1]-9).toFixed(1)}">${txt}</text>`}<text class="vb" style="font-size:13px" x="${(e[0]+8).toFixed(1)}" y="${(e[1]+4.5).toFixed(1)}">${pr(b[1])}</text>`;
     }
     alt=` 주가는 ${ymd(a[0])} ${pr(a[1])}에서 ${ymd(b[0])} ${pr(b[1])}`;
   }
@@ -486,7 +486,7 @@ function cashSVG(c,W){
   });
   const L=d[n-1],lab=(i,y,t,cls)=>{const cx=i*(bw+gap)+bw/2,an=cx<44?'start':cx>W-44?'end':'middle',x=an==='start'?0:an==='end'?W:cx;return `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}">${t}</text>`};
   const iu=d.findIndex(x=>x[1]===up),id=d.findIndex(x=>-x[2]===dn);
-  const used=[c.liq,c.debt,c.free,c.burn].map(usd);
+  const used=[c.liq,c.debt,c.free,c.burn,c.ocf].map(usd);
   if(!used.includes(usd(up)))s+=lab(iu,top-7,usd(up),'vl');
   if(dn>0&&!used.includes(usd(dn)))s+=lab(id,z+dn/(up+dn)*h+16,'−'+usd(dn),'vl');
   return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 말 현금과 그 분기 영업에 쓴 돈 막대 그림. 최근 분기 말 현금 ${usd(L[1])}">${s}${yearTicks(ticks,W,H)}</svg>`;
@@ -526,11 +526,12 @@ document.addEventListener('click',ev=>{
 /* 검사: 주소 끝에 &check 를 붙이면 예시 회사 화면을 차례로 그려 보고(서류 목록을 접었을 때와 폈을 때),
    한 화면에 같은 숫자(배, %, 주, 달러, 개월분, 건, 번)가 두 번 나오는 곳을 찾아 적는다. */
 function dupes(){
-  const parts=[];
-  document.querySelectorAll('#top,#app').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)parts.push(n.nodeValue)});
-  const txt=parts.join(' | ');
-  const m=txt.match(/[\d,]+(?:\.\d+)?\s?(?:억 달러|만 달러|달러|억 주|만 주|배|%|개월분|건|번)/g)||[],n={};
-  m.forEach(t=>{t=t.replace(/\s/g,'');n[t]=(n[t]||0)+1});
+  /* 이름표가 다른 줄(현금 칸의 "가진 현금", "갚을 빚" 같은 줄)끼리 값이 우연히 같은 것은 겹침으로 세지 않는다. 그 줄의 값이 다른 자리에 또 나오면 센다. */
+  const parts=[],led=new Set(),RE=/−?[\d,]+(?:\.\d+)?\s?(?:억 달러|만 달러|달러|억 주|만 주|배|%|개월분|건|번)/g,cl=t=>t.replace(/\s/g,'');
+  document.querySelectorAll('#top,#app').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){
+    if(n.parentElement.closest('.led dd'))(n.nodeValue.match(RE)||[]).forEach(t=>led.add(cl(t)));else parts.push(n.nodeValue)}});
+  const m=(parts.join(' | ').match(RE)||[]).map(cl).concat([...led]),n={};
+  m.forEach(t=>{n[t]=(n[t]||0)+1});
   return Object.keys(n).filter(t=>n[t]>1);
 }
 function selfCheck(){
