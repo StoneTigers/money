@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>네이버웹툰 유증 확률</title>
-<meta name="claude:search" content="미국에 상장된 회사가 앞으로 1년 안에 유상증자 같은 자금조달로 주식 수를 크게 늘릴 확률을 보여 주는 화면. 네이버웹툰(WBTN, 웹툰 엔터테인먼트) 한 곳을 자세히 보여 준다. 보라색 머리띠에 큰 확률 숫자와 점 100개, 아래에 점수 구간 막대, 현금과 주식 수 그림, 공시 일정이 이어진다. 주주가치 희석이 무엇인지 그림으로 설명하는 창도 있다. 희석주의보, 유증 예보, 주주가치 희석 경고.">
+<meta name="robots" content="noindex">
+<title>유증 경고 찾기</title>
+<meta name="claude:search" content="미국에 상장된 회사가 6개월 또는 1년 안에 주식 수를 10% 넘게 늘릴 가능성이 높은지 경고 두 칸으로 보여 주는 화면. 티커나 회사 이름으로 2,352곳을 찾아보고, 네이버웹툰(WBTN)은 현금, 주식 수, 공시 일정까지 볼 수 있다. 주주가치 희석이 무엇인지 그림으로 설명하는 창도 있다. 희석주의보, 유상증자 경고 검색.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 .find svg{position:absolute;left:14px;top:50%;translate:0 -50%;pointer-events:none}
 .res{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 12px 34px rgba(15,10,40,.28);padding:6px;display:none;max-height:min(60vh,420px);overflow:auto}
 .res.on{display:block}
-.res button{display:grid;grid-template-columns:62px minmax(0,1fr) 92px 44px;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer}
+.res button{display:grid;grid-template-columns:62px minmax(0,1fr) 92px 52px;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer}
 .res button:hover,.res button.cur{background:var(--soft)}
 .res b{font-weight:800}
 .res .sec{font-size:12px;color:var(--dim);line-height:1.3}
@@ -199,7 +199,7 @@ footer p{margin:6px 0;max-width:80ch}
   .tl .d{grid-column:1;grid-row:1/3}
   .tl .c{grid-column:2}
   .find{margin-left:0;max-width:none}
-  .res button{grid-template-columns:56px minmax(0,1fr) 40px}
+  .res button{grid-template-columns:56px minmax(0,1fr) 50px}
   .res .sec{grid-column:2;grid-row:2}
   .res .pp{grid-row:1/3;grid-column:3}
   .hide-s{display:none}
@@ -208,13 +208,30 @@ footer p{margin:6px 0;max-width:80ch}
   .dots i.y{animation:pop .5s both}
   @keyframes pop{from{scale:.4}to{scale:1}}
 }
+.one{margin-top:28px;max-width:760px}
+.one h1{font:900 clamp(30px,7vw,46px)/1.25 var(--display);margin:0 0 12px;text-wrap:balance}
+.one .lead{font:600 18px/1.55 var(--body);margin:0 0 10px}
+.one .meta{font-size:13px;opacity:.85;margin:14px 0 0}.one .meta a{color:#fff}
+.note-x{font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.egs{display:flex;gap:8px;flex-wrap:wrap}.egs a{color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:700}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.wbox{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;border:2px solid transparent}
+.wbox.on{border-color:var(--hot)}
+.wbox h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wbox h3 span{font-size:12px;font-weight:700;background:var(--soft);border-radius:99px;padding:2px 8px}
+.wbox strong{display:block;font:900 30px/1.2 var(--display)}
+.wbox.on strong{color:var(--hot)}
+.wbox p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--dim);white-space:nowrap}
+.chip.on{background:var(--hot);color:#fff}
+@media (max-width:560px){.wrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="w">
     <div class="bar">
-      <a class="brand" href="#WBTN">희석주의보 <small>유상증자 확률 예보</small></a>
+      <a class="brand" href="#">희석주의보 <small>유상증자 경고 찾기</small></a>
       <form class="find" id="find" role="search" autocomplete="off">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4d3da8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
         <input id="q" type="search" placeholder="티커나 회사 이름 (예: WBTN, 웹툰)" aria-label="회사 찾기" aria-controls="res" aria-expanded="false" role="combobox" aria-autocomplete="list">
@@ -226,43 +243,30 @@ footer p{margin:6px 0;max-width:80ch}
 </header>
 <main class="w" id="app"></main>
 <footer class="w">
-  <p>정보를 주려고 만든 화면이에요. 특정 종목을 사거나 팔라고 권하지 않아요. 확률은 지난 공시로 시험한 결과이고, 앞으로도 같다고 약속하지 않아요.</p>
-  <p>숫자는 미국 증권거래위원회(SEC)에 회사가 낸 공시에서 가져왔어요. 2026년 12월 22일까지 나온 공시로 2026년 12월 24일에 계산했어요. 은행, 리츠, 스팩, 외국 회사용 보고서를 내는 회사는 빠져 있어요.</p>
+  <p>정보를 주려고 만든 화면이에요. 특정 종목을 사거나 팔라고 권하지 않아요. 경고는 지난 공시로 시험한 결과이고, 앞으로도 같다고 약속하지 않아요.</p>
+  <p>숫자는 미국 증권거래위원회(SEC)에 회사가 낸 공시에서 가져왔어요. 2026년 12월 22일까지 나온 공시로 2026년 12월 25일에 계산했어요. 은행, 리츠, 스팩, 외국 회사용 보고서를 내는 회사는 빠져 있어요.</p>
 </footer>
 
 <script>
 /* ───── 자료 ───── */
-// 점수 구간마다 시험에서 실제로 일어난 비율 (점수를 만들 때 쓰지 않은 932곳, 보고서 5,414건)
-const BANDS=[
- {lo:0,hi:.05,rows:2262,co:432,ev:32,rate:.0141,ci:[.0073,.0226]},
- {lo:.05,hi:.1,rows:499,co:209,ev:35,rate:.0701,ci:[.0415,.1014]},
- {lo:.1,hi:.15,rows:322,co:169,ev:44,rate:.1366,ci:[.0917,.189]},
- {lo:.15,hi:.2,rows:144,co:103,ev:29,rate:.2014,ci:[.1282,.2838]},
- {lo:.2,hi:.3,rows:290,co:162,ev:72,rate:.2483,ci:[.1825,.319]},
- {lo:.3,hi:.418,rows:358,co:188,ev:124,rate:.3464,ci:[.2814,.4171]},
- {lo:.418,hi:.6,rows:593,co:242,ev:308,rate:.5194,ci:[.4615,.5722]},
- {lo:.6,hi:.8,rows:572,co:234,ev:353,rate:.6171,ci:[.5651,.6673]},
- {lo:.8,hi:1,rows:374,co:130,ev:326,rate:.8717,ci:[.8243,.913]}];
-const LINE=.418;            // 주의보 기준 (시험 전에 고정한 문턱)
 const TOTAL=2352;           // 같은 날 점수를 매긴 회사 수
 const SECTORS=['바이오·제약','의료기기·의료서비스','소프트웨어·인터넷','전자·반도체','에너지·광업·유틸리티','소비재·유통·여가','금융·부동산','산업재·운송·기타'];
-const COLS=['k','t','n','s','c','f','e','a','p','cap','fl','liq','ocf','cx','debt','mo','n12','gc','no','s3','otc','fin'];
+const COLS=['k','t','n','s','c','f','e','a','p','cap','fl','liq','ocf','cx','debt','mo','n12','gc','no','s3','otc','fin','a6','a12','x','s6'];
 const toObj=r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]]));
 // 첫 화면이 자료 파일을 기다리지 않도록 WBTN 한 줄은 여기에 둔다 (data.json의 같은 줄과 같은 값)
-const WBTN=toObj(['WBTN','WBTN','WEBTOON Entertainment Inc.',7,1997859,'2026-11-09','2026-09-30','0001997859-26-000099',.1559,1313029162,154600000,561695000,-4254000,8179000,0,36,1,0,0,0,0,[]]);
+const WBTN=toObj(['WBTN','WBTN','WEBTOON Entertainment Inc.',7,1997859,'2026-11-09','2026-09-30','0001997859-26-000099',.1559,1313029162,154600000,561695000,-4254000,8179000,0,36,1,0,0,0,0,[],0,0,'',0.0857]);
 // 공시 원문을 읽어 따로 확인한 회사만 자세한 화면이 나온다
 const E='https://www.sec.gov/Archives/edgar/data/1997859/';
 const DEEP={WBTN:{
-  ko:'웹툰 엔터테인먼트',alias:'네이버웹툰',sector:'미디어·콘텐츠',rank:926,
+  ko:'웹툰 엔터테인먼트',alias:'네이버웹툰',sector:'미디어·콘텐츠',
   doc:E+'000199785926000099/wbtn-20260930.htm',
-  lead:'현금 5.6억 달러에 빚이 없어 급하게 주식을 팔 처지는 아니에요. 올해 1월 디즈니에 새 주식을 판 기록과 조금씩 새는 영업 현금이 점수를 올렸어요.',
-  ghost:{p:.077,label:'디즈니 투자를 빼고 계산하면 8점'},
+  lead:'현금 5.6억 달러에 빚이 없어요. 다만 올해 1월 디즈니에 새 주식을 판 기록이 있어요.',
   q:[['2024-06-30',572305000,-1462000],['2024-09-30',585516000,4145000],['2024-12-31',572402000,-8656000],['2025-03-31',550136000,-18652000],['2025-06-30',581546000,5701000],['2025-09-30',584575000,16529000],['2025-12-31',581806000,7638000],['2026-03-31',594852000,-11847000],['2026-06-30',583145000,-6250000],['2026-09-30',548438000,6205000]],
   cash:548438000,deposit:13257000,ttmOcf:-4254000,ttmRev:1352798000,
   shNow:135730939,sh1y:130727747,shIpo:126886102,disneySh:2666757,disneyUsd:32774443.53
 }};
 const TYPES={T1:'공모·직접 발행',T2:'워런트 붙은 발행',T3:'시장에서 조금씩 팔기(ATM)',T4:'약정 매각',T5:'전환사채·전환우선주',T6:'사모 발행',T7:'워런트 값 낮추기'};
-const DATA_URL='';   // 비우면 회사 찾기 없이 자세한 화면이 있는 회사만 보여 준다
+const DATA_URL='webtoon-data.json';   // 비우면 회사 찾기 없이 자세한 화면이 있는 회사만 보여 준다
 let ROWS=null,BYKEY=null,loadErr=false;
 
 /* ───── 작은 도구 ───── */
@@ -278,10 +282,6 @@ function usd(v){            // 5.62억 달러, 3,277만 달러
   return comma(a)+'달러';
 }
 const day=s=>{const[y,m,d]=s.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
-const band=p=>BANDS.find((b,i)=>p<=b.hi||i===BANDS.length-1);
-const pts=p=>Math.round(p*100);
-const pct=r=>Math.max(1,Math.round(r*100));
-const bandName=b=>`${Math.round(b.lo*100)}~${Math.round(b.hi*100)}점`;
 const folder=o=>`https://www.sec.gov/Archives/edgar/data/${o.c}/${o.a.replace(/-/g,'')}/`;
 
 /* ───── 막대 그림 하나로 세 군데에 쓴다 ───── */
@@ -310,48 +310,50 @@ function pick(c){
 }
 
 /* ───── 화면 ───── */
-function hero(o,d){
-  const b=band(o.p),n=pct(b.rate),on=o.p>LINE;
-  const who=`<div class="who"><span class="tk">${esc(o.t||'티커 없음')}</span><span class="nm">${esc(d?`${d.ko} · ${d.alias}`:o.n)}</span><span class="sc">${esc(d?d.sector:SECTORS[o.s])}</span></div>`;
-  const lead=d?d.lead:(on?'지금 재무 상태와 공시 기록이, 1년 안에 주식을 크게 늘린 회사들과 닮았어요.':'지금 재무 상태와 공시 기록으로는 주의보 기준에 못 미쳐요. 안전하다는 뜻은 아니에요.');
-  $('hero').innerHTML=`<div class="hero"><div>${who}
-    <p class="eyebrow">앞으로 1년 안에 유상증자 등으로 주주가치가 크게 희석될 확률</p>
-    <div class="big"><strong><small>약</small>${n}%</strong>
-      <div class="pill${on?' on':''}"><b>${on?'주의보':'주의보 없음'}</b><span>위험 점수 ${pts(o.p)}점 · 주의보 기준 42점</span></div></div>
-    <p class="lead">${esc(lead)}</p>
-    <p>점수가 비슷했던 보고서 100건 가운데 ${n}건에서, 1년 안에 새 자금조달 소식이 나오고 주식 수가 10% 넘게 늘었어요. 시험 자료의 오차를 생각하면 ${pct(b.ci[0])}~${pct(b.ci[1])}%로 보는 편이 안전해요.</p>
-    <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${d?d.doc:folder(o)}" rel="noopener">보고서 원문</a></p>
-    <button type="button" class="ask" data-dx="what"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect width="9" height="22" rx="2.5" fill="currentColor"/><rect x="11" width="12" height="22" rx="2.5" fill="currentColor" opacity=".45"/><rect class="nw" x="25" width="9" height="22" rx="2.5"/></svg>주주가치 희석, 그림으로 보기</button></div>
-    <div><div class="dots" role="img" aria-label="점 100개 중 ${n}개가 밝은 색">${Array.from({length:100},(_,i)=>`<i${i<n?` class="y" style="animation-delay:${i*12}ms"`:''}></i>`).join('')}</div>
-    <p class="dcap">비슷한 점수의 보고서 100건 중 밝은 ${n}건</p></div></div>`;
+function box(on,title,hit,miss,tag){
+  return `<div class="wbox${on?' on':''}"><h3>${title}${tag?`<span>${tag}</span>`:''}</h3><strong>${on?'경고':'경고 없음'}</strong><p>${on?hit:miss}</p></div>`;
 }
-
-function ladder(o,d){
-  const cur=BANDS.indexOf(band(o.p)),gi=d&&d.ghost?BANDS.indexOf(band(d.ghost.p)):-1;
-  const items=BANDS.map((b,i)=>({v:b.rate*100,cap:pct(b.rate)+'%',on:i===cur,
-    cls:(i===cur?'s':b.lo>=LINE?'hs':'')+(i===gi?' ghost':''),flag:i===cur?`${o.t||'이 회사'} ${pts(o.p)}점`:'',
-    tip:`${bandName(b)}: 보고서 ${comma(b.rows)}건 중 ${comma(b.ev)}건(${(b.rate*100).toFixed(1)}%)에서 일어났어요. 회사 ${comma(b.co)}곳, 오차 범위 ${pct(b.ci[0])}~${pct(b.ci[1])}%`}));
-  const rank=d?d.rank:(ROWS?ROWS.findIndex(r=>r.k===o.k)+1:0);
-  return `<section class="card"><h2>${pts(o.p)}점은 어디쯤일까요</h2>
-  <p>재무와 공시 단서 21가지를 합쳐 0~100점으로 매겨요. 점수가 높은 칸일수록 실제로 주식 수가 크게 늘어난 비율도 높았어요.${rank?` 같은 날 계산한 ${comma(TOTAL)}곳 가운데 ${comma(rank)}번째로 높은 점수예요.`:''}</p>
-  ${chart({label:'점수 구간별 실제로 일어난 비율',items,min:0,max:100,h:230,ticks:[0,25,50,75,100].map(v=>({v,t:v+'%'})),divider:{after:6,label:'주의보 기준 42점'},bounds:[0,5,10,15,20,30,42,60,80,100],axis:'위험 점수 (칸 너비는 같게 그렸어요)'})}
-  <ul class="key" style="margin-top:12px"><li><i class="sw s"></i>지금 보는 회사</li><li><i class="sw"></i>주의보 기준 아래</li><li><i class="sw hs"></i>주의보 구간</li>${gi>=0?`<li><i class="sw g"></i>${esc(d.ghost.label)}</li>`:''}</ul>
-  <details><summary>표로 보기</summary><div class="x"><table><thead><tr><th>점수 구간</th><th class="n">보고서</th><th class="n">일어난 건</th><th class="n">실제 비율</th><th class="n">오차 범위</th></tr></thead><tbody>${BANDS.map(b=>`<tr><td>${bandName(b)}</td><td class="n">${comma(b.rows)}</td><td class="n">${comma(b.ev)}</td><td class="n">${(b.rate*100).toFixed(1)}%</td><td class="n">${pct(b.ci[0])}~${pct(b.ci[1])}%</td></tr>`).join('')}</tbody></table></div></details></section>`;
+function hero(o,d){
+  const who=`<div class="who"><span class="tk">${esc(o.t||'티커 없음')}</span><span class="nm">${esc(d?`${d.ko} · ${d.alias}`:o.n)}</span><span class="sc">${esc(d?d.sector:SECTORS[o.s])}</span></div>`;
+  const lead=d?d.lead:(o.a6||o.a12?'재무 상태와 공시 기록이, 주식 수를 크게 늘린 회사들과 닮았어요.':'두 경고 모두 기준에 못 미쳐요. 안전하다는 뜻은 아니에요.');
+  const ex=o.x?`<p class="note-x">이 회사는 추천 목록에서 뺀 곳이에요: ${esc(o.x)}. ${o.x==='보고서 뒤 이미 발행 소식'?'경고는 소식이 나오기 전 보고서로 계산했어요.':''}</p>`:'';
+  $('hero').innerHTML=`<div class="one">${who}<p class="lead">${esc(lead)}</p>${ex}
+    <p class="eyebrow">주식 수가 10% 넘게 늘어날 가능성이 높은가요?</p>
+    <div class="wrow">
+    ${box(o.a6,'6개월 안 확률 높음','시험에서 이 경고가 뜬 보고서 100건 중 64건이 실제로 늘었어요.','안전하다는 뜻이 아니에요. 시험에서 실제로 늘어난 경우 10건 중 7건은 이 경고 없이 일어났어요.','')}
+    ${box(o.a12,'1년 안 확률 높음','시험에서는 100건 중 약 77건이 늘었지만, 합격선 하나를 못 넘었어요.','안전하다는 뜻이 아니에요. 시험에서 실제로 늘어난 경우 10건 중 6건은 이 경고 없이 일어났어요.','아직 확인 중')}
+    </div>
+    <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${d?d.doc:folder(o)}" rel="noopener">보고서 원문</a></p>
+    <button type="button" class="ask" data-dx="what"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect width="9" height="22" rx="2.5" fill="currentColor"/><rect x="11" width="12" height="22" rx="2.5" fill="currentColor" opacity=".45"/><rect class="nw" x="25" width="9" height="22" rx="2.5"/></svg>주주가치 희석, 그림으로 보기</button></div>`;
+}
+function topTable(skip){
+  if(!ROWS)return loadErr?'<p>회사 목록을 불러오지 못했어요. 새로 고치면 다시 시도해요.</p>':'<p class="dim">회사 목록을 불러오는 중이에요.</p>';
+  const top=ROWS.filter(r=>r.a6&&!r.x&&r.t&&r.k!==skip).sort((a,b)=>b.s6-a.s6).slice(0,5);
+  return `<div class="x"><table><thead><tr><th>티커</th><th>회사</th><th class="hide-s">섹터</th><th>6개월</th><th>1년</th></tr></thead><tbody>${top.map(r=>`<tr class="go" data-k="${esc(r.k)}"><td><a href="#${esc(r.k)}"><b>${esc(r.t)}</b></a></td><td>${esc(r.n)}</td><td class="hide-s">${SECTORS[r.s]}</td><td>${chip(r.a6)}</td><td>${chip(r.a12)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+const chip=on=>on?'<span class="chip on">경고</span>':'<span class="chip">없음</span>';
+function home(){
+  $('hero').innerHTML=`<div class="one home"><h1>궁금한 회사의<br>유증 위험을 찾아보세요</h1>
+    <p>위 칸에 티커나 회사 이름을 넣으면 6개월·1년 경고를 바로 볼 수 있어요. 미국 상장사 ${comma(TOTAL)}곳이 들어 있어요.</p>
+    <div class="egs"><a href="#WBTN">네이버웹툰</a><a href="#BIAF">BIAF</a></div>
+    <p class="meta">아이온큐, 로켓랩처럼 여기 없는 회사는 아직 계산하지 않은 거예요. 위험이 없다는 뜻이 아니에요.</p></div>`;
+  $('app').innerHTML=`<section class="card"><h2>지금 6개월 경고가 뜬 곳</h2><p>경고가 강하게 잡힌 순서로 다섯 곳이에요. 이미 발행 소식이 나온 곳과 장외 종목은 뺐어요.</p>${topTable('')}</section>`+trust();
+  document.title='유증 경고 찾기';
 }
 
 function whyWbtn(o,d){
-  return `<section class="card"><h2>점수를 올린 것 둘, 내린 것 셋</h2>
-  <p>하나씩 바꿔 계산해 보니 점수를 움직인 것은 아래 다섯 가지였어요.</p>
-  <div class="two"><div class="grp up"><h3><i class="sw h"></i>점수를 올렸어요</h3><ul>
-    <li><b>지난 1년에 새 주식을 팔았어요</b><span>2026년 1월 8일, 디즈니 자회사에 ${comma(d.disneySh)}주(약 2%)를 ${usd(d.disneyUsd)}에 팔았어요(<button type="button" class="term" data-dx="private">사모 발행</button>). 같은 날 새 만화 플랫폼을 함께 만드는 계약도 맺어서, 돈이 급해서라기보다 제휴 투자에 가까워 보여요.</span><em>이 한 건을 빼면 16점이 8점으로, 확률 칸은 20%에서 7%로</em> <a class="sm" href="${E}000199785926000004/wbtn-20260108.htm" rel="noopener">공시 원문</a></li>
-    <li><b>영업에서 현금이 조금 나갔어요</b><span>최근 1년 영업 현금흐름이 -${usd(d.ttmOcf)}예요. 같은 기간 매출 ${usd(d.ttmRev)}의 0.3%라 크기는 작지만, 나갔다는 사실만으로 점수가 올라요.</span><em>들어온 해였다면 약 7점 (참고 계산)</em></li>
+  return `<section class="card"><h2>공시에서 확인한 것</h2>
+  <p>경고 계산에 쓰는 종류의 사실 가운데 눈여겨볼 것이에요.</p>
+  <div class="two"><div class="grp up"><h3><i class="sw h"></i>늘릴 수 있는 쪽</h3><ul>
+    <li><b>지난 1년에 새 주식을 팔았어요</b><span>2026년 1월 8일, 디즈니 자회사에 ${comma(d.disneySh)}주(약 2%)를 ${usd(d.disneyUsd)}에 팔았어요(<button type="button" class="term" data-dx="private">사모 발행</button>). 같은 날 새 만화 플랫폼을 함께 만드는 계약도 맺어서, 돈이 급해서라기보다 제휴 투자에 가까워 보여요.</span><a class="sm" href="${E}000199785926000004/wbtn-20260108.htm" rel="noopener">공시 원문</a></li>
+    <li><b>영업에서 현금이 조금 나갔어요</b><span>최근 1년 영업 현금흐름이 -${usd(d.ttmOcf)}예요. 같은 기간 매출 ${usd(d.ttmRev)}의 0.3%라 크기는 작지만.</span></li>
   </ul></div>
-  <div class="grp"><h3><i class="sw"></i>점수를 내렸어요</h3><ul>
+  <div class="grp"><h3><i class="sw"></i>덜어 주는 쪽</h3><ul>
     <li><b>쓸 수 있는 현금이 ${usd(o.liq)}</b><span>현금 ${usd(d.cash)}에 정기예금 ${usd(d.deposit)}을 더한 값이에요. 지금처럼 쓰면 3년 넘게 버텨요.</span></li>
     <li><b>1년 안에 갚을 빚이 없어요</b><span>9월 말 재무상태표에 빌린 돈이 없어요. 사무실 임차료처럼 나눠 내는 약속은 따로 있어요.</span></li>
     <li><b>주식을 팔 준비를 해 두지 않았어요</b><span>언제든 새 주식을 팔 수 있게 미리 내는 등록 서류(S‑3)가 없어요. 거래소 경고나 <button type="button" class="term" data-dx="warrant">워런트</button>, <button type="button" class="term" data-dx="convert">전환사채</button>도 없어요.</span></li>
   </ul></div></div>
-  <p class="sm dim" style="margin-top:14px">네이버가 59.7%, 라인야후가 23.3%를 갖고 있어요(2026년 4월 10일). 시장에 풀린 주식의 값은 ${usd(o.fl)}이고 회사 전체 값은 약 ${usd(o.cap)}예요. 회사 크기는 점수를 거의 움직이지 않았어요.</p></section>`;
+  <p class="sm dim" style="margin-top:14px">네이버가 59.7%, 라인야후가 23.3%를 갖고 있어요(2026년 4월 10일). 시장에 풀린 주식의 값은 ${usd(o.fl)}이고 회사 전체 값은 약 ${usd(o.cap)}예요.</p></section>`;
 }
 
 function whyAuto(o){
@@ -366,9 +368,9 @@ function whyAuto(o){
   if(o.no)up.push('<b>거래소 경고를 받았어요</b><span>상장 유지 기준에 못 미친다는 통지를 받았어요.</span>');
   const li=a=>a.length?a.map(x=>`<li>${x}</li>`).join(''):'<li><span>해당하는 것이 없어요.</span></li>';
   const fin=o.fin.length?`<div class="alert"><b>보고서 뒤에 이미 발행 소식이 나왔어요.</b> ${[...new Map(o.fin.map(f=>[f[0]+f[1],f])).values()].map(f=>`${day(f[0])} ${TYPES[f[1]]||f[1]}`).join(', ')}</div>`:'';
-  return `<section class="card"><h2>점수를 올린 것과 내린 것</h2>
+  return `<section class="card"><h2>공시에서 읽은 것</h2>
   <p>보고서와 공시 목록에서 기계로 읽은 값이에요. 원문을 사람이 따로 확인한 회사는 아니에요.</p>${fin}${o.otc?'<div class="alert">거래소에서 빠졌거나 장외에서 거래되는 회사예요.</div>':''}
-  <div class="two"><div class="grp up"><h3><i class="sw h"></i>점수를 올렸어요</h3><ul>${li(up)}</ul></div><div class="grp"><h3><i class="sw"></i>점수를 내렸어요</h3><ul>${li(dn)}</ul></div></div>
+  <div class="two"><div class="grp up"><h3><i class="sw h"></i>늘릴 수 있는 쪽</h3><ul>${li(up)}</ul></div><div class="grp"><h3><i class="sw"></i>덜어 주는 쪽</h3><ul>${li(dn)}</ul></div></div>
   <p class="sm dim" style="margin-top:14px">회사 전체 값은 약 ${usd(o.cap)}, 시장에 풀린 주식의 값은 ${usd(o.fl)}예요. 1년 안에 갚을 빚은 회사마다 적는 이름이 달라 0으로 잡힌 곳이 있을 수 있어요.</p></section>`;
 }
 
@@ -402,52 +404,50 @@ function timelineWbtn(){
   const L=[
    ['e','2026년 1월 8일','디즈니에 새 주식을 팔았어요','새 주식','2,666,757주를 3,277만 달러에 팔았고, 같은 날 새 디지털 만화 플랫폼을 함께 만드는 계약을 맺었어요.',E+'000199785926000004/wbtn-20260108.htm'],
    ['k','2026년 8월 14일','게임 개발사 지분을 처음 샀어요','나간 돈','웹툰 원작 게임을 만드는 한국 회사 RI Games Holdings의 지분 19.99%를 약 500억 원(3,530만 달러)에 샀어요.',E+'000199785926000087/wbtn-20260810.htm'],
-   ['','2026년 11월 9일','3분기 보고서를 냈어요','점수 기준','이 화면의 점수는 이 보고서로 계산했어요. 회사는 가진 현금으로 앞으로 12개월 이상 버틸 수 있다고 적었어요.',E+'000199785926000099/wbtn-20260930.htm'],
+   ['','2026년 11월 9일','3분기 보고서를 냈어요','계산 기준','이 화면의 경고는 이 보고서로 계산했어요. 회사는 가진 현금으로 앞으로 12개월 이상 버틸 수 있다고 적었어요.',E+'000199785926000099/wbtn-20260930.htm'],
    ['k','2026년 11월 26일','게임 개발사 지분을 60%로 늘렸어요','보고서 뒤 · 나간 돈','남은 6,001주를 약 1,000억 원에 현금으로 샀어요. 9월 말 현금에는 아직 빠지지 않은 돈이에요.',E+'000199785926000102/wbtn-20261126.htm'],
    ['o','2030년 6월까지','새 주식이 나올 수 있는 약속이 남아 있어요','앞으로 볼 것','게임 회사를 판 쪽이 요청하면 최대 500억 원(약 3,680만 달러)을 더 넣어야 해요. 게임 회사 매출이 2,500억 원 이상이 되면 남은 지분을 1,000억 원 이상에 사 줘야 하고, 그 일부를 웹툰 주식으로 줄 수 있어요. 주주 승인 없이 줄 수 있는 주식은 발행 주식의 19.9%까지예요. 매출은 빨라야 게임 출시일이나 2027년 1월부터 세요. 이와 별도로 네이버와 함께 만든 콘텐츠 투자 펀드에 2027년 8월부터 3년 동안 해마다 1,000만 달러를 넣기로 했어요.',E+'000199785926000099/wbtn-20260930.htm']];
   return `<section class="card"><h2>공시로 본 올해의 돈과 주식</h2>
-  <p>보고서가 나온 뒤에 생긴 일은 점수에 아직 들어 있지 않아요.</p>
+  <p>보고서가 나온 뒤에 생긴 일은 경고 계산에 아직 들어 있지 않아요.</p>
   <ol class="tl">${L.map(([c,t,h,tag,p,u])=>`<li class="${c}"><time>${t}</time><span class="d"></span><div class="c"><b>${h}<span class="tag">${tag}</span></b><p>${p} <a href="${u}" rel="noopener">원문</a></p></div></li>`).join('')}</ol></section>`;
 }
 
-function trust(d){
-  return `<section class="card"><h2>이 예보는 얼마나 맞았나요</h2>
-  <p>점수를 만들 때 쓰지 않은 미국 회사 932곳의 보고서 5,414건으로 시험했어요. 주의보가 뜬 뒤 1년 동안 실제로 어떻게 됐는지 셌어요.</p>
-  <div class="trust"><div class="tile"><span>주의보가 맞은 비율 (정밀도)</span><b>64%</b><i>주의보 100번 중 64번은 실제로 일어났어요</i></div><div class="tile"><span>미리 잡아낸 비율 (재현율)</span><b>75%</b><i>실제로 일어난 일 4건 중 3건</i></div><div class="tile"><span>아무 회사나 찍으면</span><b>24%</b><i>시험한 보고서 전체의 평균</i></div></div>
+function trust(){
+  return `<section class="card"><h2>이 경고는 얼마나 맞았나요</h2>
+  <p>점수를 만들 때 결과를 보지 않은 기간의 보고서로 시험했어요. "맞았다"는 경고 뒤 그 기간에 주식 수가 10% 넘게 늘었다는 뜻이에요.</p>
+  <div class="x"><table><thead><tr><th></th><th class="n">6개월</th><th class="n">1년</th></tr></thead><tbody>
+  <tr><td>경고가 맞은 비율 (정밀도)</td><td class="n">64%</td><td class="n">77%</td></tr>
+  <tr><td>늘어난 일을 미리 잡은 비율 (재현율)</td><td class="n">28%</td><td class="n">40%</td></tr>
+  <tr><td>아무 회사나 찍으면</td><td class="n">14%</td><td class="n">25%</td></tr>
+  <tr><td>판정</td><td class="n">합격</td><td class="n">아직 확인 중</td></tr></tbody></table></div>
   <ul class="note">
-    <li><b>확률 숫자는 주의보만큼 단단하지 않아요.</b> 주의보 기준(42점)은 합격선을 미리 정해 두고 시험했지만, 칸마다의 확률은 그 시험에서 나온 실제 비율을 그대로 옮긴 거예요.</li>
-    <li><b>작은 발행은 세지 않아요.</b> 새 자금조달 소식이 있고 주식 수가 10% 넘게 늘어야 "일어났다"고 쳐요.</li>
-    ${d?'<li><b>웹툰 같은 회사는 따로 시험하지 못했어요.</b> 큰 주주 둘이 80% 넘게 가진 회사만 모아 본 적은 없어요. 15~20점 칸은 보고서가 144건뿐이라 오차도 커요.</li>':''}
-    <li><b>누가 할지는 보여도 언제 할지는 잘 안 보여요.</b> 기간을 한 달로 줄이면 정밀도가 7%까지 떨어졌어요.</li>
-    <li><b>주가가 떨어진다는 뜻이 아니에요.</b> 주의보가 없다고 안전한 것도 아니에요. 돈이 넉넉한데도 주식을 파는 회사는 못 맞혀요.</li>
-    <li>시험한 회사들은 6개월 시험에 한 번 쓴 적이 있어 완전히 새로운 시험은 아니에요. 오늘 저장한 점수로 2027년 말에 다시 채점해요.</li>
+    <li><b>확률이 높은 곳만 골라 경고해요.</b> 그래서 놓치는 회사가 많아요. 경고가 없다고 안전한 것이 아니에요.</li>
+    <li><b>큰 회사에는 약해요.</b> 시장에 풀린 주식 값이 3억 달러 이상인 회사는 거의 잡지 못했어요.</li>
+    <li><b>새로 주식을 파는 경우만이 아니에요.</b> 이미 알린 방식으로 계속 팔거나, 전환사채·워런트가 주식으로 바뀌는 것도 들어가요.</li>
+    <li><b>주가가 떨어진다는 뜻이 아니에요.</b></li>
+    <li>시험한 회사들은 다른 기간에 본 적이 있어요. 저장해 둔 점수로 2027년에 다시 채점해요.</li>
   </ul></section>`;
 }
 
 function others(o){
   if(!DATA_URL)return '';
-  if(loadErr)return '<section class="card"><h2>다른 회사도 찾아보세요</h2><p>회사 목록을 불러오지 못했어요. 화면을 새로 고치면 다시 시도해요.</p></section>';
-  if(!ROWS)return '<section class="card"><h2>다른 회사도 찾아보세요</h2><p class="dim">회사 목록을 불러오는 중이에요.</p></section>';
-  const top=ROWS.filter(r=>!r.otc&&!r.fin.length&&r.t&&r.k!==o.k).slice(0,5);
-  return `<section class="card"><h2>다른 회사도 찾아보세요</h2>
-  <p>맨 위 찾기 칸에 티커나 회사 이름을 넣으면 ${comma(TOTAL)}곳을 같은 방법으로 볼 수 있어요. 아래는 지금 점수가 가장 높은 다섯 곳이에요. 보고서 뒤에 이미 발행 소식이 나온 곳과 장외 종목은 뺐어요.</p>
-  <div class="x"><table><thead><tr><th>티커</th><th>회사</th><th class="hide-s">섹터</th><th class="n">점수</th><th class="n">확률</th></tr></thead><tbody>${top.map(r=>`<tr class="go" data-k="${esc(r.k)}"><td><a href="#${esc(r.k)}"><b>${esc(r.t)}</b></a></td><td>${esc(r.n)}</td><td class="hide-s">${SECTORS[r.s]}</td><td class="n">${pts(r.p)}</td><td class="n">약 ${pct(band(r.p).rate)}%</td></tr>`).join('')}</tbody></table></div>
-  ${o.k!=='WBTN'?'<p><a href="#WBTN">네이버웹툰(WBTN)으로 돌아가기</a></p>':''}</section>`;
+  return `<section class="card"><h2>지금 6개월 경고가 뜬 곳</h2>${topTable(o.k)}<p><a href="#">다른 회사 찾기</a></p></section>`;
 }
 
 function render(){
-  const k=(/^#dilution/.test(location.hash)?'WBTN':location.hash.slice(1)||'WBTN').toUpperCase();   // #dilution은 그림 설명창을 여는 주소
+  const k=(/^#dilution/.test(location.hash)?'WBTN':location.hash.slice(1)).toUpperCase();   // #dilution은 그림 설명창을 여는 주소
+  if(!k){home();return}
   let o=k==='WBTN'?WBTN:BYKEY&&BYKEY.get(k);
   if(!o){
     if(DATA_URL&&!ROWS&&!loadErr){$('hero').innerHTML='<p style="margin-top:30px">회사 자료를 불러오는 중이에요.</p>';$('app').innerHTML='';return}
-    $('hero').innerHTML=`<div class="hero"><div><p class="lead" style="margin-top:20px">${esc(k)} 화면은 아직 없어요.</p><p><a href="#WBTN" style="color:#fff">네이버웹툰 보기</a></p></div></div>`;
+    $('hero').innerHTML=`<div class="hero"><div><p class="lead" style="margin-top:20px">${esc(k)}은(는) 점수가 없어요.</p><p>아직 계산하지 않았다는 뜻이고, 위험이 없다는 뜻이 아니에요. 큰 회사, 은행, 리츠, 스팩, 외국 회사는 빠져 있을 수 있어요. <a href="#" style="color:#fff">다른 회사 찾기</a></p></div></div>`;
     $('app').innerHTML=others({k:''});return;
   }
   const d=DEEP[o.k];
   hero(o,d);
   $('app').innerHTML=`<ul class="key" aria-label="색 읽는 법"><li><b>색 읽는 법</b></li><li><i class="sw s"></i>지금 보는 회사</li><li><i class="sw h"></i>주의</li>${d?'<li><i class="sw o"></i><i class="sw os"></i>회사 돈: 번 돈, 가진 돈</li><li><i class="sw e"></i>밖에서 구한 돈: 새로 낸 주식</li><li><i class="sw k"></i>쓴 돈</li>':''}</ul>`
-    +ladder(o,d)+(d?whyWbtn(o,d)+cashWbtn(o,d)+sharesWbtn(o,d)+timelineWbtn():whyAuto(o))+trust(d)+others(o);
-  document.title=(d?d.alias:o.t||o.n)+' 유증 확률';
+    +(d?whyWbtn(o,d)+cashWbtn(o,d)+sharesWbtn(o,d)+timelineWbtn():whyAuto(o))+trust()+others(o);
+  document.title=(d?d.alias:o.t||o.n)+' 유증 경고';
 }
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 document.addEventListener('click',e=>{const r=e.target.closest('tr.go');if(r&&!e.target.closest('a'))location.hash=r.dataset.k});
@@ -461,8 +461,8 @@ function search(){
   const ko=r=>DEEP[r.k]?DEEP[r.k].ko+DEEP[r.k].alias:'';
   const a=ROWS.filter(r=>r.t.startsWith(s)||ko(r).includes(s)),b=ROWS.filter(r=>!a.includes(r)&&r.n.toUpperCase().includes(s));
   hits=a.sort((x,y)=>x.t.length-y.t.length).concat(b).slice(0,8);cur=-1;
-  res.innerHTML=hits.length?hits.map((r,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(r.t||'-')}</b><span>${esc(DEEP[r.k]?DEEP[r.k].ko+' · '+DEEP[r.k].alias:r.n)}</span><span class="sec">${DEEP[r.k]?DEEP[r.k].sector:SECTORS[r.s]}</span><span class="pp">${pct(band(r.p).rate)}%</span></button>`).join('')
-    :'<p>찾는 회사가 없어요. 큰 회사와 은행, 리츠, 외국 회사는 빠져 있어요.</p>';
+  res.innerHTML=hits.length?hits.map((r,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(r.t||'-')}</b><span>${esc(DEEP[r.k]?DEEP[r.k].ko+' · '+DEEP[r.k].alias:r.n)}</span><span class="sec">${DEEP[r.k]?DEEP[r.k].sector:SECTORS[r.s]}</span><span class="pp">${r.a6?chip(1):r.a12?'<span class="chip on">1년</span>':chip(0)}</span></button>`).join('')
+    :'<p>점수가 없는 회사예요. 아직 계산하지 않았다는 뜻이고, 위험이 없다는 뜻이 아니에요.</p>';
   open();
 }
 const open=()=>{res.classList.add('on');q.setAttribute('aria-expanded','true')};
