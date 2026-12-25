@@ -133,7 +133,9 @@ h3{margin:0}
 .nm small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--f);color:var(--faint)}
 .sc{font:500 12.5px/1.3 var(--f);color:var(--dim)}
 .cs{display:none;font:500 14px/1.3 var(--f);color:var(--dim)}
-.wn{justify-self:end;white-space:nowrap;border-radius:99px;padding:6px 9px;font:700 12.5px/1 var(--f)}
+.wnb{justify-self:end;display:grid;justify-items:end;gap:5px}
+.wn{white-space:nowrap;border-radius:99px;padding:6px 9px;font:700 12.5px/1 var(--f)}
+.ws{white-space:nowrap;font:800 11.5px/1 var(--f);letter-spacing:-.01em;color:var(--hot)}
 .wn.w6{background:var(--hot);color:#fff}
 .wn.w12{background:var(--hot-bg);color:var(--hot)}
 .wn.w0{padding-right:0;color:var(--faint);font-weight:600}
@@ -388,9 +390,12 @@ const typesSec={
 };
 
 /* ── 부품: 경고 목록 ── */
-const TERM={6:{t:'6개월',f:'a6'},12:{t:'1년',f:'a12'}};
+/* 강한 경고(s12): 1년 경고 가운데 가능성이 가장 높게 나온 회사. 공개 자료에는 켜짐·꺼짐만 있다. 칸이 없으면 단추도 표시도 나오지 않는다.
+   성적 숫자는 적지 않는다(이미 본 자료로 잰 참고 값이라). */
+const TERM={6:{t:'6개월',l:'6개월 안',f:'a6'},12:{t:'1년',l:'1년 안',f:'a12'},s:{t:'1년',l:'강한 경고',f:'s12'}};
+const terms=()=>ROWS&&ROWS.some(r=>r.s12)?[6,12,'s']:[6,12];
 const pool=t=>ROWS.filter(r=>r[TERM[t].f]&&r.t&&(withX||!r.x));
-const wn=r=>r.a6?'<span class="wn w6">6개월 안</span>':r.a12?'<span class="wn w12">1년 안</span>':'<span class="wn w0">경고 없음</span>';
+const wn=r=>`<span class="wnb">${r.a6?'<span class="wn w6">6개월 안</span>':r.a12?'<span class="wn w12">1년 안</span>':'<span class="wn w0">경고 없음</span>'}${r.s12&&r.a12?'<span class="ws">강한 경고</span>':''}</span>`;
 function cash(r){                       // 한 줄 근거: 현금으로 버틸 기간
   if(r.x)return r.x==='보고서 뒤 이미 발행 소식'?'발행 소식이 이미 나옴':r.x;
   if(r.ocf>=0)return '';
@@ -399,10 +404,10 @@ function cash(r){                       // 한 줄 근거: 현금으로 버틸 �
   return r.mo<36?`현금 약 ${Math.round(r.mo)}개월분`:'';
 }
 const rowHtml=(r,why)=>{const c=why?cash(r):'';return `<a class="row" href="${COMPANY(r.k)}"><span class="tk">${esc(r.t||'-')}</span><span class="nm">${esc(bare(nice(r.n)))}${c?`<small>${c}</small>`:''}</span><span class="sc">${SECTORS[r.s]}</span><span class="cs">${c}</span>${wn(r)}</a>`};
-const termSeg=()=>`<div class="seg" data-seg="term" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}">${TERM[t].t} 안${ROWS?`<small class="num">${pool(t).length}곳</small>`:''}</button>`).join('')}</div>`;
+const termSeg=()=>`<div class="seg" data-seg="term" role="group" aria-label="기간 고르기">${terms().map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}">${TERM[t].l}${ROWS?`<small class="num">${pool(t).length}곳</small>`:''}</button>`).join('')}</div>`;
 const termTiles=()=>`<div class="tiles" data-seg="term" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}"><span>${TERM[t].t} 안 경고${SCORE[t].tag?`<em>${SCORE[t].tag}</em>`:''}</span><b class="num">${ROWS?pool(t).length:'-'}<small>곳</small></b></button>`).join('')}<div class="tile"><span>살펴본 회사</span><b class="num">${comma(TOTAL)}<small>곳</small></b></div></div>`;
 function listBody(o){
-  const def=`<p class="def">${TERM[term].t} 안에 주식 수가 10% 넘게 늘 가능성이 높은 회사예요.${SCORE[term].tag&&!o.tiles?` <span class="tag">${SCORE[term].tag}</span>`:''}</p>`;
+  const def=term==='s'?`<p class="def">1년 안 경고 가운데 가능성이 가장 높게 나온 회사예요.</p>`:`<p class="def">${TERM[term].t} 안에 주식 수가 10% 넘게 늘 가능성이 높은 회사예요.${SCORE[term].tag&&!o.tiles?` <span class="tag">${SCORE[term].tag}</span>`:''}</p>`;
   if(!ROWS)return def+`<p class="empty">${failed?'회사 목록을 불러오지 못했어요. 새로 고치면 다시 시도해요.':'회사 목록을 불러오는 중이에요.'}</p>`;
   const all=pool(term),by=SECTORS.map((s,i)=>[s,i,all.filter(r=>r.s===i).length]).sort((a,b)=>b[2]-a[2]),max=Math.max(1,by[0][2]);
   const secs=o.filter==='chips'
@@ -488,7 +493,7 @@ function render(){
 document.addEventListener('click',e=>{
   let b;
   if((b=e.target.closest('#pick [data-v]'))){V=b.dataset.v;history.replaceState(null,'','?v='+V);render();scrollTo(0,0);return}
-  if((b=e.target.closest('[data-seg="term"] [data-t]'))){term=+b.dataset.t;shown=LIST[V].n;drawList();document.querySelector(`[data-seg="term"] [data-t="${term}"]`).focus({preventScroll:true});return}
+  if((b=e.target.closest('[data-seg="term"] [data-t]'))){term=b.dataset.t==='s'?'s':+b.dataset.t;shown=LIST[V].n;drawList();document.querySelector(`[data-seg="term"] [data-t="${term}"]`).focus({preventScroll:true});return}
   if((b=e.target.closest('[data-seg="score"] [data-t]'))){scoreTerm=+b.dataset.t;drawScore();document.querySelector(`[data-seg="score"] [data-t="${scoreTerm}"]`).focus({preventScroll:true});return}
   if((b=e.target.closest('#listBody [data-s]'))){const s=+b.dataset.s;sector=sector===s?-1:s;shown=LIST[V].n;drawList();const f=document.querySelector(`#listBody [data-s="${s}"]`);if(f)f.focus({preventScroll:true});return}
   if(e.target.closest('[data-more]')){shown+=20;drawList();return}
