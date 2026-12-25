@@ -199,7 +199,7 @@ body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 <body class="hero">
 <header class="top" id="top"></header>
 <main id="app"></main>
-<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지). <a href="home.html?v=a#score">경고 성적 보기 ›</a></div></footer>
+<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지). <a href="score.html">경고가 얼마나 맞았는지 보기 ›</a></div></footer>
 <div class="pick" id="pick" role="group" aria-label="시안 고르기"></div>
 
 <script>
@@ -233,7 +233,7 @@ let more=false;
    최근 1년에 값이 PXMIN일보다 적은 회사는 주가를 그리지 않는다(자료가 적으면 비운다).
    1년 경고가 있으면서 주가가 1년 새 RISE배 이상이 된 회사에만 주가 한마디를 단다. RISE_OK는 그런 보고서 가운데 1년 안에 주식 수가 10% 넘게 늘어난 비율로,
    유상증자 시험 쪽이 이미 본 자료에서 잰 참고 값(311건 중 74%)이다. 새 자료로 다시 재면 이 줄만 고친다. */
-const PXMIN=60,RISE=1.5,RISE_OK='4건 중 3건';
+const PXMIN=60,RISE=1.5,RISE_OK='4번 중 3번';
 const pr=v=>v.toFixed(2)+'달러';
 
 /* ── 숫자 쓰는 법 ── */
@@ -284,7 +284,7 @@ const warn=c=>`<div><p class="wl">주가 희석 위험</p><div class="wb">${cell
 const which=c=>c.a6?6:c.a12?12:0;
 function trust(c){
   const w=which(c); if(!w)return '';
-  return `<a class="tr" href="${SCORE_PAGE}"><span>지난 보고서로 시험해 보니 ${SCORE[w].t} 경고 100번 중 <b>${SCORE[w].ok}번</b>은 실제로 주식 수가 크게 늘었어요</span><i>경고 성적</i></a>`;
+  return `<a class="tr" href="${SCORE_PAGE}"><span>예전 경고를 확인해 보니 ${SCORE[w].t} 경고 100번 중 <b>${SCORE[w].ok}번</b>은 실제로 주식 수가 크게 늘었어요</span><i>자세히 보기</i></a>`;
 }
 /* 그 회사만의 한마디. 눈에 띄는 것만 말하고, 말할 것이 없으면 비운다. 여기서 말한 숫자는 아래 카드에서 다시 크게 적지 않는다. */
 const said=c=>({sh:c.mult>=1.2,cash:c.ocf<0&&c.mo<12});
