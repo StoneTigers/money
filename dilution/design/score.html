@@ -61,7 +61,7 @@ main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);
 .def b{margin-right:7px;font-weight:800;color:var(--eq)}
 .cap{margin-top:8px;font:500 14px/1.55 var(--f);color:var(--dim)}
 .cap b{color:var(--ink);font-weight:800}
-/* 기호는 상자마다 하나: 자주 네모 = 주가가 희석됨, 붉은 표시(X 또는 느낌표) = 경고함. 겹친 곳은 두 기호를 그대로 포갠 모양이다.
+/* 기호는 상자마다 하나: 자주 네모 = 주가가 희석됨, 붉은 느낌표 = 경고함. 겹친 곳은 두 기호를 그대로 포갠 모양이다.
    그래서 네모만 = 놓침, 네모 + 표시 = 맞힘, 네모 없이 표시만 = 헛경고. 색을 못 봐도 모양으로 구별된다 */
 .t-d{fill:color-mix(in srgb,var(--eq) 34%,transparent)}
 .t-w{fill:none;stroke:var(--hot);stroke-width:1.5;stroke-linecap:round}
@@ -88,12 +88,9 @@ main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);
 .why{margin-top:16px;border-radius:14px;padding:12px 14px;background:var(--soft);font:500 14px/1.55 var(--f);color:var(--dim)}
 .cap.of{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:12px}
 .cap.of svg{width:17px;height:17px}
-.pick{position:fixed;z-index:20;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:2px;border-radius:99px;background:rgba(23,19,43,.94);padding:5px;box-shadow:0 10px 30px rgba(10,5,40,.35)}
-.pick button{border:0;border-radius:99px;background:none;padding:10px 14px;color:#fff;font:700 14px/1 var(--f);white-space:nowrap;cursor:pointer}
-.pick button[aria-pressed="true"]{background:#fff;color:#17132b}
 .how{padding:4px 4px 0;font:500 13.5px/1.55 var(--f);color:var(--dim)}
 
-footer{padding:26px 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
+footer{padding:26px 0 60px;font:500 13px/1.6 var(--f);color:var(--faint)}
 
 @media (min-width:860px){
   .brand{font-size:30px}
@@ -113,11 +110,9 @@ footer{padding:26px 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
   <div class="seg" id="seg" role="group" aria-label="기간 고르기"></div>
 </div></header>
 <main><div class="w stack" id="app"></div></main>
-<div class="pick" id="pick" role="group" aria-label="기호 시안 고르기"></div>
 <footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</div></footer>
 
 <script>
-const qs0=k=>new URLSearchParams(location.search).get(k);
 /* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다.
    N 확인한 횟수(회사가 낸 보고서 하나가 한 번), C 회사, W 경고한 횟수, H 맞은 경고, P 실제로 희석된(주식 수가 10% 넘게 늘어난) 횟수(어림),
    first·big 잘 놓치는 두 경우에서 미리 경고한 수(100번 중). 출처: dilution-test/v2/result.md 36) */
@@ -136,11 +131,10 @@ function calc(s){
 }
 
 /* 칸 하나는 10×10. m 놓친 희석(네모만), h 맞힌 경고(네모에 표시), f 헛경고(네모 없이 표시만) */
-/* 표시 두 가지를 견줘 본다(?m=1 X, ?m=2 느낌표). 네모 SQ와 표시 MARK를 포개기만 하므로 겹친 칸은 늘 두 기호를 합친 모양이 된다 */
-const MARKS={1:['네모 + X','<path class="t-w" d="M3.2 3.2 6.8 6.8M6.8 3.2 3.2 6.8"/>'],2:['네모 + 느낌표','<path class="t-w" d="M5 2.7V5.5"/><circle class="t-w dot" cx="5" cy="7.3" r=".95"/>']};
-let MK=qs0('m')==='2'?2:1;
+/* 경고 표시는 느낌표(사용자가 X와 견줘 고름: X는 "틀림"으로 읽힌다). 네모 SQ와 표시 MARK를 포개기만 하므로 겹친 칸은 늘 두 기호를 합친 모양이 된다 */
+const MARK='<path class="t-w" d="M5 2.7V5.5"/><circle class="t-w dot" cx="5" cy="7.3" r=".95"/>';
 const SQ='<rect class="t-d" x="1" y="1" width="8" height="8" rx="1.8"/>';
-const TILE={get m(){return `<g data-c="m">${SQ}</g>`},get h(){return `<g data-c="h">${SQ}${MARKS[MK][1]}</g>`},get f(){return `<g data-c="f">${MARKS[MK][1]}</g>`}};
+const TILE={get m(){return `<g data-c="m">${SQ}</g>`},get h(){return `<g data-c="h">${SQ}${MARK}</g>`},get f(){return `<g data-c="f">${MARK}</g>`}};
 const at=(c,x,y)=>`<g transform="translate(${x} ${y*10})">${TILE[c]}</g>`;
 const ico=c=>`<svg viewBox="0 0 10 10" aria-hidden="true">${TILE[c]}</svg>`;
 
@@ -200,13 +194,12 @@ ${missCard(s)}
 function render(){
   const s=calc(SCORE[TERM]),app=document.getElementById('app');
   document.getElementById('seg').innerHTML=[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===TERM}">${SCORE[t].t} 경고${SCORE[t].tag?`<small>${SCORE[t].tag}</small>`:''}</button>`).join('');
-  document.getElementById('pick').innerHTML=[1,2].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===MK}">${MARKS[m][0]}</button>`).join('');
   const pad=innerWidth>=860?56:40;
   app.innerHTML=page(s,app.clientWidth-pad);
 }
 document.addEventListener('click',e=>{
-  const m=e.target.closest('[data-m]'),b=e.target.closest('[data-t]');if(!m&&!b)return;
-  const y=scrollY;if(m)MK=+m.dataset.m;else TERM=+b.dataset.t;history.replaceState(null,'',`?t=${TERM}&m=${MK}`);render();scrollTo(0,y);
+  const b=e.target.closest('[data-t]');if(!b)return;
+  const y=scrollY;TERM=+b.dataset.t;history.replaceState(null,'',`?t=${TERM}`);render();scrollTo(0,y);
 });
 /* 검사: 주소 끝에 &check 를 붙이면 두 기간 화면에서 같은 숫자가 두 번 나오는 곳을 찾아 적는다.
    "100번 중", "100건 중"처럼 기준이 되는 수는 뺀다. */
