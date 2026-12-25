@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>희석주의보 시안 · 경고 성적</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 희석주의보 본디자인 시안: 경고 성적 화면 세 가지 안(A 두 그림, B 한 장 그림, C 묻고 답하기, D 큰 숫자). 아래 단추로 넘겨 본다.
+   지금 서비스(dilution/index.html)는 건드리지 않는다. 성적 숫자는 아래 SCORE 한 곳에만 둔다.
+   색은 주제마다 하나: 경고 = 붉은색(테두리), 실제로 늘어난 주식 = 자주(속), 머리띠와 링크 = 보라. (/color-rules.md)
+   동그라미 1개 = 보고서 1건. 속이 찬 자주 = 주식 수가 늘어남, 붉은 테두리 = 경고함. 둘 다면 맞은 경고. */
+:root{
+  color-scheme:light;
+  --bg:#f0eef8;--card:#ffffff;--soft:#f3f1fa;--ink:#17132b;--dim:#5e5975;--faint:#8b86a3;--line:#e3dff0;
+  --acc:#4d3da8;--hot:#d2382f;--eq:#c4559f;--sun:#e9a900;
+  --hero:#4d3da8;--glass:rgba(255,255,255,.14);
+  --off:color-mix(in srgb,var(--ink) 13%,transparent);
+  --f:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#0c0a14;--card:#15121f;--soft:#1d1929;--ink:#ece9f7;--dim:#a8a1c2;--faint:#8a84a6;--line:#2a2540;
+  --acc:#b6a9ff;--hot:#f0607a;--eq:#d873ae;--sun:#c8940c;
+  --hero:#2c2364;--glass:rgba(255,255,255,.12);
+}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+.top{background:var(--hero);color:#fff;padding:14px 0 54px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{font:900 26px/1 var(--f);letter-spacing:-.035em}
+.go{display:flex;align-items:center;gap:8px;height:44px;border-radius:99px;padding:0 16px 0 13px;background:var(--glass);font:600 15px/1 var(--f)}
+.go:hover{background:rgba(255,255,255,.24)}
+.top h1{margin-top:20px;font:800 27px/1.36 var(--f);letter-spacing:-.6px}
+.top .sub{margin-top:6px;max-width:30em;font:400 15px/1.55 var(--f);color:rgba(255,255,255,.86)}
+.seg{display:inline-flex;margin-top:18px;padding:4px;border-radius:14px;background:var(--glass)}
+.seg button{border:0;border-radius:11px;background:none;padding:10px 14px;font:700 14.5px/1.2 var(--f);color:#fff;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:#17132b}
+.seg small{margin-left:6px;font:600 12px/1 var(--f);opacity:.75}
+
+main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);border-radius:30px 30px 0 0}
+.stack{display:grid;gap:12px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px}
+.card>h3{font:800 19px/1.4 var(--f);letter-spacing:-.02em}
+.card>h3 em{font-style:normal;white-space:nowrap;box-shadow:inset 0 -.38em color-mix(in srgb,var(--hot) 34%,transparent)}
+.card>h3 em.e{box-shadow:inset 0 -.38em color-mix(in srgb,var(--eq) 48%,transparent)}
+.q{display:block;margin-bottom:8px;font:700 14px/1.4 var(--f);color:var(--dim)}
+.term{display:inline-block;margin-top:10px;border-radius:99px;padding:4px 9px;background:var(--soft);font:600 12.5px/1.3 var(--f);color:var(--dim)}
+.cap{margin-top:8px;font:500 14px/1.55 var(--f);color:var(--dim)}
+.cap b{color:var(--ink);font-weight:800}
+.unit{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.55 var(--f);color:var(--dim);padding:0 4px}
+.unit .d{flex:none;width:18px;margin-top:2px}
+
+/* 동그라미: 속 = 주식 수가 늘었나(자주), 테두리 = 경고했나(붉은색) */
+.d{display:block;aspect-ratio:1;border-radius:50%;border:2px solid transparent;padding:2px;background:var(--eq) content-box}
+.d.h{border-color:var(--hot)}
+.d.f{border-color:var(--hot);background:none}
+.d.n{background:var(--off) content-box;padding:3px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:300px;margin-top:18px}
+.dots.w20{grid-template-columns:repeat(20,1fr);gap:3px;max-width:none}
+.dots.w25{grid-template-columns:repeat(25,1fr);gap:2px;max-width:440px;margin-top:12px}
+.dots.w25 .d{border-width:1.5px;padding:1.5px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font:600 13px/1.4 var(--f);color:var(--dim)}
+.key li{display:flex;align-items:center;gap:7px}
+.key .d{width:16px}
+.key b{color:var(--ink);font-weight:800}
+
+/* 견주는 막대 */
+.vs{display:grid;gap:8px;margin-top:16px;font:600 13.5px/1.3 var(--f);color:var(--dim)}
+.vs div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center}
+.vs i{display:block;height:16px;border-radius:5px;background:var(--off)}
+.vs i::before{content:"";display:block;height:100%;width:var(--v);border-radius:5px;background:var(--hot)}
+.vs .any i::before{background:var(--faint)}
+
+/* 잘 놓치는 회사 */
+.miss{display:grid;gap:18px;margin-top:16px}
+.miss b{display:block;font:700 15.5px/1.4 var(--f)}
+.miss small{display:block;font:500 13px/1.45 var(--f);color:var(--dim)}
+.miss p{margin-top:4px;font:600 14px/1.5 var(--f);color:var(--dim)}
+.miss p strong{color:var(--ink);font-weight:800}
+.why{margin-top:16px;border-radius:14px;padding:12px 14px;background:var(--soft);font:500 14px/1.55 var(--f);color:var(--dim)}
+.facts{display:grid;gap:8px;margin-top:12px;font:500 14.5px/1.55 var(--f);color:var(--dim)}
+.facts b{color:var(--ink);font-weight:800}
+
+/* B: 한 장 그림. 늘어난 보고서와 경고한 보고서를 나란히 놓아 겹치는 곳이 맞은 경고 */
+.venn{display:grid;grid-template-columns:auto auto auto;justify-content:start;column-gap:8px;row-gap:6px;margin-top:18px}
+.venn .blk{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),var(--s));grid-auto-columns:var(--s);gap:0}
+.venn .d{width:var(--s);border-width:1.5px;padding:1.5px}
+.venn .lab{font:700 13px/1.35 var(--f);white-space:nowrap}
+.venn .lab b{font-weight:800}
+.venn .up{grid-column:1/3;border-bottom:3px solid var(--eq);padding-bottom:5px}
+.venn .dn{grid-column:2/4;border-top:3px solid var(--hot);padding-top:5px;display:flex;justify-content:flex-end}
+.venn .dn span{white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat small{display:block;font:700 14px/1.4 var(--f);color:var(--dim)}
+.stat strong{display:block;margin-top:4px;font:800 34px/1.1 var(--f);letter-spacing:-.03em}
+.stat strong em{font-style:normal;box-shadow:inset 0 -.3em color-mix(in srgb,var(--hot) 34%,transparent)}
+.stat.e strong em{box-shadow:inset 0 -.3em color-mix(in srgb,var(--eq) 48%,transparent)}
+.stat p{margin-top:8px;font:500 13.5px/1.5 var(--f);color:var(--dim)}
+
+/* D: 큰 숫자와 막대 */
+.big small{display:block;font:700 15px/1.4 var(--f);color:var(--dim)}
+.big strong{display:block;margin-top:2px;font:800 56px/1.1 var(--f);letter-spacing:-.04em}
+.big strong em{font-style:normal;box-shadow:inset 0 -.3em color-mix(in srgb,var(--hot) 34%,transparent)}
+.big.e strong em{box-shadow:inset 0 -.3em color-mix(in srgb,var(--eq) 48%,transparent)}
+.big>p:not(.cap){margin-top:6px;font:700 17px/1.45 var(--f)}
+.big .term{margin:0 0 0 4px;vertical-align:2px}
+.meter{position:relative;height:14px;margin-top:18px;border-radius:99px;background:var(--off)}
+.meter i{display:block;height:100%;width:var(--v);min-width:6px;border-radius:99px;background:var(--hot)}
+.meter.e i{background:var(--eq)}
+.meter u{position:absolute;left:var(--m);top:-5px;bottom:-5px;width:2px;border-radius:2px;background:var(--ink)}
+.miss .meter{height:10px;margin-top:8px}
+
+footer{padding:26px 0 150px;font:500 13px/1.6 var(--f);color:var(--faint)}
+
+.pick{position:fixed;z-index:20;left:6px;right:6px;bottom:12px;margin-inline:auto;width:fit-content;display:flex;gap:1px;border-radius:99px;background:rgba(23,19,43,.95);padding:5px;color:#fff;box-shadow:0 10px 30px rgba(10,5,40,.4)}
+.pick button{flex:none;display:flex;gap:6px;align-items:center;border:0;border-radius:99px;background:none;padding:11px 14px;color:#fff;white-space:nowrap}
+.pick b{font:800 14px/1 var(--f)}
+.pick i{display:none;font:600 13px/1 var(--f);font-style:normal}
+.pick [aria-pressed="true"]{background:#fff;color:#17132b}
+.pick [aria-pressed="true"] i{display:inline}
+
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+@media (min-width:860px){
+  .brand{font-size:30px}
+  .top h1{font-size:42px;letter-spacing:-1.2px;margin-top:26px}
+  .top .sub{font-size:17px}
+  .card{padding:30px 28px}
+  .card>h3{font-size:21px}
+  .pick i{display:inline;opacity:.75}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .dots.w25 .d{border-width:2px;padding:2px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <div class="bar"><a class="brand" href="home.html?v=a">희석주의보</a><a class="go" href="home.html?v=a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>회사 찾기</a></div>
+  <h1>경고 성적</h1>
+  <p class="sub">지난 보고서에 경고를 매겨 놓고, 그 뒤에 주식 수가 실제로 늘었는지 맞춰 봤어요.</p>
+  <div class="seg" id="seg" role="group" aria-label="기간 고르기"></div>
+</div></header>
+<main><div class="w stack" id="app"></div></main>
+<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</div></footer>
+<div class="pick" id="pick" role="group" aria-label="시안 고르기"></div>
+
+<script>
+/* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다.
+   N 채점한 보고서, C 회사, W 경고한 보고서, H 맞은 경고, P 주식 수가 실제로 10% 넘게 늘어난 보고서(어림),
+   any 아무 보고서나 골랐을 때 맞는 수(100번 중), first·big 잘 놓치는 두 경우에서 미리 경고한 수(100번 중), weak 약했던 해, next 다음 채점. */
+const SCORE={
+  6:{t:'6개월',N:9740,C:1296,W:604,H:386,P:1393,any:14,first:1,big:4,weak:{y:2021,ok:43},next:'2027년 7월쯤'},
+  12:{t:'1년',tag:'아직 확인 중',N:7361,C:1081,W:946,H:724,P:1825,any:25,first:7,big:9,next:'2027년 12월 말'}
+};
+const VAR=[['a','A','두 그림'],['b','B','한 장 그림'],['c','C','묻고 답하기'],['d','D','큰 숫자']];
+const qs=new URLSearchParams(location.search);
+let V=(qs.get('v')||'a').toLowerCase(); if(!VAR.some(x=>x[0]===V))V='a';
+let TERM=qs.get('t')==='12'?12:6;
+
+const cm=n=>Math.round(n).toLocaleString('en-US');
+const d=k=>`<i class="d ${k}"></i>`;
+/* 동그라미 100개: 앞의 n개는 a, 나머지는 b */
+const dots=(n,a,b,label,cls='')=>`<div class="dots ${cls}" role="img" aria-label="${label}">${Array.from({length:100},(_,i)=>d(i<n?a:b)).join('')}</div>`;
+const key=a=>`<ul class="key">${a.map(([k,t])=>`<li>${d(k)}${t}</li>`).join('')}</ul>`;
+
+function calc(s){
+  const ok=Math.round(100*s.H/s.W),got=Math.round(100*s.H/s.P);
+  /* 보고서 1,000건으로 줄인 수. 세 칸을 따로 어림하고 합은 그 셋으로 만든다 */
+  const r=x=>Math.round(1000*x/s.N),h=r(s.H),miss=r(s.P-s.H),fal=r(s.W-s.H);
+  return {...s,ok,got,k:{h,miss,fal,w:h+fal,p:h+miss,rest:1000-h-miss-fal}};
+}
+
+/* ── 함께 쓰는 상자 ── */
+const unit=s=>`<p class="unit">${d('m')}<span>동그라미 1개는 회사가 낸 보고서 1건이에요. 경고한 뒤 ${s.t} 안에 주식 수가 10% 넘게 늘면 맞은 것으로 쳤어요.</span></p>`;
+function missCard(s,title,q,bar){
+  const row=(n,name,sub)=>`<li><b>${name}</b>${sub?`<small>${sub}</small>`:''}<p>주식 수가 늘어난 100번 중 <strong class="num">${n}번</strong>만 미리 경고했어요</p>${bar?meter(n,'e'):dots(n,'h','m',`${name}: 주식 수가 늘어난 보고서 100건 중 ${n}건만 미리 경고함`,'w25')}</li>`;
+  return `<section class="card">${q?`<span class="q">${q}</span>`:''}<h3>${title}</h3><ul class="miss">
+${row(s.first,'지난 1년 동안 주식을 발행해 돈을 구한 적이 없는 회사','')}
+${row(s.big,'덩치가 큰 회사','시장에서 사고팔 수 있는 주식을 모두 합친 값이 3억 달러 이상')}</ul>
+<p class="why">경고는 남은 현금이나 주식을 발행한 기록처럼 보고서에 남은 흔적으로 매겨요. 그래서 그런 흔적이 없던 회사가 주식을 발행하면 미리 알기 어려워요.</p></section>`;
+}
+function testCard(s,title,q){
+  const first=`식을 만들 때 쓰지 않은 기간의 보고서 <b>${cm(s.N)}건</b>(회사 ${cm(s.C)}곳)으로 한 번만 채점했어요`;
+  return `<section class="card">${q?`<span class="q">${q}</span><h3 class="num">${first.replace(/<\/?b>/g,'')}</h3>`:`<h3>${title}</h3>`}<ul class="facts num">
+${q?'':`<li>${first}.</li>`}
+${s.weak?`<li>주가가 뜨겁던 ${s.weak.y}년에는 약했어요. 그해에는 경고 100번 중 <b>${s.weak.ok}번</b>만 맞았어요.</li>`:''}
+<li>지금 떠 있는 ${s.t} 경고는 <b>${s.next}</b> 실제 결과로 다시 채점해요.</li></ul></section>`;
+}
+
+/* ── A: 두 그림 ── */
+function pageA(s){
+  return `${unit(s)}
+<div class="g2 stack">
+<section class="card"><h3>${s.t} 경고 100번 중 <em>${s.ok}번</em>은 실제로 주식 수가 늘었어요</h3><span class="term">정밀도: 경고가 맞은 비율</span>
+${dots(s.ok,'h','f',`${s.t} 경고를 한 보고서 100건 중 ${s.ok}건은 실제로 주식 수가 늘어남`)}
+${key([['h','경고했고 늘어남'],['f','경고했는데 안 늘어남']])}
+<p class="cap">아무 보고서나 고르면 100번 중 <b class="num">${s.any}번</b> 맞아요.</p></section>
+<section class="card"><h3>주식 수가 늘어난 100번 중 <em class="e">${s.got}번</em>을 미리 경고했어요</h3><span class="term">재현율: 미리 잡은 비율</span>
+${dots(s.got,'h','m',`주식 수가 실제로 늘어난 보고서 100건 중 ${s.got}건을 미리 경고함`)}
+${key([['h','늘어났고 미리 경고함'],['m','늘어났는데 경고 못 함']])}</section>
+</div>
+${missCard(s,'이런 회사는 잘 놓쳐요')}
+${testCard(s,'이렇게 시험했어요')}`;
+}
+
+/* ── B: 한 장 그림 ── */
+function pageB(s){
+  const k=s.k,blk=(n,c)=>`<div class="blk">${d(c).repeat(n)}</div>`;
+  return `${unit(s)}
+<section class="card"><h3>보고서 1,000건에 ${s.t} 경고를 매기면 이렇게 돼요</h3>
+<div class="venn" id="venn" data-n="${k.miss},${k.h},${k.fal}" role="img" aria-label="보고서 1,000건 중 주식 수가 늘어난 보고서 ${k.p}건, 경고한 보고서 ${k.w}건, 둘이 겹치는 맞은 경고 ${k.h}건">
+<div class="lab up">주식 수가 늘어난 보고서 <b class="num">${k.p}건</b></div><i></i>
+${blk(k.miss,'m')}${blk(k.h,'h')}${blk(k.fal,'f')}
+<i></i><div class="lab dn"><span>경고한 보고서 <b class="num">${k.w}건</b></span></div>
+</div>
+<ul class="key num">
+<li>${d('h')}경고했고 늘어남 <b>${k.h}건</b></li><li>${d('m')}경고 못 했는데 늘어남 <b>${k.miss}건</b></li><li>${d('f')}경고했는데 안 늘어남 <b>${k.fal}건</b></li></ul>
+<p class="cap num">나머지 ${k.rest}건은 경고도 없었고 주식 수도 늘지 않았어요.</p></section>
+<div class="two">
+<section class="card stat"><small>경고가 맞은 비율 <span class="term" style="margin:0 0 0 4px">정밀도</span></small><strong class="num"><em>${s.ok}%</em></strong><p>붉은 테두리 가운데 속이 찬 동그라미</p></section>
+<section class="card stat e"><small>미리 잡은 비율 <span class="term" style="margin:0 0 0 4px">재현율</span></small><strong class="num"><em>${s.got}%</em></strong><p>속이 찬 동그라미 가운데 붉은 테두리</p></section>
+</div>
+${missCard(s,'이런 회사는 잘 놓쳐요')}
+${testCard(s,'이렇게 시험했어요')}`;
+}
+
+/* ── C: 묻고 답하기 ── */
+function pageC(s){
+  return `${unit(s)}
+<section class="card"><span class="q">경고가 뜨면 얼마나 믿어도 되나요?</span><h3>${s.t} 경고 100번 중 <em>${s.ok}번</em>은 실제로 주식 수가 늘었어요</h3>
+${dots(s.ok,'h','f',`${s.t} 경고를 한 보고서 100건 중 ${s.ok}건은 실제로 주식 수가 늘어남`,'w20')}
+${key([['h','경고했고 늘어남'],['f','경고했는데 안 늘어남']])}</section>
+<section class="card"><span class="q">경고가 없으면 안심해도 되나요?</span><h3>아니요. 주식 수가 늘어난 100번 중 <em class="e">${100-s.got}번</em>은 경고 없이 일어났어요</h3>
+${dots(s.got,'h','m',`주식 수가 실제로 늘어난 보고서 100건 중 ${100-s.got}건은 경고가 없었음`,'w20')}
+${key([['h','늘어났고 미리 경고함'],['m','늘어났는데 경고 못 함']])}</section>
+<section class="card"><span class="q">그냥 찍는 것과 뭐가 다른가요?</span><h3>아무 보고서나 고르면 100번 중 <em>${s.any}번</em> 맞아요</h3>
+<div class="vs"><div class="any"><span>아무거나 고름</span><i style="--v:${s.any}%"></i></div><div><span>${s.t} 경고</span><i style="--v:${s.ok}%"></i></div></div></section>
+${missCard(s,'최근에 주식을 발행한 적이 없거나 덩치가 큰 회사예요','어떤 회사를 놓치나요?')}
+${testCard(s,'','어떻게 시험했나요?')}`;
+}
+/* ── D: 큰 숫자 ── */
+const meter=(n,c,mark)=>`<div class="meter ${c||''}" style="--v:${n}%${mark?`;--m:${mark}%`:''}"><i></i>${mark?'<u></u>':''}</div>`;
+function pageD(s){
+  return `<div class="g2 stack">
+<section class="card big"><small>${s.t} 경고 100번 중</small><strong class="num"><em>${s.ok}번</em></strong><p>실제로 주식 수가 늘었어요 <span class="term">정밀도</span></p>
+${meter(s.ok,'',s.any)}<p class="cap">세로 선은 아무 보고서나 골랐을 때예요. 100번 중 <b class="num">${s.any}번</b> 맞아요.</p></section>
+<section class="card big e"><small>주식 수가 늘어난 100번 중</small><strong class="num"><em>${s.got}번</em></strong><p>미리 경고했어요 <span class="term">재현율</span></p>
+${meter(s.got,'e')}<p class="cap">맞은 것의 기준은 경고한 뒤 ${s.t} 안에 주식 수가 10% 넘게 늘어난 경우예요.</p></section>
+</div>
+${missCard(s,'이런 회사는 잘 놓쳐요','',1)}
+${testCard(s,'이렇게 시험했어요')}`;
+}
+const PAGE={a:pageA,b:pageB,c:pageC,d:pageD};
+
+/* B안 그림: 칸 너비에 맞춰 줄 수와 동그라미 크기를 정한다 */
+function fit(){
+  const v=document.getElementById('venn');if(!v)return;
+  const W=v.parentElement.clientWidth-40-16,n=v.dataset.n.split(',').map(Number);
+  let best=[6,7];
+  for(let r=6;r<=14;r++){const cols=n.reduce((a,x)=>a+Math.ceil(x/r),0),sz=Math.min(15,Math.floor(W/cols));if(sz>best[1])best=[r,sz]}
+  v.style.setProperty('--r',best[0]);v.style.setProperty('--s',best[1]+'px');
+}
+function render(){
+  const s=calc(SCORE[TERM]);
+  document.getElementById('seg').innerHTML=[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===TERM}">${SCORE[t].t} 경고${SCORE[t].tag?`<small>${SCORE[t].tag}</small>`:''}</button>`).join('');
+  document.getElementById('app').innerHTML=PAGE[V](s);
+  document.getElementById('pick').innerHTML=VAR.map(([k,l,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===V}"><b>${l}</b><i>${n}</i></button>`).join('');
+  fit();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t],[data-v]');if(!b)return;
+  const y=scrollY;
+  if(b.dataset.t){TERM=+b.dataset.t}else{V=b.dataset.v}
+  history.replaceState(null,'',`?v=${V}&t=${TERM}`);render();scrollTo(0,b.dataset.t?y:0);
+});
+/* 검사: 주소 끝에 &check 를 붙이면 모든 안 × 두 기간 화면에서 같은 숫자가 두 번 나오는 곳을 찾아 적는다.
+   "100번 중", "1,000건에"처럼 기준이 되는 수는 뺀다. */
+function dupes(){
+  const parts=[];document.querySelectorAll('.top,#app').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)parts.push(n.nodeValue)});
+  const m=parts.join(' | ').match(/[\d,]+(?:\.\d+)?\s?(?:건|번|%|곳|개월|달러|년)/g)||[],c={};
+  m.forEach(t=>{t=t.replace(/\s/g,'');if(/^(100번|1,000건|10%|6개월|1년|3억달러)$/.test(t))return;c[t]=(c[t]||0)+1});
+  return Object.keys(c).filter(t=>c[t]>1);
+}
+function selfCheck(){
+  const keep=[V,TERM],bad=[];let n=0;
+  for(const [v] of VAR)for(const t of [6,12]){V=v;TERM=t;render();n++;const x=dupes();if(x.length)bad.push(`${v.toUpperCase()} · ${SCORE[t].t}: ${x.join(', ')}`)}
+  [V,TERM]=keep;render();
+  const el=document.createElement('pre');el.id='check';el.style.cssText='margin:0;padding:14px 20px;background:#17132b;color:#fff;font:600 13px/1.6 var(--f);white-space:pre-wrap';
+  el.textContent=bad.length?`겹치는 숫자가 있는 화면 ${bad.length}곳 (모두 ${n}곳 확인)\n${bad.join('\n')}`:`겹치는 숫자 없음 (화면 ${n}곳 확인)`;
+  document.body.prepend(el);
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+render();
+if(qs.has('check'))selfCheck();
+</script>
+</body>
+</html>
