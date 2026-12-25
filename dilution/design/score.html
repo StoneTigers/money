@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>희석주의보 시안 · 경고 성적</title>
+<title>희석주의보 시안 · 경고는 얼마나 맞았나</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* 희석주의보 본디자인 시안: 경고 성적 화면.
-   "실제로 희석된 보고서 100건" 상자와 "주가 희석을 예측한 보고서" 상자가 겹치는 한 장 그림. 겹친 곳이 맞힌 예측이다.
+/* 희석주의보 본디자인 시안: 경고가 얼마나 맞았는지 보여 주는 화면.
+   "실제로 주가가 희석된 경우" 상자와 "희석주의보가 경고한 경우" 상자가 겹치는 한 장 그림. 겹친 곳이 맞힌 경고다.
+   화면의 말은 주식을 잘 모르는 사람도 아는 말만 쓴다: 세는 말은 "번", 우리가 한 일은 "경고". 통계 용어는 화면에 쓰지 않는다.
    지금 서비스(dilution/index.html)는 건드리지 않는다. 성적 숫자는 아래 SCORE 한 곳에만 둔다.
-   말은 짝을 맞춘다: 우리가 경고한 쪽 = "주가 희석을 예측한 보고서", 결과 쪽 = "실제로 희석된 보고서".
-   색은 주제마다 하나: 실제로 희석됨 = 자주, 경고(예측) = 빨강, 머리띠와 링크 = 보라. (/color-rules.md) */
+   말은 짝을 맞춘다: 우리가 한 쪽 = "희석주의보가 경고한 경우", 결과 쪽 = "실제로 주가가 희석된 경우". 희석되는 것은 보고서가 아니라 회사의 주가다. "보고서"라는 말은 화면에 쓰지 않는다.
+   색은 주제마다 하나: 실제로 희석됨 = 자주, 경고 = 빨강, 머리띠와 링크 = 보라. (/color-rules.md) */
 :root{
   color-scheme:light;
   --bg:#f0eef8;--card:#ffffff;--soft:#f3f1fa;--ink:#17132b;--dim:#5e5975;--faint:#8b86a3;--line:#e3dff0;
@@ -56,14 +57,16 @@ main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);
 .card>h3 em{font-style:normal;white-space:nowrap;box-shadow:inset 0 -.38em color-mix(in srgb,var(--hot) 34%,transparent)}
 .card>h3 em.e{box-shadow:inset 0 -.38em color-mix(in srgb,var(--eq) 48%,transparent)}
 .q{display:block;margin-bottom:8px;font:700 14px/1.4 var(--f);color:var(--dim)}
-.term{display:inline-block;margin-top:10px;border-radius:99px;padding:4px 9px;background:var(--soft);font:600 12.5px/1.3 var(--f);color:var(--dim)}
+.def{margin-top:8px;font:500 14px/1.5 var(--f);color:var(--dim)}
+.def b{margin-right:7px;font-weight:800;color:var(--eq)}
 .cap{margin-top:8px;font:500 14px/1.55 var(--f);color:var(--dim)}
 .cap b{color:var(--ink);font-weight:800}
-/* 칸: 자주 = 실제로 희석됨(진한 칸은 맞힌 것, 옅은 칸은 놓친 것), 붉은 칸 = 틀린 예측. 색을 못 봐도 O, X, 빈 칸으로 구별된다 */
+/* 칸: 자주 = 실제로 희석됨(진한 칸은 맞힌 것, 옅은 칸은 놓친 것), 붉은 칸 = 헛경고. 색을 못 봐도 O, X, 빈 칸으로 구별된다 */
 .t-h{fill:var(--eq)}.t-h2{fill:none;stroke:var(--card);stroke-width:1.4}
 .t-m{fill:color-mix(in srgb,var(--eq) 30%,transparent)}
 .t-f{fill:color-mix(in srgb,var(--hot) 16%,transparent)}.t-f2{fill:none;stroke:var(--hot);stroke-width:1.4;stroke-linecap:round}
 .fig{margin-top:18px;min-width:230px}
+.fig.mid{margin-inline:auto}
 .fig svg{display:block;width:100%;height:auto}
 .lab{font:700 13px/1.35 var(--f);white-space:nowrap}
 .lab b{font-weight:800}
@@ -101,8 +104,8 @@ footer{padding:26px 0 60px;font:500 13px/1.6 var(--f);color:var(--faint)}
 <body>
 <header class="top"><div class="w">
   <div class="bar"><a class="brand" href="home.html?v=a">희석주의보</a><a class="go" href="home.html?v=a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>회사 찾기</a></div>
-  <h1>경고 성적</h1>
-  <p class="sub">지난 보고서로 주가 희석을 예측해 놓고, 그 뒤에 실제로 희석됐는지 맞춰 봤어요.</p>
+  <h1>경고, 얼마나 맞았을까요?</h1>
+  <p class="sub">경고한 뒤에 정말 주가가 희석됐는지 확인해 봤어요.</p>
   <div class="seg" id="seg" role="group" aria-label="기간 고르기"></div>
 </div></header>
 <main><div class="w stack" id="app"></div></main>
@@ -110,8 +113,8 @@ footer{padding:26px 0 60px;font:500 13px/1.6 var(--f);color:var(--faint)}
 
 <script>
 /* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다.
-   N 채점한 보고서, C 회사, W 경고한(희석을 예측한) 보고서, H 맞은 예측, P 실제로 희석된(주식 수가 10% 넘게 늘어난) 보고서(어림),
-   first·big 잘 놓치는 두 경우에서 미리 예측한 수(100번 중). 출처: dilution-test/v2/result.md 36) */
+   N 확인한 횟수(회사가 낸 보고서 하나가 한 번), C 회사, W 경고한 횟수, H 맞은 경고, P 실제로 희석된(주식 수가 10% 넘게 늘어난) 횟수(어림),
+   first·big 잘 놓치는 두 경우에서 미리 경고한 수(100번 중). 출처: dilution-test/v2/result.md 36) */
 const SCORE={
   6:{t:'6개월',N:9740,C:1296,W:604,H:386,P:1393,first:1,big:4},
   12:{t:'1년',tag:'아직 확인 중',N:7361,C:1081,W:946,H:724,P:1825,first:7,big:9}
@@ -121,18 +124,18 @@ let TERM=qs.get('t')==='12'?12:6;
 
 const cm=n=>Math.round(n).toLocaleString('en-US');
 function calc(s){
-  /* 그림은 실제로 희석된 보고서 100건을 기준으로 줄여 그린다: 맞힘 h, 놓침 miss, 틀린 예측 fal */
+  /* 그림은 실제로 희석된 100번을 기준으로 줄여 그린다: 맞힘 h, 놓침 miss, 헛경고 fal */
   const ok=Math.round(100*s.H/s.W),h=Math.round(100*s.H/s.P),fal=Math.round(100*(s.W-s.H)/s.P);
   return {...s,ok,k:{h,miss:100-h,fal,w:h+fal}};
 }
 
-/* 칸 하나는 10×10. h 맞힌 예측(진한 칸에 O), f 틀린 예측(옅은 붉은 칸에 X), m 놓친 희석(옅은 칸) */
+/* 칸 하나는 10×10. h 맞힌 경고(진한 칸에 O), f 헛경고(옅은 붉은 칸에 X), m 놓친 희석(옅은 칸) */
 const TILE={h:'<rect class="t-h" x="1" y="1" width="8" height="8" rx="1.8"/><circle class="t-h2" cx="5" cy="5" r="2"/>',f:'<rect class="t-f" x="1" y="1" width="8" height="8" rx="1.8"/><path class="t-f2" d="M3.3 3.3 6.7 6.7M6.7 3.3 3.3 6.7"/>',m:'<rect class="t-m" x="1" y="1" width="8" height="8" rx="1.8"/>'};
 const at=(c,x,y)=>`<g transform="translate(${x} ${y*10})">${TILE[c]}</g>`;
 const ico=c=>`<svg viewBox="0 0 10 10" aria-hidden="true">${TILE[c]}</svg>`;
 
 /* 겹친 두 상자. 칸 묶음 셋(놓친 것, 맞힌 것, 틀린 것)을 차례로 놓고,
-   앞의 둘을 "실제로 희석된 보고서" 상자로, 뒤의 둘을 "주가 희석을 예측한 보고서" 상자로 두른다. 겹치는 곳에는 맞힌 칸만 들어간다.
+   앞의 둘을 "실제로 주가가 희석된 경우" 상자로, 뒤의 둘을 "희석주의보가 경고한 경우" 상자로 두른다. 겹치는 곳에는 맞힌 칸만 들어간다.
    폰에서는 위에서 아래로(한 줄에 10칸), 넓은 화면에서는 왼쪽에서 오른쪽으로 놓는다.
    두 테두리는 칸 묶음의 자리에서 셈하므로 숫자가 바뀌어도 어긋나지 않는다. 단위는 칸 하나가 10. */
 function fig(k,W){
@@ -155,33 +158,33 @@ function fig(k,W){
     for(let i=0;i<n;i++){const j=Math.floor(i/R),[x,y]=xy(u+(bi?j:len-1-j)*10,i%R*10);g+=`<g transform="translate(${x} ${y})">${TILE[c]}</g>`}   // 놓친 묶음은 덜 찬 줄이 바깥에 오게 거꾸로 채운다
     e.push([u,u+len*10]);u+=len*10+GAP;
   });
-  const U=e[2][1]+PAD+M,V=R*10+2*edge,[Wd,Hd]=xy(U,V),[vx,vy]=xy(0,-edge),S=Math.min(2.4,W/Wd);
+  const U=e[2][1]+PAD+M,V=R*10+2*edge,[Wd,Hd]=xy(U,V),[vx,vy]=xy(0,-edge),S=Math.min(tall?3.4:2.4,W/Wd);   // 폰에서는 카드 너비를 채운다
   const box=(cls,u0,u1,v0,v1)=>{const [x,y]=xy(u0-PAD,v0),[w,h]=xy(u1-u0+2*PAD,v1-v0);return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`};
-  return `<div class="fig" style="max-width:${Math.round(Wd*S)}px" role="img" aria-label="실제로 희석된 보고서 100건 중 미리 맞힌 것 ${k.h}건, 놓친 것 ${k.miss}건. 주가 희석을 예측한 보고서 ${k.w}건 중 틀린 것 ${k.fal}건">
-<div class="lab up">실제로 희석된 보고서</div>
+  return `<div class="fig${tall?' mid':''}" style="max-width:${Math.round(Wd*S)}px" role="img" aria-label="주가가 희석된 경우 100번 중 미리 경고한 것 ${k.h}번, 놓친 것 ${k.miss}번. 희석주의보가 경고한 경우 ${k.w}번 중 헛경고 ${k.fal}번">
+<div class="lab up">실제로 주가가 희석된 경우</div>
 <svg viewBox="${vx} ${vy} ${Wd} ${Hd}">${box('b-d',e[0][0],e[1][1],-PAD-D,R*10+PAD)}${g}${box('b-w',e[1][0],e[2][1],-PAD,R*10+PAD+D)}</svg>
-<div class="lab dn">주가 희석을 예측한 보고서 <b class="num">${k.w}건</b></div></div>`;
+<div class="lab dn">희석주의보가 경고한 경우</div></div>`;
 }
 const strip=(n,label)=>{let g='';for(let i=0;i<100;i++)g+=at(i<n?'h':'m',i%25*10,Math.floor(i/25));return `<svg viewBox="0 0 250 40" role="img" aria-label="${label}">${g}</svg>`};
 
 function missCard(s){
-  const row=(n,name,sub)=>`<li><b>${name}</b>${sub?`<small>${sub}</small>`:''}<p>실제로 희석된 100번 중 <strong class="num">${n}번</strong>만 미리 맞혔어요</p>${strip(n,`${name}: 실제로 희석된 보고서 100건 중 ${n}건만 예측함`)}</li>`;
+  const row=(n,name,sub)=>`<li><b>${name}</b>${sub?`<small>${sub}</small>`:''}<p>주가가 희석된 경우 100번 중 <strong class="num">${n}번</strong>만 미리 경고했어요</p>${strip(n,`${name}: 주가가 희석된 경우 100번 중 ${n}번만 미리 경고함`)}</li>`;
   return `<section class="card"><h3>이런 회사는 잘 놓쳐요</h3><ul class="miss">
 ${row(s.first,'지난 1년 동안 주식을 발행해 돈을 구한 적이 없는 회사','')}
 ${row(s.big,'덩치가 큰 회사','시장에서 사고팔 수 있는 주식을 모두 합친 값이 3억 달러 이상')}</ul>
-<p class="why">경고는 남은 현금이나 주식을 발행한 기록처럼 보고서에 남은 흔적으로 매겨요. 그래서 그런 흔적이 없던 회사가 주식을 발행하면 미리 알기 어려워요.</p></section>`;
+<p class="why">돈이 부족한 티가 나지 않던 회사가 갑자기 주식을 발행하면 미리 알기 어려워요.</p></section>`;
 }
 
 function page(s,W){
   const k=s.k;
-  return `<section class="card"><h3>실제로 희석된 보고서 100건 중 <em class="e">${k.h}건</em>을 미리 맞혔어요</h3><span class="term">재현율: 미리 잡은 비율</span>
+  return `<section class="card"><h3>주가가 희석된 경우 100번 중 <em class="e">${k.h}번</em>을 미리 경고했어요</h3><p class="def"><b>주가 희석</b>회사가 주식을 10% 넘게 새로 늘린 경우</p>
 ${fig(k,W)}
 <ul class="key num">
-<li>${ico('m')}놓친 희석 <b>${k.miss}건</b></li><li>${ico('h')}맞힌 예측</li><li>${ico('f')}틀린 예측 <b>${k.fal}건</b></li></ul></section>
-<section class="card"><h3>희석을 예측한 보고서 가운데 <em class="e">${s.ok}%</em>가 맞았어요</h3><span class="term">정밀도: 예측이 맞은 비율</span>
+<li>${ico('h')}맞혔어요</li><li>${ico('m')}<span><b>${k.miss}번</b>은 놓쳤어요</span></li><li>${ico('f')}<span><b>${k.fal}번</b>은 헛경고였어요</span></li></ul></section>
+<section class="card"><h3>경고 100번 중 <em class="e">${s.ok}번</em>은 실제로 주가가 희석됐어요</h3>
 <p class="cap of">그림에서 ${ico('h')}와 ${ico('f')} 가운데 ${ico('h')}의 비율이에요.</p></section>
 ${missCard(s)}
-<p class="how num">경고한 뒤 ${s.t} 안에 주식 수가 10% 넘게 늘면 희석된 것으로 쳤어요. 식을 만들 때 쓰지 않은 기간의 보고서 ${cm(s.N)}건(회사 ${cm(s.C)}곳)으로 한 번만 채점했고, 그림은 희석된 보고서 100건에 맞춰 줄여 그렸어요.</p>`;
+<p class="how num">회사끼리 합쳐서 주식이 늘어난 경우는 뺐어요. 경고한 뒤 ${s.t} 안에 주가가 희석됐는지 봤고, 경고 기준을 정할 때 보지 않은 기간에 회사 ${cm(s.C)}곳을 ${cm(s.N)}번 확인했어요. 그림은 주가가 희석된 경우 100번에 맞춰 줄여 그렸어요.</p>`;
 }
 
 function render(){
