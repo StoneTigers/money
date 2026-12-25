@@ -302,7 +302,7 @@ footer{padding:0 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
 <body>
 
 <div id="app"></div>
-<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</div></footer>
+<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시.<span id="upd"></span></div></footer>
 
 <script src="beaker-logo.js"></script>
 <script>
@@ -311,6 +311,7 @@ footer{padding:0 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
 const DATA_URL='scores.json', COMPANY=k=>'company.html?c='+encodeURIComponent(k), SCORE_PAGE='score.html';
 /* 예전 주소(#티커)로 들어오면 회사 화면으로 넘긴다 */
 const oldHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^(dilution|list|score)/.test(h)&&/^[\w.\-]+$/.test(h))location.replace(COMPANY(h.toUpperCase()))};oldHash();addEventListener('hashchange',oldHash);
+const UPD_URL='updated.json';   // 경고를 마지막으로 확인한 날 {"warnings":"2026-12-25"}. 경고를 다시 계산할 때마다 바뀐다.
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const comma=n=>Math.round(n).toLocaleString('ko-KR');
@@ -528,6 +529,8 @@ fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   ROWS=j.rows.map(r=>Object.fromEntries(j.cols.map((c,i)=>[c,r[i]])));
   drawList();if($('q').value.trim())search();
 }).catch(()=>{failed=true;drawList()});
+/* 경고를 마지막으로 확인한 날을 맨 아래에 적는다. 파일이 없거나 날짜 모양이 아니면 아무것도 적지 않는다. */
+fetch(UPD_URL).then(r=>r.ok?r.json():null).then(j=>{const d=j&&String(j.warnings||'');if(d&&/^\d{4}-\d\d-\d\d/.test(d))$('upd').textContent=` 경고는 ${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일에 계산했어요.`}).catch(()=>{});
 </script>
 <script>/*dx:start*/
 /* 주주가치 희석 그림 설명창. 혼자 도는 부품: 이 파일 하나를 <script>로 넣으면 끝.
