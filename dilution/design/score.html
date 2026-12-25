@@ -7,10 +7,11 @@
 <title>희석주의보 시안 · 경고 성적</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* 희석주의보 본디자인 시안: 경고 성적 화면. 짜임은 "실제로 희석된 보고서 100건"을 놓고 맞힌 것, 놓친 것, 틀린 예측 세 영역으로 보여 주는 한 장 그림으로 정해졌고, 아래 단추로 기호와 색이 다른 세 가지를 넘겨 본다.
+/* 희석주의보 본디자인 시안: 경고 성적 화면.
+   "실제로 희석된 보고서 100건" 상자와 "주가 희석을 예측한 보고서" 상자가 겹치는 한 장 그림. 겹친 곳이 맞힌 예측이다.
    지금 서비스(dilution/index.html)는 건드리지 않는다. 성적 숫자는 아래 SCORE 한 곳에만 둔다.
    말은 짝을 맞춘다: 우리가 경고한 쪽 = "주가 희석을 예측한 보고서", 결과 쪽 = "실제로 희석된 보고서".
-   색은 주제마다 하나: 실제로 희석됨 = 자주, 틀린 경고 = 빨강, 머리띠와 링크 = 보라. 색을 못 봐도 모양(O, X, 점)으로 구별된다. (/color-rules.md) */
+   색은 주제마다 하나: 실제로 희석됨 = 자주, 경고(예측) = 빨강, 머리띠와 링크 = 보라. (/color-rules.md) */
 :root{
   color-scheme:light;
   --bg:#f0eef8;--card:#ffffff;--soft:#f3f1fa;--ink:#17132b;--dim:#5e5975;--faint:#8b86a3;--line:#e3dff0;
@@ -58,22 +59,18 @@ main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);
 .term{display:inline-block;margin-top:10px;border-radius:99px;padding:4px 9px;background:var(--soft);font:600 12.5px/1.3 var(--f);color:var(--dim)}
 .cap{margin-top:8px;font:500 14px/1.55 var(--f);color:var(--dim)}
 .cap b{color:var(--ink);font-weight:800}
-/* 기호: O 예측이 맞음, X 예측이 틀림, 점 = 예측 못 한 희석. 색은 자주 = 실제로 희석됨, 빨강 = 틀린 경고 */
-.g-o{fill:none;stroke:var(--eq);stroke-width:1.8}
-.g-x{fill:none;stroke:var(--hot);stroke-width:1.8;stroke-linecap:round}
-.g-m{fill:var(--eq)}
-.g-n{fill:var(--off)}
-.t-h{fill:var(--eq)}.t-h2{fill:none;stroke:var(--card);stroke-width:1.5}
+/* 칸: 자주 = 실제로 희석됨(진한 칸은 맞힌 것, 옅은 칸은 놓친 것), 붉은 칸 = 틀린 예측. 색을 못 봐도 O, X, 빈 칸으로 구별된다 */
+.t-h{fill:var(--eq)}.t-h2{fill:none;stroke:var(--card);stroke-width:1.4}
 .t-m{fill:color-mix(in srgb,var(--eq) 30%,transparent)}
-.t-f{fill:color-mix(in srgb,var(--hot) 16%,transparent)}.t-f2{fill:none;stroke:var(--hot);stroke-width:1.5;stroke-linecap:round}
+.t-f{fill:color-mix(in srgb,var(--hot) 16%,transparent)}.t-f2{fill:none;stroke:var(--hot);stroke-width:1.4;stroke-linecap:round}
 .fig{margin-top:18px;min-width:230px}
 .fig svg{display:block;width:100%;height:auto}
 .lab{font:700 13px/1.35 var(--f);white-space:nowrap}
 .lab b{font-weight:800}
-.lab.up{border-bottom:3px solid var(--eq);padding-bottom:5px;margin-bottom:6px}
-.lab.dn{margin-top:6px;text-align:right}
-.lab.dn i{display:block;height:3px;margin-bottom:5px;background:var(--ink)}
-.fig.box .lab.dn i{display:none}
+.lab.up{margin-bottom:4px;color:var(--eq)}
+.lab.dn{margin-top:4px;text-align:right;color:var(--hot)}
+.b-d{fill:color-mix(in srgb,var(--eq) 7%,transparent);stroke:var(--eq);stroke-width:1}
+.b-w{fill:none;stroke:var(--hot);stroke-width:1;stroke-linejoin:round}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font:600 13.5px/1.4 var(--f);color:var(--dim)}
 .key li{display:flex;align-items:center;gap:6px}
 .key svg{flex:none;width:18px;height:18px}
@@ -87,22 +84,9 @@ main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);
 .why{margin-top:16px;border-radius:14px;padding:12px 14px;background:var(--soft);font:500 14px/1.55 var(--f);color:var(--dim)}
 .cap.of{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:12px}
 .cap.of svg{width:17px;height:17px}
-/* 2번: 겹친 두 상자. 기호는 글자색, 상자 색이 묶음을 말한다 */
-.v2 .g-o,.v2 .g-x{stroke:var(--ink)}.v2 .g-m{fill:var(--ink)}
-.b-d{fill:color-mix(in srgb,var(--eq) 16%,transparent);stroke:var(--eq);stroke-width:2}
-.b-w{fill:none;stroke:var(--hot);stroke-width:2}
-.fig.box .lab.up{border:0;padding:0;color:var(--eq)}
-.fig.box .lab.dn{color:var(--hot)}
 .how{padding:4px 4px 0;font:500 13.5px/1.55 var(--f);color:var(--dim)}
 
-footer{padding:26px 0 150px;font:500 13px/1.6 var(--f);color:var(--faint)}
-
-.pick{position:fixed;z-index:20;left:6px;right:6px;bottom:12px;margin-inline:auto;width:fit-content;display:flex;gap:1px;border-radius:99px;background:rgba(23,19,43,.95);padding:5px;color:#fff;box-shadow:0 10px 30px rgba(10,5,40,.4)}
-.pick button{flex:none;display:flex;gap:6px;align-items:center;border:0;border-radius:99px;background:none;padding:11px 14px;color:#fff;white-space:nowrap}
-.pick b{font:800 14px/1 var(--f)}
-.pick i{display:none;font:600 13px/1 var(--f);font-style:normal}
-.pick [aria-pressed="true"]{background:#fff;color:#17132b}
-.pick [aria-pressed="true"] i{display:inline}
+footer{padding:26px 0 60px;font:500 13px/1.6 var(--f);color:var(--faint)}
 
 @media (min-width:860px){
   .brand{font-size:30px}
@@ -110,7 +94,6 @@ footer{padding:26px 0 150px;font:500 13px/1.6 var(--f);color:var(--faint)}
   .top .sub{font-size:17px}
   .card{padding:30px 28px}
   .card>h3{font-size:21px}
-  .pick i{display:inline;opacity:.75}
   .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 }
 </style>
@@ -124,7 +107,6 @@ footer{padding:26px 0 150px;font:500 13px/1.6 var(--f);color:var(--faint)}
 </div></header>
 <main><div class="w stack" id="app"></div></main>
 <footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</div></footer>
-<div class="pick" id="pick" role="group" aria-label="시안 고르기"></div>
 
 <script>
 /* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다.
@@ -134,9 +116,7 @@ const SCORE={
   6:{t:'6개월',N:9740,C:1296,W:604,H:386,P:1393,first:1,big:4},
   12:{t:'1년',tag:'아직 확인 중',N:7361,C:1081,W:946,H:724,P:1825,first:7,big:9}
 };
-const VAR=[['1','1','O·X 기호'],['2','2','겹친 두 상자'],['3','3','칸 채우기']];
 const qs=new URLSearchParams(location.search);
-let V=qs.get('v')||'1'; if(!VAR.some(x=>x[0]===V))V='1';
 let TERM=qs.get('t')==='12'?12:6;
 
 const cm=n=>Math.round(n).toLocaleString('en-US');
@@ -146,29 +126,43 @@ function calc(s){
   return {...s,ok,k:{h,miss:100-h,fal,w:h+fal}};
 }
 
-/* 기호는 10×10 칸에 그린다. 안마다 한 벌: h 예측이 맞음, f 예측이 틀림, m 예측 못 한 희석, n 둘 다 없음 */
-const LINE={h:'<circle class="g-o" cx="5" cy="5" r="3.1"/>',f:'<path class="g-x" d="M2.3 2.3 7.7 7.7M7.7 2.3 2.3 7.7"/>',m:'<circle class="g-m" cx="5" cy="5" r="1.9"/>',n:'<circle class="g-n" cx="5" cy="5" r="1"/>'};
-const TILE={h:'<rect class="t-h" x=".6" y=".6" width="8.8" height="8.8" rx="2"/><circle class="t-h2" cx="5" cy="5" r="2.2"/>',f:'<rect class="t-f" x=".6" y=".6" width="8.8" height="8.8" rx="2"/><path class="t-f2" d="M3 3 7 7M7 3 3 7"/>',m:'<rect class="t-m" x=".6" y=".6" width="8.8" height="8.8" rx="2"/>',n:''};
-const SET=()=>V==='3'?TILE:LINE;
-const at=(c,x,y)=>`<g transform="translate(${x*10} ${y*10})">${SET()[c]}</g>`;
-const ico=c=>`<svg viewBox="0 0 10 10" aria-hidden="true">${SET()[c]}</svg>`;
+/* 칸 하나는 10×10. h 맞힌 예측(진한 칸에 O), f 틀린 예측(옅은 붉은 칸에 X), m 놓친 희석(옅은 칸) */
+const TILE={h:'<rect class="t-h" x="1" y="1" width="8" height="8" rx="1.8"/><circle class="t-h2" cx="5" cy="5" r="2"/>',f:'<rect class="t-f" x="1" y="1" width="8" height="8" rx="1.8"/><path class="t-f2" d="M3.3 3.3 6.7 6.7M6.7 3.3 3.3 6.7"/>',m:'<rect class="t-m" x="1" y="1" width="8" height="8" rx="1.8"/>'};
+const at=(c,x,y)=>`<g transform="translate(${x} ${y*10})">${TILE[c]}</g>`;
+const ico=c=>`<svg viewBox="0 0 10 10" aria-hidden="true">${TILE[c]}</svg>`;
 
-/* 세 영역 그림: 놓친 것 | 맞힌 것 | 틀린 것. 앞의 둘이 실제로 희석된 보고서, 뒤의 둘이 희석을 예측한 보고서. 겹치는 가운데가 맞힌 예측.
-   1·3번은 위아래 줄로, 2번은 겹친 두 상자로 묶는다 */
+/* 겹친 두 상자. 칸 묶음 셋(놓친 것, 맞힌 것, 틀린 것)을 차례로 놓고,
+   앞의 둘을 "실제로 희석된 보고서" 상자로, 뒤의 둘을 "주가 희석을 예측한 보고서" 상자로 두른다. 겹치는 곳에는 맞힌 칸만 들어간다.
+   폰에서는 위에서 아래로(한 줄에 10칸), 넓은 화면에서는 왼쪽에서 오른쪽으로 놓는다.
+   두 테두리는 칸 묶음의 자리에서 셈하므로 숫자가 바뀌어도 어긋나지 않는다. 단위는 칸 하나가 10. */
 function fig(k,W){
-  const n=[['m',k.miss],['h',k.h],['f',k.fal]],GAP=1,box=V==='2',P=box?.6:0;
-  let R=6,S=0;
-  for(let r=6;r<=12;r++){const cols=n.reduce((a,x)=>a+Math.ceil(x[1]/r),0)+2*GAP+2*P,sz=Math.min(22,W/cols);if(sz>S+.01){S=sz;R=r}}
-  let x=P,g='';const e=[];
-  n.forEach(([c,cnt],bi)=>{const cols=Math.ceil(cnt/R);for(let i=0;i<cnt;i++)g+=at(c,x+Math.floor(i/R),i%R+P);e.push([x,x+cols]);x+=cols+(bi<2?GAP:0)});
-  const T=x+P,H=R+2*P,pc=v=>(100*v/T).toFixed(2)+'%';
-  const boxes=box?`<rect class="b-d" x="${(e[0][0]-.45)*10}" y="1.5" width="${(e[1][1]-e[0][0]+.9)*10}" height="${H*10-9}" rx="9"/><rect class="b-w" x="${(e[1][0]-.45)*10}" y="7.5" width="${(e[2][1]-e[1][0]+.9)*10}" height="${H*10-9}" rx="9"/>`:'';
-  return `<div class="fig${box?' box':''}" style="max-width:${Math.round(T*S)}px" role="img" aria-label="실제로 희석된 보고서 100건 중 미리 맞힌 것 ${k.h}건, 놓친 것 ${k.miss}건. 주가 희석을 예측한 보고서 ${k.w}건 중 틀린 것 ${k.fal}건">
-<div class="lab up" style="width:${pc(e[1][1]+P)}">실제로 희석된 보고서</div>
-<svg viewBox="0 0 ${T*10} ${H*10+(box?0:0)}">${boxes}${g}</svg>
-<div class="lab dn"><i style="margin-left:${pc(e[1][0]-P)}"></i>주가 희석을 예측한 보고서 <b class="num">${k.w}건</b></div></div>`;
+  const GAP=13,PAD=4,D=5,M=1.5;   // GAP 묶음 사이 틈, PAD 테두리가 칸에서 떨어진 거리, D 두 상자를 엇갈리게 한 거리, M 선 두께 몫의 바깥 여백
+  const blocks=[['m',k.miss],['h',k.h],['f',k.fal]],tall=W<560,edge=PAD+D+M;
+  let R=10;
+  if(!tall){   // 넓은 화면: 칸이 충분히 크면서 덜 찬 자리가 가장 적은 줄 수
+    let best=-1e9;
+    for(let r=4;r<=10;r++){
+      const n=blocks.map(b=>Math.ceil(b[1]/r)),len=n.reduce((a,c)=>a+c*10,0)+2*GAP+2*(PAD+M),sz=Math.min(24,W/len*10);
+      const sc=(sz<16?sz-100:sz)-blocks.reduce((a,b,i)=>a+(n[i]*r-b[1])*(i===1?1.2:.3),0);
+      if(sc>best){best=sc;R=r}
+    }
+  }
+  /* u = 묶음을 늘어놓는 방향, v = 그와 엇갈린 방향(칸 R개) */
+  let u=PAD+M,g='';const e=[];
+  const xy=(a,b)=>tall?[b,a]:[a,b];
+  blocks.forEach(([c,n],bi)=>{
+    const len=Math.ceil(n/R);
+    for(let i=0;i<n;i++){const j=Math.floor(i/R),[x,y]=xy(u+(bi?j:len-1-j)*10,i%R*10);g+=`<g transform="translate(${x} ${y})">${TILE[c]}</g>`}   // 놓친 묶음은 덜 찬 줄이 바깥에 오게 거꾸로 채운다
+    e.push([u,u+len*10]);u+=len*10+GAP;
+  });
+  const U=e[2][1]+PAD+M,V=R*10+2*edge,[Wd,Hd]=xy(U,V),[vx,vy]=xy(0,-edge),S=Math.min(2.4,W/Wd);
+  const box=(cls,u0,u1,v0,v1)=>{const [x,y]=xy(u0-PAD,v0),[w,h]=xy(u1-u0+2*PAD,v1-v0);return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`};
+  return `<div class="fig" style="max-width:${Math.round(Wd*S)}px" role="img" aria-label="실제로 희석된 보고서 100건 중 미리 맞힌 것 ${k.h}건, 놓친 것 ${k.miss}건. 주가 희석을 예측한 보고서 ${k.w}건 중 틀린 것 ${k.fal}건">
+<div class="lab up">실제로 희석된 보고서</div>
+<svg viewBox="${vx} ${vy} ${Wd} ${Hd}">${box('b-d',e[0][0],e[1][1],-PAD-D,R*10+PAD)}${g}${box('b-w',e[1][0],e[2][1],-PAD,R*10+PAD+D)}</svg>
+<div class="lab dn">주가 희석을 예측한 보고서 <b class="num">${k.w}건</b></div></div>`;
 }
-const strip=(n,label)=>{let g='';for(let i=0;i<100;i++)g+=at(i<n?'h':'m',i%25,Math.floor(i/25));return `<svg viewBox="0 0 250 40" role="img" aria-label="${label}">${g}</svg>`};
+const strip=(n,label)=>{let g='';for(let i=0;i<100;i++)g+=at(i<n?'h':'m',i%25*10,Math.floor(i/25));return `<svg viewBox="0 0 250 40" role="img" aria-label="${label}">${g}</svg>`};
 
 function missCard(s){
   const row=(n,name,sub)=>`<li><b>${name}</b>${sub?`<small>${sub}</small>`:''}<p>실제로 희석된 100번 중 <strong class="num">${n}번</strong>만 미리 맞혔어요</p>${strip(n,`${name}: 실제로 희석된 보고서 100건 중 ${n}건만 예측함`)}</li>`;
@@ -194,16 +188,13 @@ function render(){
   const s=calc(SCORE[TERM]),app=document.getElementById('app');
   document.getElementById('seg').innerHTML=[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===TERM}">${SCORE[t].t} 경고${SCORE[t].tag?`<small>${SCORE[t].tag}</small>`:''}</button>`).join('');
   const pad=innerWidth>=860?56:40;
-  app.className='w stack v'+V;app.innerHTML=page(s,app.clientWidth-pad);
-  document.getElementById('pick').innerHTML=VAR.map(([k,l,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===V}"><b>${l}</b><i>${n}</i></button>`).join('');
+  app.innerHTML=page(s,app.clientWidth-pad);
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-t],[data-v]');if(!b)return;
-  const y=scrollY;
-  if(b.dataset.t){TERM=+b.dataset.t}else{V=b.dataset.v}
-  history.replaceState(null,'',`?v=${V}&t=${TERM}`);render();scrollTo(0,y);
+  const b=e.target.closest('[data-t]');if(!b)return;
+  const y=scrollY;TERM=+b.dataset.t;history.replaceState(null,'',`?t=${TERM}`);render();scrollTo(0,y);
 });
-/* 검사: 주소 끝에 &check 를 붙이면 모든 안 × 두 기간 화면에서 같은 숫자가 두 번 나오는 곳을 찾아 적는다.
+/* 검사: 주소 끝에 &check 를 붙이면 두 기간 화면에서 같은 숫자가 두 번 나오는 곳을 찾아 적는다.
    "100번 중", "100건 중"처럼 기준이 되는 수는 뺀다. */
 function dupes(){
   const parts=[];document.querySelectorAll('.top,#app').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)parts.push(n.nodeValue)});
@@ -212,9 +203,9 @@ function dupes(){
   return Object.keys(c).filter(t=>c[t]>1);
 }
 function selfCheck(){
-  const keep=[V,TERM],bad=[];let n=0;
-  for(const [v] of VAR)for(const t of [6,12]){V=v;TERM=t;render();n++;const x=dupes();if(x.length)bad.push(`${v}번 · ${SCORE[t].t}: ${x.join(', ')}`)}
-  [V,TERM]=keep;render();
+  const keep=TERM,bad=[];let n=0;
+  for(const t of [6,12]){TERM=t;render();n++;const x=dupes();if(x.length)bad.push(`${SCORE[t].t}: ${x.join(', ')}`)}
+  TERM=keep;render();
   const el=document.createElement('pre');el.id='check';el.style.cssText='margin:0;padding:14px 20px;background:#17132b;color:#fff;font:600 13px/1.6 var(--f);white-space:pre-wrap';
   el.textContent=bad.length?`겹치는 숫자가 있는 화면 ${bad.length}곳 (모두 ${n}곳 확인)\n${bad.join('\n')}`:`겹치는 숫자 없음 (화면 ${n}곳 확인)`;
   document.body.prepend(el);
