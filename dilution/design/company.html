@@ -7,7 +7,7 @@
 <title>희석주의보 시안 · 회사 화면</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* 희석주의보 본디자인 시안: 회사 화면 네 가지 안(A+B 섞은 안, A, B, D). 아래 단추로 예시 회사와 안을 넘겨 본다.
+/* 희석주의보 본디자인 시안: 회사 화면. 아래 단추로 예시 회사와, 한마디를 어디에 둘지 견주는 세 가지 안을 넘겨 본다.
    지금 서비스(dilution/index.html)는 건드리지 않는다. 점수는 넣지 않고 공시에 나온 사실만 쓴다.
    색: 보라 = 머리띠와 링크, 붉은색 = 경고 표시에만, 자주 = 새로 늘어난 주식, 옅은 초록 = 가진 현금, 글자색 = 쓴 돈. (/color-rules.md) */
 :root{
@@ -178,8 +178,12 @@ body.hero .tile b{font-size:22px}
 body.hero .card{padding:24px 20px}
 body.hero .sec>h3{font:800 19px/1.3 var(--f);letter-spacing:-.02em;color:var(--ink)}
 body.hero .sec>.lead{margin-top:8px;font-size:21px}
-body.hero .sec>h3 em{font-style:normal;white-space:nowrap;color:var(--eq)}
-body.hero .sec>h3 em.k{color:inherit;box-shadow:inset 0 -.36em color-mix(in srgb,var(--have) 70%,transparent)}
+body.hero .sec>h3 em{font-style:normal;white-space:nowrap;box-shadow:inset 0 -.38em color-mix(in srgb,var(--eq) 48%,transparent)}
+body.hero .sec>h3 em.k{box-shadow:inset 0 -.38em color-mix(in srgb,var(--have) 80%,transparent)}
+body[data-v="3"] .sec>h3 em{box-shadow:none}
+body.hero .story{margin-top:14px;font:700 17px/1.6 var(--f);letter-spacing:-.2px;color:#fff}
+body.hero .story em{font-style:normal;white-space:nowrap;box-shadow:inset 0 -.38em rgba(216,115,174,.92)}
+body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 
 /* ── B: 이야기 ── */
 body[data-v="b"] .w.nar{max-width:720px}
@@ -231,6 +235,7 @@ body[data-v="b"] .lead{margin-top:12px;font-size:20px}
   body.hero .tile{padding:22px 24px 20px}
   body.hero .tile b{font-size:32px}
   body.hero .sec>h3{font-size:21px}
+  body.hero .story{font-size:21px;margin-top:18px}
   body.hero .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
   body[data-v="b"] .story{font-size:38px;letter-spacing:-1px;margin-top:22px}
   body[data-v="b"] .lead{font-size:22px}
@@ -241,7 +246,7 @@ body[data-v="b"] .lead{margin-top:12px;font-size:20px}
 }
 </style>
 </head>
-<body data-v="m" class="hero">
+<body data-v="2" class="hero">
 <header class="top" id="top"></header>
 <main id="app"></main>
 <footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지). <a href="home.html?v=a#score">경고 성적 보기 ›</a></div></footer>
@@ -259,7 +264,9 @@ CO.IONQ={k:'IONQ',t:'IONQ',n:'IonQ',none:1};
 const NAME={WKSP:'Worksport',EXOZ:'eXoZymes',PLUG:'Plug Power',IONQ:'IonQ'};
 const SECTOR=['바이오·제약','의료기기','소프트웨어','전자·반도체','에너지·광업','소비재·유통','금융·부동산','산업재·운송'];
 const EX=[['WKSP','자료 많음'],['EXOZ','자료 적음'],['PLUG','경고 없음'],['IONQ','점수 없음']];
-const VAR=[['m','A+B','한마디가 상자 제목'],['a','A','숫자 칸이 위에'],['b','B','이야기'],['d','D','탭']];
+/* 단추에는 한마디 자리 비교 세 가지만 둔다. 앞서 본 A, B, D는 주소(?v=a 등)로만 열린다. */
+const VAR=[['1','1','맨 위에 작게'],['2','2','상자 제목 + 밑줄'],['3','3','상자 제목만'],['a','A','숫자 칸이 위에'],['b','B','이야기'],['d','D','탭']];
+const SHOWN=['1','2','3'];
 const KIND={
   sale:{n:'새 주식 판매'},
   pp:{n:'사모로 주식 발행'},
@@ -272,7 +279,7 @@ const FIN=['sale','pp','reg'];
 const MINPTS=4;
 
 const qs=new URLSearchParams(location.search);
-let V=(qs.get('v')||'m').toLowerCase(); if(!VAR.some(x=>x[0]===V))V='m';
+let V=(qs.get('v')||'2').toLowerCase(); if(V==='m')V='2'; if(!VAR.some(x=>x[0]===V))V='2';
 let C=(qs.get('c')||'WKSP').toUpperCase(); if(!CO[C])C='WKSP';
 let more=false,tab='sum';
 
@@ -445,11 +452,20 @@ function cashSVG(c,W){
   if(dn>0&&!used.includes(usd(dn)))s+=lab(id,z+dn/(up+dn)*h+16,'−'+usd(dn),'vl');
   return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 말 현금과 그 분기 영업에 쓴 돈 막대 그림. 최근 분기 말 현금 ${usd(L[1])}">${s}${yearTicks(ticks,W,H)}</svg>`;
 }
-/* ── 네 가지 짜임 ── */
+/* ── 짜임 ── */
+/* 그 회사만의 한마디를 어디에 둘지 견줘 보는 세 가지. 자리와 밑줄만 다르고 나머지는 같다.
+   1 = 맨 위에 작게(밑줄), 2 = 해당 상자의 제목(밑줄), 3 = 해당 상자의 제목(밑줄 없음).
+   밑줄 색은 그 상자 그림의 색. 할 말이 없는 상자는 짧은 이름만 둔다. */
+function mix(c,mode){
+  const y=said(c),n=c.fin12.length,up=mode===1;
+  const hs=!up&&y.sh?`${c.yrs}년 사이 주식 수가 <em>${c.multTxt}</em>${c.mult>=2?'가 됐어요':' 늘었어요'}`:'주식 수 흐름';
+  const hc=!up&&y.cash?`남은 현금은 지금 속도로 쓰면 <em class="k">${c.moTxt}</em>이에요`:'현금 흐름';
+  const he=n?`최근 1년에 주식 발행 서류를 <em>${n}건</em> 냈어요`:'최근 1년에 낸 주식 발행 서류가 없어요';
+  return {top:`<div class="w">${bar()}<div class="heroco"><div>${idn(c)}${up?story(c):''}</div><div>${warn(c)}${trust(c)}</div></div></div>`,
+    main:`<div class="w"><div class="stack"><div class="g2 stack">${secShares(c,{nolead:1,h:hs})}${secCash(c,{nolead:1,h:hc})}</div>${secEv(c,{nolead:1,h:he})}${secFlags(c)}</div></div>`};
+}
 const PAGE={
-  /* 그 회사만의 한마디를 맨 위가 아니라 해당 상자의 제목으로 단다. 할 말이 없는 상자는 짧은 이름만 둔다. */
-  m:c=>{const y=said(c),n=c.fin12.length;return {top:`<div class="w">${bar()}<div class="heroco">${idn(c)}<div>${warn(c)}${trust(c)}</div></div></div>`,
-    main:`<div class="w"><div class="stack"><div class="g2 stack">${secShares(c,{nolead:1,h:y.sh?`${c.yrs}년 사이 주식 수가 <em>${c.multTxt}</em>${c.mult>=2?'가 됐어요':' 늘었어요'}`:'주식 수 흐름'})}${secCash(c,{nolead:1,h:y.cash?`남은 현금은 지금 속도로 쓰면 <em class="k">${c.moTxt}</em>이에요`:'현금 흐름'})}</div>${secEv(c,{nolead:1,h:n?`최근 1년에 주식 발행 서류를 <em>${n}건</em> 냈어요`:'최근 1년에 낸 주식 발행 서류가 없어요'})}${secFlags(c)}</div></div>`}},
+  1:c=>mix(c,1),2:c=>mix(c,2),3:c=>mix(c,3),
   a:c=>({top:`<div class="w">${bar()}<div class="heroco">${idn(c)}<div>${warn(c)}${trust(c)}</div></div></div>`,
     main:`<div class="w">${tiles(c)}<div class="stack"><div class="g2 stack">${secShares(c,{nolead:1,h:'주식 수 흐름'})}${secCash(c,{nolead:1,h:'현금 흐름'})}</div>${secEv(c,{nolead:1})}${secFlags(c)}</div></div>`}),
   b:c=>({top:`<div class="w">${bar()}</div>`,
@@ -476,10 +492,10 @@ function paint(){
 function render(keep){
   const c=CO[C],p=c.none?nonePage(c):PAGE[V](c),y=scrollY;
   document.body.dataset.v=c.none?'x':V;
-  document.body.classList.toggle('hero',!c.none&&(V==='a'||V==='m'));
+  document.body.classList.toggle('hero',!c.none&&V!=='b'&&V!=='d');
   document.getElementById('top').innerHTML=p.top;
   document.getElementById('app').innerHTML=p.main;
-  document.getElementById('pick').innerHTML=`<div>${EX.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}"><b>${k}</b><i>${n}</i></button>`).join('')}</div><div>${VAR.map(([k,l,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===V}"><b>${l}</b><i>${n}</i></button>`).join('')}</div>`;
+  document.getElementById('pick').innerHTML=`<div>${EX.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}"><b>${k}</b><i>${n}</i></button>`).join('')}</div><div>${VAR.filter(x=>SHOWN.includes(x[0])).map(([k,l,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===V}"><b>${l}</b><i>${n}</i></button>`).join('')}</div>`;
   document.title=`희석주의보 시안 · ${NAME[C]} (${VAR.find(x=>x[0]===V)[1]}안)`;
   paint();
   scrollTo(0,keep?y:0);
