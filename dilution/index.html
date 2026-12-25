@@ -351,7 +351,7 @@ function topTable(skip){
 }
 const chip=on=>on?'<span class="chip on">경고</span>':'<span class="chip">없음</span>';
 // 내 몫 4분의 1이, 주식 수가 두 배가 되면 8분의 1이 되는 그림
-const PEEK=`<button type="button" class="peek" data-dx="what"><svg viewBox="0 0 176 72" aria-hidden="true"><circle class="t" cx="36" cy="36" r="34"/><path class="m" d="M36 36V2A34 34 0 0 1 70 36Z"/><path d="M80 36h14m-6-6 6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t" d="M140 36 164.04 11.96A34 34 0 0 1 140 70Z"/><path class="nw" d="M140 36V70A34 34 0 0 1 140 2Z"/><path class="m" d="M140 36V2A34 34 0 0 1 164.04 11.96Z"/></svg><span><small>새 주식이 나오면 내 몫은?</small><b>주주가치 희석 유형 그림으로 이해하기</b></span></button>`;
+const PEEK=`<button type="button" class="peek" data-dx="what"><svg viewBox="0 0 176 72" aria-hidden="true"><circle class="t" cx="36" cy="36" r="34"/><path class="m" d="M36 36V2A34 34 0 0 1 70 36Z"/><path d="M80 36h14m-6-6 6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t" d="M140 36 164.04 11.96A34 34 0 0 1 140 70Z"/><path class="nw" d="M140 36V70A34 34 0 0 1 140 2Z"/><path class="m" d="M140 36V2A34 34 0 0 1 164.04 11.96Z"/></svg><span><small>새 주식이 나오면 내 지분은?</small><b>주주가치 희석 유형 그림으로 이해하기</b></span></button>`;
 function home(){
   $('hero').innerHTML=`<div class="one home"><div><h1>궁금한 회사의<br>주가 희석 위험을 찾아보세요</h1>
     <p>미국 상장사 ${comma(TOTAL)}곳</p></div>${PEEK}</div>`;
