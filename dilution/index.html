@@ -306,8 +306,6 @@ footer p{margin:6px 0;max-width:80ch}
 /* ───── 자료 ───── */
 const TOTAL=2352;           // 같은 날 점수를 매긴 회사 수
 const SECTORS=['바이오·제약','의료기기·의료서비스','소프트웨어·인터넷','전자·반도체','에너지·광업·유틸리티','소비재·유통·여가','금융·부동산','산업재·운송·기타'];
-const COLS=['k','t','n','s','c','f','e','a','p','cap','fl','liq','ocf','cx','debt','mo','n12','gc','no','s3','otc','fin','a6','a12','x','s6'];
-const toObj=r=>Object.fromEntries(COLS.map((c,i)=>[c,r[i]]));
 // 한국어 이름으로도 찾을 수 있게 (화면에는 안 보임)
 const ALIAS={WBTN:'웹툰 네이버웹툰'};
 const DATA_URL='scores.json';
@@ -347,7 +345,7 @@ function hero(o){
 }
 function topTable(skip){
   if(!ROWS)return loadErr?'<p>회사 목록을 불러오지 못했어요. 새로 고치면 다시 시도해요.</p>':'<p class="dim">회사 목록을 불러오는 중이에요.</p>';
-  const top=ROWS.filter(r=>r.a6&&!r.x&&r.t&&r.k!==skip).sort((a,b)=>b.s6-a.s6).slice(0,5);
+  const top=ROWS.filter(r=>r.a6&&!r.x&&r.t&&r.k!==skip).sort((a,b)=>b.cap-a.cap).slice(0,5);
   return `<div class="x"><table><thead><tr><th>티커</th><th>회사</th><th class="hide-s">섹터</th><th>6개월</th><th>1년</th></tr></thead><tbody>${top.map(r=>`<tr class="go" data-k="${esc(r.k)}"><td><a href="#${esc(r.k)}"><b>${esc(r.t)}</b></a></td><td>${esc(r.n)}</td><td class="hide-s">${SECTORS[r.s]}</td><td>${chip(r.a6)}</td><td>${chip(r.a12)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 const chip=on=>on?'<span class="chip on">경고</span>':'<span class="chip">없음</span>';
@@ -361,12 +359,12 @@ function home(){
 }
 
 function whyAuto(o){
-  const burn=o.ocf<0,need=Math.max(0,o.debt-o.liq-1.5*(o.ocf-Math.abs(o.cx)));
+  const burn=o.ocf<0,left=o.mo<1?'1개월 미만':`약 ${o.mo}개월`;
   const up=[],dn=[];
-  (burn?up:dn).push(burn?`<b>영업에서 현금이 나갔어요</b><span>최근 1년 영업 현금흐름이 -${usd(o.ocf)}예요.</span>`:`<b>영업에서 현금이 들어왔어요</b><span>최근 1년 영업 현금흐름이 +${usd(o.ocf)}예요.</span>`);
-  if(need>0)up.push(`<b>18개월 안에 돈이 모자라요</b><span>쓸 수 있는 현금 ${usd(o.liq)}, 1년 안에 갚을 빚 ${usd(o.debt)}. 지금처럼 쓰면 ${usd(need)}가 모자라요.${o.mo<36?` 약 ${Math.round(o.mo)}개월 버틸 수 있어요.`:''}</span>`);
-  else dn.push(`<b>18개월을 버틸 돈이 있어요</b><span>쓸 수 있는 현금 ${usd(o.liq)}, 1년 안에 갚을 빚 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 약 ${Math.round(o.mo)}개월 버텨요.`:' 지금처럼 써도 3년 넘게 버텨요.'}</span>`);
-  if(o.s3||o.n12)up.push(`<b>주식을 팔 준비가 돼 있어요</b><span>${[o.s3?'새 주식 등록 서류(S‑3)가 있어요.':'',o.n12?`지난 1년에 자금조달을 ${o.n12}번 했어요.`:''].filter(Boolean).join(' ')}</span>`);
+  (burn?up:dn).push(burn?`<b>영업에서 현금이 나갔어요</b><span>최근 1년 영업 현금흐름이 약 -${usd(o.ocf)}예요.</span>`:`<b>영업에서 현금이 들어왔어요</b><span>최근 1년 영업 현금흐름이 약 +${usd(o.ocf)}예요.</span>`);
+  if(o.short)up.push(`<b>18개월 안에 돈이 모자라요</b><span>쓸 수 있는 현금 약 ${usd(o.liq)}, 1년 안에 갚을 빚 약 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 ${left} 버틸 수 있어요.`:''}</span>`);
+  else dn.push(`<b>18개월을 버틸 돈이 있어요</b><span>쓸 수 있는 현금 약 ${usd(o.liq)}, 1년 안에 갚을 빚 약 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 ${left} 버텨요.`:' 지금처럼 써도 3년 넘게 버텨요.'}</span>`);
+  if(o.s3||o.n12)up.push(`<b>주식을 팔 준비가 돼 있어요</b><span>${[o.s3?'새 주식 등록 서류(S‑3)가 있어요.':'',o.n12?`지난 1년에 자금조달을 ${o.n12>1?'여러':'한'} 번 했어요.`:''].filter(Boolean).join(' ')}</span>`);
   else dn.push('<b>주식을 팔 준비를 해 두지 않았어요</b><span>최근 등록 서류나 자금조달 기록이 없어요.</span>');
   if(o.gc)up.push('<b>회사가 스스로 위험을 적었어요</b><span>보고서에 "계속 영업할 수 있을지 의심된다"는 문구가 있어요.</span>');
   if(o.no)up.push('<b>거래소 경고를 받았어요</b><span>상장 유지 기준에 못 미친다는 통지를 받았어요.</span>');
@@ -375,7 +373,7 @@ function whyAuto(o){
   return `<section class="card"><h2>공시에서 읽은 것</h2>
   ${fin}${o.otc?'<div class="alert">거래소에서 빠졌거나 장외에서 거래되는 회사예요.</div>':''}
   <div class="two"><div class="grp up"><h3><i class="sw h"></i>늘릴 수 있는 쪽</h3><ul>${li(up)}</ul></div><div class="grp"><h3><i class="sw"></i>덜어 주는 쪽</h3><ul>${li(dn)}</ul></div></div>
-  <p class="sm dim" style="margin-top:14px">회사 전체 값은 약 ${usd(o.cap)}, 시장에 풀린 주식의 값은 ${usd(o.fl)}예요.</p></section>`;
+  <p class="sm dim" style="margin-top:14px">회사 전체 값은 약 ${usd(o.cap)}예요.</p></section>`;
 }
 
 /* 경고 성적. 단위는 회사가 아니라 보고서. 두 기간의 숫자는 한 화면에 섞지 않는다.
@@ -469,7 +467,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#find'))close()});
 /* ───── 시작 ───── */
 render();
 if(DATA_URL)fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
-  ROWS=j.rows.map(toObj);BYKEY=new Map(ROWS.map(r=>[r.k.toUpperCase(),r]));render();
+  ROWS=j.rows.map(r=>Object.fromEntries(j.cols.map((c,i)=>[c,r[i]])));BYKEY=new Map(ROWS.map(r=>[r.k.toUpperCase(),r]));render();
 }).catch(()=>{loadErr=true;render()});
 else $('find').hidden=true;
 </script>

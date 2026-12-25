@@ -404,7 +404,7 @@ function listBody(o){
   const secs=o.filter==='chips'
     ?`<div class="schips" role="group" aria-label="업종 고르기"><button type="button" data-s="-1" aria-pressed="${sector<0}">전체 <span class="num">${all.length}</span></button>${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}">${s} <span class="num">${n}</span></button>`).join('')}</div>`
     :`<div class="secs" role="group" aria-label="업종 고르기">${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}"><span title="${s}">${SHORTSEC[i]}</span><b class="num">${n}<small>곳</small></b><i style="--v:${(100*n/max).toFixed(1)}%"></i></button>`).join('')}</div>`;
-  const list=all.filter(r=>sector<0||r.s===sector).sort((a,b)=>term===6?b.s6-a.s6:b.p-a.p);
+  const list=all.filter(r=>sector<0||r.s===sector).sort((a,b)=>b.cap-a.cap);
   const left=list.length-shown,xs=ROWS.filter(r=>r[TERM[term].f]&&r.t&&r.x).length;
   return def+secs+`<ul class="rows"><li class="rh" aria-hidden="true"><span>티커</span><span>회사</span><span>섹터</span><span class="cs">눈에 띄는 점</span><span>경고</span></li>${list.length?list.slice(0,shown).map(r=>`<li>${rowHtml(r,true)}</li>`).join(''):'<li><p class="empty">경고 없음</p></li>'}</ul>`
     +(left>0?`<button type="button" class="more" data-more>${comma(left)}곳 더 보기</button>`:'')
