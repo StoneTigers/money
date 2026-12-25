@@ -74,9 +74,6 @@ h1,h2,h3,p{margin:0}
 .tr b{color:var(--ink);font-weight:800}
 .tr i{font:700 14px/1.3 var(--f);font-style:normal;color:var(--acc);white-space:nowrap}
 .tr:hover i{text-decoration:underline}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:76px;flex:none}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--dot-off)}
-.dots i.y{background:var(--dot-on)}
 
 /* ── 본문 공통 ── */
 main{padding:22px 0 8px}
@@ -114,13 +111,13 @@ main{padding:22px 0 8px}
 /* 낸 서류 */
 .evs{margin:14px 0 0;padding:0;list-style:none}
 .evs .yr{padding:12px 0 4px;font:700 12.5px/1 var(--f);color:var(--faint)}
-.ev{display:grid;grid-template-columns:62px 14px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;border-top:1px solid var(--line);padding:6px 0}
+.ev{display:grid;grid-template-columns:62px 14px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border-top:1px solid var(--line);padding:6px 0}
 .evs .yr+.ev{border-top:0}
 .ev.cur{background:var(--soft);border-radius:12px;border-color:transparent;margin:0 -8px;padding:6px 8px}
 .ev.cur+.ev{border-color:transparent}
 .ev time{font:600 13.5px/1.2 var(--f);color:var(--dim)}
-.ev b{display:block;font:700 14.5px/1.3 var(--f)}
-.ev small{display:block;font:500 12.5px/1.35 var(--f);color:var(--dim)}
+.ev b{font:700 14.5px/1.3 var(--f)}
+.ev small{margin-left:7px;font:500 12.5px/1.35 var(--f);color:var(--faint)}
 .ev .lnk{display:flex;align-items:center;min-height:44px;padding-left:8px;font-size:13.5px}
 .mk{display:block;width:12px;height:12px;border-radius:50%;background:var(--eq)}
 .mk.pp{background:none;border:3px solid var(--eq)}
@@ -148,8 +145,6 @@ main{padding:22px 0 8px}
 .sp i{flex:1;min-height:2px;border-radius:2px 2px 0 0;background:var(--other)}
 .sp.eq i.up{background:var(--eq)}
 .sp.cash i{background:var(--have)}
-.sp.mks{align-items:center;gap:4px}
-.sp.mks .mk{flex:none;width:9px;height:9px;border-width:2px}
 
 /* 점수 없음 */
 .none{display:grid;gap:16px;justify-items:start;padding:28px 22px}
@@ -218,10 +213,6 @@ body[data-v="b"] .lead{margin-top:12px;font-size:20px}
 /* ── D: 탭 ── */
 .dash{display:grid;gap:14px}
 .side{display:grid;gap:16px;align-content:start}
-.side .trd{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px;background:var(--card);font:500 13.5px/1.45 var(--f);color:var(--dim)}
-.side .trd b{color:var(--ink);font-weight:800}
-.side .trd u{display:block;margin-top:4px;font:700 13.5px/1.3 var(--f);text-decoration:none;color:var(--acc)}
-.side .trd u::after{content:" ›"}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;margin:0 -20px;padding:8px 20px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;border:0;border-radius:99px;padding:11px 15px;background:none;font:700 15px/1 var(--f);color:var(--dim);white-space:nowrap}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
@@ -293,6 +284,8 @@ const KIND={
   split:{n:'주식 병합',d:''}
 };
 const FIN=['sale','pp','reg'];
+/* 자료가 이보다 적으면 그림을 그리지 않고 숫자만 둔다. 빈 칸을 다른 내용으로 채우지 않는다. */
+const MINPTS=4;
 
 const qs=new URLSearchParams(location.search);
 let V=(qs.get('v')||'a').toLowerCase(); if(!VAR.some(x=>x[0]===V))V='a';
@@ -344,20 +337,15 @@ function trust(c){
   const w=which(c); if(!w)return '';
   return `<a class="tr" href="${SCORE_PAGE}"><span>${SCORE[w].t} 경고는 지난 시험에서 100번 중 <b>${SCORE[w].ok}번</b> 맞았어요</span><i>경고 성적</i></a>`;
 }
-function trustDots(c){
-  const w=which(c); if(!w)return '';
-  return `<a class="trd" href="${SCORE_PAGE}"><span class="dots" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i${i<SCORE[w].ok?' class="y"':''}></i>`).join('')}</span><span>${SCORE[w].t} 경고는 지난 시험에서 100번 중 <b>${SCORE[w].ok}번</b> 맞았어요<u>경고 성적</u></span></a>`;
-}
-
 /* 주식 수 */
 function secShares(c,o={}){
   const a=c.sh[0],b=c.sh[c.sh.length-1];
   return `<section class="card sec" id="sh"><h3>${o.h||'주식 수'}</h3>
-<p class="lead">${c.yrs}년 사이 <em>${c.multTxt}</em>${c.multEnd}</p>
+${o.nolead?'':`<p class="lead">${c.yrs}년 사이 <em>${c.multTxt}</em>${c.multEnd}</p>`}
 <p class="cap num">${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}</p>
-<div class="ch" data-ch="sh"></div>
-<ul class="key"><li><i style="background:var(--other)"></i>처음 있던 주식</li><li><i style="background:var(--eq)"></i>새로 늘어난 주식</li></ul>
-<p class="keep"><span>${c.yrs}년 전 지분이 10%였다면 지금은 <b class="num">약 ${c.keep.toFixed(1)}%</b></span></p>
+${c.sh.length>=MINPTS?`<div class="ch" data-ch="sh"></div>
+<ul class="key"><li><i style="background:var(--other)"></i>처음 있던 주식</li><li><i style="background:var(--eq)"></i>새로 늘어난 주식</li></ul>`:''}
+${c.mult>=2?`<p class="keep"><span>${c.yrs}년 전 지분이 10%였다면 지금은 <b class="num">약 ${c.keep.toFixed(1)}%</b></span></p>`:''}
 ${c.split?`<p class="note">${ym(c.split[0])} 주식 병합(${c.split[2]})을 반영해 맞춘 숫자예요.</p>`:''}</section>`;
 }
 /* 현금 */
@@ -374,17 +362,16 @@ function led(c){
 }
 function secCash(c,o={}){
   return `<section class="card sec" id="cash"><h3>${o.h||'현금'}</h3>
-<p class="lead">지금 쓰는 속도로 <em class="k">${c.moTxt}</em></p>
-<p class="cap num">최근 분기 말 현금 ${usd(c.q[c.q.length-1][1])} · 그 분기 영업에 쓴 돈 ${usd(c.q[c.q.length-1][2])}</p>
-<div class="ch" data-ch="cash"></div>
-<ul class="key"><li><i style="background:var(--have)"></i>분기 말에 가진 현금</li><li><i style="background:var(--ink)"></i>그 분기 영업에 쓴 돈</li></ul>
+${o.nolead?'':`<p class="lead">지금 쓰는 속도로 <em class="k">${c.moTxt}</em></p>`}
+${c.q.length>=MINPTS?`<div class="ch" data-ch="cash"></div>
+<ul class="key"><li><i style="background:var(--have)"></i>분기 말에 가진 현금</li><li><i style="background:var(--ink)"></i>그 분기 영업에 쓴 돈</li></ul>`:''}
 ${led(c)}</section>`;
 }
 /* 낸 서류 */
 const mk=k=>`<i class="mk ${k}"></i>`;
 function evRow(c,e,i,o={}){
   const k=KIND[e[1]],form=e[1]==='split'?e[2]:e[2];
-  return `<li class="ev${o.cur===i?' cur':''}" data-i="${i}"><time class="num" datetime="${e[0]}">${md(e[0])}</time>${mk(e[1])}<span><b>${k.n}${e[1]==='split'?` ${e[2]}`:''}</b><small>${e[1]==='split'?'':`${k.d} · ${form}`}</small></span><a class="lnk" href="${doc(c,e[3])}" target="_blank" rel="noopener" aria-label="${ymd(e[0])} ${k.n} 원문">원문</a></li>`;
+  return `<li class="ev${o.cur===i?' cur':''}" data-i="${i}"><time class="num" datetime="${e[0]}">${md(e[0])}</time>${mk(e[1])}<span><b>${k.n}${e[1]==='split'?` ${e[2]}`:''}</b>${e[1]==='split'?'':`<small>${form}</small>`}</span><a class="lnk" href="${doc(c,e[3])}" target="_blank" rel="noopener" aria-label="${ymd(e[0])} ${k.n} 원문">원문</a></li>`;
 }
 function evList(c,o={}){
   const n=o.n||5,all=c.ev,show=more||o.all?all:all.slice(0,n);
@@ -403,7 +390,7 @@ function evLead(c){
 function secEv(c,o={}){
   const n=c.fin12.length,last=c.fin[0];
   return `<section class="card sec" id="ev"><h3>${o.h||'낸 서류'}</h3>
-<p class="lead">${evLead(c)}</p>
+${o.nolead&&n?'':`<p class="lead">${evLead(c)}</p>`}
 ${n?'':`<p class="cap">마지막은 ${ymd(last[0])}의 ${KIND[last[1]].n}. 아래는 ${c.ev[c.ev.length-1][0].slice(0,4)}년부터 낸 서류예요.</p>`}
 ${counts(c,n?c.ev.filter(e=>e[0]>=c.fin12[n-1][0]):c.ev)}
 ${evList(c,{n:o.n||(n?Math.min(6,Math.max(4,n)):3)})}</section>`;
@@ -412,17 +399,18 @@ ${evList(c,{n:o.n||(n?Math.min(6,Math.max(4,n)):3)})}</section>`;
 function secFlags(c,o={}){
   const f=[];
   if(c.gc)f.push('<li><span>계속 영업할 수 있을지 의심된다고 적었어요<small>최근 보고서의 "going concern" 문구</small></span></li>');
-  if(c.no)f.push('<li><span>상장 유지 기준에 못 미친다는 통지를 받았어요<small>거래소 통지를 알린 8-K 보고</small></span></li>');
-  if(c.s3)f.push('<li><span>새 주식을 팔 수 있게 등록해 뒀어요<small>등록 서류(S-3, S-1)</small></span></li>');
+  const has=k=>c.ev.some(e=>e[1]===k);
+  if(c.no&&!has('list'))f.push('<li><span>상장 유지 기준에 못 미친다는 통지를 받았어요<small>거래소 통지를 알린 8-K 보고</small></span></li>');
+  if(c.s3&&!has('reg'))f.push('<li><span>새 주식을 팔 수 있게 등록해 뒀어요<small>등록 서류(S-3, S-1)</small></span></li>');
   return f.length?`<section class="card sec" id="fl"><h3>${o.h||'회사가 공시에 적은 것'}</h3><ul class="fl">${f.join('')}</ul></section>`:'';
 }
-function tiles(c){
+function tiles(c,sp){
   const max=Math.max(...c.sh.map(x=>x[1])),base=c.sh[0][1],qm=Math.max(...c.q.map(x=>x[1]));
   const k={};c.fin12.forEach(e=>k[e[1]]=(k[e[1]]||0)+1);
   return `<div class="tiles">
-<a class="tile" href="#sh" data-tab="sh"><small>주식 수</small><b class="num" style="color:var(--eq)">${c.multTxt}</b><span>${c.yrs}년 사이${c.mult>=2?'':' 증가'}</span><span class="sp eq" aria-hidden="true">${c.sh.map(x=>`<i class="${x[1]>base?'up':''}" style="height:${(100*x[1]/max).toFixed(0)}%"></i>`).join('')}</span></a>
-<a class="tile" href="#cash" data-tab="cash"><small>현금</small><b>${c.moTxt}</b><span>지금 쓰는 속도로</span><span class="sp cash" aria-hidden="true">${c.q.map(x=>`<i style="height:${(100*x[1]/qm).toFixed(0)}%"></i>`).join('')}</span></a>
-<a class="tile" href="#ev" data-tab="ev"><small>자금조달 서류</small><b class="num">${c.fin12.length?c.fin12.length+'건':'없음'}</b><span>최근 1년</span><span class="sp mks" aria-hidden="true">${c.fin12.slice(0,8).reverse().map(e=>mk(e[1])).join('')}</span></a>
+<a class="tile" href="#sh" data-tab="sh"><small>주식 수</small><b class="num" style="color:var(--eq)">${c.multTxt}</b><span>${c.yrs}년 사이${c.mult>=2?'':' 증가'}</span>${sp?`<span class="sp eq" aria-hidden="true">${c.sh.map(x=>`<i class="${x[1]>base?'up':''}" style="height:${(100*x[1]/max).toFixed(0)}%"></i>`).join('')}</span>`:''}</a>
+<a class="tile" href="#cash" data-tab="cash"><small>현금</small><b>${c.moTxt}</b><span>지금 쓰는 속도로</span>${sp?`<span class="sp cash" aria-hidden="true">${c.q.map(x=>`<i style="height:${(100*x[1]/qm).toFixed(0)}%"></i>`).join('')}</span>`:''}</a>
+<a class="tile" href="#ev" data-tab="ev"><small>자금조달 서류</small><b class="num">${c.fin12.length?c.fin12.length+'건':'없음'}</b><span>최근 1년</span></a>
 </div>`;
 }
 
@@ -508,12 +496,12 @@ ${lanes}<div class="gap"></div>
 /* ── 네 가지 짜임 ── */
 const PAGE={
   a:c=>({top:`<div class="w">${bar()}<div class="heroco">${idn(c)}<div>${warn(c)}${trust(c)}</div></div></div>`,
-    main:`<div class="w">${tiles(c)}<div class="stack"><div class="g2 stack">${secShares(c)}${secCash(c)}</div>${secEv(c)}${secFlags(c)}</div></div>`}),
+    main:`<div class="w">${tiles(c)}<div class="stack"><div class="g2 stack">${secShares(c,{nolead:1})}${secCash(c,{nolead:1})}</div>${secEv(c,{nolead:1})}${secFlags(c)}</div></div>`}),
   b:c=>({top:`<div class="w">${bar()}</div>`,
     main:`<div class="w nar">${idn(c)}
 <p class="story">${c.yrs}년 사이 주식 수${c.mult>=2?`가 <em>${c.multTxt}</em>가 됐어요.`:`가 <em>${c.multTxt}</em> 늘었어요.`}<br>남은 현금은 <em class="k">${c.moTxt}</em>이에요.</p>
 ${pills(c)}${trust(c)}
-<div class="steps">${secShares(c,{h:'주식이 얼마나 늘었나'})}${secCash(c,{h:'돈은 얼마나 남았나'})}${secEv(c,{h:'최근에 어떤 서류를 냈나'})}${secFlags(c,{h:'회사가 직접 적은 것'})}</div></div>`}),
+<div class="steps">${secShares(c,{h:'주식이 얼마나 늘었나',nolead:1})}${secCash(c,{h:'돈은 얼마나 남았나',nolead:1})}${secEv(c,{h:'최근에 어떤 서류를 냈나'})}${secFlags(c,{h:'회사가 직접 적은 것'})}</div></div>`}),
   c:c=>({top:`<div class="w">${bar()}</div>`,
     main:`<div class="w"><div class="chead">${idn(c)}<div>${pills(c)}</div></div>
 <section class="card sec"><div class="hd"><h3>한눈에 보는 ${c.yrs}년</h3></div>
@@ -521,13 +509,13 @@ ${pills(c)}${trust(c)}
 ${timeline(c)}</section>
 <div class="two">${secFlags(c)}<section class="card sec"><h3>현금 셈</h3>${led(c)}</section></div>
 <section class="card sec" style="margin-top:12px"><h3>낸 서류 모두</h3>${counts(c,c.ev)}${evList(c,{n:4,cur:sel})}</section>
-${trust(c)?`<div class="card" style="margin-top:12px;padding-top:6px;padding-bottom:16px">${trust(c)}</div>`:''}</div>`}),
+${trust(c)}</div>`}),
   d:c=>{
     const T_=[['sum','요약'],['sh','주식 수'],['cash','현금'],['ev','자금조달',c.fin12.length||'']];
-    const pane={sum:()=>`${tiles(c)}${secFlags(c)}<section class="card sec"><div class="hd"><h3>가장 최근 서류</h3><button type="button" class="lnk" data-tab="ev" style="border:0;background:none;padding:0">모두 보기</button></div>${evList(c,{n:3,all:0}).replace(/<button[^>]*data-more[^]*?<\/button>/,'')}</section>`,
+    const pane={sum:()=>`${tiles(c,1)}${secFlags(c)}<section class="card sec"><div class="hd"><h3>가장 최근 서류</h3><button type="button" class="lnk" data-tab="ev" style="border:0;background:none;padding:0">모두 보기</button></div>${evList(c,{n:3,all:0}).replace(/<button[^>]*data-more[^]*?<\/button>/,'')}</section>`,
       sh:()=>secShares(c),cash:()=>secCash(c),ev:()=>`<section class="card sec"><h3>낸 서류</h3><p class="lead">${evLead(c)}</p>${counts(c,c.ev)}${evList(c,{all:1})}</section>`};
     return {top:`<div class="w">${bar()}</div>`,
-    main:`<div class="w dash"><aside class="side">${idn(c)}${warn(c)}${trustDots(c)}</aside>
+    main:`<div class="w dash"><aside class="side">${idn(c)}<div>${warn(c)}${trust(c)}</div></aside>
 <div><div class="tabs" role="tablist">${T_.map(([k,n,x])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${tab===k}">${n}${x?`<small class="num">${x}</small>`:''}</button>`).join('')}</div><div class="pane" role="tabpanel">${pane[tab]()}</div></div></div>`}}
 };
 function nonePage(c){
