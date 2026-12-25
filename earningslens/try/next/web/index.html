@@ -1388,7 +1388,7 @@ function questionsHtml(d){EL.v=d;
   var story=d.questions.every(function(x){return x.story&&x.story.steps});
   (d.storySrc||[]).forEach(function(e){evAdd(cx,e.what,e.src,e.date||'',e.url)});
   var nd=esc(d.nextDate||'')+(d.nextOk?'':' 예상, 회사 공지 전');
-  var head='<div class="v2tag"><span class="tag" style="background:#b45309">'+(d.s5&&!(d.kpis||[]).some(kvalid)?2:3)+'</span><h2>지금 이게 관건</h2></div><div class="sub">'+''+(d.nextDate?'다음 발표('+nd+')에서':'다음 발표에서')+' 확인할 '+d.questions.length+'가지'+(story?' <span style="display:inline-block">(카드를 옆으로 넘겨 보세요)</span>':'')+'</div>';
+  var head='<div class="v2tag"><span class="tag" style="background:#b45309">'+(d.s5&&!(d.kpis||[]).some(kvalid)?2:3)+'</span><h2>지금 이게 관건</h2></div><div class="sub">'+''+(d.nextDate?'다음 발표('+nd+') 전에':'다음 발표 전에')+' 알아 둘 '+d.questions.length+'가지'+(story?' <span style="display:inline-block">(카드를 옆으로 넘겨 보세요)</span>':'')+'</div>';
   var body;
   if(story){
     var n=d.questions.length+(d.v3?0:1);
