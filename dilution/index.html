@@ -135,6 +135,12 @@ h3{margin:0}
 .cs{display:none;font:500 14px/1.3 var(--f);color:var(--dim)}
 .wnb{justify-self:end;display:grid;justify-items:end;gap:5px}
 .wn{white-space:nowrap;border-radius:99px;padding:6px 9px;font:700 12.5px/1 var(--f)}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px}
+.fl button{flex:none;border:0;border-radius:99px;background:var(--soft);padding:10px 13px;font:600 13.5px/1 var(--f);white-space:nowrap}
+.fl button span{margin-left:2px;color:var(--faint);font-weight:700}
+.fl button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.fl button[aria-pressed="true"] span{color:inherit;opacity:.7}
+.fl p{flex:1 1 240px;margin:0;font:500 13.5px/1.5 var(--f);color:var(--dim)}
 .ws{white-space:nowrap;font:800 11.5px/1 var(--f);letter-spacing:-.01em;color:var(--hot)}
 .wn.w6{background:var(--hot);color:#fff}
 .wn.w12{background:var(--hot-bg);color:var(--hot)}
@@ -313,7 +319,8 @@ footer{padding:0 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
 const DATA_URL='scores.json', COMPANY=k=>'company.html?c='+encodeURIComponent(k), SCORE_PAGE='score.html';
 /* 예전 주소(#티커)로 들어오면 회사 화면으로 넘긴다 */
 const oldHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^(dilution|list|score)/.test(h)&&/^[\w.\-]+$/.test(h))location.replace(COMPANY(h.toUpperCase()))};oldHash();addEventListener('hashchange',oldHash);
-const UPD_URL='updated.json';   // 경고를 마지막으로 확인한 날 {"warnings":"2026-12-25"}. 경고를 다시 계산할 때마다 바뀐다.
+const UPD_URL='updated.json';
+const PX_URL='px1y.json';   // 최근 1년 주가 변화 {"day":"2026-11-27","chg":{k:%}}. build/px1y_publish.py가 만든다. 주가를 모르는 회사는 들어 있지 않다.   // 경고를 마지막으로 확인한 날 {"warnings":"2026-12-25"}. 경고를 다시 계산할 때마다 바뀐다.
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const comma=n=>Math.round(n).toLocaleString('ko-KR');
@@ -346,6 +353,7 @@ function nice(n){
 const bare=n=>n.replace(/[,.]?\s+(?:Inc|Corp|Corporation|Ltd|Limited|Co|LLC|PLC|Incorporated|N\.?V|S\.?A)\.?$/i,'')||n;
 
 let ROWS=null,failed=false,term=6,sector=-1,shown=8,withX=false,scoreTerm=6;
+let PX=null,still=false;   // still: "아직 안 빠진 곳"만 보기
 let V='a';   /* 서비스는 A안(비커와 검색)만 쓴다 */
 const NAMES={a:'비커와 검색',b:'맞은 횟수 먼저',c:'검색 하나만',d:'경고판'};
 if(!NAMES[V])V='a';
@@ -394,7 +402,14 @@ const typesSec={
    성적 숫자는 적지 않는다(이미 본 자료로 잰 참고 값이라). */
 const TERM={6:{t:'6개월',l:'6개월 안',f:'a6'},12:{t:'1년',l:'1년 안',f:'a12'},s:{t:'1년',l:'강한 경고',f:'s12'}};
 const terms=()=>ROWS&&ROWS.some(r=>r.s12)?[6,12,'s']:[6,12];
-const pool=t=>ROWS.filter(r=>r[TERM[t].f]&&r.t&&(withX||!r.x));
+/* 아직 안 빠진 곳: 경고가 켜졌고 주가가 1년 전보다 내리지 않은(0% 이상) 회사. 주가를 모르는 회사는 넣지 않는다.
+   오를 회사라는 뜻으로 읽히지 않게, 사실(1년 새 얼마 변했나)만 적는다. */
+const pxOf=r=>PX&&Object.prototype.hasOwnProperty.call(PX.chg,r.k)?PX.chg[r.k]:null;
+const isStill=r=>{const v=pxOf(r);return v!==null&&v>=0};
+const warned=t=>ROWS.filter(r=>r[TERM[t].f]&&r.t&&(withX||!r.x));
+const pool=t=>still?warned(t).filter(isStill):warned(t);
+const pxTxt=v=>v>=100?`주가 1년 새 ${(1+v/100).toFixed(1)}배`:v>=5?`주가 1년 새 +${v}%`:'주가 1년 전과 비슷';
+const ymdK=d=>`${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일`;
 const wn=r=>`<span class="wnb">${r.a6?'<span class="wn w6">6개월 안</span>':r.a12?'<span class="wn w12">1년 안</span>':'<span class="wn w0">경고 없음</span>'}${r.s12&&r.a12?'<span class="ws">강한 경고</span>':''}</span>`;
 function cash(r){                       // 한 줄 근거: 현금으로 버틸 기간
   if(r.x)return r.x==='보고서 뒤 이미 발행 소식'?'발행 소식이 이미 나옴':r.x;
@@ -403,7 +418,7 @@ function cash(r){                       // 한 줄 근거: 현금으로 버틸 �
   if(r.mo<1)return '현금 1개월분 미만';
   return r.mo<36?`현금 약 ${Math.round(r.mo)}개월분`:'';
 }
-const rowHtml=(r,why)=>{const c=why?cash(r):'';return `<a class="row" href="${COMPANY(r.k)}"><span class="tk">${esc(r.t||'-')}</span><span class="nm">${esc(bare(nice(r.n)))}${c?`<small>${c}</small>`:''}</span><span class="sc">${SECTORS[r.s]}</span><span class="cs">${c}</span>${wn(r)}</a>`};
+const rowHtml=(r,why)=>{const c=why?(still&&isStill(r)?pxTxt(pxOf(r)):cash(r)):'';return `<a class="row" href="${COMPANY(r.k)}"><span class="tk">${esc(r.t||'-')}</span><span class="nm">${esc(bare(nice(r.n)))}${c?`<small>${c}</small>`:''}</span><span class="sc">${SECTORS[r.s]}</span><span class="cs">${c}</span>${wn(r)}</a>`};
 const termSeg=()=>`<div class="seg" data-seg="term" role="group" aria-label="기간 고르기">${terms().map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}">${TERM[t].l}${ROWS?`<small class="num">${pool(t).length}곳</small>`:''}</button>`).join('')}</div>`;
 const termTiles=()=>`<div class="tiles" data-seg="term" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}"><span>${TERM[t].t} 안 경고${SCORE[t].tag?`<em>${SCORE[t].tag}</em>`:''}</span><b class="num">${ROWS?pool(t).length:'-'}<small>곳</small></b></button>`).join('')}<div class="tile"><span>살펴본 회사</span><b class="num">${comma(TOTAL)}<small>곳</small></b></div></div>`;
 function listBody(o){
@@ -414,8 +429,10 @@ function listBody(o){
     ?`<div class="schips" role="group" aria-label="업종 고르기"><button type="button" data-s="-1" aria-pressed="${sector<0}">전체 <span class="num">${all.length}</span></button>${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}">${s} <span class="num">${n}</span></button>`).join('')}</div>`
     :`<div class="secs" role="group" aria-label="업종 고르기">${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}"><span title="${s}">${SHORTSEC[i]}</span><b class="num">${n}<small>곳</small></b><i style="--v:${(100*n/max).toFixed(1)}%"></i></button>`).join('')}</div>`;
   const list=all.filter(r=>sector<0||r.s===sector).sort((a,b)=>b.cap-a.cap);
-  const left=list.length-shown,xs=ROWS.filter(r=>r[TERM[term].f]&&r.t&&r.x).length;
-  return def+secs+`<ul class="rows"><li class="rh" aria-hidden="true"><span>티커</span><span>회사</span><span>섹터</span><span class="cs">눈에 띄는 점</span><span>경고</span></li>${list.length?list.slice(0,shown).map(r=>`<li>${rowHtml(r,true)}</li>`).join(''):'<li><p class="empty">경고 없음</p></li>'}</ul>`
+  const left=list.length-shown,xs=ROWS.filter(r=>r[TERM[term].f]&&r.t&&r.x&&(!still||isStill(r))).length;
+  const b0=warned(term),nStill=b0.filter(isStill).length,known=b0.filter(r=>pxOf(r)!==null).length;
+  const fl=PX&&(nStill||still)?`<div class="fl"><button type="button" data-still aria-pressed="${still}">아직 안 빠진 곳 <span class="num">${nStill}</span></button>${still?`<p>주가가 1년 전보다 내리지 않은 회사예요. 주가를 아는 ${known}곳 중에서 골랐어요. <span class="tag">주가 ${ymdK(PX.day)}까지</span></p>`:''}</div>`:'';
+  return def+fl+secs+`<ul class="rows"><li class="rh" aria-hidden="true"><span>티커</span><span>회사</span><span>섹터</span><span class="cs">눈에 띄는 점</span><span>경고</span></li>${list.length?list.slice(0,shown).map(r=>`<li>${rowHtml(r,true)}</li>`).join(''):`<li><p class="empty">${still?'없음':'경고 없음'}</p></li>`}</ul>`
     +(left>0?`<button type="button" class="more" data-more>${comma(left)}곳 더 보기</button>`:'')
     +(xs?`<label class="opt"><input type="checkbox" data-opt${withX?' checked':''}><span>발행 소식이 이미 나왔거나 장외로 옮긴 ${xs}곳도 보기</span></label>`:'');
 }
@@ -499,6 +516,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-more]')){shown+=20;drawList();return}
   if(!e.target.closest('#find'))closeRes();
 });
+document.addEventListener('click',e=>{const b=e.target.closest('[data-still]');if(b){still=!still;shown=LIST[V].n;drawList();const n=document.querySelector('[data-still]');if(n)n.focus({preventScroll:true})}});
 document.addEventListener('change',e=>{if(e.target.matches('[data-opt]')){withX=e.target.checked;shown=LIST[V].n;drawList()}});
 
 /* ── 찾기 ── */
@@ -534,6 +552,8 @@ fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   ROWS=j.rows.map(r=>Object.fromEntries(j.cols.map((c,i)=>[c,r[i]])));
   drawList();if($('q').value.trim())search();
 }).catch(()=>{failed=true;drawList()});
+/* 최근 1년 주가 변화. 파일이 없거나 모양이 다르거나, 가장 새 주가가 75일 넘게 옛것이면 단추가 나오지 않는다. */
+fetch(PX_URL).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.chg&&typeof j.chg==='object'&&/^\d{4}-\d\d-\d\d$/.test(j.day||'')&&Date.now()-Date.parse(j.day)<75*864e5){PX=j;drawList()}}).catch(()=>{});
 /* 경고를 마지막으로 확인한 날을 맨 아래에 적는다. 파일이 없거나 날짜 모양이 아니면 아무것도 적지 않는다. */
 fetch(UPD_URL).then(r=>r.ok?r.json():null).then(j=>{const d=j&&String(j.warnings||'');if(d&&/^\d{4}-\d\d-\d\d/.test(d))$('upd').textContent=` 경고는 ${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일에 계산했어요.`}).catch(()=>{});
 </script>
