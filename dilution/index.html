@@ -2,474 +2,532 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>주가 희석 위험 찾기</title>
-<meta name="claude:search" content="미국 상장사 2,352곳의 주가 희석 위험을 티커나 회사 이름으로 찾는 화면. 6개월·1년 경고 두 칸, 주주가치 희석 그림 설명.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>희석주의보 · 주가 희석 위험 찾기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
+/* 희석주의보 서비스 시작 화면. design/home.html(시안)에서 build/svc_build.py가 만든다. 직접 고치지 말고 시안을 고친 뒤 다시 만든다.
+   (시안에는 네 가지 안 A~D가 있고 서비스는 A만 쓴다.)
+   지금 서비스(dilution/index.html)는 건드리지 않는다. 자료(../scores.json)와 로고(../beaker-logo.js)는 서비스 것을 그대로 읽는다.
+   색: 보라 = 머리띠와 링크, 붉은색 = 경고 표시에만, 자주 = 새로 나온 주식에만, 나머지는 글자색과 회색. (/color-rules.md) */
 :root{
-  /* 배치: 보라 머리띠에 확률 숫자 하나와 점 100개, 아래로 흰 카드에 이유를 차례로 쌓는다.
-     색은 프로젝트 공용 규칙(color-rules.md)을 따른다. 초록 = 회사 자기 돈(진함: 번 돈, 연함: 가진 돈), 자주 = 새로 낸 주식,
-     글자색 = 쓴 돈, 회보라 = 계산 결과, 붉은색 = 주의 표시에만(금액에는 안 씀), 노랑 = 지금 보는 회사에만. 보라(--acc)는 링크와 머리띠에만 쓴다 */
   color-scheme:light;
-  --bg:#f0eef8;--card:#ffffff;--soft:#e9e5f5;--ink:#17132b;--dim:#5e5975;--line:#e0dbef;
-  --acc:#4d3da8;--hot:#d2382f;--hot-soft:#efb9b4;--sun:#e9a900;
-  --own:#0a7452;--own-soft:#83c5aa;--eq:#c4559f;--eq-soft:#e9bcd9;--mute:#8b86a3;
-  --hero:#4d3da8;--hero-dot:rgba(255,255,255,.2);--hero-on:#ffffff;
-  --display:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
-  --body:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --bg:#f0eef8;--card:#ffffff;--soft:#f3f1fa;--ink:#17132b;--dim:#5e5975;--faint:#8b86a3;--line:#e3dff0;
+  --acc:#4d3da8;--hot:#d2382f;--hot-bg:#fbeceb;--eq:#c4559f;--other:#c3bdda;--sun:#e9a900;
+  --hero:#4d3da8;--glass:rgba(255,255,255,.14);
+  --dot-on:var(--ink);--dot-off:color-mix(in srgb,var(--ink) 11%,transparent);
+  --f:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#0c0a14;--card:#15121f;--soft:#272138;--ink:#ece9f7;--dim:#a8a1c2;--line:#2f2946;
-    --acc:#9887ef;--hot:#e8506e;--hot-soft:#6e2c3b;--sun:#c8940c;
-    --own:#178760;--own-soft:#6fb598;--eq:#d873ae;--eq-soft:#6f3d5c;--mute:#8a84a6;
-    --hero:#2c2364;--hero-dot:rgba(255,255,255,.16);--hero-on:#ffffff;
-  }
-}
-:root[data-theme="dark"]{
+@media (prefers-color-scheme:dark){:root{
   color-scheme:dark;
-  --bg:#0c0a14;--card:#15121f;--soft:#272138;--ink:#ece9f7;--dim:#a8a1c2;--line:#2f2946;
-  --acc:#9887ef;--hot:#e8506e;--hot-soft:#6e2c3b;--sun:#c8940c;
-    --own:#178760;--own-soft:#6fb598;--eq:#d873ae;--eq-soft:#6f3d5c;--mute:#8a84a6;
-  --hero:#2c2364;--hero-dot:rgba(255,255,255,.16);--hero-on:#ffffff;
-}
+  --bg:#0c0a14;--card:#15121f;--soft:#1d1929;--ink:#ece9f7;--dim:#a8a1c2;--faint:#8a84a6;--line:#2a2540;
+  --acc:#b6a9ff;--hot:#f0607a;--hot-bg:#3a1a25;--eq:#d873ae;--other:#524a70;--sun:#c8940c;
+  --hero:#2c2364;--glass:rgba(255,255,255,.12);
+}}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
-a{color:var(--acc)}
-button{font:inherit;color:inherit}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.w{max-width:1040px;margin:0 auto;padding:0 16px}
-.dim{color:var(--dim)}
-.sm{font-size:14px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
 .num{font-variant-numeric:tabular-nums}
 
-/* 머리띠 */
-.top{background:var(--hero);color:#fff;padding:18px 0 34px}
-.bar{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
-.brand{font:900 34px/1.05 var(--display);flex-wrap:wrap;letter-spacing:-.02em;color:#fff;text-decoration:none;display:flex;align-items:baseline;gap:10px}
-.brand small{font:500 13px/1 var(--body);opacity:.8;letter-spacing:0}
-.find{position:relative;flex:1 1 280px;max-width:460px;margin-left:auto}
-.find input{width:100%;border:0;border-radius:14px;padding:12px 14px 12px 42px;font:500 16px/1.3 var(--body);background:#fff;color:#17132b}
-.find input::placeholder{color:#7a7591}
-.find svg{position:absolute;left:14px;top:50%;translate:0 -50%;pointer-events:none}
-.res{position:absolute;z-index:5;left:0;right:0;top:calc(100% + 6px);background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 12px 34px rgba(15,10,40,.28);padding:6px;display:none;max-height:min(60vh,420px);overflow:auto}
+/* ── 머리띠 (A, B 공통) ── */
+.top{position:relative;z-index:2;background:var(--hero);color:#fff;padding:18px 0 62px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;min-height:44px}
+.brand{margin:0;font:900 32px/1 var(--f);letter-spacing:-.035em}
+.nav{display:none;gap:2px;margin-right:-14px}
+.nav a,.nav button{background:none;border:0;border-radius:99px;padding:10px 14px;font:600 15px/1 var(--f);color:#fff;opacity:.84}
+.nav a:hover,.nav button:hover{opacity:1;background:var(--glass)}
+.hero{display:grid;justify-items:center;text-align:center;margin-top:2px}
+.lg{width:clamp(124px,19svh,168px);margin-bottom:10px}
+.copy{display:grid;justify-items:center;width:100%}
+h1{margin:0;font:800 27px/1.36 var(--f);letter-spacing:-.6px}
+.sub{margin:8px 0 0;max-width:24em;font:400 15px/1.55 var(--f);color:rgba(255,255,255,.86)}
+.find{--fh:58px;position:relative;width:100%;max-width:540px;margin-top:22px;text-align:left}
+.find input{width:100%;height:var(--fh);border:0;border-radius:18px;padding:0 18px 0 52px;background:#fff;color:#17132b;font:600 17px/1 var(--f);box-shadow:0 12px 32px rgba(18,8,70,.3)}
+.find input::placeholder{color:#8a85a0;font-weight:500}
+.find input::-webkit-search-cancel-button{display:none}
+.find>svg{position:absolute;left:19px;top:calc(var(--fh)/2);translate:0 -50%;pointer-events:none;color:#4d3da8}
+.res{position:absolute;z-index:6;left:0;right:0;top:calc(var(--fh) + 8px);display:none;max-height:min(58vh,440px);overflow:auto;padding:6px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 18px 44px rgba(12,6,40,.34)}
 .res.on{display:block}
-.res button{display:grid;grid-template-columns:62px minmax(0,1fr) 92px 52px;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer}
-.res button:hover,.res button.cur{background:var(--soft)}
-.res b{font-weight:800}
-.res .sec{font-size:12px;color:var(--dim);line-height:1.3}
-.res .pp{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
-.res p{margin:8px 10px;font-size:14px;color:var(--dim)}
+.res p{margin:0;padding:14px;color:var(--dim)}
+.res .row{border:0;border-radius:12px;padding:11px 12px}
+.res .row.cur,.res .row:hover{background:var(--soft)}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.quick a{padding:10px 13px;border-radius:99px;background:var(--glass);font:700 13.5px/1 var(--f)}
+.quick a:hover{background:rgba(255,255,255,.24)}
 
-.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 40px;align-items:center;margin-top:30px}
-.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
-.who .tk{font:900 15px/1 var(--display);background:#fff;color:#4d3da8;border-radius:8px;padding:6px 9px;letter-spacing:.02em}
-.who .nm{font:800 19px/1.25 var(--display)}
-.who .sc{font:600 13px/1 var(--body);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:5px 10px}
-.eyebrow{margin:0;font:600 16px/1.4 var(--body);opacity:.9}
-.big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:2px 0 12px}
-.big strong{font:900 clamp(68px,17vw,112px)/.95 var(--display);letter-spacing:-.04em}
-.big strong small{font:800 .32em/1 var(--display);letter-spacing:0;margin-right:.18em;opacity:.9}
-.pill{display:inline-flex;flex-direction:column;gap:3px;margin-bottom:10px}
-.pill b{align-self:flex-start;font:800 15px/1 var(--display);border-radius:99px;padding:7px 12px;border:1.5px solid rgba(255,255,255,.7)}
-.pill.on b{background:#fff;color:#c22d25;border-color:#fff}
-.pill span{font-size:13px;opacity:.85}
-.hero p{margin:0 0 10px;max-width:34em}
-.hero .lead{font:600 18px/1.55 var(--body)}
-.hero .meta{font-size:13px;opacity:.8;margin-top:14px}
-.hero .meta a{color:#fff}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:300px;width:100%;margin:0 auto}
-.dots i{aspect-ratio:1;border-radius:50%;background:var(--hero-dot)}
-.dots i.y{background:var(--hero-on)}
-.dcap{text-align:center;font-size:13px;opacity:.85;margin:12px auto 0!important}
+/* ── 본문 ── */
+main{position:relative;z-index:1;margin-top:-30px;padding:34px 0 8px;background:var(--bg);border-radius:30px 30px 0 0}
+section{margin-bottom:44px;scroll-margin-top:20px}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 20px;margin-bottom:14px}
+.sh p{margin:0 0 3px;font:600 14px/1.4 var(--f);color:var(--dim)}
+h2{margin:0;font:800 23px/1.3 var(--f);letter-spacing:-.025em}
+h3{margin:0}
+.card{background:var(--card);border-radius:24px;padding:18px}
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.seg button{border:0;border-radius:11px;background:none;padding:9px 14px;font:700 14.5px/1.2 var(--f);color:var(--dim);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(20,10,60,.16)}
+.seg small{margin-left:5px;font:600 12px/1 var(--f);color:var(--faint)}
+.tag{display:inline-block;margin-left:2px;border-radius:99px;padding:3px 8px;background:var(--soft);font:600 12px/1.3 var(--f);color:var(--dim);white-space:nowrap}
+.lnk{font:700 14.5px/1 var(--f);color:var(--acc);white-space:nowrap}
+.lnk::after,.dgo::after,.strip>span>i::after{content:" ›"}
 
-/* 그림 설명창 여는 단추 (창은 explain/explain.js) */
-.ask{display:inline-flex;align-items:center;gap:12px;margin-top:8px;min-height:48px;padding:8px 20px 8px 16px;border:0;border-radius:99px;background:#fff;color:#2c2364;font-weight:800;cursor:pointer}
-.ask svg{flex:none}.ask span{text-align:left;line-height:1.35}
-.ask .nw{fill:#c4559f}
-.ask:hover{background:#efeafc}
-.term{border:0;background:none;padding:0;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* 동그라미 100개 */
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;width:100%}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--dot-off)}
+.dots i.y{background:var(--dot-on)}
+@keyframes pop{from{scale:.2;opacity:0}}
+.pop i.y{animation:pop .42s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*9ms + 250ms)}
+.dkey{display:flex;gap:14px;margin:0;padding:0;list-style:none;font:600 13px/1 var(--f)}
+.dkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--dot-off)}
+.dkey i.y{background:var(--dot-on)}
 
-/* 본문 */
-main.w{padding:26px 16px 30px}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dim);margin:0 0 14px;padding:0;list-style:none}
-.key li{display:flex;align-items:center;gap:6px}
-.sw{width:12px;height:12px;border-radius:3px;flex:none;background:var(--mute)}
-.sw.s{background:var(--sun)}.sw.h{background:var(--hot)}.sw.hs{background:var(--hot-soft)}.sw.o{background:var(--own)}.sw.os{background:var(--own-soft)}.sw.e{background:var(--eq)}.sw.es{background:var(--eq-soft)}.sw.k{background:var(--ink)}
-.sw.g{background:none;border:2px dashed var(--ink)}
-section.card{background:var(--card);border-radius:22px;padding:24px 22px;margin:0 0 14px}
-h2{font:900 clamp(21px,4.2vw,26px)/1.3 var(--display);margin:0 0 6px;text-wrap:balance;letter-spacing:-.01em}
-h3{font:800 16px/1.4 var(--display);margin:22px 0 4px}
-section.card>p{margin:6px 0;max-width:66ch}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:14px}
-.grp h3{margin-top:0;display:flex;align-items:center;gap:8px}
-.grp ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
-.grp li{border-left:4px solid var(--mute);padding:2px 0 2px 12px}
-.grp.up li{border-color:var(--hot)}
-.grp li b{display:block;font-weight:800}
-.grp li span{display:block;font-size:15px;color:var(--dim)}
-.grp li em{font-style:normal;display:inline-block;margin-top:4px;font-size:13px;font-weight:700;background:var(--soft);border-radius:8px;padding:2px 8px;color:var(--ink)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
-.tile{background:var(--soft);border-radius:14px;padding:12px 14px}
-.tile span{display:block;font-size:13px;color:var(--dim)}
-.tile b{display:block;font:900 clamp(20px,5vw,28px)/1.2 var(--display);letter-spacing:-.02em}
-.tile i{font-style:normal;font-size:13px;color:var(--dim)}
+/* 희석 유형 그림 */
+.types{display:grid;grid-auto-flow:column;grid-auto-columns:138px;gap:10px;margin:0 -20px;padding:2px 20px 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.types::-webkit-scrollbar,.schips::-webkit-scrollbar{display:none}
+.types button{display:grid;gap:9px;align-content:start;border:0;border-radius:20px;background:var(--card);padding:14px 14px 13px;text-align:left;scroll-snap-align:start;transition:translate .15s}
+.types button:hover{translate:0 -2px}
+.types svg,.tlist svg,.ban>svg:first-child{display:block;width:100%;height:auto;border-radius:10px;background:var(--soft)}
+.types b,.tlist b{display:block;font:800 15.5px/1.3 var(--f)}
+.types span,.tlist span{display:block;margin-top:2px;font:500 13px/1.4 var(--f);color:var(--dim)}
+.me{fill:var(--ink)}.ot{fill:var(--other)}.nw{fill:var(--eq)}
+.nwd{fill:none;stroke:var(--eq);stroke-width:2;stroke-dasharray:4 3}
+.ar{fill:none;stroke:var(--faint);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tkey{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none;font:500 13px/1 var(--f);color:var(--dim)}
+.tkey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ban{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;border-radius:24px;background:var(--card);padding:14px 16px 14px 14px;text-align:left}
+.ban small{display:block;font:600 13.5px/1.4 var(--f);color:var(--dim)}
+.ban b{display:block;margin-top:2px;font:800 16.5px/1.35 var(--f)}
+.ban .go .ar{stroke:var(--ink);stroke-width:2.4}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchips button{border:0;border-radius:99px;background:var(--card);padding:12px 16px;font:700 14.5px/1 var(--f)}
+.tchips button:hover,.ban:hover{background:color-mix(in srgb,var(--card) 60%,var(--soft))}
 
-/* 막대 그림 */
-.ch{display:grid;grid-template-columns:46px minmax(0,1fr);margin-top:16px;max-width:780px}
-.ch-y{position:relative;font-size:12px;color:var(--dim)}
-.ch-y span{position:absolute;right:8px;translate:0 50%;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ch-p{position:relative}
-.ch-p i.g{position:absolute;left:0;right:0;height:1px;background:var(--line)}
-.ch-p i.g.z{background:var(--dim);opacity:.55}
-.ch-c{position:absolute;inset:0;display:flex}
-.col{flex:1;position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:6px}
-.col:hover,.col.sel{background:color-mix(in srgb,var(--soft) 70%,transparent)}
-.col .b{position:absolute;left:50%;translate:-50% 0;width:min(24px,62%);background:var(--mute);border-radius:4px 4px 0 0;min-height:2px}
-.col .b.neg{border-radius:0 0 4px 4px}
-.col .b.hs{background:var(--hot-soft)}.col .b.s{background:var(--sun)}.col .b.o{background:var(--own)}.col .b.os{background:var(--own-soft)}.col .b.k{background:var(--ink)}
-.col .b.ghost{outline:2px dashed var(--ink);outline-offset:2px}
-.col .v{position:absolute;left:50%;translate:-50% 0;font-size:11.5px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
-.col .v.on{color:var(--ink);font-weight:800;font-size:13px}
-.col .flag{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;background:var(--ink);color:var(--card);font:800 12px/1 var(--display);padding:5px 8px;border-radius:7px;pointer-events:none}
-.col .flag::after{content:"";position:absolute;left:50%;top:100%;translate:-50% 0;border:5px solid transparent;border-top-color:var(--ink)}
-.dv{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--dim);pointer-events:none}
-.dv span{position:absolute;top:0;right:8px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink);background:var(--card);padding:0 2px}
-.ch-x{grid-column:2;position:relative;display:flex;font-size:11.5px;color:var(--dim);padding-top:6px;min-height:36px}
-.ch-x span{flex:1;text-align:center;line-height:1.25}
-.ch-x span small{display:block;font-size:11px;opacity:.85;white-space:nowrap}
-.ch-x.bd{display:block}
-.ch-x.bd span{position:absolute;top:6px;translate:-50% 0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ch-x.bd span:first-child{translate:0 0}.ch-x.bd span:last-child{translate:-100% 0}
-.ch-r{grid-column:1/-1;margin:8px 0 0;font-size:14px;background:var(--soft);border-radius:10px;padding:8px 12px}
-.ax{grid-column:2;margin:0;font-size:12px;color:var(--dim);text-align:center}
-details{margin-top:10px}
-summary{cursor:pointer;font-size:14px;color:var(--acc);font-weight:700;width:max-content}
-.x{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
-th{text-align:left;color:var(--dim);font-weight:600;font-size:13px}
-th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td b{white-space:nowrap}
-tr.go{cursor:pointer}tr.go:hover td{background:var(--soft)}
+/* 경고 목록 */
+.def{margin:0 0 14px;font:500 14.5px/1.5 var(--f);color:var(--dim)}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.secs button{display:grid;grid-template-columns:1fr auto;gap:7px 6px;align-items:baseline;border:1.5px solid transparent;border-radius:14px;background:var(--soft);padding:11px 12px 12px;text-align:left}
+.secs button[aria-pressed="true"]{border-color:var(--ink);background:var(--card)}
+.secs span{font:600 13.5px/1.2 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secs b{font:800 14px/1.2 var(--f)}
+.secs b small{font:600 12px/1 var(--f);color:var(--dim)}
+.secs i{grid-column:1/-1;height:5px;border-radius:9px;background:color-mix(in srgb,var(--ink) 9%,transparent);overflow:hidden}
+.secs i::before,.bar2 i::before{content:"";display:block;height:100%;width:var(--v);border-radius:9px;background:var(--hot)}
+.schips{display:flex;gap:7px;margin:0 -18px 6px;padding:0 18px 4px;overflow-x:auto;scrollbar-width:none}
+.schips button{flex:none;border:0;border-radius:99px;background:var(--soft);padding:10px 13px;font:600 13.5px/1 var(--f);white-space:nowrap}
+.schips button span{margin-left:2px;color:var(--faint);font-weight:700}
+.schips button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.schips button[aria-pressed="true"] span{color:inherit;opacity:.7}
+.rows{margin:6px 0 0;padding:0;list-style:none}
+.rh,.row{display:grid;grid-template-columns:54px minmax(0,1fr) 66px 62px;gap:10px;align-items:center}
+.rh{padding:10px 4px 8px;font:600 12.5px/1 var(--f);color:var(--faint)}
+.rh span:last-child{text-align:right}
+.rows .row{padding:12px 4px;border-top:1px solid var(--line);min-height:58px}
+.rows .row:hover{background:var(--soft)}
+.tk{font:800 15px/1.2 var(--f);letter-spacing:-.01em}
+.nm{font:500 14.5px/1.35 var(--f)}
+.nm small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--f);color:var(--faint)}
+.sc{font:500 12.5px/1.3 var(--f);color:var(--dim)}
+.cs{display:none;font:500 14px/1.3 var(--f);color:var(--dim)}
+.wn{justify-self:end;white-space:nowrap;border-radius:99px;padding:6px 9px;font:700 12.5px/1 var(--f)}
+.wn.w6{background:var(--hot);color:#fff}
+.wn.w12{background:var(--hot-bg);color:var(--hot)}
+.wn.w0{padding-right:0;color:var(--faint);font-weight:600}
+.more{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;background:var(--soft);padding:15px;font:700 15px/1 var(--f)}
+.more:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.opt{display:flex;gap:10px;align-items:center;margin:14px 4px 2px;font:500 14px/1.4 var(--f);color:var(--dim)}
+.opt input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.empty{margin:0;padding:22px 4px;color:var(--dim)}
 
-/* 주식 수 띠 */
-.meter{position:relative;height:14px;background:var(--soft);border-radius:99px;margin:44px 0 26px}
-.meter i{position:absolute;top:0;bottom:0}
-.meter i.a{background:var(--eq);border-radius:99px 0 0 99px}
-.meter i.b{background:var(--eq-soft);border-radius:0 99px 99px 0;border-left:2px solid var(--card)}
-.meter u{position:absolute;top:-10px;bottom:-10px;border-left:1.5px dashed var(--dim);text-decoration:none}
-.meter u span{position:absolute;bottom:calc(100% + 2px);right:-4px;white-space:nowrap;font-size:12px;font-weight:700}
-.meter em{position:absolute;top:calc(100% + 6px);font-style:normal;font-size:12px;color:var(--dim);translate:-50% 0;white-space:nowrap}
-.rows{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
-.rows li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center}
-.rows li b{font-variant-numeric:tabular-nums}
+/* 경고 성적 */
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.pic h3{font:700 13.5px/1.35 var(--f);color:var(--dim)}
+.pic h3 b{display:block;font:800 15.5px/1.3 var(--f);color:var(--ink)}
+@media(max-width:560px){.pics .pic h3{display:flex;align-items:flex-end;min-height:41px}}
+.big{margin:8px 0 12px;font:900 36px/1 var(--f);letter-spacing:-.03em}
+.big small{margin-left:3px;font:700 14px/1 var(--f);letter-spacing:0;color:var(--dim)}
+.pic .dots{max-width:220px}
+.pic .dkey{margin-top:11px;color:var(--dim)}
+.foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font:500 13.5px/1.5 var(--f);color:var(--dim)}
+.foot p{margin:0}
+footer{padding:0 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
 
-/* 일정 */
-.tl{list-style:none;margin:16px 0 0;padding:0}
-.tl li{display:grid;grid-template-columns:104px 18px minmax(0,1fr);gap:0 10px;padding-bottom:18px;position:relative}
-.tl time{font:700 14px/1.5 var(--body);color:var(--dim);font-variant-numeric:tabular-nums}
-.tl .d{position:relative}
-.tl .d::before{content:"";position:absolute;left:50%;top:5px;width:12px;height:12px;border-radius:50%;translate:-50% 0;background:var(--mute)}
-.tl .d::after{content:"";position:absolute;left:50%;top:22px;bottom:-22px;width:2px;translate:-50% 0;background:var(--line)}
-.tl li:last-child .d::after{display:none}
-.tl li.e .d::before{background:var(--eq)}.tl li.k .d::before{background:var(--ink)}
-.tl li.o .d::before{background:var(--card);border:2.5px solid var(--dim)}
-.tl b{display:block;font-weight:800}
-.tl p{margin:2px 0 0;font-size:15px;color:var(--dim);max-width:60ch}
-.tag{display:inline-block;font:700 12px/1 var(--body);background:var(--soft);color:var(--ink);border-radius:99px;padding:4px 8px;margin-left:6px;vertical-align:2px}
+/* ── B 성적이 먼저 ── */
+[data-v="b"] .hero{justify-items:start;text-align:left;margin-top:18px}
+[data-v="b"] .copy{justify-items:start}
+[data-v="b"] h1{font-weight:900;font-size:clamp(28px,7.6vw,46px);line-height:1.22;letter-spacing:-.03em;color:rgba(255,255,255,.8)}
+[data-v="b"] h1 em{font-style:normal;color:#fff}
+[data-v="b"] .quick{justify-content:flex-start}
+.dotbox{--dot-on:#fff;--dot-off:rgba(255,255,255,.2);display:grid;gap:14px;width:100%;margin-top:22px;border-radius:26px;background:rgba(255,255,255,.1);padding:20px}
+.dotbox .dots{gap:7px;max-width:320px;margin:0 auto}
+.dcap{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;font:500 13px/1 var(--f);color:rgba(255,255,255,.84)}
+.dgo{font:700 14.5px/1 var(--f)}
 
-ul.note{padding-left:1.15em;margin:10px 0 0;max-width:70ch}
-ul.note li{margin:6px 0}
-.alert{border-left:4px solid var(--hot);background:var(--soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
-footer.w{color:var(--dim);font-size:13px;padding:6px 16px 40px}
-footer p{margin:6px 0;max-width:80ch}
-@media (max-width:720px){
-  .hero{grid-template-columns:1fr}
-  .two{grid-template-columns:1fr}
-  section.card{padding:20px 16px;border-radius:18px}
-  .tiles{grid-template-columns:1fr 1fr}
-  .tiles .tile:first-child{grid-column:1/-1}
-  .tl li{grid-template-columns:18px minmax(0,1fr)}
-  .tl time{grid-column:2;grid-row:1}
-  .tl .d{grid-column:1;grid-row:1/3}
-  .tl .c{grid-column:2}
-  .find{margin-left:0;max-width:none}
-  .res button{grid-template-columns:56px minmax(0,1fr) 50px}
-  .res .sec{grid-column:2;grid-row:2}
-  .res .pp{grid-row:1/3;grid-column:3}
-  .hide-s{display:none}
+/* ── C 검색 하나만 ── */
+[data-v="c"] .top{background:var(--bg);color:var(--ink);padding:max(20px,5svh) 0 34px}
+[data-v="c"] .lg{width:112px;margin-bottom:16px;color:var(--ink)}
+[data-v="c"] .brand{font-size:clamp(46px,13.5vw,76px);color:var(--acc);letter-spacing:-.045em}
+[data-v="c"] .bk-word{--bk-word-line:var(--acc)}
+[data-v="c"] .sub{margin-top:10px;font-size:16px;color:var(--dim)}
+[data-v="c"] .find{--fh:62px;margin-top:26px}
+[data-v="c"] .find input{background:var(--card);color:var(--ink);box-shadow:0 0 0 1.5px var(--line),0 10px 28px rgba(40,25,110,.12)}
+[data-v="c"] .find input:focus{outline:0;box-shadow:0 0 0 2.5px var(--acc),0 10px 28px rgba(40,25,110,.12)}
+[data-v="c"] .find>svg{color:var(--acc)}
+[data-v="c"] .quick a{background:var(--card);color:var(--ink)}
+[data-v="c"] main{margin-top:0;padding-top:6px;border-radius:0}
+.strip{display:grid;gap:11px;width:100%;max-width:540px;margin-top:34px;border-radius:20px;background:var(--card);padding:15px 16px 14px;text-align:left}
+.strip .dots{grid-template-columns:repeat(25,1fr);gap:4px}
+.strip>span{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:baseline;font:500 13.5px/1.2 var(--f);color:var(--dim)}
+.strip b{font:700 14.5px/1.2 var(--f);color:var(--ink)}
+.strip>span>i{font:700 13.5px/1.2 var(--f);font-style:normal;color:var(--acc)}
+
+/* ── D 경고판 ── */
+[data-v="d"] .top{padding:14px 0 16px}
+[data-v="d"] .bar{flex-wrap:wrap}
+[data-v="d"] .find{--fh:50px;margin:0;max-width:none;flex:1 1 100%}
+[data-v="d"] .find input{border-radius:15px;font-size:16px;box-shadow:none;padding-left:46px}
+[data-v="d"] .find>svg{left:16px;width:19px}
+[data-v="d"] main{margin-top:0;padding-top:22px;border-radius:0}
+.dhead{margin-bottom:14px}
+.dhead h1{font:800 24px/1.3 var(--f);letter-spacing:-.025em}
+.dhead p{margin:3px 0 0;font:500 14px/1.4 var(--f);color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.tiles>*{display:grid;gap:8px;align-content:space-between;border:2px solid transparent;border-radius:18px;background:var(--card);padding:13px 13px 12px;text-align:left}
+.tiles .tile{background:none;border:1.5px solid var(--line)}
+.tiles [aria-pressed="true"]{border-color:var(--ink)}
+.tiles span{font:600 13px/1.3 var(--f);color:var(--dim)}
+.tiles em{display:block;margin-top:2px;font:600 11.5px/1.2 var(--f);font-style:normal;color:var(--faint)}
+.tiles b{font:900 25px/1 var(--f);letter-spacing:-.03em;white-space:nowrap}
+.tiles .tile b{font-size:21px}
+.tiles b small{margin-left:1px;font:700 13px/1 var(--f);letter-spacing:0;color:var(--dim)}
+.tiles button b{color:var(--hot)}
+.side{margin-bottom:14px}
+.side .sh{margin-bottom:16px}
+.side>h3,.side>.sh h3{font:800 18px/1.3 var(--f);letter-spacing:-.02em}
+.side .eyebrow{margin:0 0 2px;font:600 13.5px/1.4 var(--f);color:var(--dim)}
+.side .pic .dots{max-width:260px}
+.bar2{margin-top:18px}
+.bar2 p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 8px;font:600 14px/1.3 var(--f)}
+.bar2 small{font:600 12.5px/1 var(--f);color:var(--dim)}
+.bar2 i{display:block;height:8px;border-radius:9px;background:var(--dot-off);overflow:hidden}
+.bar2 i::before{background:var(--dot-on)}
+.h3b{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-align:left}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tlist button{display:grid;gap:8px;align-content:start;border:0;border-radius:16px;background:var(--soft);padding:10px;text-align:left}
+.tlist svg{background:var(--card)}
+.tlist b{font-size:14.5px}
+.tlist span{display:none}
+
+/* ── 시안 고르기 (시안에만 있는 단추. 실제 서비스에는 없다) ── */
+.pick{position:fixed;z-index:20;left:50%;bottom:14px;translate:-50% 0;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 16px);border-radius:99px;background:rgba(23,19,43,.94);padding:5px;color:#fff;box-shadow:0 10px 30px rgba(10,5,40,.4);font:600 13px/1 var(--f)}
+.pick>span{display:none;padding:0 10px 0 14px;color:rgba(255,255,255,.7);white-space:nowrap}
+.pick button{display:flex;gap:7px;align-items:center;border:0;border-radius:99px;background:none;padding:11px 14px;color:#fff;white-space:nowrap}
+.pick b{font:800 15px/1 var(--f)}
+.pick i{display:none;font:600 13.5px/1 var(--f);font-style:normal}
+.pick [aria-pressed="true"]{background:#fff;color:#17132b}
+.pick [aria-pressed="true"] i{display:inline}
+
+@media (min-width:860px){
+  .top{padding:22px 0 84px}
+  .brand{font-size:38px}
+  h1{font-size:42px;letter-spacing:-1.2px}
+  .nav{display:flex}
+  .hero{grid-template-columns:minmax(0,1fr) 330px;column-gap:60px;align-items:center;justify-items:start;text-align:left;margin-top:34px}
+  .lg{order:2;width:330px;margin:-20px 0 -10px}
+  .copy{justify-items:start}
+  .sub{font-size:17px;max-width:26em;margin-top:12px}
+  .find{--fh:64px;margin-top:28px}
+  .find input{font-size:18px}
+  .quick{justify-content:flex-start}
+  main{padding-top:44px}
+  section{margin-bottom:56px}
+  h2{font-size:26px}
+  .card{padding:26px 28px}
+  .types{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .secs{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .schips{flex-wrap:wrap;margin:0 0 10px;padding:0;overflow:visible}
+  .rh,.row{grid-template-columns:84px minmax(0,1.5fr) minmax(0,1fr) 190px 84px;gap:16px}
+  .rows .row,.rh{padding-left:10px;padding-right:10px}
+  .rows .row{border-radius:0}
+  .rh .cs,.rows .row .cs{display:block}
+  .rows .nm small{display:none}
+  .sc{font-size:14px}
+  .res .row{grid-template-columns:70px minmax(0,1fr) 110px 76px}
+  .pics{gap:24px 64px}
+  .pic{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:24px;align-items:start}
+  .pic .dots{grid-column:2;grid-row:1/span 3}
+  .big{font-size:48px;margin-top:12px}
+  .ban{grid-template-columns:150px minmax(0,1fr) auto;padding:18px 24px 18px 18px;gap:22px}
+  .ban b{font-size:19px}
+  .pick>span{display:block}
+  .pick i{display:inline}
+
+  [data-v="b"] .hero{grid-template-columns:minmax(0,1fr) 380px;column-gap:56px;margin-top:40px}
+  .dotbox{margin-top:0;padding:26px}
+  .dotbox .dots{max-width:none;gap:9px}
+
+  [data-v="c"] .top{padding:max(40px,9svh) 0 56px}
+  [data-v="c"] .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;margin-top:0}
+  [data-v="c"] .lg{order:0;width:136px;margin:0 0 22px}
+  [data-v="c"] .find{--fh:68px;max-width:620px}
+  [data-v="c"] .quick{justify-content:center}
+  [data-v="c"] .strip{max-width:620px}
+  [data-v="c"] .strip .dots{grid-template-columns:repeat(50,1fr);gap:3px}
+
+  [data-v="d"] .top{padding:16px 0}
+  [data-v="d"] .bar{flex-wrap:nowrap}
+  [data-v="d"] .find{flex:0 1 440px}
+  [data-v="d"] main{padding-top:32px}
+  .dhead h1{font-size:30px;letter-spacing:-.025em}
+  .dgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+  .dgrid aside{position:sticky;top:16px}
+  .tiles{gap:10px;margin-bottom:12px}
+  .tiles>*{padding:16px 18px}
+  .tiles b,.tiles .tile b{font-size:34px}
+  [data-v="d"] .card{padding:22px}
+  [data-v="d"] .secs{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  [data-v="d"] .rh,[data-v="d"] .row{grid-template-columns:70px minmax(0,1fr) 116px 76px;gap:12px}
+  [data-v="d"] .rh .cs,[data-v="d"] .rows .row .cs{display:none}
+  [data-v="d"] .rows .nm small{display:block}
+  [data-v="d"] .side .pic{display:block}
+  [data-v="d"] .side .big{font-size:40px}
 }
-@media (prefers-reduced-motion:no-preference){
-  .dots i.y{animation:pop .5s both}
-  @keyframes pop{from{scale:.4}to{scale:1}}
-}
-.one{margin-top:28px;max-width:760px}
-.one h1{font:800 27px/1.36 var(--display);letter-spacing:-.6px;margin:0 0 12px;text-wrap:balance}
-@media (min-width:860px){.one h1{font-size:42px;letter-spacing:-1.2px}}
-.one .lead{font:600 18px/1.55 var(--body);margin:0 0 10px}
-.one .meta{font-size:13px;opacity:.85;margin:14px 0 0}.one .meta a{color:#fff}
-.note-x{font-size:14px;border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:8px 12px;margin:0 0 12px}
-.egs{display:flex;gap:8px;flex-wrap:wrap}.egs a{color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:8px 14px;text-decoration:none;font-weight:700}
-.wrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.wbox{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;border:2px solid transparent}
-.wbox.on{border-color:var(--hot)}
-.wbox h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.wbox h3 span{font-size:12px;font-weight:700;background:var(--soft);border-radius:99px;padding:2px 8px}
-.wbox strong{display:block;font:900 30px/1.2 var(--display)}
-.wbox.on strong{color:var(--hot)}
-.wbox p{margin:6px 0 0;font-size:14px;color:var(--dim)}
-.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--dim);white-space:nowrap}
-.chip.on{background:var(--hot);color:#fff}
-@media (max-width:560px){.wrow{grid-template-columns:1fr}}
-
-/* 첫 화면의 그림 설명 입구: 흰 찾기 칸보다 튀지 않게 머리띠 색 위에 얹는다 */
-.one.home{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end}
-.peek{display:grid;justify-items:start;gap:14px;width:min(100%,360px);padding:18px 20px;border:1px solid rgba(255,255,255,.28);border-radius:20px;background:rgba(255,255,255,.1);color:#fff;text-align:left;cursor:pointer}
-.peek:hover{background:rgba(255,255,255,.17)}
-.peek svg{display:block;width:176px;height:auto}
-.peek .m{fill:#fff}.peek .t{fill:rgba(255,255,255,.3)}.peek .nw{fill:#d873ae}
-.peek small{display:block;font:500 14px/1.4 var(--body);opacity:.9}
-.peek b{display:block;font:800 16px/1.45 var(--display)}
-@media (max-width:820px){
-  .one.home{grid-template-columns:1fr}
-  .one.home>div>p{margin:0}
-  .peek{width:100%;grid-template-columns:104px minmax(0,1fr);align-items:center;padding:14px 16px}
-  .peek svg{width:104px}
-}
-@media (max-width:400px){.ask{gap:9px;padding:8px 14px 8px 12px;font-size:15px}.peek b{font-size:15px}}
-
-/* 경고 성적 그림: 종이 1장 = 보고서 1건. 채운 종이 = 맞음·잡아냄, 빈 종이 = 틀림·놓침. 색은 글자색 하나만 쓴다 */
-.tru-h{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-.tru-h h2{margin:0}
-.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--soft)}
-.seg button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;font-weight:800;cursor:pointer;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.seg small{font:600 12px/1 var(--body);opacity:.8}
-.unit{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;padding:0;margin:12px 0 0;font-size:14px;color:var(--dim)}
-.unit li{display:flex;align-items:center;gap:8px}
-.unit svg{width:14px;height:18px;flex:none}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:34px 52px;margin-top:20px}
-.pic h3{margin:0;font-size:18px}
-.pic h3 small{font:500 12px/1 var(--body);color:var(--dim);margin-left:6px;white-space:nowrap}
-.duo{display:flex;gap:4px 26px;margin:8px 0 14px;padding:0;list-style:none}
-.duo li{white-space:nowrap;display:flex;align-items:center;gap:9px;font-weight:700}
-.duo svg{width:20px;height:25px;flex:none}
-.duo b{font:900 34px/1.15 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:5px}
-.duo b small{font-size:.55em;letter-spacing:0;margin-left:1px}
-@media (max-width:360px){.duo{column-gap:16px}.duo li{gap:6px}.duo b{font-size:30px}}
-.duo .off{color:var(--dim)}
-.sheets{display:block;width:100%;height:auto}
-.pic>p{margin:12px 0 0;font-size:14px;color:var(--dim)}
-.y .pg{fill:var(--ink)}.y .mk{stroke:var(--card)}
-.x0 .pg{fill:none;stroke:var(--mute);stroke-width:1.6}.x0 .mk{stroke:var(--dim)}
-.x1 .pg{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:3 2.4}
-.mk{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.why{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.why h3{margin:0;font-size:18px}
-.why ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 52px;margin:14px 0 0;padding:0;list-style:none}
-.why li{display:grid;gap:10px;align-content:space-between}
-.why path.y{fill:var(--ink)}.why path.o{fill:var(--mute);opacity:.38}
-.why b{display:block;font-weight:800;line-height:1.4}
-.why small{display:block;font-size:13px;line-height:1.45;color:var(--dim)}
-.why em{white-space:nowrap;display:block;margin-top:4px;font-style:normal}
-.why em strong{font:900 22px/1.2 var(--display);letter-spacing:-.02em}
-@media (max-width:720px){
-  .pics,.why ul{grid-template-columns:1fr}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.types button{transition:none}.pop i.y{animation:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="w">
-    <div class="bar">
-      <a class="brand" href="#">희석주의보 <small>주가 희석 위험 찾기</small></a>
-      <form class="find" id="find" role="search" autocomplete="off">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4d3da8" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="q" type="search" placeholder="티커나 회사 이름 (예: BIAF, Dare)" aria-label="회사 찾기" aria-controls="res" aria-expanded="false" role="combobox" aria-autocomplete="list">
-        <div class="res" id="res" role="listbox" aria-label="찾은 회사"></div>
-      </form>
-    </div>
-    <div id="hero"></div>
-  </div>
-</header>
-<main class="w" id="app"></main>
-<footer class="w">
-  <p>투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</p>
-</footer>
 
+<div id="app"></div>
+<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</div></footer>
+
+<script src="beaker-logo.js"></script>
 <script>
-/* ───── 자료 ───── */
-const TOTAL=2352;           // 같은 날 점수를 매긴 회사 수
-const SECTORS=['바이오·제약','의료기기·의료서비스','소프트웨어·인터넷','전자·반도체','에너지·광업·유틸리티','소비재·유통·여가','금융·부동산','산업재·운송·기타'];
-// 한국어 이름으로도 찾을 수 있게 (화면에는 안 보임)
-const ALIAS={WBTN:'웹툰 네이버웹툰'};
-const DATA_URL='scores.json';
-let ROWS=null,BYKEY=null,loadErr=false;
-
-const TYPES={T1:'공모·직접 발행',T2:'워런트 붙은 발행',T3:'수시 발행(ATM)',T4:'약정 매각',T5:'전환사채·전환우선주',T6:'사모 발행',T7:'워런트 값 낮추기'};
-/* ───── 작은 도구 ───── */
+'use strict';
+/* 시안이라 회사를 누르면 지금 서비스의 회사 화면(../#티커)으로 간다. 회사 화면 시안이 나오면 그쪽으로 바꾼다. */
+const DATA_URL='scores.json', COMPANY=k=>'company.html?c='+encodeURIComponent(k), SCORE_PAGE='score.html';
+/* 예전 주소(#티커)로 들어오면 회사 화면으로 넘긴다 */
+const oldHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h&&!/^(dilution|list|score)/.test(h)&&/^[\w.\-]+$/.test(h))location.replace(COMPANY(h.toUpperCase()))};oldHash();addEventListener('hashchange',oldHash);
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const comma=n=>Math.round(n).toLocaleString('ko-KR');
-function usd(v){            // 5.62억 달러, 3,277만 달러
-  const a=Math.abs(v);
-  if(a>=1e10)return (a/1e8).toFixed(0).replace(/\B(?=(\d{3})+$)/g,',')+'억 달러';
-  if(a>=1e9)return +(a/1e8).toFixed(1)+'억 달러';
-  if(a>=1e8)return +(a/1e8).toFixed(2)+'억 달러';
-  if(a>=1e4)return comma(a/1e4)+'만 달러';
-  return comma(a)+'달러';
-}
-const day=s=>{const[y,m,d]=s.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
-const folder=o=>`https://www.sec.gov/Archives/edgar/data/${o.c}/${o.a.replace(/-/g,'')}/`;
 
-/* ───── 화면 ───── */
-function box(on,title,hit,tag){
-  return `<div class="wbox${on?' on':''}"><h3>${title}${tag?`<span>${tag}</span>`:''}</h3><strong>${on?'경고':'경고 없음'}</strong>${on?`<p>${hit}</p>`:''}</div>`;
-}
-function hero(o){
-  const who=`<div class="who"><span class="tk">${esc(o.t||'티커 없음')}</span><span class="nm">${esc(o.n)}</span><span class="sc">${esc(SECTORS[o.s])}</span></div>`;
-  const ex=o.x?`<p class="note-x">${esc(o.x==='보고서 뒤 이미 발행 소식'?'보고서 뒤에 발행 소식이 있어요':o.x)}</p>`:'';
-  $('hero').innerHTML=`<div class="one">${who}${ex}
-    <p class="eyebrow">주식 수가 10% 넘게 늘 가능성</p>
-    <div class="wrow">
-    ${box(o.a6,'6개월 안','시험에서 100건 중 64건이 맞았어요.','')}
-    ${box(o.a12,'1년 안','시험에서 100건 중 77건이 맞았어요.','아직 확인 중')}
-    </div>
-    <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${folder(o)}" rel="noopener">보고서 원문</a></p>
-    <button type="button" class="ask" data-dx="what"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect width="9" height="22" rx="2.5" fill="currentColor"/><rect x="11" width="12" height="22" rx="2.5" fill="currentColor" opacity=".45"/><rect class="nw" x="25" width="9" height="22" rx="2.5"/></svg><span>주주가치 희석 유형 그림으로 이해하기</span></button></div>`;
-}
-function topTable(skip){
-  if(!ROWS)return loadErr?'<p>회사 목록을 불러오지 못했어요. 새로 고치면 다시 시도해요.</p>':'<p class="dim">회사 목록을 불러오는 중이에요.</p>';
-  const top=ROWS.filter(r=>r.a6&&!r.x&&r.t&&r.k!==skip).sort((a,b)=>b.cap-a.cap).slice(0,5);
-  return `<div class="x"><table><thead><tr><th>티커</th><th>회사</th><th class="hide-s">섹터</th><th>6개월</th><th>1년</th></tr></thead><tbody>${top.map(r=>`<tr class="go" data-k="${esc(r.k)}"><td><a href="#${esc(r.k)}"><b>${esc(r.t)}</b></a></td><td>${esc(r.n)}</td><td class="hide-s">${SECTORS[r.s]}</td><td>${chip(r.a6)}</td><td>${chip(r.a12)}</td></tr>`).join('')}</tbody></table></div>`;
-}
-const chip=on=>on?'<span class="chip on">경고</span>':'<span class="chip">없음</span>';
-// 내 몫 4분의 1이, 주식 수가 두 배가 되면 8분의 1이 되는 그림
-const PEEK=`<button type="button" class="peek" data-dx="what"><svg viewBox="0 0 176 72" aria-hidden="true"><circle class="t" cx="36" cy="36" r="34"/><path class="m" d="M36 36V2A34 34 0 0 1 70 36Z"/><path d="M80 36h14m-6-6 6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t" d="M140 36 164.04 11.96A34 34 0 0 1 140 70Z"/><path class="nw" d="M140 36V70A34 34 0 0 1 140 2Z"/><path class="m" d="M140 36V2A34 34 0 0 1 164.04 11.96Z"/></svg><span><small>새 주식이 나오면 내 지분은?</small><b>주주가치 희석 유형 그림으로 이해하기</b></span></button>`;
-function home(){
-  $('hero').innerHTML=`<div class="one home"><div><h1>궁금한 회사의<br>주가 희석 위험을 찾아보세요</h1>
-    <p>미국 상장사 ${comma(TOTAL)}곳</p></div>${PEEK}</div>`;
-  $('app').innerHTML=`<section class="card"><h2>지금 6개월 경고가 뜬 곳</h2>${topTable('')}</section>`+trust();
-  document.title='주가 희석 위험 찾기';
+/* ★ 성적 숫자는 여기 한 곳. 점수 식이 바뀌면 이 줄만 고치면 문구와 그림이 모두 다시 그려진다.
+   ok = 경고 100번 중 맞은 수, got = 실제로 희석된 100번 중 미리 경고한 수, any = 아무렇게나 찍었을 때 맞는 수. 통계 용어는 화면에 쓰지 않는다 */
+const SCORE={6:{t:'6개월',ok:64,got:28,any:14},12:{t:'1년',ok:77,got:40,any:25,tag:'아직 확인 중'}};
+const TOTAL=2352, ASOF='12월 22일';
+
+/* 업종 이름: 표에서는 짧게 */
+const SHORTSEC=['바이오·제약','의료기기','소프트웨어','전자·반도체','에너지·광업','소비재·유통','금융·부동산','산업재·운송'];
+const SECTORS=['바이오·제약','의료기기·서비스','소프트웨어·인터넷','전자·반도체','에너지·광업','소비재·유통','금융·부동산','산업재·운송'];
+/* 한글로도 찾을 수 있게 (시안에는 몇 곳만) */
+const ALIAS={LCID:'루시드',PLUG:'플러그파워',BYND:'비욘드미트',SPCE:'버진갤럭틱',AMC:'에이엠씨',SOUN:'사운드하운드',QBTS:'디웨이브',RGTI:'리게티',PTON:'펠로톤',OPEN:'오픈도어',FCEL:'퓨얼셀',LUNR:'인튜이티브 머신스',DNA:'징코 바이오웍스',WKHS:'워크호스',QUBT:'퀀텀컴퓨팅',WBTN:'웹툰 네이버웹툰'};
+const QUICK=[['LCID','루시드'],['PLUG','플러그파워'],['BYND','비욘드미트'],['SPCE','버진갤럭틱']];
+
+/* SEC 장부의 대문자 이름을 읽기 편하게: PLUG POWER INC → Plug Power Inc */
+const SHORT=/^(?:INC|CORP|LTD|CO|LLC|PLC|THE|AND|OF|FOR|NEW|AIR|ONE|BIO|OIL|GAS|SUN|SEA|SKY|BOX|CAR|PET|EYE|RED|BIG|TOP|NET|WEB|LAB|ART|PAY|FUN|GEN)$/;
+function nice(n){
+  if(/[a-z]/.test(n))return n;
+  return n.split(' ').map((w,i)=>{
+    const core=w.replace(/[.,]/g,'');
+    if((core.length<=3&&!SHORT.test(core))||/\d/.test(core)||/^[IVX]+$/.test(core))return w;
+    if(i&&/^(?:OF|AND|FOR|THE)$/.test(core))return w.toLowerCase();
+    return w.charAt(0)+w.slice(1).toLowerCase();
+  }).join(' ');
 }
 
-function whyAuto(o){
-  const burn=o.ocf<0,left=o.mo<1?'1개월 미만':`약 ${o.mo}개월`;
-  const up=[],dn=[];
-  (burn?up:dn).push(burn?`<b>영업에서 현금이 나갔어요</b><span>최근 1년 영업 현금흐름이 약 -${usd(o.ocf)}예요.</span>`:`<b>영업에서 현금이 들어왔어요</b><span>최근 1년 영업 현금흐름이 약 +${usd(o.ocf)}예요.</span>`);
-  if(o.short)up.push(`<b>18개월 안에 돈이 모자라요</b><span>쓸 수 있는 현금 약 ${usd(o.liq)}, 1년 안에 갚을 빚 약 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 ${left} 버틸 수 있어요.`:''}</span>`);
-  else dn.push(`<b>18개월을 버틸 돈이 있어요</b><span>쓸 수 있는 현금 약 ${usd(o.liq)}, 1년 안에 갚을 빚 약 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 ${left} 버텨요.`:' 지금처럼 써도 3년 넘게 버텨요.'}</span>`);
-  if(o.s3||o.n12)up.push(`<b>회사가 새 주식을 팔 준비를 해 뒀어요</b><span>${[o.s3?'팔 주식을 미리 등록하는 서류(S‑3)를 냈어요.':'',o.n12?`지난 1년에 주식을 발행해 돈을 ${o.n12>1?'여러':'한'} 번 구했어요.`:''].filter(Boolean).join(' ')}</span>`);
-  else dn.push('<b>회사가 새 주식을 팔 준비를 해 두지 않았어요</b><span>최근에 낸 주식 등록 서류도, 주식을 발행해 돈을 구한 기록도 없어요.</span>');
-  if(o.gc)up.push('<b>사업을 계속할 수 있을지 의문이 있어요</b><span>이 회사가 사업을 계속 이어 갈 수 있을지 상당한 의문이 있다는 내용이 회사 보고서에 있어요.</span>');
-  if(o.no)up.push('<b>거래소가 상장 기준 미달을 알렸어요</b><span>회사가 거래소에서 "상장을 유지할 기준에 못 미친다"는 통지를 받았어요.</span>');
-  const li=a=>a.length?a.map(x=>`<li>${x}</li>`).join(''):'<li><span>해당하는 것이 없어요.</span></li>';
-  const fin=o.fin.length?`<div class="alert"><b>보고서 뒤에 이미 발행 소식이 나왔어요.</b> ${[...new Map(o.fin.map(f=>[f[0]+f[1],f])).values()].map(f=>`${day(f[0])} ${TYPES[f[1]]||f[1]}`).join(', ')}</div>`:'';
-  return `<section class="card"><h2>공시에서 읽은 것</h2>
-  ${fin}${o.otc?'<div class="alert">거래소에서 빠졌거나 장외에서 거래되는 회사예요.</div>':''}
-  <div class="two"><div class="grp up"><h3><i class="sw h"></i>늘릴 수 있는 쪽</h3><ul>${li(up)}</ul></div><div class="grp"><h3><i class="sw"></i>덜어 주는 쪽</h3><ul>${li(dn)}</ul></div></div>
-  <p class="sm dim" style="margin-top:14px">회사 전체 값은 약 ${usd(o.cap)}예요.</p></section>`;
-}
+/* 목록에서는 Inc., Corp. 같은 꼬리표를 뗀다 */
+const bare=n=>n.replace(/[,.]?\s+(?:Inc|Corp|Corporation|Ltd|Limited|Co|LLC|PLC|Incorporated|N\.?V|S\.?A)\.?$/i,'')||n;
 
-/* 경고 성적. 단위는 회사가 아니라 보고서. 두 기간의 숫자는 한 화면에 섞지 않는다.
-   ok: 경고 100건 중 맞은 수, got: 실제로 늘어난 100건 중 잡은 수, any: 아무 보고서나 찍을 때, first·big: 잘 놓치는 두 경우(서로 겹치므로 더하지 않는다) */
-const SCORE={6:{t:'6개월',ok:64,got:28,any:14,first:1,big:4,n:['604','386'],m:['약 1,393','386']},12:{t:'1년',ok:77,got:40,any:25,first:7,big:9,n:['946','724'],m:['약 1,825','724']}};
-let term=6;
-const PAGE='<path class="pg" d="M3 1H12L18 7V21a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/>';
-const MARK={y:'<path class="mk" d="M5.4 13.4 8.4 16.6 13.8 10"/>',x0:'<path class="mk" d="M6.2 10.4l6.6 6.6m0-6.6L6.2 17"/>',x1:''};
-const sheet=c=>`<svg class="${c}" viewBox="0 0 19 24" aria-hidden="true">${PAGE}${MARK[c]}</svg>`;
-function sheets(n,off,label){            // 한 줄에 20장, 10장마다 살짝 띄움
-  let g='';
-  for(let i=0;i<100;i++){const c=i<n?'y':off,x=i%20;g+=`<use class="${c}" href="#pg-${c}" x="${x*24+(x>9?10:0)}" y="${Math.floor(i/20)*30}"/>`}
-  return `<svg class="sheets" viewBox="0 0 485 144" role="img" aria-label="${label}">${g}</svg>`;
-}
-function strip(n,label){                 // 작은 그림: 한 줄에 50장, 두 줄
-  let g='';
-  for(let i=0;i<100;i++){const x=i%50;g+=`<path class="${i<n?'y':'o'}" transform="translate(${x*10+Math.floor(x/10)*4} ${Math.floor(i/50)*13})" d="M0 0H5L8 3V10H0Z"/>`}
-  return `<svg class="sheets" viewBox="0 0 514 23" role="img" aria-label="${label}">${g}</svg>`;
-}
-function trust(){
-  const d=SCORE[term],
-    duo=(n,a,c,b)=>`<ul class="duo"><li>${sheet('y')}<span><b class="num">${n}<small>건</small></b>${a}</span></li><li class="off">${sheet(c)}<span><b class="num">${100-n}<small>건</small></b>${b}</span></li></ul>`,
-    miss=(n,name,sub)=>`<li><div><b>${name}</b>${sub?`<small>${sub}</small>`:''}<em>늘어난 100건 중 <strong class="num">${n}건</strong>만 잡아냄</em></div>${strip(n,`${name}: 실제로 늘어난 보고서 100건 중 ${n}건만 잡아냄`)}</li>`;
-  return `<section class="card tru"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${['y','x0','x1'].map(c=>`<g id="pg-${c}" class="${c}">${PAGE}${MARK[c]}</g>`).join('')}</defs></svg>
-  <div class="tru-h"><h2>이 경고, 얼마나 믿을 수 있나요</h2>
-  <div class="seg" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-term="${t}" aria-pressed="${t===term}">${SCORE[t].t}${t===12?' <small>아직 확인 중</small>':''}</button>`).join('')}</div></div>
-  <ul class="unit"><li><svg viewBox="0 0 19 24" class="y" aria-hidden="true">${PAGE}</svg>종이 1장은 회사가 낸 보고서 1건</li><li>맞음의 기준: ${d.t} 안에 주식 수가 10% 넘게 늘어남</li></ul>
-  <div class="pics">
-  <div class="pic"><h3>경고한 100건 중 <small>정밀도</small></h3>
-  ${duo(d.ok,'맞음','x0','틀림')}${sheets(d.ok,'x0',`${d.t} 경고를 한 보고서 100건 중 ${d.ok}건 맞음, ${100-d.ok}건 틀림`)}
-  <p>실제 수: 경고 ${d.n[0]}건 중 ${d.n[1]}건 맞음<br>아무 보고서나 찍으면 100건 중 ${d.any}건 맞음</p></div>
-  <div class="pic"><h3>실제로 늘어난 100건 중 <small>재현율</small></h3>
-  ${duo(d.got,'잡아냄','x1','놓침')}${sheets(d.got,'x1',`${d.t} 안에 주식 수가 실제로 10% 넘게 늘어난 보고서 100건 중 ${d.got}건 잡아냄, ${100-d.got}건 놓침`)}
-  <p>실제 수: 늘어난 ${d.m[0]}건 중 ${d.m[1]}건 잡아냄</p></div>
-  </div>
-  <div class="why"><h3>이런 회사는 잘 놓쳐요</h3><ul>
-  ${miss(d.first,'지난 1년 동안 자금조달이 없던 회사','')}${miss(d.big,'덩치가 큰 회사','시장에서 사고팔 수 있는 주식을 모두 합친 값이 3억 달러 이상')}</ul></div></section>`;
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(!b)return;term=+b.dataset.term;b.closest('.tru').outerHTML=trust();document.querySelector(`[data-term="${term}"]`).focus({preventScroll:true})});
+let ROWS=null,failed=false,term=6,sector=-1,shown=8,withX=false,scoreTerm=6;
+let V='a';   /* 서비스는 A안(비커와 검색)만 쓴다 */
+const NAMES={a:'비커와 검색',b:'맞은 횟수 먼저',c:'검색 하나만',d:'경고판'};
+if(!NAMES[V])V='a';
 
-function others(o){
-  if(!DATA_URL)return '';
-  return `<section class="card"><h2>지금 6개월 경고가 뜬 곳</h2>${topTable(o.k)}<p><a href="#">다른 회사 찾기</a></p></section>`;
+/* ── 부품: 찾기 칸 ── */
+const findBox=()=>`<form class="find" id="find" role="search" autocomplete="off">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+  <input id="q" type="search" placeholder="회사 이름이나 티커" aria-label="회사 이름이나 티커로 찾기" aria-expanded="false" aria-controls="res" enterkeyhint="search">
+  <div class="res" id="res" role="listbox"></div></form>`;
+const quick=()=>`<div class="quick">${QUICK.map(([k,n])=>`<a href="${COMPANY(k)}">${n}</a>`).join('')}</div>`;
+const nav=()=>`<nav class="nav" aria-label="바로 가기"><a href="#list">경고 목록</a><a href="#score">얼마나 맞았나</a><button type="button" data-dx="what">희석이란</button></nav>`;
+
+/* ── 부품: 동그라미 100개. n개가 채워진다 ── */
+function dots(n,label,cls){
+  let g='';for(let i=0;i<100;i++)g+=`<i${i<n?` class="y" style="--i:${i}"`:''}></i>`;
+  return `<div class="dots ${cls||''}" role="img" aria-label="${label}">${g}</div>`;
 }
+const okLabel=d=>`${d.t} 경고 100번 중 ${d.ok}번 맞음, ${100-d.ok}번 틀림`;
+const gotLabel=d=>`${d.t} 안에 주식 수가 실제로 10% 넘게 늘어난 100번 중 ${d.got}번 미리 경고, ${100-d.got}번 놓침`;
+const key=(a,b)=>`<ul class="dkey"><li><i class="y"></i>${a}</li><li><i></i>${b}</li></ul>`;
+
+/* ── 부품: 희석 유형 그림. 누르면 그림 설명창이 그 장면으로 열린다 ── */
+const base='<rect class="me" x="10" y="20" width="9" height="34" rx="2"/><rect class="ot" x="21" y="20" width="52" height="34" rx="2"/>';
+const pic=inner=>`<svg viewBox="0 0 120 64" aria-hidden="true">${inner}</svg>`;
+const TYPES=[
+ ['what','희석이란','희석일까, 자금조달일까',base+'<rect class="nw" x="75" y="20" width="35" height="34" rx="2"/>'],
+ ['offering','유상증자','새 주식을 싸게 팔면',base+'<rect class="nw" x="75" y="30" width="35" height="24" rx="2"/><path class="ar" d="M75 19h35" stroke-dasharray="2 4"/>'],
+ ['atm','수시 발행(ATM)','시장 가격에 조금씩 팔면',base+[0,1,2,3,4].map(i=>`<rect class="nw" x="${75+i*7.4}" y="${22+i*2}" width="5.4" height="${32-i*2}" rx="1.5"/>`).join('')],
+ ['warrant','워런트','나중에 살 권리를 주면',base+'<rect class="nwd" x="76" y="21" width="15" height="32" rx="2"/><rect class="nwd" x="95" y="21" width="15" height="32" rx="2"/>'],
+ ['convert','전환사채','빚이 주식으로 바뀌면',base+'<rect x="76" y="9" width="33" height="13" rx="3" fill="none" stroke="var(--acc)" stroke-width="2"/><path class="ar" d="M92.5 26v7m-4-3.5 4 4 4-4"/><rect class="nw" x="75" y="37" width="35" height="17" rx="2"/>'],
+ ['private','사모 발행','몇몇 투자자에게만 팔면',base+'<rect class="nw" x="80" y="20" width="30" height="34" rx="2"/><circle cx="95" cy="10" r="4.5" fill="var(--eq)"/>'],
+ ['reverse','주식 병합','여러 주를 한 주로 합치면','<rect class="me" x="10" y="20" width="5" height="34" rx="1.5"/>'+[0,1,2,3,4,5].map(i=>`<rect class="ot" x="${17+i*7}" y="20" width="5" height="34" rx="1.5"/>`).join('')+'<path class="ar" d="M64 37h12m-4-4 4 4-4 4"/><rect class="me" x="84" y="20" width="6" height="34" rx="2"/><rect class="ot" x="92" y="20" width="18" height="34" rx="2"/>'],
+];
+const TKEY='<ul class="tkey" aria-label="색 읽는 법"><li><i style="background:var(--ink)"></i>내 주식</li><li><i style="background:var(--other)"></i>다른 주주</li><li><i style="background:var(--eq)"></i>새로 나온 주식</li></ul>';
+const typeBtns=(from=0)=>TYPES.slice(from).map(([id,name,q,g])=>`<button type="button" data-dx="${id}">${pic(g)}<div><b>${name}</b><span>${q}</span></div></button>`).join('');
+const TQ='새 주식이 나오면 내 지분은?', TT='주주가치 희석 유형 그림으로 이해하기';
+const typesSec={
+  strip:()=>`<section id="types" aria-labelledby="h-types"><div class="sh"><div><p>${TQ}</p><h2 id="h-types">${TT}</h2></div></div><div class="types">${typeBtns()}</div>${TKEY}</section>`,
+  banner:()=>`<section id="types"><button type="button" class="ban" data-dx="what">${pic(TYPES[0][3])}<span><small>${TQ}</small><b>${TT}</b></span><svg class="go" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="ar" d="M9 5l7 7-7 7"/></svg></button></section>`,
+  chips:()=>`<section id="types" aria-labelledby="h-types"><div class="sh"><div><p>${TQ}</p><h2 id="h-types">${TT}</h2></div></div><div class="tchips">${TYPES.map(([id,name])=>`<button type="button" data-dx="${id}">${name}</button>`).join('')}</div></section>`,
+  side:()=>`<section id="types" class="card side" aria-labelledby="h-types"><p class="eyebrow">${TQ}</p><h3 id="h-types"><button type="button" class="h3b" data-dx="what">${TT}</button></h3><div class="tlist">${typeBtns(1)}</div>${TKEY}</section>`,
+};
+
+/* ── 부품: 경고 목록 ── */
+const TERM={6:{t:'6개월',f:'a6'},12:{t:'1년',f:'a12'}};
+const pool=t=>ROWS.filter(r=>r[TERM[t].f]&&r.t&&(withX||!r.x));
+const wn=r=>r.a6?'<span class="wn w6">6개월 안</span>':r.a12?'<span class="wn w12">1년 안</span>':'<span class="wn w0">경고 없음</span>';
+function cash(r){                       // 한 줄 근거: 현금으로 버틸 기간
+  if(r.x)return r.x==='보고서 뒤 이미 발행 소식'?'발행 소식이 이미 나옴':r.x;
+  if(r.ocf>=0)return '';
+  if(r.debt>r.liq)return '1년 안에 갚을 빚이 현금보다 많음';
+  if(r.mo<1)return '현금 1개월분 미만';
+  return r.mo<36?`현금 약 ${Math.round(r.mo)}개월분`:'';
+}
+const rowHtml=(r,why)=>{const c=why?cash(r):'';return `<a class="row" href="${COMPANY(r.k)}"><span class="tk">${esc(r.t||'-')}</span><span class="nm">${esc(bare(nice(r.n)))}${c?`<small>${c}</small>`:''}</span><span class="sc">${SECTORS[r.s]}</span><span class="cs">${c}</span>${wn(r)}</a>`};
+const termSeg=()=>`<div class="seg" data-seg="term" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}">${TERM[t].t} 안${ROWS?`<small class="num">${pool(t).length}곳</small>`:''}</button>`).join('')}</div>`;
+const termTiles=()=>`<div class="tiles" data-seg="term" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===term}"><span>${TERM[t].t} 안 경고${SCORE[t].tag?`<em>${SCORE[t].tag}</em>`:''}</span><b class="num">${ROWS?pool(t).length:'-'}<small>곳</small></b></button>`).join('')}<div class="tile"><span>살펴본 회사</span><b class="num">${comma(TOTAL)}<small>곳</small></b></div></div>`;
+function listBody(o){
+  const def=`<p class="def">${TERM[term].t} 안에 주식 수가 10% 넘게 늘 가능성이 높은 회사예요.${SCORE[term].tag&&!o.tiles?` <span class="tag">${SCORE[term].tag}</span>`:''}</p>`;
+  if(!ROWS)return def+`<p class="empty">${failed?'회사 목록을 불러오지 못했어요. 새로 고치면 다시 시도해요.':'회사 목록을 불러오는 중이에요.'}</p>`;
+  const all=pool(term),by=SECTORS.map((s,i)=>[s,i,all.filter(r=>r.s===i).length]).sort((a,b)=>b[2]-a[2]),max=Math.max(1,by[0][2]);
+  const secs=o.filter==='chips'
+    ?`<div class="schips" role="group" aria-label="업종 고르기"><button type="button" data-s="-1" aria-pressed="${sector<0}">전체 <span class="num">${all.length}</span></button>${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}">${s} <span class="num">${n}</span></button>`).join('')}</div>`
+    :`<div class="secs" role="group" aria-label="업종 고르기">${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}"><span title="${s}">${SHORTSEC[i]}</span><b class="num">${n}<small>곳</small></b><i style="--v:${(100*n/max).toFixed(1)}%"></i></button>`).join('')}</div>`;
+  const list=all.filter(r=>sector<0||r.s===sector).sort((a,b)=>b.cap-a.cap);
+  const left=list.length-shown,xs=ROWS.filter(r=>r[TERM[term].f]&&r.t&&r.x).length;
+  return def+secs+`<ul class="rows"><li class="rh" aria-hidden="true"><span>티커</span><span>회사</span><span>섹터</span><span class="cs">눈에 띄는 점</span><span>경고</span></li>${list.length?list.slice(0,shown).map(r=>`<li>${rowHtml(r,true)}</li>`).join(''):'<li><p class="empty">경고 없음</p></li>'}</ul>`
+    +(left>0?`<button type="button" class="more" data-more>${comma(left)}곳 더 보기</button>`:'')
+    +(xs?`<label class="opt"><input type="checkbox" data-opt${withX?' checked':''}><span>발행 소식이 이미 나왔거나 장외로 옮긴 ${xs}곳도 보기</span></label>`:'');
+}
+const LIST={a:{filter:'cells',n:8},b:{filter:'chips',n:8},c:{filter:'chips',n:5},d:{filter:'cells',n:10,tiles:true}};
+const listSec=()=>{const o=LIST[V];return o.tiles
+  ?`<section id="list" aria-label="지금 경고가 뜬 곳"><div id="termBox">${termTiles()}</div><div class="card" id="listBody">${listBody(o)}</div></section>`
+  :`<section id="list" aria-labelledby="h-list"><div class="sh"><h2 id="h-list">지금 경고가 뜬 곳</h2><div id="termBox">${termSeg()}</div></div><div class="card" id="listBody">${listBody(o)}</div></section>`};
+function drawList(){const o=LIST[V];if(!$('listBody'))return;$('termBox').innerHTML=o.tiles?termTiles():termSeg();$('listBody').innerHTML=listBody(o)}
+
+/* ── 부품: 경고 성적 (동그라미). 놓친 이유까지 보는 자세한 그림은 성적 화면 몫 ── */
+const scoreSeg=()=>`<div class="seg" data-seg="score" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===scoreTerm}">${SCORE[t].t} 경고${SCORE[t].tag?`<small>${SCORE[t].tag}</small>`:''}</button>`).join('')}</div>`;
+const more=()=>`<a class="lnk" href="${SCORE_PAGE}">놓친 이유까지 보기</a>`;
+const scoreBody={
+  duo:d=>`<div class="pics">
+    <div class="pic"><h3><b>경고 100번 중</b></h3><p class="big num">${d.ok}<small>번 맞음</small></p>${dots(d.ok,okLabel(d))}${key('맞음','틀림')}</div>
+    <div class="pic"><h3><b>주가가 희석된 경우 100번 중</b></h3><p class="big num">${d.got}<small>번 미리 경고</small></p>${dots(d.got,gotLabel(d))}${key('미리 경고','놓침')}</div></div>
+    <div class="foot"><p>아무렇게나 찍으면 100번 중 ${d.any}번 맞음</p>${more()}</div>`,
+  side:d=>`<div class="pic"><h3><b>경고 100번 중</b></h3><p class="big num">${d.ok}<small>번 맞음</small></p>${dots(d.ok,okLabel(d))}${key('맞음','틀림')}</div>
+    <div class="bar2"><p><span>주가가 희석된 경우 100번 중</span><b class="num">${d.got}번 미리 경고</b></p><i style="--v:${d.got}%"></i></div>
+    <div class="foot"><p>아무렇게나 찍으면 ${d.any}번</p>${more()}</div>`,
+};
+const SCOREMODE={a:'duo',d:'side'};
+const scoreSec=()=>{const m=SCOREMODE[V];if(!m)return '';return m==='side'
+  ?`<section id="score" class="card side" aria-labelledby="h-score"><div class="sh"><h3 id="h-score">이 경고, 얼마나 믿을 수 있나요</h3><div id="scoreSegBox">${scoreSeg()}</div></div><div id="scoreBody">${scoreBody.side(SCORE[scoreTerm])}</div></section>`
+  :`<section id="score" aria-labelledby="h-score"><div class="sh"><h2 id="h-score">이 경고, 얼마나 믿을 수 있나요</h2><div id="scoreSegBox">${scoreSeg()}</div></div><div class="card" id="scoreBody">${scoreBody.duo(SCORE[scoreTerm])}</div></section>`};
+function drawScore(){const m=SCOREMODE[V];if(!m||!$('scoreBody'))return;$('scoreSegBox').innerHTML=scoreSeg();$('scoreBody').innerHTML=scoreBody[m](SCORE[scoreTerm])}
+
+/* ── 안마다 다른 짜임 ── */
+const d6=SCORE[6];
+const PAGE={
+/* A 비커와 검색: 어닝렌즈와 같은 짜임. 비커 그림이 뜻을 전하고, 아래로 경고 목록·성적·그림 설명(맨 아래) */
+a:()=>`<header class="top"><div class="w bar"><a class="brand" href="./">희석주의보</a>${nav()}</div>
+  <div class="w hero"><div class="lg" id="logo"></div><div class="copy">
+    <h1>주가 <span class="bk-word" id="word">희석</span> 위험,<br>발표 전에 미리 봐요</h1>
+    <p class="sub">미국 상장사 ${comma(TOTAL)}곳의 공시를 읽고, 주식 수가 크게 늘 가능성이 높은 회사를 짚어 드려요.</p>
+    ${findBox()}${quick()}</div></div></header>
+  <main><div class="w">${listSec()}${scoreSec()}${typesSec.strip()}</div></main>`,
+/* B 성적이 먼저: 동그라미 100개가 주인공. "얼마나 맞나"를 첫 화면에서 답한다 */
+b:()=>`<header class="top"><div class="w bar"><a class="brand" href="?v=b">희석주의보</a>${nav()}</div>
+  <div class="w hero"><div class="copy">
+    <h1>주가 희석 경고,<br>100번 중 <em class="num">${d6.ok}번</em> 맞았어요</h1>
+    <p class="sub">${d6.t} 안에 주식 수가 10% 넘게 늘 회사를 공시로 미리 짚어요. 미국 상장사 ${comma(TOTAL)}곳.</p>
+    ${findBox()}${quick()}</div>
+    <a class="dotbox" id="score" href="${SCORE_PAGE}">${dots(d6.ok,okLabel(d6),'pop')}
+      <span class="dcap">${key(`맞음 ${d6.ok}`,`틀림 ${100-d6.ok}`)}<span>아무렇게나 찍으면 ${d6.any}번</span></span>
+      <span class="dgo">놓친 이유까지 보기</span></a></div></header>
+  <main><div class="w">${listSec()}${typesSec.banner()}</div></main>`,
+/* C 검색 하나만: 보라 머리띠 없이 흰 화면에 이름과 검색만. 동그라미는 가는 띠로 */
+c:()=>`<header class="top"><div class="w hero">
+    <div class="lg" id="logo"></div>
+    <h1 class="brand"><span class="bk-word" id="word">희석</span>주의보</h1>
+    <p class="sub">주가 희석 위험, 발표 전에 미리 봐요</p>
+    ${findBox()}${quick()}
+    <a class="strip" id="score" href="${SCORE_PAGE}">${dots(d6.ok,okLabel(d6))}<span><b>${d6.t} 경고 100번 중 <span class="num">${d6.ok}번</span> 맞음</b><i>놓친 이유까지 보기</i></span></a>
+  </div></header>
+  <main><div class="w">${listSec()}${typesSec.chips()}</div></main>`,
+/* D 경고판: 다시 찾아오는 사람용. 머리띠는 얇게, 첫 화면부터 숫자와 목록 */
+d:()=>`<header class="top"><div class="w bar"><a class="brand" href="?v=d">희석주의보</a>${findBox()}</div></header>
+  <main><div class="w">
+    <div class="dhead"><h1>지금 주가 희석 경고가 뜬 곳</h1><p>${ASOF} 공시까지 · 미국 상장사</p></div>
+    <div class="dgrid"><div>${listSec()}</div><aside>${scoreSec()}${typesSec.side()}</aside></div></div></main>`,
+};
 
 function render(){
-  const k=(/^#dilution/.test(location.hash)?'':location.hash.slice(1)).toUpperCase();   // #dilution은 그림 설명창을 여는 주소
-  if(!k){home();return}
-  const o=BYKEY&&BYKEY.get(k);
-  if(!o){
-    if(DATA_URL&&!ROWS&&!loadErr){$('hero').innerHTML='<p style="margin-top:30px">회사 자료를 불러오는 중이에요.</p>';$('app').innerHTML='';return}
-    $('hero').innerHTML=`<div class="hero"><div><p class="lead" style="margin-top:20px">${esc(k)}: 점수 없음</p><p><a href="#" style="color:#fff">다른 회사 찾기</a></p></div></div>`;
-    $('app').innerHTML=others({k:''});return;
-  }
-  hero(o);
-  $('app').innerHTML=`<ul class="key" aria-label="색 읽는 법"><li><b>색 읽는 법</b></li><li><i class="sw s"></i>지금 보는 회사</li><li><i class="sw h"></i>주의</li></ul>`+whyAuto(o)+trust()+others(o);
-  document.title=(o.t||o.n)+' 주가 희석 위험';
-}
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
-document.addEventListener('click',e=>{const r=e.target.closest('tr.go');if(r&&!e.target.closest('a'))location.hash=r.dataset.k});
+  document.body.dataset.v=V;
+  shown=LIST[V].n;
+  $('app').innerHTML=PAGE[V]();
+  const lg=$('logo');
+  if(lg&&window.beakerLogo)beakerLogo.mount(lg,{band:V==='a',word:$('word')});
 
-/* ───── 찾기 ───── */
-const q=$('q'),res=$('res');let hits=[],cur=-1;
-function search(){
-  const s=q.value.trim().toUpperCase();
-  if(!s){close();return}
-  if(!ROWS){res.innerHTML=`<p>${loadErr?'회사 목록을 불러오지 못했어요.':'회사 목록을 불러오는 중이에요.'}</p>`;open();return}
-  const ko=r=>ALIAS[r.k]||'';
-  const a=ROWS.filter(r=>r.t.startsWith(s)||ko(r).includes(s)),b=ROWS.filter(r=>!a.includes(r)&&r.n.toUpperCase().includes(s));
-  hits=a.sort((x,y)=>x.t.length-y.t.length).concat(b).slice(0,8);cur=-1;
-  res.innerHTML=hits.length?hits.map((r,i)=>`<button type="button" role="option" data-i="${i}"><b>${esc(r.t||'-')}</b><span>${esc(r.n)}</span><span class="sec">${SECTORS[r.s]}</span><span class="pp">${r.a6?chip(1):r.a12?'<span class="chip on">1년</span>':chip(0)}</span></button>`).join('')
-    :'<p>점수 없음</p>';
-  open();
+  bindFind();
 }
-const open=()=>{res.classList.add('on');q.setAttribute('aria-expanded','true')};
-const close=()=>{res.classList.remove('on');q.setAttribute('aria-expanded','false')};
-function go(i){const r=hits[i];if(!r)return;q.value='';close();q.blur();location.hash=r.k}
-q.addEventListener('input',search);
-q.addEventListener('focus',()=>{if(q.value.trim())search()});
-q.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){close();return}
-  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
-  e.preventDefault();if(!hits.length)return;
-  cur=(cur+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
-  res.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('cur',i===cur));
+
+/* ── 누르기 ── */
+document.addEventListener('click',e=>{
+  let b;
+  if((b=e.target.closest('#pick [data-v]'))){V=b.dataset.v;history.replaceState(null,'','?v='+V);render();scrollTo(0,0);return}
+  if((b=e.target.closest('[data-seg="term"] [data-t]'))){term=+b.dataset.t;shown=LIST[V].n;drawList();document.querySelector(`[data-seg="term"] [data-t="${term}"]`).focus({preventScroll:true});return}
+  if((b=e.target.closest('[data-seg="score"] [data-t]'))){scoreTerm=+b.dataset.t;drawScore();document.querySelector(`[data-seg="score"] [data-t="${scoreTerm}"]`).focus({preventScroll:true});return}
+  if((b=e.target.closest('#listBody [data-s]'))){const s=+b.dataset.s;sector=sector===s?-1:s;shown=LIST[V].n;drawList();const f=document.querySelector(`#listBody [data-s="${s}"]`);if(f)f.focus({preventScroll:true});return}
+  if(e.target.closest('[data-more]')){shown+=20;drawList();return}
+  if(!e.target.closest('#find'))closeRes();
 });
-$('find').addEventListener('submit',e=>{e.preventDefault();go(cur<0?0:cur)});
-res.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
-document.addEventListener('click',e=>{if(!e.target.closest('#find'))close()});
+document.addEventListener('change',e=>{if(e.target.matches('[data-opt]')){withX=e.target.checked;shown=LIST[V].n;drawList()}});
 
-/* ───── 시작 ───── */
+/* ── 찾기 ── */
+let hits=[],cur=-1;
+const openRes=()=>{$('res').classList.add('on');$('q').setAttribute('aria-expanded','true')};
+function closeRes(){const r=$('res');if(!r)return;r.classList.remove('on');$('q').setAttribute('aria-expanded','false')}
+function search(){
+  const q=$('q'),res=$('res'),raw=q.value.trim(),s=raw.toUpperCase();
+  if(!s){closeRes();return}
+  if(!ROWS){res.innerHTML=`<p>${failed?'회사 목록을 불러오지 못했어요.':'회사 목록을 불러오는 중이에요.'}</p>`;openRes();return}
+  const a=ROWS.filter(r=>(r.t&&r.t.startsWith(s))||(ALIAS[r.k]||'').includes(raw)),b=ROWS.filter(r=>!a.includes(r)&&r.n.toUpperCase().includes(s));
+  hits=a.sort((x,y)=>x.t.length-y.t.length).concat(b).slice(0,8);cur=-1;
+  res.innerHTML=hits.length?hits.map(r=>rowHtml(r,false)).join(''):'<p>점수 없음</p>';
+  openRes();
+}
+function bindFind(){
+  const q=$('q');
+  q.addEventListener('input',search);
+  q.addEventListener('focus',()=>{if(q.value.trim())search()});
+  q.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){closeRes();return}
+    if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+    e.preventDefault();if(!hits.length)return;
+    cur=(cur+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
+    $('res').querySelectorAll('a').forEach((x,i)=>x.classList.toggle('cur',i===cur));
+  });
+  $('find').addEventListener('submit',e=>{e.preventDefault();const r=hits[cur<0?0:cur];if(r)location.href=COMPANY(r.k)});
+}
+
+/* ── 시작 ── */
 render();
-if(DATA_URL)fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
-  ROWS=j.rows.map(r=>Object.fromEntries(j.cols.map((c,i)=>[c,r[i]])));BYKEY=new Map(ROWS.map(r=>[r.k.toUpperCase(),r]));render();
-}).catch(()=>{loadErr=true;render()});
-else $('find').hidden=true;
+fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  ROWS=j.rows.map(r=>Object.fromEntries(j.cols.map((c,i)=>[c,r[i]])));
+  drawList();if($('q').value.trim())search();
+}).catch(()=>{failed=true;drawList()});
 </script>
 <script>/*dx:start*/
 /* 주주가치 희석 그림 설명창. 혼자 도는 부품: 이 파일 하나를 <script>로 넣으면 끝.
@@ -591,6 +649,29 @@ const css=`
  .dx-m,.dx-s{height:176px}.dx-s i{height:11.5px}
  .dx-r li{padding:8px 10px}.dx-f{padding-inline:16px}
 }
+/* 겉모습: 보라 머리띠와 카드(시작·회사·경고 화면과 한 벌). 사용자가 네 안 중 B를 고름(2026-12-25) */
+.dx{background:var(--s);--hero:light-dark(#4d3da8,#2c2364)}
+.dx .dx-h{background:var(--hero);color:#fff}
+.dx .dx-h h2{font-size:18px}
+.dx .dx-x:hover{background:rgba(255,255,255,.16)}
+.dx .dx-n{background:var(--hero);border-bottom:0;padding-bottom:18px}
+.dx .dx-n button{background:rgba(255,255,255,.14);color:#fff}
+.dx .dx-n button[aria-selected=true]{background:#fff;color:#17132b}
+.dx .dx-b{gap:0 14px;padding:14px 14px 20px}
+.dx .dx-t,.dx .dx-p,.dx .dx-e{background:var(--c);padding:22px 20px}
+.dx .dx-t{border-radius:24px 24px 0 0;padding-bottom:6px}
+.dx .dx-p{border-radius:0 0 24px 24px;padding-top:12px}
+.dx .dx-e{border-radius:24px;margin-top:12px}
+.dx .dx-e p:last-child{margin-bottom:0}
+.dx .dx-f{background:var(--c);border-top:0}
+.dx .dx-f .go{flex:1}
+@media(min-width:721px){
+ .dx .dx-b{padding:18px 18px 22px;align-items:start}
+ .dx .dx-p{border-radius:24px;padding-top:22px}
+ .dx .dx-t{padding-bottom:4px}
+ .dx .dx-e{border-radius:0 0 24px 24px;margin-top:0;padding-top:10px}
+ .dx .dx-f .go{flex:none}
+}
 @media(prefers-reduced-motion:reduce){.dx *{transition:none!important}}
 @media(prefers-reduced-motion:no-preference){.dx-g i.n{animation:dxp .28s both}@keyframes dxp{from{scale:.2;opacity:0}to{scale:1;opacity:1}}}
 `;
@@ -704,7 +785,7 @@ addEventListener('hashchange',byHash);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dx]');if(b){e.preventDefault();open(b.dataset.dx)}});
 window.dilutionExplain=open;byHash();
 })();
+
 /*dx:end*/</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>희석주의보 · 경고, 얼마나 맞았을까요?</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 희석주의보 서비스: 경고가 얼마나 맞았는지 보여 주는 화면. design/score.html(시안)에서 build/svc_build.py가 만든다.
+   "실제로 주가가 희석된 경우" 상자와 "희석주의보가 경고한 경우" 상자가 겹치는 한 장 그림. 겹친 곳이 맞힌 경고다.
+   화면의 말은 주식을 잘 모르는 사람도 아는 말만 쓴다: 세는 말은 "번", 우리가 한 일은 "경고". 통계 용어는 화면에 쓰지 않는다.
+   지금 서비스(dilution/index.html)는 건드리지 않는다. 성적 숫자는 아래 SCORE 한 곳에만 둔다.
+   말은 짝을 맞춘다: 우리가 한 쪽 = "희석주의보가 경고한 경우", 결과 쪽 = "실제로 주가가 희석된 경우". 희석되는 것은 보고서가 아니라 회사의 주가다. "보고서"라는 말은 화면에 쓰지 않는다.
+   색은 주제마다 하나: 실제로 희석됨 = 자주, 경고 = 빨강, 머리띠와 링크 = 보라. (/color-rules.md) */
+:root{
+  color-scheme:light;
+  --bg:#f0eef8;--card:#ffffff;--soft:#f3f1fa;--ink:#17132b;--dim:#5e5975;--faint:#8b86a3;--line:#e3dff0;
+  --acc:#4d3da8;--hot:#d2382f;--eq:#c4559f;--sun:#e9a900;
+  --hero:#4d3da8;--glass:rgba(255,255,255,.14);
+  --off:color-mix(in srgb,var(--ink) 13%,transparent);
+  --f:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#0c0a14;--card:#15121f;--soft:#1d1929;--ink:#ece9f7;--dim:#a8a1c2;--faint:#8a84a6;--line:#2a2540;
+  --acc:#b6a9ff;--hot:#f0607a;--eq:#d873ae;--sun:#c8940c;
+  --hero:#2c2364;--glass:rgba(255,255,255,.12);
+}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:880px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+
+.top{background:var(--hero);color:#fff;padding:14px 0 54px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{font:900 26px/1 var(--f);letter-spacing:-.035em}
+.go{display:flex;align-items:center;gap:8px;height:44px;border-radius:99px;padding:0 16px 0 13px;background:var(--glass);font:600 15px/1 var(--f)}
+.go:hover{background:rgba(255,255,255,.24)}
+.top h1{margin-top:20px;font:800 27px/1.36 var(--f);letter-spacing:-.6px}
+.top .sub{margin-top:6px;max-width:30em;font:400 15px/1.55 var(--f);color:rgba(255,255,255,.86)}
+.seg{display:inline-flex;margin-top:18px;padding:4px;border-radius:14px;background:var(--glass)}
+.seg button{border:0;border-radius:11px;background:none;padding:10px 14px;font:700 14.5px/1.2 var(--f);color:#fff;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:#17132b}
+.seg small{margin-left:6px;font:600 12px/1 var(--f);opacity:.75}
+
+main{position:relative;margin-top:-30px;padding:24px 0 8px;background:var(--bg);border-radius:30px 30px 0 0}
+.stack{display:grid;gap:12px}
+.card{background:var(--card);border-radius:24px;padding:24px 20px}
+.card>h3{font:800 19px/1.4 var(--f);letter-spacing:-.02em}
+.card>h3 em{font-style:normal;white-space:nowrap;box-shadow:inset 0 -.38em color-mix(in srgb,var(--hot) 34%,transparent)}
+.card>h3 em.e{box-shadow:inset 0 -.38em color-mix(in srgb,var(--eq) 48%,transparent)}
+.q{display:block;margin-bottom:8px;font:700 14px/1.4 var(--f);color:var(--dim)}
+.def{margin-top:8px;font:500 14px/1.5 var(--f);color:var(--dim)}
+.def b{margin-right:7px;font-weight:800;color:var(--eq)}
+.cap{margin-top:8px;font:500 14px/1.55 var(--f);color:var(--dim)}
+.cap b{color:var(--ink);font-weight:800}
+/* 기호는 상자마다 하나: 자주 네모 = 주가가 희석됨, 붉은 느낌표 = 경고함. 겹친 곳은 두 기호를 그대로 포갠 모양이다.
+   그래서 네모만 = 놓침, 네모 + 표시 = 맞힘, 네모 없이 표시만 = 헛경고. 색을 못 봐도 모양으로 구별된다 */
+.t-d{fill:color-mix(in srgb,var(--eq) 34%,transparent)}
+.t-w{fill:none;stroke:var(--hot);stroke-width:1.5;stroke-linecap:round}
+.t-w.dot{fill:var(--hot);stroke:none}
+.fig{margin-top:18px;min-width:230px}
+.fig.mid{margin-inline:auto}
+.fig svg{display:block;width:100%;height:auto}
+.lab{font:700 13px/1.35 var(--f);white-space:nowrap}
+.lab b{font-weight:800}
+.lab.up{margin-bottom:4px;color:var(--eq)}
+.lab.dn{margin-top:4px;text-align:right;color:var(--hot)}
+.b-d{fill:color-mix(in srgb,var(--eq) 7%,transparent);stroke:var(--eq);stroke-width:1}
+.b-w{fill:none;stroke:var(--hot);stroke-width:1;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font:600 13.5px/1.4 var(--f);color:var(--dim)}
+.key li{display:flex;align-items:center;gap:6px}
+.key svg{flex:none;width:18px;height:18px}
+.key b{color:var(--ink);font-weight:800}
+.miss{display:grid;gap:18px;margin-top:16px}
+.miss b{display:block;font:700 15.5px/1.4 var(--f)}
+.miss small{display:block;font:500 13px/1.45 var(--f);color:var(--dim)}
+.miss p{margin-top:4px;font:600 14px/1.5 var(--f);color:var(--dim)}
+.miss p strong{color:var(--ink);font-weight:800}
+.miss svg{display:block;width:100%;max-width:440px;height:auto;margin-top:10px}
+.why{margin-top:16px;border-radius:14px;padding:12px 14px;background:var(--soft);font:500 14px/1.55 var(--f);color:var(--dim)}
+.cap.of{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:12px}
+.cap.of svg{width:17px;height:17px}
+.how{padding:4px 4px 0;font:500 13.5px/1.55 var(--f);color:var(--dim)}
+
+footer{padding:26px 0 60px;font:500 13px/1.6 var(--f);color:var(--faint)}
+
+@media (min-width:860px){
+  .brand{font-size:30px}
+  .top h1{font-size:42px;letter-spacing:-1.2px;margin-top:26px}
+  .top .sub{font-size:17px}
+  .card{padding:30px 28px}
+  .card>h3{font-size:21px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <div class="bar"><a class="brand" href="./">희석주의보</a><a class="go" href="./"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>회사 찾기</a></div>
+  <h1>경고, 얼마나 맞았을까요?</h1>
+  <p class="sub">경고한 뒤에 정말 주가가 희석됐는지 확인해 봤어요.</p>
+  <div class="seg" id="seg" role="group" aria-label="기간 고르기"></div>
+</div></header>
+<main><div class="w stack" id="app"></div></main>
+<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지).</div></footer>
+
+<script>
+/* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다.
+   N 확인한 횟수(회사가 낸 보고서 하나가 한 번), C 회사, W 경고한 횟수, H 맞은 경고, P 실제로 희석된(주식 수가 10% 넘게 늘어난) 횟수(어림),
+   first·big 잘 놓치는 두 경우에서 미리 경고한 수(100번 중). 출처: dilution-test/v2/result.md 36) */
+const SCORE={
+  6:{t:'6개월',N:9740,C:1296,W:604,H:386,P:1393,first:1,big:4},
+  12:{t:'1년',tag:'아직 확인 중',N:7361,C:1081,W:946,H:724,P:1825,first:7,big:9}
+};
+const qs=new URLSearchParams(location.search);
+let TERM=qs.get('t')==='12'?12:6;
+
+const cm=n=>Math.round(n).toLocaleString('en-US');
+function calc(s){
+  /* 그림은 실제로 희석된 100번을 기준으로 줄여 그린다: 맞힘 h, 놓침 miss, 헛경고 fal */
+  const ok=Math.round(100*s.H/s.W),h=Math.round(100*s.H/s.P),fal=Math.round(100*(s.W-s.H)/s.P);
+  return {...s,ok,k:{h,miss:100-h,fal,w:h+fal}};
+}
+
+/* 칸 하나는 10×10. m 놓친 희석(네모만), h 맞힌 경고(네모에 표시), f 헛경고(네모 없이 표시만) */
+/* 경고 표시는 느낌표(사용자가 X와 견줘 고름: X는 "틀림"으로 읽힌다). 네모 SQ와 표시 MARK를 포개기만 하므로 겹친 칸은 늘 두 기호를 합친 모양이 된다 */
+const MARK='<path class="t-w" d="M5 2.7V5.5"/><circle class="t-w dot" cx="5" cy="7.3" r=".95"/>';
+const SQ='<rect class="t-d" x="1" y="1" width="8" height="8" rx="1.8"/>';
+const TILE={get m(){return `<g data-c="m">${SQ}</g>`},get h(){return `<g data-c="h">${SQ}${MARK}</g>`},get f(){return `<g data-c="f">${MARK}</g>`}};
+const at=(c,x,y)=>`<g transform="translate(${x} ${y*10})">${TILE[c]}</g>`;
+const ico=c=>`<svg viewBox="0 0 10 10" aria-hidden="true">${TILE[c]}</svg>`;
+
+/* 겹친 두 상자. 칸 묶음 셋(놓친 것, 맞힌 것, 틀린 것)을 차례로 놓고,
+   앞의 둘을 "실제로 주가가 희석된 경우" 상자로, 뒤의 둘을 "희석주의보가 경고한 경우" 상자로 두른다. 겹치는 곳에는 맞힌 칸만 들어간다.
+   폰에서는 위에서 아래로(한 줄에 10칸), 넓은 화면에서는 왼쪽에서 오른쪽으로 놓는다.
+   두 테두리는 칸 묶음의 자리에서 셈하므로 숫자가 바뀌어도 어긋나지 않는다. 단위는 칸 하나가 10. */
+function fig(k,W){
+  const GAP=13,PAD=4,D=5,M=1.5;   // GAP 묶음 사이 틈, PAD 테두리가 칸에서 떨어진 거리, D 두 상자를 엇갈리게 한 거리, M 선 두께 몫의 바깥 여백
+  const blocks=[['m',k.miss],['h',k.h],['f',k.fal]],tall=W<560,edge=PAD+D+M;
+  let R=10;
+  if(!tall){   // 넓은 화면: 칸이 충분히 크면서 덜 찬 자리가 가장 적은 줄 수
+    let best=-1e9;
+    for(let r=4;r<=10;r++){
+      const n=blocks.map(b=>Math.ceil(b[1]/r)),len=n.reduce((a,c)=>a+c*10,0)+2*GAP+2*(PAD+M),sz=Math.min(24,W/len*10);
+      const sc=(sz<16?sz-100:sz)-blocks.reduce((a,b,i)=>a+(n[i]*r-b[1])*(i===1?1.2:.3),0);
+      if(sc>best){best=sc;R=r}
+    }
+  }
+  /* u = 묶음을 늘어놓는 방향, v = 그와 엇갈린 방향(칸 R개) */
+  let u=PAD+M,g='';const e=[];
+  const xy=(a,b)=>tall?[b,a]:[a,b];
+  blocks.forEach(([c,n],bi)=>{
+    const len=Math.ceil(n/R);
+    for(let i=0;i<n;i++){const j=Math.floor(i/R),[x,y]=xy(u+(bi?j:len-1-j)*10,i%R*10);g+=`<g transform="translate(${x} ${y})">${TILE[c]}</g>`}   // 놓친 묶음은 덜 찬 줄이 바깥에 오게 거꾸로 채운다
+    e.push([u,u+len*10]);u+=len*10+GAP;
+  });
+  const U=e[2][1]+PAD+M,V=R*10+2*edge,[Wd,Hd]=xy(U,V),[vx,vy]=xy(0,-edge),S=Math.min(tall?3.4:2.4,W/Wd);   // 폰에서는 카드 너비를 채운다
+  const box=(cls,u0,u1,v0,v1)=>{const [x,y]=xy(u0-PAD,v0),[w,h]=xy(u1-u0+2*PAD,v1-v0);return `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`};
+  return `<div class="fig${tall?' mid':''}" style="max-width:${Math.round(Wd*S)}px" role="img" aria-label="주가가 희석된 경우 100번 중 미리 경고한 것 ${k.h}번, 놓친 것 ${k.miss}번. 희석주의보가 경고한 경우 ${k.w}번 중 헛경고 ${k.fal}번">
+<div class="lab up">실제로 주가가 희석된 경우</div>
+<svg viewBox="${vx} ${vy} ${Wd} ${Hd}">${box('b-d',e[0][0],e[1][1],-PAD-D,R*10+PAD)}${g}${box('b-w',e[1][0],e[2][1],-PAD,R*10+PAD+D)}</svg>
+<div class="lab dn">희석주의보가 경고한 경우</div></div>`;
+}
+const strip=(n,label)=>{let g='';for(let i=0;i<100;i++)g+=at(i<n?'h':'m',i%25*10,Math.floor(i/25));return `<svg viewBox="0 0 250 40" role="img" aria-label="${label}">${g}</svg>`};
+
+function missCard(s){
+  const row=(n,name,sub)=>`<li><b>${name}</b>${sub?`<small>${sub}</small>`:''}<p>주가가 희석된 경우 100번 중 <strong class="num">${n}번</strong>만 미리 경고했어요</p>${strip(n,`${name}: 주가가 희석된 경우 100번 중 ${n}번만 미리 경고함`)}</li>`;
+  return `<section class="card"><h3>이런 회사는 잘 놓쳐요</h3><ul class="miss">
+${row(s.first,'지난 1년 동안 주식을 발행해 돈을 구한 적이 없는 회사','')}
+${row(s.big,'덩치가 큰 회사','시장에서 사고팔 수 있는 주식을 모두 합친 값이 3억 달러 이상')}</ul>
+<p class="why">돈이 부족한 티가 나지 않던 회사가 갑자기 주식을 발행하면 미리 알기 어려워요.</p></section>`;
+}
+
+function page(s,W){
+  const k=s.k;
+  return `<section class="card"><h3>주가가 희석된 경우 100번 중 <em class="e">${k.h}번</em>을 미리 경고했어요</h3><p class="def"><b>주가 희석</b>회사가 주식을 10% 넘게 새로 늘린 경우</p>
+${fig(k,W)}
+<ul class="key num">
+<li>${ico('m')}<span><b>${k.miss}번</b>은 놓쳤어요</span></li><li>${ico('h')}맞혔어요</li><li>${ico('f')}<span><b>${k.fal}번</b>은 헛경고였어요</span></li></ul></section>
+<section class="card"><h3>경고 100번 중 <em class="e">${s.ok}번</em>은 실제로 주가가 희석됐어요</h3>
+<p class="cap of">그림에서 ${ico('h')}와 ${ico('f')} 가운데 ${ico('h')}의 비율이에요.</p></section>
+${missCard(s)}
+<p class="how num">회사끼리 합쳐서 주식이 늘어난 경우는 뺐어요. 경고한 뒤 ${s.t} 안에 주가가 희석됐는지 봤고, 경고 기준을 정할 때 보지 않은 기간에 회사 ${cm(s.C)}곳을 ${cm(s.N)}번 확인했어요. 그림은 주가가 희석된 경우 100번에 맞춰 줄여 그렸어요.</p>`;
+}
+
+function render(){
+  const s=calc(SCORE[TERM]),app=document.getElementById('app');
+  document.getElementById('seg').innerHTML=[6,12].map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===TERM}">${SCORE[t].t} 경고${SCORE[t].tag?`<small>${SCORE[t].tag}</small>`:''}</button>`).join('');
+  const pad=innerWidth>=860?56:40;
+  app.innerHTML=page(s,app.clientWidth-pad);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t]');if(!b)return;
+  const y=scrollY;TERM=+b.dataset.t;history.replaceState(null,'',`?t=${TERM}`);render();scrollTo(0,y);
+});
+/* 검사: 주소 끝에 &check 를 붙이면 두 기간 화면에서 같은 숫자가 두 번 나오는 곳을 찾아 적는다.
+   "100번 중", "100건 중"처럼 기준이 되는 수는 뺀다. */
+function dupes(){
+  const parts=[];document.querySelectorAll('.top,#app').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();)parts.push(n.nodeValue)});
+  const m=parts.join(' | ').match(/[\d,]+(?:\.\d+)?\s?(?:건|번|%|곳|개월|달러|년)/g)||[],c={};
+  m.forEach(t=>{t=t.replace(/\s/g,'');if(/^(100번|100건|10%|6개월|1년|3억달러)$/.test(t))return;c[t]=(c[t]||0)+1});
+  return Object.keys(c).filter(t=>c[t]>1);
+}
+function selfCheck(){
+  const keep=TERM,bad=[];let n=0;
+  for(const t of [6,12]){TERM=t;render();n++;const x=dupes();if(x.length)bad.push(`${SCORE[t].t}: ${x.join(', ')}`)}
+  TERM=keep;render();
+  const el=document.createElement('pre');el.id='check';el.style.cssText='margin:0;padding:14px 20px;background:#17132b;color:#fff;font:600 13px/1.6 var(--f);white-space:pre-wrap';
+  el.textContent=bad.length?`겹치는 숫자가 있는 화면 ${bad.length}곳 (모두 ${n}곳 확인)\n${bad.join('\n')}`:`겹치는 숫자 없음 (화면 ${n}곳 확인)`;
+  document.body.prepend(el);
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120)});
+render();
+if(qs.has('check'))selfCheck();
+</script>
+</body>
+</html>
