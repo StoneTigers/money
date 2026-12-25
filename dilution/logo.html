@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>희석주의보 로고</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;
+  --bg:#f0eef8;--card:#ffffff;--ink:#17132b;--dim:#5e5975;--line:#e0dbef;--hero:#4d3da8;
+  --eq:#c4559f;--eq-soft:#e9bcd9;--mute:#8b86a3;--sun:#e9a900;
+  --f:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c0a14;--card:#15121f;--ink:#ece9f7;--dim:#a8a1c2;--line:#2f2946;--hero:#2c2364;
+  --eq:#d873ae;--eq-soft:#6f3d5c;--mute:#8a84a6;--sun:#c8940c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);word-break:keep-all}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{background:var(--hero);color:#fff;padding:18px 0 40px}
+.brand{font:900 22px/1 var(--f);letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:8px}
+.brand i{width:30px;height:30px;flex:none}
+.hero{display:grid;gap:8px;justify-items:center;text-align:center;margin-top:18px}
+.hero .lg{width:clamp(170px,34svh,260px)}
+.hero h1{font:900 clamp(30px,7vw,46px)/1.25 var(--f);margin:0;text-wrap:balance}
+.find{display:flex;align-items:center;gap:10px;width:min(100%,460px);margin-top:14px;background:#fff;color:#7a7591;border-radius:14px;padding:12px 14px;font-weight:500;text-align:left}
+@media (min-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr) 340px;justify-items:start;text-align:left;align-items:center;column-gap:48px;margin-top:8px}
+  .hero .lg{grid-column:2;grid-row:1/3;width:340px}
+  .hero h1{align-self:end}.find{align-self:start}
+}
+main.w{padding:24px 16px 56px}
+h2{font:800 15px/1.3 var(--f);color:var(--dim);margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.sw{display:flex;align-items:flex-end;gap:18px;border-radius:18px;padding:18px 20px}
+.sw.band{background:var(--hero);color:#fff}
+.sw.plain{background:var(--card);border:1px solid var(--line)}
+.sw i{display:block;flex:none}
+.again{font:700 15px/1 var(--f);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:12px 18px;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <div class="brand"><i id="mark"></i>희석주의보</div>
+  <div class="hero">
+    <div class="lg" id="logo"></div>
+    <h1>궁금한 회사의<br>주가 <span class="bk-word" id="word">희석</span> 위험을 찾아보세요</h1>
+    <div class="find" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4d3da8" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>티커나 회사 이름</div>
+  </div>
+</div></header>
+<main class="w">
+  <div class="row"><button type="button" class="again" id="again">다시 보기</button></div>
+  <h2>작게 썼을 때</h2>
+  <div class="row">
+    <div class="sw band"><i data-s="96"></i><i data-s="56"></i><i data-s="32"></i><i data-s="20"></i></div>
+    <div class="sw plain"><i data-s="96" data-p></i><i data-s="56" data-p></i><i data-s="32" data-p></i><i data-s="20" data-p></i></div>
+  </div>
+</main>
+<script src="beaker-logo.js"></script>
+<script>
+beakerLogo.mount(document.getElementById('logo'),{band:true,word:document.getElementById('word')});
+beakerLogo.mount(document.getElementById('mark'),{band:true,play:false});
+document.querySelectorAll('.sw i').forEach(e=>{e.style.width=e.style.height=e.dataset.s+'px';beakerLogo.mount(e,{band:!('p' in e.dataset),play:false})});
+document.getElementById('again').onclick=()=>document.querySelector('#logo .bk-btn').click();
+</script>
+</body>
+</html>
