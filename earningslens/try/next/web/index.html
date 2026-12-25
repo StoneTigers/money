@@ -387,7 +387,7 @@ html:root header :focus-visible{outline-color:var(--k-y)}
 html:root header .panel>span.el-far.font-bold:first-child[style]{background:none!important;color:inherit!important;padding:0!important}
 html:root header .panel>span.el-far.font-bold:first-child[style] svg{stroke:currentColor!important}
 @media(max-width:350px){.rl-i .rl-d{display:none}.rl-t{margin-right:8px;padding-right:8px}}
-</style><style>.el-wr{display:inline-block;flex:none;margin-left:auto;border-radius:999px;padding:3px 9px;background:#ffc83d;color:#1c1740!important;font-size:12px;line-height:1.4;font-weight:700;white-space:nowrap}#slot .v2tag{position:relative}#slot .v2tag h2{white-space:nowrap}.rl-p>.el-wr{position:absolute;right:14px;top:11px}.rl-p>.el-wr+p{padding-right:104px}@media(min-width:641px){.panel>.el-wr{order:9}}@media(max-width:379px){#slot .v2tag .el-wr{position:absolute;right:0;top:-30px}}</style></head>
+</style><style>.el-wr{display:inline-block;flex:none;margin-left:auto;border-radius:999px;padding:3px 9px;background:#ffc83d;color:#1c1740!important;font-size:12px;line-height:1.4;font-weight:700;white-space:nowrap}#slot .v2tag{position:relative}#slot .v2tag h2{white-space:nowrap}@media(max-width:379px){#slot .v2tag .el-wr{position:absolute;right:0;top:-30px}}</style></head>
 <body>
 <div id="root"><div class="boot" aria-hidden="true"><div class="hero"><div class="h-in"><h1 class="h-b">EarningsLens</h1><div class="rl"><div class="rl-b"></div></div><button type="button" class="lg" aria-label="로고 다시 움직이기" tabindex="-1"><svg viewBox="-202.5 -214.4 430 430" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="38" aria-hidden="true" focusable="false"><defs>
 <clipPath id="lgOut"><path transform="rotate(45)" d="M-103.24-1500H103.24V-103.24A146 146 0 0 0-103.24-103.24Z"></path></clipPath>
@@ -430,11 +430,10 @@ function fill(m,have,net,ms){var need=[],T={},k;for(k in m.p)if(base.m.p[k]!==m.
 /* 조각을 앱이 쓰는 모양으로 맞춘다. 하나라도 이상하면 통째로 쓰지 않는다 */
 function build(x){var c={d500:[]},P={},k,v;for(k in x.m.p){v=okP(k,x.T&&x.T[x.m.p[k]]?JSON.parse(x.T[x.m.p[k]]):base.p[k]);if(k[0]==='r')c.d500.push(v);else if(k[0]==='g')c[k.slice(2)]=v;else P[k.slice(2)]=v}
  for(var n in c._keys)c[n]=c._keys[n].reduce(function(o,t){if(!P[t]||!(n in P[t]))throw new Error('빠진 칸 '+n+' '+t);o[t]=P[t][n];return o},{});return c}
-/* 작성 날짜 표시. k=관건 글, n=다음 발표일. 여러 회사를 한꺼번에 보여 줄 때는 가장 오래된 날짜를 쓴다 */
+/* 작성 날짜 표시. 관건 글이 정말 바뀐 날 */
 function wr(q,t){var w=E.c&&E.c.WDATE&&E.c.WDATE[q];return w&&/^\d{4}-\d\d-\d\d$/.test(w[t]||'')?w[t]:''}
 function wt(d){return d?+d.slice(5,7)+'월 '+(+d.slice(8))+'일 작성':''}
 E.stamp=function(q,t){return wt(wr(q,t))};
-E.stampAll=function(L){return wt(L.map(function(t){return wr('n',t)}).filter(Boolean).sort()[0])};
 E.stampK=function(d){for(var t in window.V4)if(window.V4[t]===d){var x=E.stamp('k',t);return x?'<span class="el-wr">'+x+'</span>':''}return ''};
 function day(t){var d=new Date(t);return isNaN(d)?'':(d.getMonth()+1)+'월 '+d.getDate()+'일'}
 function font(F){if(!F||!window.FontFace)return;for(var w in F.w)try{var b=Uint8Array.from(atob(F.w[w]),function(x){return x.charCodeAt(0)});document.fonts.add(new FontFace('Pretendard',b,{weight:w,unicodeRange:F.r}))}catch(e){}}
@@ -2462,7 +2461,7 @@ const App=()=>{
     </div>
     <div className="rl-h"><${Roll}/></div></div>
    <div className="panel mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-[14px]">
-    <span className=${'inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-bold'+(t.noNext||n>30?' el-far':'')} style=${{background:'var(--ink)',color:'var(--panel)'}}><${Ic} n="calendar-clock" s=${16}/><span className="num">${t.noNext?'최근 발표':n>30?'다음 실적 발표':n>=0?ddLabel(n)+' · ':''}${n>30&&!t.noNext?'':t.s5?(t.noNext?'':n>=0?'다음 실적 발표':'다음 실적 발표를 앞두고 있어요'):tlabel(t.time)}</span></span>${t.noNext?null:EL.stamp('n',tk)?html`<span className="el-wr">${EL.stamp('n',tk)}</span>`:null}
+    <span className=${'inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-bold'+(t.noNext||n>30?' el-far':'')} style=${{background:'var(--ink)',color:'var(--panel)'}}><${Ic} n="calendar-clock" s=${16}/><span className="num">${t.noNext?'최근 발표':n>30?'다음 실적 발표':n>=0?ddLabel(n)+' · ':''}${n>30&&!t.noNext?'':t.s5?(t.noNext?'':n>=0?'다음 실적 발표':'다음 실적 발표를 앞두고 있어요'):tlabel(t.time)}</span></span>
     <span><b>${t.name}</b> <span className="mute">${t.sector} · ${qShort(t.fy)} · </span><span className="num">${t.date}</span>
      ${t.noNext?null:t.dateOk?html` <a href=${t.date_ev.source_url} target="_blank" rel="noopener" className="text-[13px] font-semibold" style=${{color:'var(--up)'}}>회사 공지 확인</a>`:html` <span className="text-[13px] mute">(회사 공지 전 추정)</span>`}</span>
     ${V5?(()=>{const r=(RXQ[tk]||[]).slice(-1)[0];const parts=[];const eb=((window.V4[tk]||{}).cons||[]).find(c=>c.m==='EPS');
@@ -2980,7 +2979,7 @@ const Roll=()=>{
   <div className="rl-b"><span className="rl-t">곧 발표</span>
    <button type="button" className="rl-w" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}>${p?line(p,'out'):null}${line(c,p?'in':'')}</button>
    <button type="button" className="rl-x" aria-expanded=${open} aria-label=${open?'목록 접기':'곧 발표하는 회사 모두 보기'} onClick=${()=>{setPn(RLN);setOpen(!open)}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-  ${open?html`<div className="rl-p">${EL.stampAll(LA.slice(0,pn).map(c=>c.tk))?html`<span className="el-wr">${EL.stampAll(LA.slice(0,pn).map(c=>c.tk))}</span>`:null}<p>발표가 가까운 순서 · 날짜는 미국 기준</p><ol>${LA.slice(0,pn).map(c=>html`<li key=${c.tk}><button type="button" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}><em>${rlDD(c)}</em><b>${c.ko}</b><span>${rlDay(c)}${c.ok?'':html` <i>추정</i>`}${rlKo(c)?html`<small>${rlKo(c)}</small>`:null}</span></button></li>`)}</ol>
+  ${open?html`<div className="rl-p"><p>발표가 가까운 순서 · 날짜는 미국 기준</p><ol>${LA.slice(0,pn).map(c=>html`<li key=${c.tk}><button type="button" data-tk=${c.tk} onClick=${()=>{setOpen(false);openCo(c.tk)}}><em>${rlDD(c)}</em><b>${c.ko}</b><span>${rlDay(c)}${c.ok?'':html` <i>추정</i>`}${rlKo(c)?html`<small>${rlKo(c)}</small>`:null}</span></button></li>`)}</ol>
    <p>‘추정’은 회사가 아직 알리지 않았거나 공지를 확인하지 못해, 작년 발표일로 짐작한 날짜예요.</p>${LA.length>pn?html`<button type="button" className="rl-a" onClick=${()=>setPn(pn+20)}>20곳 더 보기</button>`:null}</div>`:null}</div>`};
 /* ----- 처음 화면 ----- */
 const RECENT=()=>(store.get('el-recent',[])||[]).filter(k=>C_BY[k]);
