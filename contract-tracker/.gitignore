@@ -1,7 +1,0 @@
-.env
-.cache/
-data/*.sqlite
-data/*.tmp
-__pycache__/
-.pytest_cache/
-*.egg-info/
