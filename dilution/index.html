@@ -364,10 +364,10 @@ function whyAuto(o){
   (burn?up:dn).push(burn?`<b>영업에서 현금이 나갔어요</b><span>최근 1년 영업 현금흐름이 약 -${usd(o.ocf)}예요.</span>`:`<b>영업에서 현금이 들어왔어요</b><span>최근 1년 영업 현금흐름이 약 +${usd(o.ocf)}예요.</span>`);
   if(o.short)up.push(`<b>18개월 안에 돈이 모자라요</b><span>쓸 수 있는 현금 약 ${usd(o.liq)}, 1년 안에 갚을 빚 약 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 ${left} 버틸 수 있어요.`:''}</span>`);
   else dn.push(`<b>18개월을 버틸 돈이 있어요</b><span>쓸 수 있는 현금 약 ${usd(o.liq)}, 1년 안에 갚을 빚 약 ${usd(o.debt)}.${o.mo<36?` 지금처럼 쓰면 ${left} 버텨요.`:' 지금처럼 써도 3년 넘게 버텨요.'}</span>`);
-  if(o.s3||o.n12)up.push(`<b>주식을 팔 준비가 돼 있어요</b><span>${[o.s3?'새 주식 등록 서류(S‑3)가 있어요.':'',o.n12?`지난 1년에 자금조달을 ${o.n12>1?'여러':'한'} 번 했어요.`:''].filter(Boolean).join(' ')}</span>`);
-  else dn.push('<b>주식을 팔 준비를 해 두지 않았어요</b><span>최근 등록 서류나 자금조달 기록이 없어요.</span>');
-  if(o.gc)up.push('<b>회사가 스스로 위험을 적었어요</b><span>보고서에 "계속 영업할 수 있을지 의심된다"는 문구가 있어요.</span>');
-  if(o.no)up.push('<b>거래소 경고를 받았어요</b><span>상장 유지 기준에 못 미친다는 통지를 받았어요.</span>');
+  if(o.s3||o.n12)up.push(`<b>회사가 새 주식을 팔 준비를 해 뒀어요</b><span>${[o.s3?'팔 주식을 미리 등록하는 서류(S‑3)를 냈어요.':'',o.n12?`지난 1년에 주식을 발행해 돈을 ${o.n12>1?'여러':'한'} 번 구했어요.`:''].filter(Boolean).join(' ')}</span>`);
+  else dn.push('<b>회사가 새 주식을 팔 준비를 해 두지 않았어요</b><span>최근에 낸 주식 등록 서류도, 주식을 발행해 돈을 구한 기록도 없어요.</span>');
+  if(o.gc)up.push('<b>회사가 스스로 위험을 밝혔어요</b><span>회사가 보고서에 "앞으로 1년 동안 사업을 이어 갈 수 있을지 크게 의심된다"고 직접 적었어요.</span>');
+  if(o.no)up.push('<b>거래소가 상장 기준 미달을 알렸어요</b><span>회사가 거래소에서 "상장을 유지할 기준에 못 미친다"는 통지를 받았어요.</span>');
   const li=a=>a.length?a.map(x=>`<li>${x}</li>`).join(''):'<li><span>해당하는 것이 없어요.</span></li>';
   const fin=o.fin.length?`<div class="alert"><b>보고서 뒤에 이미 발행 소식이 나왔어요.</b> ${[...new Map(o.fin.map(f=>[f[0]+f[1],f])).values()].map(f=>`${day(f[0])} ${TYPES[f[1]]||f[1]}`).join(', ')}</div>`:'';
   return `<section class="card"><h2>공시에서 읽은 것</h2>
