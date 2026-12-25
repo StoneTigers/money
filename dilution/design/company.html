@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>희석주의보 시안 · 회사 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 희석주의보 본디자인 시안: 회사 화면 네 가지 안(A~D). 아래 단추로 예시 회사와 안을 넘겨 본다.
+   지금 서비스(dilution/index.html)는 건드리지 않는다. 점수는 넣지 않고 공시에 나온 사실만 쓴다.
+   색: 보라 = 머리띠와 링크, 붉은색 = 경고 표시에만, 자주 = 새로 늘어난 주식, 옅은 초록 = 가진 현금, 글자색 = 쓴 돈. (/color-rules.md) */
+:root{
+  color-scheme:light;
+  --bg:#f0eef8;--card:#ffffff;--soft:#f3f1fa;--ink:#17132b;--dim:#5e5975;--faint:#8b86a3;--line:#e3dff0;
+  --acc:#4d3da8;--hot:#d2382f;--hot-bg:#fbeceb;--eq:#c4559f;--other:#c3bdda;--sun:#e9a900;--have:#83c5aa;
+  --hero:#4d3da8;--glass:rgba(255,255,255,.14);
+  --dot-on:var(--ink);--dot-off:color-mix(in srgb,var(--ink) 11%,transparent);
+  --f:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#0c0a14;--card:#15121f;--soft:#1d1929;--ink:#ece9f7;--dim:#a8a1c2;--faint:#8a84a6;--line:#2a2540;
+  --acc:#b6a9ff;--hot:#f0607a;--hot-bg:#3a1a25;--eq:#d873ae;--other:#524a70;--sun:#c8940c;--have:#6fb598;
+  --hero:#2c2364;--glass:rgba(255,255,255,.12);
+}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+
+/* ── 머리띠 ── */
+.top{background:var(--hero);color:#fff;padding:14px 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{font:900 26px/1 var(--f);letter-spacing:-.035em}
+.go{display:flex;align-items:center;gap:8px;height:44px;border-radius:99px;padding:0 16px 0 13px;background:var(--glass);font:600 15px/1 var(--f)}
+.go:hover{background:rgba(255,255,255,.24)}
+
+/* ── 회사 이름 ── */
+.idn{display:grid;gap:6px}
+.idn .l1{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tk{border-radius:8px;padding:5px 8px;background:var(--ink);color:var(--bg);font:800 14px/1 var(--f);letter-spacing:.02em}
+.chip{border-radius:99px;padding:5px 10px;background:color-mix(in srgb,var(--ink) 8%,transparent);font:600 13px/1 var(--f);color:var(--dim)}
+.idn h1{font:800 30px/1.2 var(--f);letter-spacing:-.03em}
+.idn .meta{font:500 13.5px/1.5 var(--f);color:var(--dim)}
+.lnk{font:700 14.5px/1.3 var(--f);color:var(--acc);white-space:nowrap}
+.lnk::after,.tr i::after{content:" ›"}
+.meta .lnk{font-size:13.5px}
+
+/* ── 경고 두 칸 ── */
+.wb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wc{display:grid;gap:8px;align-content:start;border-radius:18px;padding:14px 14px 15px;background:var(--card)}
+.wc small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font:600 13.5px/1.2 var(--f);color:var(--dim)}
+.wc b{font:800 21px/1.1 var(--f);letter-spacing:-.02em;color:var(--faint)}
+.wc.on{background:var(--hot);color:#fff}
+.wc.on small{color:rgba(255,255,255,.86)}
+.wc.on b{color:#fff}
+.tag{border-radius:99px;padding:3px 8px;background:var(--soft);font:600 12px/1.3 var(--f);color:var(--dim);white-space:nowrap}
+.wc.on .tag{background:rgba(255,255,255,.2);color:#fff}
+.wl{font:700 13.5px/1 var(--f);color:var(--dim);margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:8px 12px;background:var(--card);font:700 14px/1 var(--f);color:var(--faint);white-space:nowrap}
+.pill.on{background:var(--hot);color:#fff}
+.pill .tag{padding:2px 7px;font-size:11.5px}
+.pill.on .tag{background:rgba(255,255,255,.22);color:#fff}
+
+/* 성적은 한 줄만 */
+.tr{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-top:10px;font:500 14px/1.45 var(--f);color:var(--dim)}
+.tr b{color:var(--ink);font-weight:800}
+.tr i{font:700 14px/1.3 var(--f);font-style:normal;color:var(--acc);white-space:nowrap}
+.tr:hover i{text-decoration:underline}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:76px;flex:none}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--dot-off)}
+.dots i.y{background:var(--dot-on)}
+
+/* ── 본문 공통 ── */
+main{padding:22px 0 8px}
+.card{background:var(--card);border-radius:24px;padding:20px 18px}
+.stack{display:grid;gap:12px}
+.sec>h3,.sec>.hd h3{font:700 14px/1.3 var(--f);color:var(--dim)}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.lead{margin-top:5px;font:800 23px/1.32 var(--f);letter-spacing:-.025em}
+.lead em{font-style:normal;color:var(--eq)}
+.lead em.k{color:var(--ink)}
+.cap{margin-top:4px;font:500 13.5px/1.5 var(--f);color:var(--dim)}
+.ch{margin-top:16px}
+.ch svg{display:block;width:100%;overflow:visible}
+.ch text{font-family:var(--f);font-variant-numeric:tabular-nums}
+.ax{font-size:12px;font-weight:500;fill:var(--faint)}
+.vl{font-size:12.5px;font-weight:600;fill:var(--dim);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.vb{font-size:14px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:0;list-style:none;font:600 12.5px/1.4 var(--f);color:var(--dim)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.keep{display:flex;align-items:center;gap:10px;margin-top:14px;border-radius:14px;padding:12px 14px;background:var(--soft);font:500 14px/1.45 var(--f);color:var(--dim)}
+.keep b{color:var(--ink);font-weight:800}
+.note{margin-top:8px;font:500 12.5px/1.5 var(--f);color:var(--faint)}
+
+/* 현금 셈 */
+.led{margin:16px 0 0;display:grid;gap:7px;font:500 14px/1.35 var(--f)}
+.led div{display:grid;grid-template-columns:14px 10px minmax(0,1fr) auto;gap:8px;align-items:center}
+.led dt{display:contents}
+.led dd{margin:0;font-weight:700;white-space:nowrap}
+.led .op{font-weight:700;color:var(--faint);text-align:center}
+.led .sw{width:10px;height:10px;border-radius:3px}
+.led small{display:block;font:500 12px/1.4 var(--f);color:var(--faint)}
+.led .eq{border-top:1.5px solid var(--line);padding-top:8px;font-weight:800}
+.led .eq dd{font-weight:800}
+
+/* 낸 서류 */
+.evs{margin:14px 0 0;padding:0;list-style:none}
+.evs .yr{padding:12px 0 4px;font:700 12.5px/1 var(--f);color:var(--faint)}
+.ev{display:grid;grid-template-columns:62px 14px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:46px;border-top:1px solid var(--line);padding:6px 0}
+.evs .yr+.ev{border-top:0}
+.ev.cur{background:var(--soft);border-radius:12px;border-color:transparent;margin:0 -8px;padding:6px 8px}
+.ev.cur+.ev{border-color:transparent}
+.ev time{font:600 13.5px/1.2 var(--f);color:var(--dim)}
+.ev b{display:block;font:700 14.5px/1.3 var(--f)}
+.ev small{display:block;font:500 12.5px/1.35 var(--f);color:var(--dim)}
+.ev .lnk{display:flex;align-items:center;min-height:44px;padding-left:8px;font-size:13.5px}
+.mk{display:block;width:12px;height:12px;border-radius:50%;background:var(--eq)}
+.mk.pp{background:none;border:3px solid var(--eq)}
+.mk.reg{border-radius:3px;background:var(--other)}
+.mk.list,.mk.split{width:10px;height:10px;margin:1px;border-radius:2px;rotate:45deg;background:var(--ink)}
+.mk.split{background:none;border:2.5px solid var(--ink)}
+.more{display:block;width:100%;margin-top:6px;border:0;border-radius:14px;padding:13px;background:var(--soft);font:700 14.5px/1 var(--f);color:var(--acc)}
+.cnt{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font:600 13px/1.4 var(--f);color:var(--dim)}
+.cnt li{display:flex;align-items:center;gap:6px}
+.cnt b{color:var(--ink)}
+
+/* 회사가 직접 적은 것 */
+.fl{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.fl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font:600 15px/1.4 var(--f)}
+.fl li::before{content:"";width:8px;height:8px;margin:7px 7px 0;border-radius:50%;background:var(--ink)}
+.fl small{display:block;font:500 13px/1.45 var(--f);color:var(--dim)}
+
+/* 숫자 타일 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{display:grid;gap:3px;align-content:start;border-radius:18px;padding:13px 12px 12px;background:var(--card)}
+.tile small{font:600 12.5px/1.3 var(--f);color:var(--dim)}
+.tile b{font:800 20px/1.2 var(--f);letter-spacing:-.03em;white-space:nowrap}
+.tile span{font:500 12px/1.35 var(--f);color:var(--faint)}
+.sp{display:flex;align-items:end;gap:2px;height:26px;margin-top:8px}
+.sp i{flex:1;min-height:2px;border-radius:2px 2px 0 0;background:var(--other)}
+.sp.eq i.up{background:var(--eq)}
+.sp.cash i{background:var(--have)}
+.sp.mks{align-items:center;gap:4px}
+.sp.mks .mk{flex:none;width:9px;height:9px;border-width:2px}
+
+/* 점수 없음 */
+.none{display:grid;gap:16px;justify-items:start;padding:28px 22px}
+.none .pill{background:var(--soft);color:var(--dim);font-size:15px;padding:10px 14px}
+.btn{display:inline-flex;align-items:center;height:50px;border-radius:16px;padding:0 20px;background:var(--acc);color:var(--card);font:700 15.5px/1 var(--f)}
+
+footer{padding:26px 0 150px;font:500 13px/1.6 var(--f);color:var(--faint)}
+footer a{color:var(--acc);font-weight:700}
+
+/* ── A: 요약 카드 ── */
+body[data-v="a"] .top{padding-bottom:58px}
+body[data-v="a"] .heroco{margin-top:18px}
+body[data-v="a"] .idn h1{font-size:32px}
+body[data-v="a"] .top .tk{background:#fff;color:#2c2364}
+body[data-v="a"] .top .chip{background:var(--glass);color:#fff}
+body[data-v="a"] .top .meta{color:rgba(255,255,255,.8)}
+body[data-v="a"] .top .lnk{color:#fff;text-decoration:underline;text-underline-offset:3px}
+body[data-v="a"] .top .wl{margin-top:20px;color:rgba(255,255,255,.8)}
+body[data-v="a"] .top .wc{background:var(--glass)}
+body[data-v="a"] .top .wc small{color:rgba(255,255,255,.8)}
+body[data-v="a"] .top .wc b{color:#fff;opacity:.92}
+body[data-v="a"] .top .wc .tag{background:rgba(255,255,255,.16);color:#fff}
+body[data-v="a"] .top .wc.on{background:#fff}
+body[data-v="a"] .top .wc.on small{color:#5e5975}
+body[data-v="a"] .top .wc.on b{color:#d2382f;opacity:1}
+body[data-v="a"] .top .wc.on .tag{background:#f3f1fa;color:#5e5975}
+body[data-v="a"] .top .tr{color:rgba(255,255,255,.86)}
+body[data-v="a"] .top .tr b,body[data-v="a"] .top .tr i{color:#fff}
+body[data-v="a"] main{position:relative;margin-top:-30px;padding-top:24px;background:var(--bg);border-radius:30px 30px 0 0}
+body[data-v="a"] .tiles{margin-bottom:12px}
+
+/* ── B: 이야기 ── */
+body[data-v="b"] .w.nar{max-width:720px}
+body[data-v="b"] .story{margin:18px 0 16px;font:800 27px/1.36 var(--f);letter-spacing:-.6px}
+body[data-v="b"] .story em{font-style:normal;color:var(--eq)}
+body[data-v="b"] .story em.k{color:var(--ink);box-shadow:inset 0 -.42em var(--have)}
+body[data-v="b"] .steps{display:grid;gap:12px;margin-top:26px;counter-reset:st}
+body[data-v="b"] .sec{position:relative;padding-top:22px}
+body[data-v="b"] .sec>h3,body[data-v="b"] .sec>.hd h3{display:flex;align-items:center;gap:9px;font:800 16px/1.3 var(--f);color:var(--ink)}
+body[data-v="b"] .sec>h3::before,body[data-v="b"] .sec>.hd h3::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font:800 13.5px/1 var(--f)}
+body[data-v="b"] .lead{margin-top:12px;font-size:20px}
+
+/* ── C: 한 장 타임라인 ── */
+.chead{display:grid;gap:14px;margin-bottom:14px}
+.tl{position:relative;margin-top:18px;padding-bottom:22px}
+.tl .gr{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--line)}
+.tl .gr span{white-space:nowrap;position:absolute;bottom:0;left:5px;font:500 12px/1 var(--f);color:var(--faint)}
+.tl h4{position:relative;margin:0 0 4px;font:700 13px/1.3 var(--f);color:var(--dim)}
+.tl h4 b{color:var(--ink)}
+.tl .ch{margin-top:0;position:relative}
+.ln{position:relative;margin-top:10px}
+.trk{position:relative;height:32px;border-radius:8px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.trk button{position:absolute;top:0;width:20px;height:32px;translate:-50% 0;display:grid;place-items:center;border:0;border-radius:99px;background:none;padding:0}
+.trk button.r1{height:16px}
+.trk button.r2{height:16px;top:16px}
+.trk button.r1 .mk,.trk button.r2 .mk{scale:.84}
+.trk button[aria-pressed="true"]{z-index:1}
+.trk button[aria-pressed="true"] .mk{box-shadow:0 0 0 3px var(--card),0 0 0 5.5px var(--ink)}
+.tl .gap{height:16px}
+.pickd{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px;border-radius:14px;padding:8px 14px;background:var(--soft);min-height:60px}
+.pickd b{display:block;font:700 14.5px/1.3 var(--f)}
+.pickd small{display:block;font:500 12.5px/1.4 var(--f);color:var(--dim)}
+.pickd .lnk{display:flex;align-items:center;min-height:44px}
+.two{display:grid;gap:12px;margin-top:12px}
+
+/* ── D: 탭 ── */
+.dash{display:grid;gap:14px}
+.side{display:grid;gap:16px;align-content:start}
+.side .trd{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px;background:var(--card);font:500 13.5px/1.45 var(--f);color:var(--dim)}
+.side .trd b{color:var(--ink);font-weight:800}
+.side .trd u{display:block;margin-top:4px;font:700 13.5px/1.3 var(--f);text-decoration:none;color:var(--acc)}
+.side .trd u::after{content:" ›"}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;margin:0 -20px;padding:8px 20px;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:99px;padding:11px 15px;background:none;font:700 15px/1 var(--f);color:var(--dim);white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tabs small{margin-left:5px;font:700 12px/1 var(--f);opacity:.7}
+.pane{display:grid;gap:12px;align-content:start}
+
+/* ── 시안 고르는 단추 (서비스에는 없음) ── */
+.pick{position:fixed;z-index:20;left:6px;right:6px;bottom:12px;margin-inline:auto;width:fit-content;display:grid;gap:3px;border-radius:26px;background:rgba(23,19,43,.95);padding:5px;color:#fff;box-shadow:0 10px 30px rgba(10,5,40,.4)}
+.pick div{display:flex;justify-content:center;gap:1px}
+.pick div+div{border-top:1px solid rgba(255,255,255,.14);padding-top:3px}
+.pick button{flex:none;display:flex;gap:6px;align-items:center;border:0;border-radius:99px;background:none;padding:10px 11px;color:#fff;white-space:nowrap}
+.pick b{font:800 13.5px/1 var(--f)}
+.pick i{display:none;font:600 12.5px/1 var(--f);font-style:normal}
+.pick [aria-pressed="true"]{background:#fff;color:#17132b}
+.pick [aria-pressed="true"] i{display:inline}
+
+@media (min-width:860px){
+  .brand{font-size:30px}
+  .card{padding:26px}
+  .lead{font-size:26px}
+  .tiles{gap:12px}
+  .tile{padding:18px 20px 16px}
+  .tile small{font-size:14px}
+  .tile b{font-size:28px}
+  .tile span{font-size:13.5px}
+  .sp{height:34px}
+  .ev{grid-template-columns:128px 14px minmax(0,1fr) auto}
+  .pick button{padding:11px 14px}
+  .pick i{display:inline;opacity:.75}
+  body[data-v="a"] .heroco{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;align-items:end;margin-top:26px}
+  body[data-v="a"] .idn h1{font-size:42px;letter-spacing:-1.2px}
+  body[data-v="a"] .top .wl{margin-top:0}
+  body[data-v="a"] .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  body[data-v="b"] .story{font-size:38px;letter-spacing:-1px;margin-top:22px}
+  body[data-v="b"] .lead{font-size:22px}
+  .chead{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .two{grid-template-columns:1fr 1fr;align-items:start}
+  .dash{grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+  .side{position:sticky;top:20px}
+  .side .wb{grid-template-columns:1fr 1fr}
+  .tabs{margin:0;padding:0 0 12px}
+}
+</style>
+</head>
+<body data-v="a">
+<header class="top" id="top"></header>
+<main id="app"></main>
+<footer><div class="w">투자 권유가 아니에요. 자료: 미국 SEC 공시(2026년 12월 22일까지). <a href="home.html?v=a#score">경고 성적 보기 ›</a></div></footer>
+<div class="pick" id="pick" role="group" aria-label="시안 고르기"></div>
+
+<script>
+/* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다. */
+const SCORE={6:{t:'6개월',ok:64},12:{t:'1년',ok:77}};
+const SCORE_PAGE='home.html?v=a#score';
+const TODAY='2026-12-25';
+
+/* 예시 회사 자료: SEC 공시에 나온 사실만(주식 수, 분기 말 현금, 영업 현금, 낸 서류). 점수는 없다. */
+const CO={"WKSP":{"k":"WKSP","t":"WKSP","n":"Worksport Ltd","s":7,"c":1096275,"f":"2026-11-10","e":"2026-09-30","a":"0001437749-26-036143","liq":2528222,"ocf":-18167244,"cx":361511,"debt":1030454,"mo":1.0,"gc":1,"no":1,"s3":1,"a6":1,"a12":1,"x":"","q":[["2023-09-30",2965578,-2175643],["2023-12-31",3365778,-3736233],["2024-03-31",3536980,-2794604],["2024-06-30",3426089,-3626688],["2024-09-30",1857685,-1537920],["2024-12-31",4883099,-2179586],["2025-03-31",5080372,-3839918],["2025-06-30",1393140,-3095115],["2025-09-30",3761690,-4255149],["2025-12-31",5945894,-6124208],["2026-03-31",566583,-8234754],["2026-06-30",1160158,-3442391],["2026-09-30",2528222,-365891]],"sh":[["2023-11-14",1943372],["2024-03-27",2410041],["2024-05-15",2559497],["2024-08-13",2965092],["2024-11-13",3293761],["2025-03-27",4795521],["2025-05-15",5200130],["2025-08-13",6642038],["2025-11-13",8254389],["2026-03-26",11885519],["2026-05-13",12531540],["2026-08-11",15298333],["2026-11-10",20267672]],"ev":[["2026-12-04","list","8-K","000143774926038945/wksp20261204_8k.htm"],["2026-10-05","reg","S-3","000149315226045626/forms-3.htm"],["2026-08-27","pp","8-K","000149315226040401/form8-k.htm"],["2026-08-14","list","8-K","000149315226038479/form8-k.htm"],["2026-08-07","sale","424B5","000149315226036615/form425b5.htm"],["2026-06-18","sale","424B5","000149315226029367/form424b5.htm"],["2026-06-18","sale","424B5","000149315226029342/form424b5.htm"],["2026-06-09","pp","8-K","000149315226027867/form8-k.htm"],["2026-04-14","pp","8-K","000149315226016482/form8-k.htm"],["2026-01-20","reg","S-3","000149315226002864/forms-3.htm"],["2025-12-11","pp","8-K","000149315225027177/form8-k.htm"],["2025-11-14","reg","S-3","000149315225023663/forms-3.htm"],["2025-09-05","pp","8-K","000164117225026746/form8-k.htm"],["2025-06-18","pp","8-K","000164117225015628/form8-k.htm"],["2025-03-28","reg","S-1","000164117225001309/forms-1.htm"],["2025-03-21","split","10주를 1주로","000149315225011167/form8-k.htm"],["2025-02-28","pp","8-K","000149315225008565/form8-k.htm"],["2024-12-13","sale","424B5","000149315224050042/form424b5.htm"],["2024-11-05","sale","424B5","000149315224043698/form424b5.htm"],["2024-09-20","pp","8-K","000149315224037683/form8-k.htm"],["2024-07-03","reg","S-1","000149315224026185/forms-1.htm"],["2024-05-30","pp","8-K","000149315224021881/form8-k.htm"],["2024-04-23","list","8-K","000149315224015714/form8-k.htm"],["2024-04-02","reg","S-1","000149315224012713/forms-1.htm"],["2024-03-20","pp","8-K","000149315224010656/form8-k.htm"],["2024-03-19","sale","424B5","000149315224010470/form424b5.htm"]]},"EXOZ":{"k":"EXOZ","t":"EXOZ","n":"EXOZYMES INC.","s":0,"c":2010788,"f":"2026-11-13","e":"2026-09-30","a":"0001493152-26-051689","liq":3258901,"ocf":-7360142,"cx":442571,"debt":0,"mo":5.0,"gc":1,"no":0,"s3":1,"a6":1,"a12":1,"x":"","q":[["2023-12-31",66533,-783280],["2024-09-30",233935,-541524],["2024-12-31",9719310,-5707527],["2025-03-31",8511477,-1133533],["2025-06-30",6985858,-1537999],["2025-09-30",5098687,-1856708],["2025-12-31",3039343,-1973800],["2026-03-31",1444562,-1524441],["2026-06-30",5652696,-1640278],["2026-09-30",3258901,-2221623]],"sh":[["2024-11-12",6252349],["2025-05-12",8367810],["2025-08-12",8387250],["2025-11-13",8387250],["2026-03-29",8478992],["2026-05-14",8478992],["2026-08-13",9281359],["2026-11-13",9439915]],"ev":[["2026-11-06","reg","S-1","000149315226050521/forms-1.htm"],["2026-06-30","sale","424B5","000149315226031284/form424b5.htm"],["2026-06-08","sale","424B5","000149315226027611/form424b5.htm"],["2026-06-04","sale","424B5","000149315226027208/form424b5.htm"],["2026-05-29","sale","424B5","000149315226025698/form424b5.htm"],["2026-04-09","sale","424B5","000149315226015919/form424b5.htm"],["2026-01-26","sale","424B2","000149315226003622/form424b2.htm"],["2026-01-16","reg","S-3","000149315226002547/forms-3.htm"],["2024-11-12","sale","424B4","000149315224044803/form424b4.htm"],["2024-11-12","sale","424B4","000149315224044801/form424b4.htm"],["2024-02-09","reg","S-1","000149315224005725/forms-1.htm"]]},"PLUG":{"k":"PLUG","t":"PLUG","n":"PLUG POWER INC","s":3,"c":1093691,"f":"2026-11-09","e":"2026-09-30","a":"0001104659-26-124578","liq":134131000,"ocf":-469168000,"cx":16375000,"debt":0,"mo":3.3,"gc":0,"no":0,"s3":0,"a6":0,"a12":0,"x":"","q":[["2023-09-30",110809000,-238908000],["2023-12-31",135033000,-242651000],["2024-03-31",172873000,-167728000],["2024-06-30",62359000,-254738000],["2024-09-30",93940000,-174936000],["2024-12-31",205693000,-131241000],["2025-03-31",295844000,-105568000],["2025-06-30",140736000,-191810000],["2025-09-30",165895000,-89814000],["2025-12-31",368540000,-148643000],["2026-03-31",223189000,-150041000],["2026-06-30",161894000,-94064000],["2026-09-30",134131000,-76420000]],"sh":[["2023-11-03",605502333],["2024-02-27",684255083],["2024-05-07",742559081],["2024-08-03",879636025],["2024-11-07",911196936],["2025-02-26",925178088],["2025-05-06",1078344508],["2025-08-06",1154840742],["2025-11-05",1391427242],["2026-02-17",1393955129],["2026-05-06",1395069082],["2026-08-06",1397195278],["2026-11-04",1398871823]],"ev":[["2025-11-21","pp","8-K","000110465925114978/tm2531936d1_8k.htm"],["2025-10-08","sale","424B5","000110465925097754/tm2528280-1_424b5.htm"],["2025-09-30","sale","424B5","000110465925095046/tm2523585d5_424b5.htm"],["2025-08-15","sale","424B5","000110465925079028/tm2523585-1_424b5.htm"],["2025-07-09","pp","8-K","000110465925066685/tm2520108d2_8k.htm"],["2025-06-06","pp","8-K","000110465925057297/tm2517253d1_8k.htm"],["2025-05-27","reg","S-3ASR","000110465925052737/tm2515625-1_s3asr.htm"],["2025-03-19","sale","424B5","000110465925025381/tm259618-2_424b5.htm"],["2025-02-10","pp","8-K","000110465925010760/tm255837d1_8k.htm"],["2024-11-12","pp","8-K","000110465924116109/tm2428063d2_8k.htm"],["2024-11-08","sale","424B5","000110465924115462/tm2427835-1_424b5.htm"],["2024-07-19","sale","424B5","000110465924081152/tm2419697-3_424b5.htm"],["2024-07-18","sale","424B5","000110465924080820/tm2419697-1_424b5.htm"],["2024-03-26","pp","8-K","000110465924039035/tm249416d1_8k.htm"],["2024-03-13","pp","8-K","000110465924033753/tm248689d1_8k.htm"],["2024-02-23","sale","424B5","000110465924027131/tm247093-1_424b5.htm"],["2024-01-17","sale","424B5","000110465924004465/tm243485-2_424b5.htm"]]}};
+CO.IONQ={k:'IONQ',t:'IONQ',n:'IonQ',none:1};
+const NAME={WKSP:'Worksport',EXOZ:'eXoZymes',PLUG:'Plug Power',IONQ:'IonQ'};
+const SECTOR=['바이오·제약','의료기기','소프트웨어','전자·반도체','에너지·광업','소비재·유통','금융·부동산','산업재·운송'];
+const EX=[['WKSP','자료 많음'],['EXOZ','자료 적음'],['PLUG','경고 없음'],['IONQ','점수 없음']];
+const VAR=[['a','요약 카드'],['b','이야기'],['c','타임라인'],['d','탭']];
+const KIND={
+  sale:{n:'주식 판매 안내서',d:'새 주식을 팔 때 내는 서류'},
+  pp:{n:'사모 발행',d:'등록 없이 주식을 발행했다는 보고'},
+  reg:{n:'새 주식 등록',d:'앞으로 팔 주식을 미리 등록'},
+  list:{n:'거래소 통지',d:'상장 유지 기준에 관한 통지를 받았다는 보고'},
+  split:{n:'주식 병합',d:''}
+};
+const FIN=['sale','pp','reg'];
+
+const qs=new URLSearchParams(location.search);
+let V=(qs.get('v')||'a').toLowerCase(); if(!VAR.some(x=>x[0]===V))V='a';
+let C=(qs.get('c')||'WKSP').toUpperCase(); if(!CO[C])C='WKSP';
+let more=false,tab='sum',sel=0;
+
+/* ── 숫자 쓰는 법 ── */
+const cm=n=>Math.round(n).toLocaleString('en-US');
+const usd=n=>{n=Math.abs(n);return n>=1e8?(n/1e8).toFixed(1).replace(/\.0$/,'')+'억 달러':n>=1e4?cm(n/1e4)+'만 달러':cm(n)+'달러'};
+const shs=n=>n>=1e8?(n/1e8).toFixed(1)+'억 주':cm(n/1e4)+'만 주';
+const ymd=s=>`${s.slice(0,4)}년 ${+s.slice(5,7)}월 ${+s.slice(8)}일`;
+const ym=s=>`${s.slice(0,4)}년 ${+s.slice(5,7)}월`;
+const md=s=>`${+s.slice(5,7)}월 ${+s.slice(8)}일`;
+const T=s=>Date.parse(s+'T00:00:00Z');
+const doc=(c,p)=>`https://www.sec.gov/Archives/edgar/data/${c.c}/${p}`;
+
+/* ── 회사마다 미리 셈해 두는 것 (모두 공시 숫자의 사칙연산) ── */
+for(const c of Object.values(CO)){
+  if(c.none)continue;
+  const a=c.sh[0],b=c.sh[c.sh.length-1];
+  c.mult=b[1]/a[1];
+  c.yrs=Math.max(1,Math.round((T(b[0])-T(a[0]))/31557600000));
+  c.keep=10/c.mult;
+  c.multTxt=c.mult>=2?`${c.mult.toFixed(1)}배`:`${Math.round((c.mult-1)*100)}%`;
+  c.multEnd=c.mult>=2?'가 됐어요':' 늘었어요';
+  const cut=`${+TODAY.slice(0,4)-1}${TODAY.slice(4)}`;
+  c.fin=c.ev.filter(e=>FIN.includes(e[1]));
+  c.fin12=c.fin.filter(e=>e[0]>=cut);
+  c.free=c.liq-c.debt;
+  c.burn=(-c.ocf+c.cx)/12;
+  c.moTxt=c.mo<1?'1개월분 미만':`약 ${Math.round(c.mo)}개월분`;
+  c.split=c.ev.find(e=>e[1]==='split');
+}
+
+/* ── 부품 ── */
+const SEARCH='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+const bar=()=>`<div class="bar"><a class="brand" href="home.html?v=a">희석주의보</a><a class="go" href="home.html?v=a">${SEARCH}회사 찾기</a></div>`;
+
+function idn(c){
+  const meta=c.none?'':`<p class="meta">${ymd(c.e)} 기준 보고서 · <a class="lnk" href="${doc(c,c.a.replace(/-/g,'')+'/')}" target="_blank" rel="noopener">원문</a></p>`;
+  return `<div class="idn"><div class="l1"><span class="tk">${c.t}</span>${c.none?'':`<span class="chip">${SECTOR[c.s]}</span>`}</div><h1>${NAME[c.k]}</h1>${meta}</div>`;
+}
+const cell=(on,label,tag)=>`<div class="wc${on?' on':''}"><small>${label}${tag?`<span class="tag">${tag}</span>`:''}</small><b>${on?'경고':'경고 없음'}</b></div>`;
+const warn=c=>`<div><p class="wl">주가 희석 위험</p><div class="wb">${cell(c.a6,'6개월 안')}${cell(c.a12,'1년 안','아직 확인 중')}</div></div>`;
+const pills=c=>`<div class="pills" aria-label="주가 희석 위험"><span class="pill${c.a6?' on':''}">6개월 안 ${c.a6?'경고':'경고 없음'}</span><span class="pill${c.a12?' on':''}">1년 안 ${c.a12?'경고':'경고 없음'}<span class="tag">아직 확인 중</span></span></div>`;
+/* 성적은 경고가 있는 회사에만 한 줄. 큰 그림은 성적 화면에만 둔다. */
+const which=c=>c.a6?6:c.a12?12:0;
+function trust(c){
+  const w=which(c); if(!w)return '';
+  return `<a class="tr" href="${SCORE_PAGE}"><span>${SCORE[w].t} 경고는 지난 시험에서 100번 중 <b>${SCORE[w].ok}번</b> 맞았어요</span><i>경고 성적</i></a>`;
+}
+function trustDots(c){
+  const w=which(c); if(!w)return '';
+  return `<a class="trd" href="${SCORE_PAGE}"><span class="dots" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i${i<SCORE[w].ok?' class="y"':''}></i>`).join('')}</span><span>${SCORE[w].t} 경고는 지난 시험에서 100번 중 <b>${SCORE[w].ok}번</b> 맞았어요<u>경고 성적</u></span></a>`;
+}
+
+/* 주식 수 */
+function secShares(c,o={}){
+  const a=c.sh[0],b=c.sh[c.sh.length-1];
+  return `<section class="card sec" id="sh"><h3>${o.h||'주식 수'}</h3>
+<p class="lead">${c.yrs}년 사이 <em>${c.multTxt}</em>${c.multEnd}</p>
+<p class="cap num">${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}</p>
+<div class="ch" data-ch="sh"></div>
+<ul class="key"><li><i style="background:var(--other)"></i>처음 있던 주식</li><li><i style="background:var(--eq)"></i>새로 늘어난 주식</li></ul>
+<p class="keep"><span>${c.yrs}년 전 지분이 10%였다면 지금은 <b class="num">약 ${c.keep.toFixed(1)}%</b></span></p>
+${c.split?`<p class="note">${ym(c.split[0])} 주식 병합(${c.split[2]})을 반영해 맞춘 숫자예요.</p>`:''}</section>`;
+}
+/* 현금 */
+function led(c){
+  const r=[];
+  r.push(`<div><span class="op"></span><i class="sw" style="background:var(--have)"></i><dt>가진 현금</dt><dd class="num">${usd(c.liq)}</dd></div>`);
+  if(c.debt>0){
+    r.push(`<div><span class="op">−</span><i class="sw" style="background:var(--acc)"></i><dt>1년 안에 갚을 빚</dt><dd class="num">${usd(c.debt)}</dd></div>`);
+    r.push(`<div class="eq"><span class="op">=</span><i></i><dt>쓸 수 있는 돈</dt><dd class="num">${usd(c.free)}</dd></div>`);
+  }
+  r.push(`<div><span class="op">÷</span><i class="sw" style="background:var(--ink)"></i><dt><span>한 달에 쓰는 돈<small>최근 1년 영업과 설비에 쓴 돈을 12로 나눔</small></span></dt><dd class="num">${usd(c.burn)}</dd></div>`);
+  r.push(`<div class="eq"><span class="op">=</span><i></i><dt>버틸 수 있는 기간</dt><dd>${c.moTxt}</dd></div>`);
+  return `<dl class="led">${r.join('')}</dl>`;
+}
+function secCash(c,o={}){
+  return `<section class="card sec" id="cash"><h3>${o.h||'현금'}</h3>
+<p class="lead">지금 쓰는 속도로 <em class="k">${c.moTxt}</em></p>
+<p class="cap num">최근 분기 말 현금 ${usd(c.q[c.q.length-1][1])} · 그 분기 영업에 쓴 돈 ${usd(c.q[c.q.length-1][2])}</p>
+<div class="ch" data-ch="cash"></div>
+<ul class="key"><li><i style="background:var(--have)"></i>분기 말에 가진 현금</li><li><i style="background:var(--ink)"></i>그 분기 영업에 쓴 돈</li></ul>
+${led(c)}</section>`;
+}
+/* 낸 서류 */
+const mk=k=>`<i class="mk ${k}"></i>`;
+function evRow(c,e,i,o={}){
+  const k=KIND[e[1]],form=e[1]==='split'?e[2]:e[2];
+  return `<li class="ev${o.cur===i?' cur':''}" data-i="${i}"><time class="num" datetime="${e[0]}">${md(e[0])}</time>${mk(e[1])}<span><b>${k.n}${e[1]==='split'?` ${e[2]}`:''}</b><small>${e[1]==='split'?'':`${k.d} · ${form}`}</small></span><a class="lnk" href="${doc(c,e[3])}" target="_blank" rel="noopener" aria-label="${ymd(e[0])} ${k.n} 원문">원문</a></li>`;
+}
+function evList(c,o={}){
+  const n=o.n||5,all=c.ev,show=more||o.all?all:all.slice(0,n);
+  let y='',h='';
+  show.forEach((e,i)=>{const yy=e[0].slice(0,4);if(yy!==y){h+=`<li class="yr num">${yy}년</li>`;y=yy}h+=evRow(c,e,i,o)});
+  return `<ul class="evs">${h}</ul>${all.length>n&&!o.all?`<button type="button" class="more" data-more>${more?'접기':`${all.length-n}건 더 보기`}</button>`:''}`;
+}
+function counts(c,list){
+  const m={};list.forEach(e=>m[e[1]]=(m[e[1]]||0)+1);
+  return `<ul class="cnt">${Object.keys(KIND).filter(k=>m[k]).map(k=>`<li>${mk(k)}${KIND[k].n} <b class="num">${m[k]}</b></li>`).join('')}</ul>`;
+}
+function evLead(c){
+  const n=c.fin12.length,last=c.fin[0];
+  return n?`최근 1년 자금조달 서류 <em>${n}건</em>`:`최근 1년 자금조달 서류 <em class="k">없음</em>`;
+}
+function secEv(c,o={}){
+  const n=c.fin12.length,last=c.fin[0];
+  return `<section class="card sec" id="ev"><h3>${o.h||'낸 서류'}</h3>
+<p class="lead">${evLead(c)}</p>
+${n?'':`<p class="cap">마지막은 ${ymd(last[0])}의 ${KIND[last[1]].n}. 아래는 ${c.ev[c.ev.length-1][0].slice(0,4)}년부터 낸 서류예요.</p>`}
+${counts(c,n?c.ev.filter(e=>e[0]>=c.fin12[n-1][0]):c.ev)}
+${evList(c,{n:o.n||(n?Math.min(6,Math.max(4,n)):3)})}</section>`;
+}
+/* 회사가 직접 적은 것: 없으면 칸 자체를 뺀다 */
+function secFlags(c,o={}){
+  const f=[];
+  if(c.gc)f.push('<li><span>계속 영업할 수 있을지 의심된다고 적었어요<small>최근 보고서의 "going concern" 문구</small></span></li>');
+  if(c.no)f.push('<li><span>상장 유지 기준에 못 미친다는 통지를 받았어요<small>거래소 통지를 알린 8-K 보고</small></span></li>');
+  if(c.s3)f.push('<li><span>새 주식을 팔 수 있게 등록해 뒀어요<small>등록 서류(S-3, S-1)</small></span></li>');
+  return f.length?`<section class="card sec" id="fl"><h3>${o.h||'회사가 공시에 적은 것'}</h3><ul class="fl">${f.join('')}</ul></section>`:'';
+}
+function tiles(c){
+  const max=Math.max(...c.sh.map(x=>x[1])),base=c.sh[0][1],qm=Math.max(...c.q.map(x=>x[1]));
+  const k={};c.fin12.forEach(e=>k[e[1]]=(k[e[1]]||0)+1);
+  return `<div class="tiles">
+<a class="tile" href="#sh" data-tab="sh"><small>주식 수</small><b class="num" style="color:var(--eq)">${c.multTxt}</b><span>${c.yrs}년 사이${c.mult>=2?'':' 증가'}</span><span class="sp eq" aria-hidden="true">${c.sh.map(x=>`<i class="${x[1]>base?'up':''}" style="height:${(100*x[1]/max).toFixed(0)}%"></i>`).join('')}</span></a>
+<a class="tile" href="#cash" data-tab="cash"><small>현금</small><b>${c.moTxt}</b><span>지금 쓰는 속도로</span><span class="sp cash" aria-hidden="true">${c.q.map(x=>`<i style="height:${(100*x[1]/qm).toFixed(0)}%"></i>`).join('')}</span></a>
+<a class="tile" href="#ev" data-tab="ev"><small>자금조달 서류</small><b class="num">${c.fin12.length?c.fin12.length+'건':'없음'}</b><span>최근 1년</span><span class="sp mks" aria-hidden="true">${c.fin12.slice(0,8).reverse().map(e=>mk(e[1])).join('')}</span></a>
+</div>`;
+}
+
+/* ── 그림 (칸 너비를 재서 그린다) ── */
+function yearTicks(xs,W,H){
+  let out=[],prev=Infinity;
+  for(let i=xs.length-1;i>=0;i--){const [x,l]=xs[i];if(prev-x>=36){out.push(`<text class="ax" x="${x.toFixed(1)}" y="${H-5}">${l}</text>`);prev=x}}
+  return out.join('');
+}
+function shSVG(c,W){
+  const H=W>520?230:190,d=c.sh,n=d.length,top=30,bot=24,h=H-top-bot,gap=Math.max(3,Math.min(10,W/n*.2)),bw=(W-gap*(n-1))/n;
+  const max=Math.max(...d.map(x=>x[1])),base=d[0][1],y0=top+h;
+  let s='',yr='',ticks=[];
+  d.forEach(([t,v],i)=>{
+    const x=i*(bw+gap),hb=Math.min(v,base)/max*h,ha=Math.max(0,v-base)/max*h;
+    s+=`<rect x="${x.toFixed(1)}" y="${(y0-hb).toFixed(1)}" width="${bw.toFixed(1)}" height="${hb.toFixed(1)}" rx="3" fill="var(--other)"/>`;
+    if(ha>.5)s+=`<rect x="${x.toFixed(1)}" y="${(y0-hb-ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,ha-1).toFixed(1)}" rx="3" fill="var(--eq)"/>`;
+    const y=t.slice(0,4);if(y!==yr){ticks.push([x,y]);yr=y}
+  });
+  if(c.split){
+    const i=d.findIndex(x=>x[0]>=c.split[0]);
+    if(i>0){const x=i*(bw+gap)-gap/2;s+=`<line x1="${x}" x2="${x}" y1="12" y2="${y0}" stroke="var(--faint)" stroke-dasharray="3 4"/><text class="ax" x="${x+5}" y="12">주식 병합</text>`}
+  }
+  const last=d[n-1][1];
+  s+=`<text class="vl" x="0" y="${(y0-base/max*h-7).toFixed(1)}">${shs(base)}</text>`;
+  s+=`<text class="vb" x="${W}" y="${(y0-last/max*h-8).toFixed(1)}" text-anchor="end">${shs(last)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${ym(d[0][0])} ${shs(base)}에서 ${ym(d[n-1][0])} ${shs(last)}로 늘어난 주식 수 막대 그림">${s}${yearTicks(ticks,W,H)}</svg>`;
+}
+function cashSVG(c,W){
+  const H=W>520?240:200,d=c.q,n=d.length,top=24,bot=40,h=H-top-bot,gap=Math.max(3,Math.min(10,W/n*.2)),bw=(W-gap*(n-1))/n;
+  const up=Math.max(...d.map(x=>x[1])),dn=Math.max(...d.map(x=>Math.max(0,-x[2]))),u=h*up/(up+dn),z=top+u;
+  let s='',yr='',ticks=[];
+  d.forEach(([t,cash,o],i)=>{
+    const x=i*(bw+gap),hu=cash/(up+dn)*h,hd=Math.max(0,-o)/(up+dn)*h;
+    s+=`<rect x="${x.toFixed(1)}" y="${(z-hu).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,hu-1).toFixed(1)}" rx="3" fill="var(--have)"/>`;
+    if(hd>.5)s+=`<rect x="${x.toFixed(1)}" y="${(z+1).toFixed(1)}" width="${bw.toFixed(1)}" height="${hd.toFixed(1)}" rx="3" fill="var(--ink)"/>`;
+    const y=t.slice(0,4);if(y!==yr){ticks.push([x,y]);yr=y}
+  });
+  const L=d[n-1],lab=(i,y,t,cls)=>{const cx=i*(bw+gap)+bw/2,an=cx<44?'start':cx>W-44?'end':'middle',x=an==='start'?0:an==='end'?W:cx;return `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}">${t}</text>`};
+  const iu=d.findIndex(x=>x[1]===up),id=d.findIndex(x=>-x[2]===dn);
+  s+=lab(iu,top-7,usd(up),'vl');
+  if(dn>0)s+=lab(id,z+dn/(up+dn)*h+16,'−'+usd(dn),'vl');
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 말 현금과 그 분기 영업에 쓴 돈 막대 그림. 최근 분기 말 현금 ${usd(L[1])}">${s}${yearTicks(ticks,W,H)}</svg>`;
+}
+/* C안: 같은 시간 축 */
+function span(c){const t0=Math.min(T(c.sh[0][0]),T(c.ev[c.ev.length-1][0]))-20*864e5,t1=T('2026-12-31');return [t0,t1]}
+const px=(c,s)=>{const [a,b]=span(c);return (T(s)-a)/(b-a)};
+function tlsSVG(c,W){
+  const H=118,top=24,h=H-top-4,d=c.sh,max=Math.max(...d.map(x=>x[1])),y=v=>top+h-v/max*h,X=s=>px(c,s)*W;
+  let p=`M${X(d[0][0]).toFixed(1)} ${y(d[0][1]).toFixed(1)}`;
+  d.slice(1).forEach(([t,v])=>p+=`H${X(t).toFixed(1)}V${y(v).toFixed(1)}`);
+  p+=`H${W}`;
+  const last=d[d.length-1][1];
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="주식 수가 ${shs(d[0][1])}에서 ${shs(last)}로 늘어난 흐름"><path d="${p}V${top+h}H${X(d[0][0]).toFixed(1)}Z" fill="var(--eq)" opacity=".2"/><path d="${p}" fill="none" stroke="var(--eq)" stroke-width="2.5" stroke-linejoin="round"/>
+<text class="vl" x="${X(d[0][0]).toFixed(1)}" y="${(y(d[0][1])-8).toFixed(1)}">${shs(d[0][1])}</text><text class="vb" x="${W}" y="${Math.max(14,y(last)-8).toFixed(1)}" text-anchor="end">${shs(last)}</text></svg>`;
+}
+function tlcSVG(c,W){
+  const H=78,top=6,h=H-top,d=c.q.filter(x=>T(x[0])>=span(c)[0]),max=Math.max(...d.map(x=>x[1])),bw=Math.max(6,W*90/((span(c)[1]-span(c)[0])/864e5)*.62);
+  let s='';
+  d.forEach(([t,v])=>{const x=px(c,t)*W-bw,hh=Math.max(2,v/max*h);s+=`<rect x="${x.toFixed(1)}" y="${(top+h-hh).toFixed(1)}" width="${bw.toFixed(1)}" height="${hh.toFixed(1)}" rx="3" fill="var(--have)"/>`});
+  const L=d[d.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 말 현금 흐름. 최근 ${usd(L[1])}">${s}</svg>`;
+}
+function timeline(c){
+  const [a,b]=span(c),ys=[];
+  for(let y=new Date(a).getUTCFullYear()+1;y<=2026;y++)ys.push(y);
+  const lanes=['sale','pp','reg','list'].map(k=>{
+    const es=c.ev.map((e,i)=>[e,i]).filter(([e])=>e[1]===k||(k==='list'&&e[1]==='split'));
+    if(!es.length)return '';
+    /* 날짜가 붙은 서류는 위아래로 엇갈려 놓아 하나씩 누를 수 있게 한다 */
+    const ps=es.map(([e,i])=>({e,i,x:100*px(c,e[0]),r:0})).sort((p,q)=>p.x-q.x);
+    ps.forEach((p,j)=>{const q=ps[j-1];if(q&&p.x-q.x<3.6){if(!q.r)q.r=1;p.r=q.r===1?2:1}});
+    return `<div class="ln"><h4>${k==='list'&&es.some(([e])=>e[1]==='split')?'거래소 통지·주식 병합':KIND[k].n} <b class="num">${es.length}</b></h4><div class="trk">${ps.map(({e,i,x,r})=>`<button type="button" class="r${r}" data-ev="${i}" aria-pressed="${sel===i}" style="left:${x.toFixed(2)}%" aria-label="${ymd(e[0])} ${KIND[e[1]].n}">${mk(e[1])}</button>`).join('')}</div></div>`;
+  }).join('');
+  const e=c.ev[sel]||c.ev[0],k=KIND[e[1]];
+  return `<div class="tl">${ys.map(y=>`<i class="gr" style="left:${(100*px(c,y+'-01-01')).toFixed(2)}%"><span class="num">${y}</span></i>`).join('')}
+<h4>주식 수</h4><div class="ch" data-ch="tls"></div>
+${lanes}<div class="gap"></div>
+<h4>분기 말에 가진 현금 <b class="num">최근 ${usd(c.q[c.q.length-1][1])}</b></h4><div class="ch" data-ch="tlc"></div></div>
+<div class="pickd" aria-live="polite">${mk(e[1])}<span><b>${ymd(e[0])} · ${k.n}${e[1]==='split'?` ${e[2]}`:''}</b><small>${e[1]==='split'?'8-K':`${k.d} · ${e[2]}`}</small></span><a class="lnk" href="${doc(c,e[3])}" target="_blank" rel="noopener">원문</a></div>`;
+}
+
+/* ── 네 가지 짜임 ── */
+const PAGE={
+  a:c=>({top:`<div class="w">${bar()}<div class="heroco">${idn(c)}<div>${warn(c)}${trust(c)}</div></div></div>`,
+    main:`<div class="w">${tiles(c)}<div class="stack"><div class="g2 stack">${secShares(c)}${secCash(c)}</div>${secEv(c)}${secFlags(c)}</div></div>`}),
+  b:c=>({top:`<div class="w">${bar()}</div>`,
+    main:`<div class="w nar">${idn(c)}
+<p class="story">${c.yrs}년 사이 주식 수${c.mult>=2?`가 <em>${c.multTxt}</em>가 됐어요.`:`가 <em>${c.multTxt}</em> 늘었어요.`}<br>남은 현금은 <em class="k">${c.moTxt}</em>이에요.</p>
+${pills(c)}${trust(c)}
+<div class="steps">${secShares(c,{h:'주식이 얼마나 늘었나'})}${secCash(c,{h:'돈은 얼마나 남았나'})}${secEv(c,{h:'최근에 어떤 서류를 냈나'})}${secFlags(c,{h:'회사가 직접 적은 것'})}</div></div>`}),
+  c:c=>({top:`<div class="w">${bar()}</div>`,
+    main:`<div class="w"><div class="chead">${idn(c)}<div>${pills(c)}</div></div>
+<section class="card sec"><div class="hd"><h3>한눈에 보는 ${c.yrs}년</h3></div>
+<p class="lead">주식 수 <em>${c.multTxt}</em>${c.mult>=2?'':' 증가'}, 서류 <em class="k">${c.ev.length}건</em>, 현금 <em class="k">${c.moTxt}</em></p>
+${timeline(c)}</section>
+<div class="two">${secFlags(c)}<section class="card sec"><h3>현금 셈</h3>${led(c)}</section></div>
+<section class="card sec" style="margin-top:12px"><h3>낸 서류 모두</h3>${counts(c,c.ev)}${evList(c,{n:4,cur:sel})}</section>
+${trust(c)?`<div class="card" style="margin-top:12px;padding-top:6px;padding-bottom:16px">${trust(c)}</div>`:''}</div>`}),
+  d:c=>{
+    const T_=[['sum','요약'],['sh','주식 수'],['cash','현금'],['ev','자금조달',c.fin12.length||'']];
+    const pane={sum:()=>`${tiles(c)}${secFlags(c)}<section class="card sec"><div class="hd"><h3>가장 최근 서류</h3><button type="button" class="lnk" data-tab="ev" style="border:0;background:none;padding:0">모두 보기</button></div>${evList(c,{n:3,all:0}).replace(/<button[^>]*data-more[^]*?<\/button>/,'')}</section>`,
+      sh:()=>secShares(c),cash:()=>secCash(c),ev:()=>`<section class="card sec"><h3>낸 서류</h3><p class="lead">${evLead(c)}</p>${counts(c,c.ev)}${evList(c,{all:1})}</section>`};
+    return {top:`<div class="w">${bar()}</div>`,
+    main:`<div class="w dash"><aside class="side">${idn(c)}${warn(c)}${trustDots(c)}</aside>
+<div><div class="tabs" role="tablist">${T_.map(([k,n,x])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${tab===k}">${n}${x?`<small class="num">${x}</small>`:''}</button>`).join('')}</div><div class="pane" role="tabpanel">${pane[tab]()}</div></div></div>`}}
+};
+function nonePage(c){
+  return {top:`<div class="w">${bar()}</div>`,main:`<div class="w${V==='b'?' nar':''}"><section class="card none">${idn(c)}<span class="pill">점수 없음</span><a class="btn" href="home.html?v=a">다른 회사 찾기</a></section></div>`};
+}
+
+function paint(){
+  const c=CO[C],F={sh:shSVG,cash:cashSVG,tls:tlsSVG,tlc:tlcSVG};
+  document.querySelectorAll('[data-ch]').forEach(el=>{const W=Math.floor(el.clientWidth);if(W>40)el.innerHTML=F[el.dataset.ch](c,W)});
+}
+function render(keep){
+  const c=CO[C],p=c.none?nonePage(c):PAGE[V](c),y=scrollY;
+  document.body.dataset.v=c.none?'x':V;
+  document.getElementById('top').innerHTML=p.top;
+  document.getElementById('app').innerHTML=p.main;
+  document.getElementById('pick').innerHTML=`<div>${EX.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}"><b>${k}</b><i>${n}</i></button>`).join('')}</div><div>${VAR.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===V}"><b>${k.toUpperCase()}</b><i>${n}</i></button>`).join('')}</div>`;
+  document.title=`희석주의보 시안 · ${NAME[C]} (${V.toUpperCase()}안)`;
+  paint();
+  scrollTo(0,keep?y:0);
+}
+function go(){history.replaceState(null,'',`?v=${V}&c=${C}`)}
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-c],[data-v],[data-more],[data-tab],[data-ev]');if(!b)return;
+  if(b.dataset.c){C=b.dataset.c;more=false;sel=0;tab='sum';go();render()}
+  else if(b.dataset.v&&b.closest('.pick')){V=b.dataset.v;more=false;go();render()}
+  else if('more' in b.dataset){more=!more;render(true)}
+  else if(b.dataset.tab){if(V!=='d')return;ev.preventDefault();tab=b.dataset.tab;render(true);const t=document.querySelector('.tabs');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView()}
+  else if(b.dataset.ev){sel=+b.dataset.ev;if(sel>=4)more=true;render(true)}
+});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(paint,120)});
+render();
+</script>
+</body>
+</html>
