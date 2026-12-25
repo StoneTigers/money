@@ -217,7 +217,9 @@ body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 .u2 .b{border:1.5px dashed var(--line)}
 .u2 .sub2{margin-top:0}
 .u2 .say2{border-left:0;padding-left:0}
-@media(min-width:860px){.u2{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.u2{grid-template-columns:1fr 1fr}.u2.one{grid-template-columns:1fr}}
+.ub li.etc{color:var(--dim)}
+.ub li.etc i::before{background:var(--faint)}
 </style>
 </head>
 <body class="hero">
@@ -385,19 +387,27 @@ const LV={'두루뭉술':'두루뭉술하게','분야만':'분야만','구체적
 const LIMIT='돈에는 꼬리표가 없어서, 이번에 모은 돈과 쓴 돈을 하나씩 짝지을 수는 없어요.';
 const GS='<span class="gs">추정</span>';
 const yo=t=>t.replace(/보임$/,'보여요').replace(/큼$/,'커요');
-const src2=(x,t)=>`<a class="lnk" href="${x.link}" target="_blank" rel="noopener">${t||'원문'}</a>`;
-const sayBox=(x,o={})=>`<div class="say2"><p>${x.ko}</p><small>${ymd(x.date)}에 낸 서류(${x.doc}) · ${src2(x)}</small>${o.q===0?'':`<details><summary>회사가 적은 문장 보기</summary><q lang="en">${x.quote}</q></details>`}</div>`;
-function spentBars(a){
-  const r=[...a.spent].sort((x,y)=>y[1]-x[1]),mx=r[0][1];
-  return `<ul class="ub">${r.map(([n,v])=>`<li><span>${n}</span><b class="num">${usd(v*1e6)}</b><i style="--v:${(100*v/mx).toFixed(1)}%"></i></li>`).join('')}</ul>`;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const SECDOC=/^https:\/\/www\.sec\.gov\//;
+const src2=(x,t)=>SECDOC.test(x.link||'')?`<a class="lnk" href="${esc(x.link)}" target="_blank" rel="noopener">${t||'원문'}</a>`:'';
+const sayBox=x=>{const l=src2(x);return `<div class="say2"><p>${esc(x.ko)}</p><small>${ymd(x.date)}에 낸 서류(${esc(x.doc)})${l?` · ${l}`:''}</small>${x.quote?`<details><summary>회사가 적은 문장 보기</summary><q lang="en">${esc(x.quote)}</q></details>`:''}</div>`};
+/* 막대: 큰 것부터. 막대에 없는 나머지(rest)가 가장 큰 막대의 3%를 넘으면 "그 밖" 한 줄로 보인다. 어림값(approx)이면 "약"을 붙인다.
+   같은 금액이 현금 칸에 이미 적혀 있으면(skip) 막대만 그리고 금액은 다시 적지 않는다. */
+function spentBars(a,skip){
+  const r=[...a.spent].sort((x,y)=>y[1]-x[1]),mx=r[0][1],ap=a.approx?'약 ':'';
+  const row=(n,v,cls)=>{const t=usd(v*1e6);return `<li${cls?` class="${cls}"`:''}><span>${esc(n)}</span>${t===skip&&n==='본업에서 나간 돈'?'<b></b>':`<b class="num">${ap}${t}</b>`}<i style="--v:${Math.min(100,100*v/mx).toFixed(1)}%"></i></li>`};
+  return `<ul class="ub">${r.map(([n,v])=>row(n,v)).join('')}${a.rest>=.03*mx?row('그 밖',a.rest,'etc'):''}</ul>`;
 }
-/* 사용자가 세 안 중 "말과 실제 나란히"를 고름(2026-12-25): 왼쪽은 회사가 적은 말(바탕 있는 상자), 오른쪽은 실제로 나간 돈(점선 상자, 추정) */
+/* 사용자가 세 안 중 "말과 실제 나란히"를 고름(2026-12-25): 왼쪽은 회사가 적은 말(바탕 있는 상자), 오른쪽은 실제로 나간 돈(점선 상자, 추정).
+   나간 돈 자료가 없으면 왼쪽만. 나간 돈의 기간이 회사가 그 말을 하기 전에 끝났으면(after가 false) 이번에 모은 돈을 쓴 것으로 읽히지 않게 그렇게 적는다. */
+const BEFORE='이번에 모은 돈을 쓰기 전의 기록이에요.';
 function secUse(c){
-  const u=UOP[c.k];if(!u||!u.says.length)return '';
-  const x=u.says[0],a=u.act;
+  const u=c.use||UOP[c.k];if(!u||!u.says||!u.says.length||!LV[u.says[0].lv])return '';
+  const x=u.says[0],a=u.act&&u.act.spent&&u.act.spent.length?u.act:null,pre=a&&a.after===false;
+  const dup=a&&a.mon===12&&a.end===c.e&&c.ocf<0?usd(c.ocf):'';   // 현금 칸의 "최근 1년 영업에 쓴 돈"과 같은 기간, 같은 금액일 때만
+  const right=a?`<div class="b"><p class="sub2">${pre?`서류를 내기 전(${esc(a.period)})에 나간 돈`:`${esc(a.period)}에 실제로 나간 돈`} ${GS}</p>${spentBars(a,dup)}<p class="cap" style="margin-top:10px">${u.est?`${esc(yo(u.est))}. `:''}${pre?BEFORE:LIMIT}${src2(a,'현금흐름표')?` · ${src2(a,'현금흐름표')}`:''}</p></div>`:'';
   return `<section class="card sec use" id="use"><h3>회사가 돈 쓸 곳을 <em class="u">${LV[x.lv]}</em> 적었어요</h3>
-<div class="u2"><div class="a"><p class="sub2">회사가 적은 말</p>${sayBox(x)}</div>
-<div class="b"><p class="sub2">${a.period}에 실제로 나간 돈 ${GS}</p>${spentBars(a)}<p class="cap" style="margin-top:10px">${yo(u.est)}. ${LIMIT} · ${src2(a,'현금흐름표')}</p></div></div></section>`;
+<div class="u2${right?'':' one'}"><div class="a"><p class="sub2">회사가 적은 말</p>${sayBox(x)}</div>${right}</div></section>`;
 }
 /* 회사가 사업을 계속할 수 있을지 의문이 있다는 보고서 내용(going concern).
    "회사가 직접 적은 내용"이라고 쓰는 것은 보고서 원문을 읽고 확인한 회사뿐이다. 그 회사에만 원문대로 옮긴 말과 회사가 밝힌 이유를 붙인다.
@@ -526,13 +536,23 @@ document.addEventListener('click',ev=>{
 /* 검사: 주소 끝에 &check 를 붙이면 예시 회사 화면을 차례로 그려 보고(서류 목록을 접었을 때와 폈을 때),
    한 화면에 같은 숫자(배, %, 주, 달러, 개월분, 건, 번)가 두 번 나오는 곳을 찾아 적는다. */
 function dupes(){
-  /* 이름표가 다른 줄(현금 칸의 "가진 현금", "갚을 빚" 같은 줄)끼리 값이 우연히 같은 것은 겹침으로 세지 않는다. 그 줄의 값이 다른 자리에 또 나오면 센다. */
-  const parts=[],led=new Set(),RE=/−?[\d,]+(?:\.\d+)?\s?(?:억 달러|만 달러|달러|억 주|만 주|배|%|개월분|건|번)/g,cl=t=>t.replace(/\s/g,'');
-  document.querySelectorAll('#top,#app').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){
-    if(n.parentElement.closest('.led dd'))(n.nodeValue.match(RE)||[]).forEach(t=>led.add(cl(t)));else parts.push(n.nodeValue)}});
-  const m=(parts.join(' | ').match(RE)||[]).map(cl).concat([...led]),n={};
-  m.forEach(t=>{n[t]=(n[t]||0)+1});
-  return Object.keys(n).filter(t=>n[t]>1);
+  /* 세는 법
+     - 이름표가 다른 줄 묶음(현금 칸의 줄들, 나간 돈 막대들) 안에서 값이 우연히 같은 것은 겹침이 아니다. 그 값이 다른 자리에 또 나오면 겹침이다.
+     - "돈을 왜 구하나" 칸은 기간이 다른 자료라 따로 센다. 그 안의 "회사가 적은 말"은 회사 말을 옮긴 것이라 세지 않는다.
+       (본업에서 나간 돈이 현금 칸의 "최근 1년 영업에 쓴 돈"과 같은 금액이면 화면이 막대의 금액을 빼므로 따로 볼 필요가 없다.) */
+  const RE=/−?[\d,]+(?:\.\d+)?\s?(?:억 달러|만 달러|달러|억 주|만 주|배|%|개월분|건|번)/g,cl=t=>t.replace(/\s/g,'');
+  const scan=(roots,skip)=>{
+    const parts=[],led=new Set(),ub=new Set();
+    roots.forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){
+      const el=n.parentElement;if(skip&&el.closest(skip))continue;
+      const g=el.closest('.led dd')?led:el.closest('.ub b')?ub:null;
+      if(g)(n.nodeValue.match(RE)||[]).forEach(t=>g.add(cl(t)));else parts.push(n.nodeValue)}});
+    const m=(parts.join(' | ').match(RE)||[]).map(cl).concat([...led],[...ub]),n={};
+    m.forEach(t=>{n[t]=(n[t]||0)+1});
+    return Object.keys(n).filter(t=>n[t]>1);
+  };
+  const use=document.getElementById('use');
+  return scan([...document.querySelectorAll('#top,#app')],'#use').concat(use?scan([use],'.say2'):[]);
 }
 function selfCheck(){
   const keep=[C,more],bad=[];let screens=0;
