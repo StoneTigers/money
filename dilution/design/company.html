@@ -197,11 +197,7 @@ body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 
 /* ── 돈을 왜 구하나: 회사가 적은 말(실선)과 우리가 어림한 것(점선, "추정" 딱지)을 모양으로 가른다. 좋고 나쁨을 뜻하는 색(빨강·초록)은 쓰지 않는다 ── */
 .sec h3 em.u,.use em.u{font-style:normal;box-shadow:inset 0 -.38em color-mix(in srgb,var(--acc) 30%,transparent)}
-.lvm,.ub,.tl{list-style:none;padding:0;margin:0}
-.lvm{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:14px!important}
-.lvm li{border-radius:10px;padding:9px 6px 8px;background:var(--soft);text-align:center;font:600 13px/1.25 var(--f);color:var(--faint)}
-.lvm li.on{background:var(--ink);color:var(--card);font-weight:800}
-.lvd{margin-top:8px;font:500 13.5px/1.5 var(--f);color:var(--dim)}
+.ub{list-style:none;padding:0;margin:0}
 .sub2{margin-top:18px;display:flex;align-items:center;gap:7px;font:700 13.5px/1.3 var(--f);color:var(--dim)}
 .gs{border:1px dashed var(--faint);border-radius:99px;padding:2px 8px;font:700 12px/1.3 var(--f);color:var(--dim);white-space:nowrap}
 .say2{margin-top:8px;border-left:3px solid var(--acc);padding:2px 0 2px 13px}
@@ -215,25 +211,12 @@ body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 .ub li b{font-weight:800;font-variant-numeric:tabular-nums}
 .ub li i{grid-column:1/-1;height:10px;border-radius:4px;background:var(--soft);overflow:hidden}
 .ub li i::before{content:"";display:block;height:100%;width:var(--v);min-width:3px;border-radius:4px;background:var(--ink)}
-.est{margin-top:12px;border:1px dashed var(--line);border-radius:14px;padding:11px 13px;font:500 14px/1.5 var(--f);color:var(--dim)}
-.est b{color:var(--ink);font-weight:700}
 .u2{display:grid;gap:10px;margin-top:14px}
 .u2>div{border-radius:16px;padding:14px 14px 15px}
 .u2 .a{background:var(--soft)}
 .u2 .b{border:1.5px dashed var(--line)}
 .u2 .sub2{margin-top:0}
 .u2 .say2{border-left:0;padding-left:0}
-.tl{margin-top:12px!important}
-.tl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;border-top:1px solid var(--line);padding:11px 0}
-.tl li:first-child{border-top:0;padding-top:2px}
-.tl time{grid-row:1/3;width:64px;font:600 13px/1.4 var(--f);color:var(--dim)}
-.tl .lv{display:flex;align-items:center;gap:7px;font:800 14.5px/1.3 var(--f)}
-.tl .pp{display:inline-flex;gap:3px}
-.tl .pp i{width:9px;height:9px;border-radius:3px;background:var(--line)}
-.tl .pp i.on{background:var(--ink)}
-.tl p{font:500 14px/1.5 var(--f);color:var(--dim)}
-.tl li.old .lv,.tl li.old p{color:var(--faint)}
-.tl li.old .pp i.on{background:var(--faint)}
 @media(min-width:860px){.u2{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -271,8 +254,6 @@ const MINPTS=4;
 const qs=new URLSearchParams(location.search);
 let C=(qs.get('c')||'WKSP').toUpperCase(); if(!CO[C])C='WKSP';
 let more=false;
-let U=[1,2,3].includes(+qs.get('u'))?+qs.get('u'):1;   // 돈을 왜 구하나 칸의 세 가지 안
-const UNAME={1:'눈금과 막대',2:'말과 실제 나란히',3:'서류 순서대로'};
 /* 주가 흐름은 주식 수 그림 아래에 같은 가로축으로 둔다. 값은 선 위의 처음과 마지막 지점에 직접 적는다.
    주가는 SEC가 공개하는 결제 실패(FTD) 자료의 종가만 쓴다. 값이 없는 날이 많으므로 7일 넘게 빈 곳은 잇지 않고, 마지막 값의 날짜를 적는다.
    최근 1년에 값이 PXMIN일보다 적은 회사는 주가를 그리지 않는다(자료가 적으면 비운다).
@@ -400,7 +381,7 @@ ${evList(c,{n:o.n||(n?Math.min(6,Math.max(4,n)):3)})}</section>`;
 /* ── 돈을 왜 구하나 ──
    회사가 적은 말은 세 단계로 나눈다: 구체적(이름을 댄 약·공장·인수, 빚 갚기), 분야만(연구개발·설비처럼 분야만), 두루뭉술(운영비·일반 회사 자금뿐).
    실제로 나간 돈은 현금흐름표의 숫자다. 돈에는 꼬리표가 없어 모은 돈과 쓴 돈을 짝지을 수 없으므로 "추정" 딱지를 붙인다. 자료가 없는 회사는 이 칸을 만들지 않는다. */
-const LV={'두루뭉술':{n:1,h:'두루뭉술하게',d:'운영비, 일반 회사 자금이라고만 적었어요.'},'분야만':{n:2,h:'분야만',d:'연구개발이나 설비처럼 분야만 적었어요.'},'구체적':{n:3,h:'구체적으로',d:'이름을 댄 약·공장·인수나 빚 갚기처럼 할 일을 정해 적었어요.'}};
+const LV={'두루뭉술':'두루뭉술하게','분야만':'분야만','구체적':'구체적으로'};
 const LIMIT='돈에는 꼬리표가 없어서, 이번에 모은 돈과 쓴 돈을 하나씩 짝지을 수는 없어요.';
 const GS='<span class="gs">추정</span>';
 const yo=t=>t.replace(/보임$/,'보여요').replace(/큼$/,'커요');
@@ -410,22 +391,13 @@ function spentBars(a){
   const r=[...a.spent].sort((x,y)=>y[1]-x[1]),mx=r[0][1];
   return `<ul class="ub">${r.map(([n,v])=>`<li><span>${n}</span><b class="num">${usd(v*1e6)}</b><i style="--v:${(100*v/mx).toFixed(1)}%"></i></li>`).join('')}</ul>`;
 }
-const pips=n=>`<span class="pp" aria-hidden="true">${[1,2,3].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
+/* 사용자가 세 안 중 "말과 실제 나란히"를 고름(2026-12-25): 왼쪽은 회사가 적은 말(바탕 있는 상자), 오른쪽은 실제로 나간 돈(점선 상자, 추정) */
 function secUse(c){
   const u=UOP[c.k];if(!u||!u.says.length)return '';
-  const x=u.says[0],L=LV[x.lv],a=u.act;
-  const head=`<h3>회사가 돈 쓸 곳을 <em class="u">${L.h}</em> 적었어요</h3>`;
-  const meter=`<ol class="lvm" aria-label="쓸 곳을 얼마나 자세히 적었나: ${x.lv}">${Object.keys(LV).map(k=>`<li${k===x.lv?' class="on"':''}>${k}</li>`).join('')}</ol><p class="lvd">${L.d}</p>`;
-  const est=`<p class="est"><b>${yo(u.est)}.</b> ${LIMIT}</p>`;
-  if(U===2)return `<section class="card sec use" id="use">${head}
+  const x=u.says[0],a=u.act;
+  return `<section class="card sec use" id="use"><h3>회사가 돈 쓸 곳을 <em class="u">${LV[x.lv]}</em> 적었어요</h3>
 <div class="u2"><div class="a"><p class="sub2">회사가 적은 말</p>${sayBox(x)}</div>
 <div class="b"><p class="sub2">${a.period}에 실제로 나간 돈 ${GS}</p>${spentBars(a)}<p class="cap" style="margin-top:10px">${yo(u.est)}. ${LIMIT} · ${src2(a,'현금흐름표')}</p></div></div></section>`;
-  if(U===3)return `<section class="card sec use" id="use">${head}
-<ol class="tl">${u.says.slice(0,4).map((s,i)=>`<li${i?' class="old"':''}><time datetime="${s.date}">${s.date.slice(0,4)}년<br>${md(s.date)}</time><span class="lv">${pips(LV[s.lv].n)}${s.lv}</span><p>${s.ko} · ${src2(s)}</p></li>`).join('')}</ol>
-<p class="est">${GS} <b>${yo(u.est)}.</b> ${LIMIT}</p></section>`;
-  return `<section class="card sec use" id="use">${head}${meter}
-<p class="sub2">회사가 적은 말</p>${sayBox(x)}
-<p class="sub2">${a.period}에 실제로 나간 돈 ${GS}</p>${spentBars(a)}${est}</section>`;
 }
 /* 회사가 사업을 계속할 수 있을지 의문이 있다는 보고서 내용(going concern).
    "회사가 직접 적은 내용"이라고 쓰는 것은 보고서 원문을 읽고 확인한 회사뿐이다. 그 회사에만 원문대로 옮긴 말과 회사가 밝힌 이유를 붙인다.
@@ -540,16 +512,15 @@ function render(keep){
   document.body.classList.toggle('hero',!c.none);
   document.getElementById('top').innerHTML=p.top;
   document.getElementById('app').innerHTML=p.main;
-  document.getElementById('pick').innerHTML=`${UOP[C]?`<div class="uv">${[1,2,3].map(u=>`<button type="button" data-u="${u}" aria-pressed="${u===U}"><b>${u}</b><i>${UNAME[u]}</i></button>`).join('')}</div>`:''}<div>${EX.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}"><b>${k}</b><i>${n}</i></button>`).join('')}</div>`;
+  document.getElementById('pick').innerHTML=`<div>${EX.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}"><b>${k}</b><i>${n}</i></button>`).join('')}</div>`;
   document.title=`희석주의보 시안 · ${NAME[C]}`;
   paint();
   scrollTo(0,keep?y:0);
 }
-function go(){history.replaceState(null,'',`?c=${C}&u=${U}`)}
+function go(){history.replaceState(null,'',`?c=${C}`)}
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-c],[data-more],[data-u]');if(!b)return;
-  if(b.dataset.u){U=+b.dataset.u;go();render(true)}
-  else if(b.dataset.c){C=b.dataset.c;more=false;go();render()}
+  const b=ev.target.closest('[data-c],[data-more]');if(!b)return;
+  if(b.dataset.c){C=b.dataset.c;more=false;go();render()}
   else{more=!more;render(true)}
 });
 /* 검사: 주소 끝에 &check 를 붙이면 예시 회사 화면을 차례로 그려 보고(서류 목록을 접었을 때와 폈을 때),
