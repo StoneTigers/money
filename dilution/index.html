@@ -319,8 +319,8 @@ const comma=n=>Math.round(n).toLocaleString('ko-KR');
 function usd(v){            // 5.62억 달러, 3,277만 달러
   const a=Math.abs(v);
   if(a>=1e10)return (a/1e8).toFixed(0).replace(/\B(?=(\d{3})+$)/g,',')+'억 달러';
-  if(a>=1e9)return (a/1e8).toFixed(1)+'억 달러';
-  if(a>=1e8)return (a/1e8).toFixed(2)+'억 달러';
+  if(a>=1e9)return +(a/1e8).toFixed(1)+'억 달러';
+  if(a>=1e8)return +(a/1e8).toFixed(2)+'억 달러';
   if(a>=1e4)return comma(a/1e4)+'만 달러';
   return comma(a)+'달러';
 }
