@@ -338,11 +338,12 @@ function idn(c){
   const meta=c.none?'':`<p class="meta">${ym(c.e)} 말 보고서 기준 · <a class="lnk" href="${doc(c,c.a.replace(/-/g,'')+'/')}" target="_blank" rel="noopener">원문</a></p>`;
   return `<div class="idn"><div class="l1">${c.t||c.none?`<span class="tk">${esc(c.t||c.k)}</span>`:''}${c.none?'':`<span class="chip">${SECTOR[c.s]}</span>`}</div><h1>${esc(nameOf(c))}</h1>${meta}</div>`;
 }
-const cell=(on,label,tag)=>`<div class="wc${on?' on':''}"><small>${label}${tag?`<span class="tag">${tag}</span>`:''}</small><b>${on?'경고':'경고 없음'}</b></div>`;
+/* 강한 경고(s12): 1년 경고 가운데 가능성이 가장 높게 나온 회사. 1년 칸의 말만 "강한 경고"로 바꾼다. 성적 숫자는 적지 않는다. */
+const cell=(on,label,tag,strong)=>`<div class="wc${on?' on':''}"><small>${label}${tag?`<span class="tag">${tag}</span>`:''}</small><b>${on?(strong?'강한 경고':'경고'):'경고 없음'}</b></div>`;
 let UPD='';   // 경고를 마지막으로 확인한 날(updated.json). 읽히면 경고 제목 옆에 적는다.
 /* 보고서 뒤에 이미 발행 소식이 났거나 장외에서 거래되는 회사는 경고 아래에 한 줄로 알린다 */
 const wnote=c=>[c.x&&!(c.otc&&c.x==='장외 거래')?(c.x==='보고서 뒤 이미 발행 소식'?'보고서 뒤에 발행 소식이 있어요':esc(c.x)):'',c.otc?'거래소에서 빠졌거나 장외에서 거래되는 회사예요':''].filter(Boolean).map(t=>`<p class="wnote">${t}</p>`).join('');
-const warn=c=>`<div><p class="wl">주가 희석 위험${UPD?` · ${ymd(UPD)} 계산`:''}</p><div class="wb">${cell(c.a6,'6개월 안')}${cell(c.a12,'1년 안','아직 확인 중')}</div>${wnote(c)}</div>`;
+const warn=c=>`<div><p class="wl">주가 희석 위험${UPD?` · ${ymd(UPD)} 계산`:''}</p><div class="wb">${cell(c.a6,'6개월 안')}${cell(c.a12,'1년 안','아직 확인 중',c.s12)}</div>${wnote(c)}</div>`;
 /* 성적은 경고가 있는 회사에만 한 줄. 큰 그림은 성적 화면에만 둔다. */
 const which=c=>c.a6?6:c.a12?12:0;
 function trust(c){
