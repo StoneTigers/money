@@ -89,6 +89,7 @@ button{font:inherit;color:inherit}
 
 /* 그림 설명창 여는 단추 (창은 explain/explain.js) */
 .ask{display:inline-flex;align-items:center;gap:12px;margin-top:8px;min-height:48px;padding:8px 20px 8px 16px;border:0;border-radius:99px;background:#fff;color:#2c2364;font-weight:800;cursor:pointer}
+.ask svg{flex:none}.ask span{text-align:left;line-height:1.35}
 .ask .nw{fill:#c4559f}
 .ask:hover{background:#efeafc}
 .term{border:0;background:none;padding:0;color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -182,7 +183,6 @@ tr.go{cursor:pointer}tr.go:hover td{background:var(--soft)}
 .tl p{margin:2px 0 0;font-size:15px;color:var(--dim);max-width:60ch}
 .tag{display:inline-block;font:700 12px/1 var(--body);background:var(--soft);color:var(--ink);border-radius:99px;padding:4px 8px;margin-left:6px;vertical-align:2px}
 
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
 ul.note{padding-left:1.15em;margin:10px 0 0;max-width:70ch}
 ul.note li{margin:6px 0}
 .alert{border-left:4px solid var(--hot);background:var(--soft);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0}
@@ -192,8 +192,8 @@ footer p{margin:6px 0;max-width:80ch}
   .hero{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
   section.card{padding:20px 16px;border-radius:18px}
-  .tiles,.trust{grid-template-columns:1fr 1fr}
-  .tiles .tile:first-child,.trust .tile:first-child{grid-column:1/-1}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles .tile:first-child{grid-column:1/-1}
   .tl li{grid-template-columns:18px minmax(0,1fr)}
   .tl time{grid-column:2;grid-row:1}
   .tl .d{grid-column:1;grid-row:1/3}
@@ -225,6 +225,61 @@ footer p{margin:6px 0;max-width:80ch}
 .chip{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--dim);white-space:nowrap}
 .chip.on{background:var(--hot);color:#fff}
 @media (max-width:560px){.wrow{grid-template-columns:1fr}}
+
+/* 첫 화면의 그림 설명 입구: 흰 찾기 칸보다 튀지 않게 머리띠 색 위에 얹는다 */
+.one.home{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 40px;align-items:end}
+.peek{display:grid;justify-items:start;gap:14px;width:min(100%,360px);padding:18px 20px;border:1px solid rgba(255,255,255,.28);border-radius:20px;background:rgba(255,255,255,.1);color:#fff;text-align:left;cursor:pointer}
+.peek:hover{background:rgba(255,255,255,.17)}
+.peek svg{display:block;width:176px;height:auto}
+.peek .m{fill:#fff}.peek .t{fill:rgba(255,255,255,.3)}.peek .nw{fill:#d873ae}
+.peek small{display:block;font:500 14px/1.4 var(--body);opacity:.9}
+.peek b{display:block;font:800 16px/1.45 var(--display)}
+@media (max-width:820px){
+  .one.home{grid-template-columns:1fr}
+  .one.home>div>p{margin:0}
+  .peek{width:100%;grid-template-columns:104px minmax(0,1fr);align-items:center;padding:14px 16px}
+  .peek svg{width:104px}
+}
+@media (max-width:400px){.ask{gap:9px;padding:8px 14px 8px 12px;font-size:15px}.peek b{font-size:15px}}
+
+/* 경고 성적 그림: 종이 1장 = 보고서 1건. 채운 종이 = 맞음·잡아냄, 빈 종이 = 틀림·놓침. 색은 글자색 하나만 쓴다 */
+.tru-h{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.tru-h h2{margin:0}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:99px;background:var(--soft)}
+.seg button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:none;font-weight:800;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.seg small{font:600 12px/1 var(--body);opacity:.8}
+.unit{display:flex;flex-wrap:wrap;gap:2px 22px;list-style:none;padding:0;margin:12px 0 0;font-size:14px;color:var(--dim)}
+.unit li{display:flex;align-items:center;gap:8px}
+.unit svg{width:14px;height:18px;flex:none}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:34px 52px;margin-top:20px}
+.pic h3{margin:0;font-size:18px}
+.pic h3 small{font:500 12px/1 var(--body);color:var(--dim);margin-left:6px;white-space:nowrap}
+.duo{display:flex;gap:4px 26px;margin:8px 0 14px;padding:0;list-style:none}
+.duo li{white-space:nowrap;display:flex;align-items:center;gap:9px;font-weight:700}
+.duo svg{width:20px;height:25px;flex:none}
+.duo b{font:900 34px/1.15 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:5px}
+.duo b small{font-size:.55em;letter-spacing:0;margin-left:1px}
+@media (max-width:360px){.duo{column-gap:16px}.duo li{gap:6px}.duo b{font-size:30px}}
+.duo .off{color:var(--dim)}
+.sheets{display:block;width:100%;height:auto}
+.pic>p{margin:12px 0 0;font-size:14px;color:var(--dim)}
+.y .pg{fill:var(--ink)}.y .mk{stroke:var(--card)}
+.x0 .pg{fill:none;stroke:var(--mute);stroke-width:1.6}.x0 .mk{stroke:var(--dim)}
+.x1 .pg{fill:none;stroke:var(--mute);stroke-width:1.6;stroke-dasharray:3 2.4}
+.mk{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.why{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.why h3{margin:0;font-size:18px}
+.why ul{display:grid;grid-template-columns:1fr 1fr;gap:22px 52px;margin:14px 0 0;padding:0;list-style:none}
+.why li{display:grid;gap:10px;align-content:space-between}
+.why path.y{fill:var(--ink)}.why path.o{fill:var(--mute);opacity:.38}
+.why b{display:block;font-weight:800;line-height:1.4}
+.why small{display:block;font-size:13px;line-height:1.45;color:var(--dim)}
+.why em{white-space:nowrap;display:block;margin-top:4px;font-style:normal}
+.why em strong{font:900 22px/1.2 var(--display);letter-spacing:-.02em}
+@media (max-width:720px){
+  .pics,.why ul{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -287,7 +342,7 @@ function hero(o){
     ${box(o.a12,'1년 안','시험에서 100건 중 77건이 맞았어요.','아직 확인 중')}
     </div>
     <p class="meta">${day(o.f)}에 낸 보고서(${day(o.e)} 기준)로 계산 · <a href="${folder(o)}" rel="noopener">보고서 원문</a></p>
-    <button type="button" class="ask" data-dx="what"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect width="9" height="22" rx="2.5" fill="currentColor"/><rect x="11" width="12" height="22" rx="2.5" fill="currentColor" opacity=".45"/><rect class="nw" x="25" width="9" height="22" rx="2.5"/></svg>주주가치 희석, 그림으로 보기</button></div>`;
+    <button type="button" class="ask" data-dx="what"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect width="9" height="22" rx="2.5" fill="currentColor"/><rect x="11" width="12" height="22" rx="2.5" fill="currentColor" opacity=".45"/><rect class="nw" x="25" width="9" height="22" rx="2.5"/></svg><span>주주가치 희석 유형 그림으로 이해하기</span></button></div>`;
 }
 function topTable(skip){
   if(!ROWS)return loadErr?'<p>회사 목록을 불러오지 못했어요. 새로 고치면 다시 시도해요.</p>':'<p class="dim">회사 목록을 불러오는 중이에요.</p>';
@@ -295,9 +350,11 @@ function topTable(skip){
   return `<div class="x"><table><thead><tr><th>티커</th><th>회사</th><th class="hide-s">섹터</th><th>6개월</th><th>1년</th></tr></thead><tbody>${top.map(r=>`<tr class="go" data-k="${esc(r.k)}"><td><a href="#${esc(r.k)}"><b>${esc(r.t)}</b></a></td><td>${esc(r.n)}</td><td class="hide-s">${SECTORS[r.s]}</td><td>${chip(r.a6)}</td><td>${chip(r.a12)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 const chip=on=>on?'<span class="chip on">경고</span>':'<span class="chip">없음</span>';
+// 내 몫 4분의 1이, 주식 수가 두 배가 되면 8분의 1이 되는 그림
+const PEEK=`<button type="button" class="peek" data-dx="what"><svg viewBox="0 0 176 72" aria-hidden="true"><circle class="t" cx="36" cy="36" r="34"/><path class="m" d="M36 36V2A34 34 0 0 1 70 36Z"/><path d="M80 36h14m-6-6 6 6-6 6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path class="t" d="M140 36 164.04 11.96A34 34 0 0 1 140 70Z"/><path class="nw" d="M140 36V70A34 34 0 0 1 140 2Z"/><path class="m" d="M140 36V2A34 34 0 0 1 164.04 11.96Z"/></svg><span><small>새 주식이 나오면 내 몫은?</small><b>주주가치 희석 유형 그림으로 이해하기</b></span></button>`;
 function home(){
-  $('hero').innerHTML=`<div class="one home"><h1>궁금한 회사의<br>주가 희석 위험을 찾아보세요</h1>
-    <p>미국 상장사 ${comma(TOTAL)}곳</p></div>`;
+  $('hero').innerHTML=`<div class="one home"><div><h1>궁금한 회사의<br>주가 희석 위험을 찾아보세요</h1>
+    <p>미국 상장사 ${comma(TOTAL)}곳</p></div>${PEEK}</div>`;
   $('app').innerHTML=`<section class="card"><h2>지금 6개월 경고가 뜬 곳</h2>${topTable('')}</section>`+trust();
   document.title='주가 희석 위험 찾기';
 }
@@ -320,13 +377,43 @@ function whyAuto(o){
   <p class="sm dim" style="margin-top:14px">회사 전체 값은 약 ${usd(o.cap)}, 시장에 풀린 주식의 값은 ${usd(o.fl)}예요.</p></section>`;
 }
 
-function trust(){
-  return `<section class="card"><h2>시험 성적</h2>
-  <div class="x"><table><thead><tr><th></th><th class="n">6개월</th><th class="n">1년</th></tr></thead><tbody>
-  <tr><td>경고가 맞은 비율 (정밀도)</td><td class="n">64%</td><td class="n">77%</td></tr>
-  <tr><td>미리 잡은 비율 (재현율)</td><td class="n">28%</td><td class="n">40%</td></tr>
-  <tr><td>아무 회사나 찍으면</td><td class="n">14%</td><td class="n">25%</td></tr></tbody></table></div></section>`;
+/* 경고 성적. 단위는 회사가 아니라 보고서. 두 기간의 숫자는 한 화면에 섞지 않는다.
+   ok: 경고 100건 중 맞은 수, got: 실제로 늘어난 100건 중 잡은 수, any: 아무 보고서나 찍을 때, first·big: 잘 놓치는 두 경우(서로 겹치므로 더하지 않는다) */
+const SCORE={6:{t:'6개월',ok:64,got:28,any:14,first:1,big:4,n:['604','386'],m:['약 1,393','386']},12:{t:'1년',ok:77,got:40,any:25,first:7,big:9,n:['946','724'],m:['약 1,825','724']}};
+let term=6;
+const PAGE='<path class="pg" d="M3 1H12L18 7V21a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Z"/>';
+const MARK={y:'<path class="mk" d="M5.4 13.4 8.4 16.6 13.8 10"/>',x0:'<path class="mk" d="M6.2 10.4l6.6 6.6m0-6.6L6.2 17"/>',x1:''};
+const sheet=c=>`<svg class="${c}" viewBox="0 0 19 24" aria-hidden="true">${PAGE}${MARK[c]}</svg>`;
+function sheets(n,off,label){            // 한 줄에 20장, 10장마다 살짝 띄움
+  let g='';
+  for(let i=0;i<100;i++){const c=i<n?'y':off,x=i%20;g+=`<use class="${c}" href="#pg-${c}" x="${x*24+(x>9?10:0)}" y="${Math.floor(i/20)*30}"/>`}
+  return `<svg class="sheets" viewBox="0 0 485 144" role="img" aria-label="${label}">${g}</svg>`;
 }
+function strip(n,label){                 // 작은 그림: 한 줄에 50장, 두 줄
+  let g='';
+  for(let i=0;i<100;i++){const x=i%50;g+=`<path class="${i<n?'y':'o'}" transform="translate(${x*10+Math.floor(x/10)*4} ${Math.floor(i/50)*13})" d="M0 0H5L8 3V10H0Z"/>`}
+  return `<svg class="sheets" viewBox="0 0 514 23" role="img" aria-label="${label}">${g}</svg>`;
+}
+function trust(){
+  const d=SCORE[term],
+    duo=(n,a,c,b)=>`<ul class="duo"><li>${sheet('y')}<span><b class="num">${n}<small>건</small></b>${a}</span></li><li class="off">${sheet(c)}<span><b class="num">${100-n}<small>건</small></b>${b}</span></li></ul>`,
+    miss=(n,name,sub)=>`<li><div><b>${name}</b>${sub?`<small>${sub}</small>`:''}<em>늘어난 100건 중 <strong class="num">${n}건</strong>만 잡아냄</em></div>${strip(n,`${name}: 실제로 늘어난 보고서 100건 중 ${n}건만 잡아냄`)}</li>`;
+  return `<section class="card tru"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${['y','x0','x1'].map(c=>`<g id="pg-${c}" class="${c}">${PAGE}${MARK[c]}</g>`).join('')}</defs></svg>
+  <div class="tru-h"><h2>이 경고, 얼마나 믿을 수 있나요</h2>
+  <div class="seg" role="group" aria-label="기간 고르기">${[6,12].map(t=>`<button type="button" data-term="${t}" aria-pressed="${t===term}">${SCORE[t].t}${t===12?' <small>아직 확인 중</small>':''}</button>`).join('')}</div></div>
+  <ul class="unit"><li><svg viewBox="0 0 19 24" class="y" aria-hidden="true">${PAGE}</svg>종이 1장은 회사가 낸 보고서 1건</li><li>맞음의 기준: ${d.t} 안에 주식 수가 10% 넘게 늘어남</li></ul>
+  <div class="pics">
+  <div class="pic"><h3>경고한 100건 중 <small>정밀도</small></h3>
+  ${duo(d.ok,'맞음','x0','틀림')}${sheets(d.ok,'x0',`${d.t} 경고를 한 보고서 100건 중 ${d.ok}건 맞음, ${100-d.ok}건 틀림`)}
+  <p>실제 수: 경고 ${d.n[0]}건 중 ${d.n[1]}건 맞음<br>아무 보고서나 찍으면 100건 중 ${d.any}건 맞음</p></div>
+  <div class="pic"><h3>실제로 늘어난 100건 중 <small>재현율</small></h3>
+  ${duo(d.got,'잡아냄','x1','놓침')}${sheets(d.got,'x1',`${d.t} 안에 주식 수가 실제로 10% 넘게 늘어난 보고서 100건 중 ${d.got}건 잡아냄, ${100-d.got}건 놓침`)}
+  <p>실제 수: 늘어난 ${d.m[0]}건 중 ${d.m[1]}건 잡아냄</p></div>
+  </div>
+  <div class="why"><h3>이런 회사는 잘 놓쳐요</h3><ul>
+  ${miss(d.first,'지난 1년 동안 자금조달이 없던 회사','')}${miss(d.big,'덩치가 큰 회사','시장에서 사고팔 수 있는 주식을 모두 합친 값이 3억 달러 이상')}</ul></div></section>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(!b)return;term=+b.dataset.term;b.closest('.tru').outerHTML=trust();document.querySelector(`[data-term="${term}"]`).focus({preventScroll:true})});
 
 function others(o){
   if(!DATA_URL)return '';
@@ -554,7 +641,7 @@ const X='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="cur
 function build(){
  const st=document.createElement('style');st.textContent=css;document.head.append(st);
  D=document.createElement('dialog');D.className='dx';D.setAttribute('aria-labelledby','dx-ti');
- D.innerHTML=`<div class="dx-h"><h2 id="dx-ti">주주가치 희석, 그림으로 보기</h2><button type="button" class="dx-x" aria-label="닫기">${X}</button></div>
+ D.innerHTML=`<div class="dx-h"><h2 id="dx-ti">주주가치 희석 유형 그림으로 이해하기</h2><button type="button" class="dx-x" aria-label="닫기">${X}</button></div>
  <div class="dx-n" role="tablist" aria-label="희석 종류">${SC.map((s,i)=>`<button type="button" role="tab" data-i="${i}" id="dx-tab${i}" aria-controls="dx-pan">${s.n}</button>`).join('')}</div>
  <div class="dx-b" id="dx-pan" role="tabpanel"><div class="dx-t"><h3></h3></div><div class="dx-p"></div><div class="dx-e"></div></div>
  <div class="dx-f"><button type="button" class="pv">이전</button><button type="button" class="nx go"></button></div>`;
