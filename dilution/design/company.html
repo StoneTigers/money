@@ -299,7 +299,7 @@ function secShares(c,o={}){
   const a=c.sh[0],b=c.sh[c.sh.length-1],on=c.pxOk&&c.sh.length>=MINPTS,pb=on&&c.px[c.px.length-1],up=on&&c.rise;
   return `<section class="card sec" id="sh"><h3>${on?'주식 수와 주가 흐름':o.h||'주식 수'}</h3>
 ${o.nolead?'':`<p class="lead">${c.yrs}년 사이 <em>${c.multTxt}</em>${c.multEnd}</p>`}
-${up?`<p class="say">주가가 1년 새 <em>${up.r>=2?up.r.toFixed(1)+'배</em>가 됐어요':Math.round((up.r-1)*100)+'%</em> 올랐어요'}</p><p class="saysub">이렇게 오른 뒤에도 희석 경고가 켜진 경우, ${RISE_OK}은 1년 안에 주식이 10% 넘게 늘었어요.</p>`:''}
+${up?`<p class="say">주가가 1년 새 <em>${up.r>=2?up.r.toFixed(1)+'배</em>가 됐어요':Math.round((up.r-1)*100)+'%</em> 올랐어요'}</p><p class="saysub">이렇게 오른 뒤에도 희석 경고가 켜진 경우, ${RISE_OK}은 1년 안에 주식 수가 크게 늘었어요.</p>`:''}
 ${c.sh.length>=MINPTS?`<div class="ch" data-ch="sh"></div>
 <ul class="key"><li><i style="background:var(--other)"></i>${ym(a[0])}에 있던 주식</li><li><i style="background:var(--eq)"></i>그 뒤 늘어난 주식</li>${on?`<li><i class="ln"></i>주가</li>`:''}</ul>`:`<p class="cap num">${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}</p>`}
 ${c.mult>=2?`<p class="keep"><span>${c.yrs}년 전 지분 10%를 그대로 들고 있었다면 지금은 <b class="num">약 ${c.keep.toFixed(1)}%</b></span></p>`:''}
