@@ -2940,7 +2940,7 @@ const App=()=>{
    <div className="mt-3 flex flex-wrap items-stretch gap-2" id="picker">
     <div className="relative w-full md:w-[340px]">
      <label className="field flex min-h-[48px] w-full items-center gap-2 px-3"><${Ic} n="search" s=${16} c="var(--mute)"/>
-      <input id="ticker-search" value=${q} onFocus=${()=>setOpen(true)} onChange=${e=>{setQ(e.target.value);setOpen(true)}} onKeyDown=${e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){const h=findAll(q)[0];if(h)pick(h.tk)}}}
+      <input id="ticker-search" value=${q} onFocus=${()=>setOpen(true)} onChange=${e=>{setQ(e.target.value);setOpen(true)}} onKeyDown=${e=>{keepList(e)}}
        placeholder="티커·종목명 검색" aria-label="티커 검색" aria-expanded=${open} aria-controls="ticker-list" className="w-full border-0 bg-transparent text-[16px] outline-none"/>
       <button type="button" onClick=${e=>{e.stopPropagation();setOpen(!open)}} aria-label="종목 목록 열기" className="inline-flex min-h-[40px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2 text-[13px] font-semibold" style=${{border:'1px solid var(--line)'}}>전체 ${ORDER.length+S5.length}개 <${Ic} n=${open?'chevron-up':'chevron-down'} s=${15}/></button></label>
      ${open?html`<div id="ticker-list" role="listbox" aria-label="종목 선택" className="panel absolute left-0 z-20 mt-1 max-h-[70vh] w-full overflow-auto p-2 shadow-lg md:w-[520px]">
@@ -3343,7 +3343,9 @@ const lgPlay=root=>{
 const S5GLO=["보험금 비용에는 이미 준 보험금뿐 아니라, 앞으로 줄 것으로 보는 돈과 조사 비용도 들어 있어요.", "무형자산 상각비는 사들인 회사의 브랜드·기술 값을 여러 해에 나눠 적는 비용이에요. 현금이 바로 나가지는 않아요.", "감가상각비는 건물·장비 값을 쓰는 기간에 나눠 적는 비용이에요. 현금이 바로 나가지는 않아요.", "영업권 가치 하락 손실은 사들인 회사의 값어치가 떨어졌다고 보고 장부에서 깎은 금액이에요. 현금이 나가지는 않아요.", "떼일 돈 대비 비용은 빌려준 돈을 못 받을 때를 미리 대비해 쌓은 비용이에요.", "보험 모집비용은 보험을 팔 때 든 돈을 계약 기간에 나눠 적은 비용이에요.", "지분법 투자 이익·손실은 지분을 나눠 가진 회사가 번 돈(또는 잃은 돈)에서 이 회사 몫을 적은 거예요.", "떼어 낸 사업 이익·손실은 팔았거나 따로 떼어 내기로 한 사업에서 생긴 이익이나 손실이에요."],S5=JSON.parse(document.getElementById('d500').textContent),S5BY=Object.fromEntries(S5.map(d=>[d.tk,d]));
 const BRAND='EarningsLens';
 /* 자주 쓰는 다른 이름 */
-const ALIAS={GOOGL:'알파벳 구글 유튜브 google alphabet',META:'페이스북 인스타그램 facebook',MCD:'맥도널드',JPM:'제이피모건 jp모간',BAC:'뱅크 오브 아메리카 boa','BRK.B':'버크셔해서웨이 워런 버핏',DIS:'디즈니',KO:'코크',TSM:'대만 반도체 tsmc',SPCX:'스페이스엑스',LLY:'릴리',MSFT:'마소',AMZN:'aws'};
+const ALIAS={GOOGL:'알파벳 구글 유튜브 google alphabet',META:'페이스북 인스타그램 facebook',MCD:'맥도널드 맥날',JPM:'제이피모건 jp모간',BAC:'뱅크 오브 아메리카 boa','BRK.B':'버크셔해서웨이 워런 버핏',DIS:'디즈니',KO:'코크',TSM:'대만 반도체 tsmc',SPCX:'스페이스엑스',LLY:'릴리',MSFT:'마소',AMZN:'aws',
+ /* 화면 이름이 영어뿐인 곳은 한글로 읽은 이름과 옛 이름으로도 찾는다 */
+ AIG:'에이아이지 아메리칸인터내셔널그룹',AMD:'에이엠디',APA:'에이피에이 아파치',BXP:'비엑스피 보스턴프로퍼티스',CBRE:'씨비알이',CDW:'씨디더블유',CME:'씨엠이 시카고상품거래소',CRH:'씨알에이치',CSX:'씨에스엑스',CVS:'씨브이에스',EQT:'이큐티',FFIV:'에프파이브',HPQ:'에이치피 휴렛팩커드',IBM:'아이비엠',KKR:'케이케이알',KLAC:'케이엘에이',MMM:'쓰리엠',MSCI:'엠에스씨아이',NVR:'엔브이알',PCG:'피지앤이 퍼시픽가스',PG:'피앤지 프록터앤갬블',PPL:'피피엘',PTC:'피티씨',RTX:'알티엑스 레이시온',T:'에이티앤티',TJX:'티제이엑스 티제이맥스',TKO:'티케이오',UDR:'유디알',UPS:'유피에스',AXP:'아멕스',SBUX:'스벅'};
 const hkey=t=>String(t||'').toLowerCase().replace(/[\s.,'&·-]/g,'');
 const mdDay=s=>+s.slice(5,7)+'월 '+(+s.slice(8,10))+'일';
 /* 19종목의 업종을 나머지와 같은 갈래로 */
@@ -3357,9 +3359,18 @@ const BIG=[...ALLC].sort((a,b)=>b.rev-a.rev),bigT=v=>'$'+(v>=1e9?(v/1e9).toFixed
 const C_BY=Object.fromEntries(ALLC.map(c=>[c.tk,c])),BYDATE=[...ALLC].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.deep||0)-(a.deep||0)||(a.tk<b.tk?-1:1)),
  SOON=ALLC.filter(c=>c.next&&dday(c.next)>=0).sort((a,b)=>a.next<b.next?-1:a.next>b.next?1:(b.deep||0)-(a.deep||0)||(a.tk<b.tk?-1:1)),SECS=[...new Set(ALLC.map(c=>c.sec))].map(s=>[s,ALLC.filter(c=>c.sec===s).length]).sort((a,b)=>b[1]-a[1]);
 /* 검색: 기호가 똑같은 곳, 이름이 그 말로 시작하는 곳, 이름에 들어 있는 곳 차례 */
+/* 한글을 치는 중인 모양(ㅌ, 텟, 테스)도 '테슬라'를 찾게, 낱자로 풀어 글자 첫머리부터 맞춰 본다. 글자 그대로 맞는 곳이 하나도 없을 때만 쓴다 */
+const JV=['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅗㅏ','ㅗㅐ','ㅗㅣ','ㅛ','ㅜ','ㅜㅓ','ㅜㅔ','ㅜㅣ','ㅠ','ㅡ','ㅡㅣ','ㅣ'],JT=['','ㄱ','ㄲ','ㄱㅅ','ㄴ','ㄴㅈ','ㄴㅎ','ㄷ','ㄹ','ㄹㄱ','ㄹㅁ','ㄹㅂ','ㄹㅅ','ㄹㅌ','ㄹㅍ','ㄹㅎ','ㅁ','ㅂ','ㅂㅅ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const jamo=t=>t.replace(/[가-힣]/g,ch=>{const x=ch.charCodeAt(0)-44032;return 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[x/588|0]+JV[x%588/28|0]+JT[x%28]});
+const findTyping=k=>{if(!/[ㄱ-ㅣ가-힣]/.test(k))return[];const j=jamo(k);
+ return ALLC.map(c=>{const n=[c.ko,...(ALIAS[c.tk]||'').split(' ')].filter(Boolean).map(hkey);
+  return{c,r:n.some(x=>jamo(x).startsWith(j))?0:n.some(x=>[...x].some((_,i)=>jamo(x.slice(i)).startsWith(j)))?1:9}}).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||(b.c.deep||0)-(a.c.deep||0)).map(x=>x.c)};
+/* 자판의 검색·완료(Enter)를 눌러도 회사 화면으로 넘어가지 않는다. 자판만 내리고, 들어가는 것은 목록에서 눌러서 */
+const keepList=e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing)e.currentTarget.blur()};
 const findAll=q=>{const k=hkey(q);if(!k)return[];
- return ALLC.map(c=>{const t=hkey(c.tk),n=[c.ko,c.name,...(ALIAS[c.tk]||'').split(' ')].filter(Boolean).map(hkey),all=hkey(ALIAS[c.tk]);
-  const r=t===k?0:n.some(x=>x===k)?1:n.some(x=>x.startsWith(k))?2:t.startsWith(k)?3:n.some(x=>x.includes(k))||all.includes(k)?4:k.length>1&&hkey(c.sec+(c.sec2||'')).includes(k)?5:9;return{c,r}}).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||(b.c.deep||0)-(a.c.deep||0)).map(x=>x.c)};
+ const hit=ALLC.map(c=>{const t=hkey(c.tk),n=[c.ko,c.name,...(ALIAS[c.tk]||'').split(' ')].filter(Boolean).map(hkey),all=hkey(ALIAS[c.tk]);
+  const r=t===k?0:n.some(x=>x===k)?1:n.some(x=>x.startsWith(k))?2:t.startsWith(k)?3:n.some(x=>x.includes(k))||all.includes(k)?4:k.length>1&&hkey(c.sec+(c.sec2||'')).includes(k)?5:9;return{c,r}}).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||(b.c.deep||0)-(a.c.deep||0)).map(x=>x.c);
+ return hit.length?hit:findTyping(k)};
 const openCo=k=>{location.hash=k.toLowerCase()};
 const goHome=()=>{HS.q='';HS.y=0;location.hash=''};      // 단추로 돌아오면 검색을 비우고 맨 위에서, 뒤로 가기는 보던 자리로
 /* ----- 500개 회사: 열 때 자료를 19종목과 같은 모양으로 바꿔 넣는다. 화면은 원래 App 이 그대로 그린다 ----- */
@@ -3483,7 +3494,7 @@ const Home=()=>{
    <button type="button" className="lg" onClick=${play} aria-label="로고 다시 움직이기" dangerouslySetInnerHTML=${{__html:lgSvg}}/>
    <div className="h-w"><p className="h-t">어려운 실적 발표,<br/><em className="lg-word">꼭 볼 조각만</em> 꺼내 드려요</p>
    <p className="h-s">미국 증시에 상장된 회사 ${ALLC.length}곳의 실적을 AI의 도움을 받아 쉬운 말로 풀었어요.</p>
-   <label className="h-f"><${Ic} n="search" s=${20}/><input id="home-search" value=${q} onChange=${e=>setQ(e.target.value)} onFocus=${()=>fold(true)} onBlur=${()=>{if(!HS.q.trim())fold(false)}} onKeyDown=${e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){const h=findAll(q)[0];if(h)openCo(h.tk)}}} placeholder="회사 이름이나 종목 기호" aria-label="회사 찾기" autoComplete="off" enterKeyHint="search"/>${q?html`<button type="button" aria-label="지우기" onClick=${()=>{setQ('');document.getElementById('home-search').focus()}}>✕</button>`:null}</label>
+   <label className="h-f"><${Ic} n="search" s=${20}/><input id="home-search" value=${q} onChange=${e=>setQ(e.target.value)} onFocus=${()=>fold(true)} onBlur=${()=>{if(!HS.q.trim())fold(false)}} onKeyDown=${keepList} placeholder="회사 이름이나 종목 기호" aria-label="회사 찾기" autoComplete="off" enterKeyHint="search"/>${q?html`<button type="button" aria-label="지우기" onClick=${()=>{setQ('');document.getElementById('home-search').focus()}}>✕</button>`:null}</label>
    <div className="h-q" aria-label=${rec.length?'최근에 본 회사':'바로 열어 보기'}>${rec.length?html`<small>최근에 본 회사</small>`:null}${quick.map(k=>html`<button type="button" key=${k} data-tk=${k} onClick=${()=>openCo(k)}>${C_BY[k].ko}</button>`)}</div></div>
   </div></div>
   <div className="hm-body"><div className="hmw">${typing?html`<div id="home-hits"><${Hits} key=${q} q=${q}/></div>`:html`${HS.v===1?html`<${SmMap} title=${'어느 업종의 실적이 늘었을까요?'}/>`:null}<${List} key=${HS.v}/>`}
