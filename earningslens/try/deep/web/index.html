@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시안 · 나이키 깊은 조사 카드 (웹)</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:#fff;color:#1d1b26;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.tabs{display:none}main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);min-height:0}
+section{display:grid;grid-template-rows:auto 1fr;min-height:0;min-width:0}section+section{border-left:1px solid #d9d6e3}
+h2{margin:0;padding:12px 16px;font-size:15px;font-weight:700;border-bottom:1px solid #d9d6e3}h2 small{font-size:13px;font-weight:400;color:#5d586e;margin-left:8px}
+.deep h2{background:#4d3da8;color:#fff}.deep h2 small{color:#e4dffb}
+iframe{border:0;width:100%;height:100%;display:block}
+@media(max-width:899px){.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #d9d6e3}.tabs button{font:inherit;font-size:15px;min-height:48px;border:0;background:#fff;color:#5d586e}.tabs button[aria-pressed=true]{background:#4d3da8;color:#fff;font-weight:700}.tabs button:focus-visible{outline:3px solid #f2c200;outline-offset:-3px}
+main{grid-template-columns:1fr}h2{display:none}section{border:0!important;grid-template-rows:1fr;grid-area:1/1}body[data-v=deep] .now,body[data-v=now] .deep{visibility:hidden}}
+</style></head><body data-v="deep">
+<div class="tabs"><button data-t="now" aria-pressed="false">지금 카드</button><button data-t="deep" aria-pressed="true">깊은 조사 카드</button></div>
+<main><section class="now"><h2>지금 카드<small>회사 발표문만 보고 씀</small></h2><iframe title="지금 카드" src="app.html?now#nke"></iframe></section>
+<section class="deep"><h2>깊은 조사 카드<small>외부 자료까지 대조함</small></h2><iframe title="깊은 조사 카드" src="app.html#nke"></iframe></section></main>
+<script>document.querySelectorAll('.tabs button').forEach(function(b,i,a){b.addEventListener('click',function(){document.body.dataset.v=b.dataset.t;a.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})})</script>
+</body></html>
