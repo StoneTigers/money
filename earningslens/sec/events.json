@@ -5326,53 +5326,5 @@
   "report_date": "2025-11-17",
   "timing": "AMC",
   "tk": "IONQ"
- },
- {
-  "accepted": "2025-11-20T00:19:10.000Z",
-  "accn": "0001327567-25-000035",
-  "desc": "10-Q",
-  "ex99_url": null,
-  "filed": "2025-11-20",
-  "form": "10-Q",
-  "id": "PANW:0001327567-25-000035",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/",
-  "items": null,
-  "kind": "q",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/panw-20251031.htm",
-  "report_date": "2025-10-31",
-  "timing": "AMC",
-  "tk": "PANW"
- },
- {
-  "accepted": "2025-11-20T12:12:22.000Z",
-  "accn": "0001628280-25-053318",
-  "desc": "8-K",
-  "ex99_url": null,
-  "filed": "2025-11-20",
-  "form": "8-K",
-  "id": "MRNA:0001628280-25-053318",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053318/",
-  "items": "7.01,9.01",
-  "kind": "other8k",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053318/mrna-20251120.htm",
-  "report_date": "2025-11-20",
-  "timing": "BMO",
-  "tk": "MRNA"
- },
- {
-  "accepted": "2025-11-20T12:26:16.000Z",
-  "accn": "0001140361-25-042797",
-  "desc": "8-K",
-  "ex99_url": null,
-  "filed": "2025-11-20",
-  "form": "8-K",
-  "id": "ETN:0001140361-25-042797",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1551182/000114036125042797/",
-  "items": "5.02,7.01,9.01",
-  "kind": "other8k",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1551182/000114036125042797/ef20059654_8k.htm",
-  "report_date": "2025-11-14",
-  "timing": "BMO",
-  "tk": "ETN"
  }
 ]

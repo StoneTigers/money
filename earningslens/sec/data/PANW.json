@@ -196,20 +196,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1327567/000119312525315915/d15273d8k.htm",
    "report_date": "2025-12-09",
    "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-20T00:19:10.000Z",
-   "accn": "0001327567-25-000035",
-   "desc": "10-Q",
-   "ex99_url": null,
-   "filed": "2025-11-20",
-   "form": "10-Q",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/",
-   "items": null,
-   "kind": "q",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000035/panw-20251031.htm",
-   "report_date": "2025-10-31",
-   "timing": "AMC"
   }
  ],
  "fetched_at": "2026-12-10",

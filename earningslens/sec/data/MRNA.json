@@ -252,20 +252,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053816/mrna-20251119.htm",
    "report_date": "2025-11-19",
    "timing": "AMC"
-  },
-  {
-   "accepted": "2025-11-20T12:12:22.000Z",
-   "accn": "0001628280-25-053318",
-   "desc": "8-K",
-   "ex99_url": null,
-   "filed": "2025-11-20",
-   "form": "8-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053318/",
-   "items": "7.01,9.01",
-   "kind": "other8k",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053318/mrna-20251120.htm",
-   "report_date": "2025-11-20",
-   "timing": "BMO"
   }
  ],
  "fetched_at": "2026-11-16",
