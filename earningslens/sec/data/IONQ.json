@@ -210,20 +210,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526021616/d10479d8k.htm",
    "report_date": "2026-01-25",
    "timing": "BMO"
-  },
-  {
-   "accepted": "2025-11-21T22:20:24.000Z",
-   "accn": "0001193125-25-291630",
-   "desc": "8-K",
-   "ex99_url": null,
-   "filed": "2025-11-21",
-   "form": "8-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312525291630/",
-   "items": "5.02,8.01,9.01",
-   "kind": "other8k",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312525291630/ionq-20251117.htm",
-   "report_date": "2025-11-17",
-   "timing": "AMC"
   }
  ],
  "fetched_at": "2026-11-13",
