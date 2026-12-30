@@ -754,18 +754,20 @@ function build(){
  document.body.append(D);
  D.addEventListener('click',e=>{
   if(e.target===D||e.target.closest('.dx-x'))return shut();
-  const t=e.target.closest('[data-i]');if(t)return show(+t.dataset.i);
+  /* 설명창 안의 단추만 본다. 바깥 화면(body 등)에 같은 이름의 값이 붙어 있어도 읽지 않는다(예전에는 body의 data-v를 읽어 숫자가 NaN이 됐다) */
+  const t=e.target.closest('[data-i]');if(t&&D.contains(t)&&Number.isFinite(+t.dataset.i))return show(+t.dataset.i);
   if(e.target.closest('.pv'))return show(cur-1);
   if(e.target.closest('.nx'))return cur===SC.length-1?shut():show(cur+1);
-  const u=e.target.closest('[data-u]');if(u){use=+u.dataset.u;draw();return $(`.dx-o [data-u="${use}"]`).focus({preventScroll:true})}
-  const o=e.target.closest('[data-v]');if(o){val[cur]=+o.dataset.v;draw();$(`.dx-o [data-v="${o.dataset.v}"]`).focus({preventScroll:true})}
+  const u=e.target.closest('.dx-o [data-u]');if(u){use=+u.dataset.u||0;draw();return $(`.dx-o [data-u="${use}"]`).focus({preventScroll:true})}
+  const o=e.target.closest('.dx-o [data-v]');if(o&&Number.isFinite(+o.dataset.v)){val[cur]=+o.dataset.v;draw();$(`.dx-o [data-v="${o.dataset.v}"]`).focus({preventScroll:true})}
  });
- D.addEventListener('input',e=>{if(e.target.type==='range'){val[cur]=+e.target.value;draw(e.target)}});
+ D.addEventListener('input',e=>{if(e.target.type==='range'&&Number.isFinite(+e.target.value)){val[cur]=+e.target.value;draw(e.target)}});
  D.addEventListener('keydown',e=>{if(e.target.type==='range'||!/^Arrow(Left|Right)$/.test(e.key))return;const n=cur+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<SC.length){e.preventDefault();show(n);if(e.target.closest('.dx-n'))$('#dx-tab'+n).focus()}});
  D.addEventListener('close',()=>{document.documentElement.style.overflow='';try{if(history.state&&history.state.dx)history.back()}catch{}});
 }
 /* 그림과 글을 다시 그린다. 막대를 끄는 중이면 그 막대는 바꿔치지 않는다 */
 function draw(live){
+ if(!Number.isFinite(val[cur]))val[cur]=SC[cur].v;   // 값이 숫자가 아니면 처음 값으로 되돌린다
  const s=SC[cur],v=val[cur],p=$('.dx-p');
  if(live){
   const t=document.createElement('div');t.innerHTML=s.pic(v);
