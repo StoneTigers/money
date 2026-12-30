@@ -75,6 +75,8 @@ h1,h2,h3,p{margin:0}
 main{padding:22px 0 8px}
 .card{background:var(--card);border-radius:24px;padding:20px 18px}
 .stack{display:grid;gap:12px}
+.tvc .tvw{margin-top:12px;min-height:220px}
+.tvc.wait{position:fixed;left:0;top:0;width:min(100vw,560px);margin:0;opacity:0;pointer-events:none;z-index:-1}
 .sec>h3,.sec>.hd h3{font:700 14px/1.3 var(--f);color:var(--dim)}
 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .lead{margin-top:5px;font:800 23px/1.32 var(--f);letter-spacing:-.025em}
@@ -642,13 +644,61 @@ function finSVG(c,W){
   const L=c.rv[c.rv.length-1];
   return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 매출과 본업 이익 막대 그림. ${qn(L[0])} 매출 약 ${usd(L[1])}${L[2]==null?'':L[2]<0?`, 본업 손실 약 ${usd(L[2])}`:`, 본업 이익 약 ${usd(L[2])}`}"><line x1="0" x2="${W}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="var(--line)"/>${s}${yearTicks(ticks,W,H)}</svg>`;
 }
+/* ── 주가 자료가 없는 회사: TradingView 주가 창 ──
+   TradingView가 주는 공식 끼워 넣기 창(미니 차트)을 그대로 쓴다. 값은 받아 두지 않고 창이 직접 그린다.
+   그림이 다 그려졌다는 알림(tv-widget-ready)이 온 뒤에만 칸을 보여 준다. 이 창은 화면에 들어와 있을 때만 그림을 그리므로(화면 밖이나 크기 0이면 알림이 안 옴),
+   기다리는 동안은 칸을 화면 왼쪽 위에 제 크기로 두되 투명하게 한다(.wait). 종목이 없다는 알림(tv-widget-no-data)이 오면 다음 거래소 이름으로 한 번씩 더 해 보고,
+   끝까지 없거나 접속이 막히거나 10초 안에 그려지지 않으면 칸을 지운다. 그래서 빈칸이나 오류 상자가 화면에 남지 않는다.
+   거래소 이름을 꼭 붙인다(이름 없이 찾으면 다른 나라의 같은 기호 종목이 뜰 수 있다).
+   창 아래 출처 글과 링크는 TradingView 이용 조건이라 지우지 않는다. 서비스가 유료나 광고로 바뀌면 이 칸을 뺀다. */
+const TVON=0,TV_SRC='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js',TV_FROM='https://www.tradingview-widget.com',TVOK={};
+function tvList(c){
+  if(!TVON||!c||c.none||c.pxOk)return [];
+  const t=String(c.t||'').toUpperCase();
+  if(!/^[A-Z]{1,5}([.-][A-Z])?$/.test(t))return [];
+  return (c.otc?['OTC','NASDAQ','NYSE','AMEX']:['NASDAQ','NYSE','AMEX','OTC']).map(x=>`${x}:${t.replace('-','.')}`);
+}
+function secTv(c){
+  if(!tvList(c).length||TVOK[c.t]===0)return '';
+  return `<section class="card sec tvc${TVOK[c.t]?'':' wait" aria-hidden="true" inert="'}" id="tv"><h3>주가 흐름</h3><div class="tvw"></div></section>`;
+}
+let tvT=0,tvRun=0;
+function tvMount(){
+  clearTimeout(tvT);const run=++tvRun,el=document.getElementById('tv'),c=CO[C];if(!el||!c)return;
+  const list=TVOK[c.t]?[TVOK[c.t]]:tvList(c),box=el.querySelector('.tvw'),live=()=>run===tvRun&&el.isConnected;
+  const one=i=>{
+    if(!live())return;
+    if(i>=list.length){TVOK[c.t]=0;el.remove();return}
+    const sym=list[i],w=document.createElement('div'),s=document.createElement('script');let over=0;
+    w.className='tradingview-widget-container';
+    w.innerHTML='<div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">트레이딩뷰에서 모든 시장 추적</span></a></div>';
+    const end=r=>{
+      if(over)return;over=1;removeEventListener('message',on);clearTimeout(to);
+      if(!live())return;
+      if(r==='ok'){TVOK[c.t]=sym;el.classList.remove('wait');el.removeAttribute('aria-hidden');el.removeAttribute('inert')}
+      else if(r==='none'){w.remove();one(i+1)}
+      else el.remove();
+    };
+    const on=e=>{
+      if(e.origin!==TV_FROM)return;
+      const f=w.querySelector('iframe');if(!f||e.source!==f.contentWindow)return;
+      let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}
+      if(d&&d.name==='tv-widget-ready')end('ok');else if(d&&d.name==='tv-widget-no-data')end('none');
+    };
+    addEventListener('message',on);s.onerror=()=>end('fail');const to=setTimeout(()=>end('fail'),10000);
+    s.async=true;s.src=TV_SRC;
+    s.text=JSON.stringify({symbol:sym,width:'100%',height:220,locale:'kr',dateRange:'12M',colorTheme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',isTransparent:true,autosize:false,largeChartUrl:''});
+    w.append(s);box.replaceChildren(w);
+  };
+  tvT=setTimeout(()=>one(0),200);
+}
 /* ── 짜임 ── */
 /* 그 회사만의 한마디는 맨 위에 작게. 한마디가 말한 숫자는 아래 상자에서 다시 적지 않는다. 할 말이 없으면 한마디를 비운다. */
 function page(c){
   const n=c.fin12.length;
   const he=n?`최근 1년에 주식 발행 서류를 <em>${n}건</em> 냈어요`:'최근 1년에 낸 주식 발행 서류가 없어요';
   return {top:`<div class="w">${bar()}<div class="heroco"><div>${idn(c)}${story(c)}</div><div>${warn(c)}${trust(c)}</div></div></div>`,
-    main:`<div class="w"><div class="stack"><div class="g2 stack">${secShares(c,{nolead:1,h:'주식 수 흐름'})}${secCash(c,{nolead:1,h:'현금 흐름'})}</div>${secUse(c)}${secEv(c,{nolead:1,h:he})}${secFlags(c)}</div></div>`};
+    main:`<div class="w"><div class="stack"><div class="g2 stack">${secShares(c,{nolead:1,h:'주식 수 흐름'})}${secCash(c,{nolead:1,h:'현금 흐름'})}</div>${secTv(c)}${secUse(c)}${secEv(c,{nolead:1,h:he})}${secFlags(c)}</div></div>`};
 }
 function nonePage(c){
   return {top:`<div class="w">${bar()}</div>`,main:`<div class="w"><section class="card none">${idn(c)}<span class="pill">점수 없음</span><a class="btn" href="home.html?v=a">다른 회사 찾기</a></section></div>`};
@@ -666,6 +716,7 @@ function render(keep){
   document.getElementById('pick').innerHTML=`<div>${EX.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===C}"><b>${k}</b><i>${n}</i></button>`).join('')}</div>`;
   document.title=`희석주의보 시안 · ${NAME[C]}`;
   paint();
+  tvMount();
   scrollTo(0,keep?y:0);
 }
 function go(){history.replaceState(null,'',`?c=${C}`)}
