@@ -290,13 +290,13 @@ function build(){
  document.body.append(D);
  D.addEventListener('click',e=>{
   if(e.target===D||e.target.closest('.dx-x'))return shut();
-  const t=e.target.closest('[data-i]');if(t)return show(+t.dataset.i);
+  const t=e.target.closest('[data-i]');if(t&&D.contains(t)&&Number.isFinite(+t.dataset.i))return show(+t.dataset.i);
   if(e.target.closest('.pv'))return show(cur-1);
   if(e.target.closest('.nx'))return cur===SC.length-1?shut():show(cur+1);
-  const u=e.target.closest('[data-u]');if(u){use=+u.dataset.u;draw();return $(`.dx-o [data-u="${use}"]`).focus({preventScroll:true})}
-  const o=e.target.closest('[data-v]');if(o){val[cur]=+o.dataset.v;draw();$(`.dx-o [data-v="${o.dataset.v}"]`).focus({preventScroll:true})}
+  const u=e.target.closest('.dx-o [data-u]');if(u){use=+u.dataset.u||0;draw();return $(`.dx-o [data-u="${use}"]`).focus({preventScroll:true})}
+  const o=e.target.closest('.dx-o [data-v]');if(o&&Number.isFinite(+o.dataset.v)){val[cur]=+o.dataset.v;draw();$(`.dx-o [data-v="${o.dataset.v}"]`).focus({preventScroll:true})}
  });
- D.addEventListener('input',e=>{if(e.target.type==='range'){val[cur]=+e.target.value;draw(e.target)}});
+ D.addEventListener('input',e=>{if(e.target.type==='range'&&Number.isFinite(+e.target.value)){val[cur]=+e.target.value;draw(e.target)}});
  D.addEventListener('keydown',e=>{if(e.target.type==='range'||!/^Arrow(Left|Right)$/.test(e.key))return;const n=cur+(e.key==='ArrowRight'?1:-1);if(n>=0&&n<SC.length){e.preventDefault();show(n);if(e.target.closest('.dx-n'))$('#dx-tab'+n).focus()}});
  D.addEventListener('close',()=>{document.documentElement.style.overflow='';try{if(history.state&&history.state.dx)history.back()}catch{}});
 }
