@@ -318,7 +318,7 @@ footer{padding:0 0 96px;font:500 13px/1.6 var(--f);color:var(--faint)}
 /* 시안이라 회사를 누르면 지금 서비스의 회사 화면(../#티커)으로 간다. 회사 화면 시안이 나오면 그쪽으로 바꾼다. */
 const DATA_URL='../scores.json', COMPANY=k=>'../#'+encodeURIComponent(k), SCORE_PAGE='score.html';
 const UPD_URL='../updated.json';
-const PX_URL='../px1y.json';   // 최근 1년 주가 변화 {"day":"2026-11-27","chg":{k:%}}. build/px1y_publish.py가 만든다. 주가를 모르는 회사는 들어 있지 않다.   // 경고를 마지막으로 확인한 날 {"warnings":"2026-12-25"}. 경고를 다시 계산할 때마다 바뀐다.
+const PX_URL='../px1y.json';   // 주가 변화 {"day":"2026-11-27","chg":{k:1년 전 대비 %},"hi":{k:최근 1년 가장 높았던 값 대비 %},"st":{k:자료의 첫 값(길게는 3년 전) 대비 %}}. build/px1y_publish.py가 만든다. 주가를 모르는 회사는 들어 있지 않다.   // 경고를 마지막으로 확인한 날 {"warnings":"2026-12-25"}. 경고를 다시 계산할 때마다 바뀐다.
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const comma=n=>Math.round(n).toLocaleString('ko-KR');
@@ -402,8 +402,12 @@ const TERM={6:{t:'6개월',l:'6개월 안',f:'a6'},12:{t:'1년',l:'1년 안',f:'
 const terms=()=>ROWS&&ROWS.some(r=>r.s12)?[6,12,'s']:[6,12];
 /* 아직 안 빠진 곳: 경고가 켜졌고 주가가 1년 전보다 내리지 않은(0% 이상) 회사. 주가를 모르는 회사는 넣지 않는다.
    오를 회사라는 뜻으로 읽히지 않게, 사실(1년 새 얼마 변했나)만 적는다. */
-const pxOf=r=>PX&&Object.prototype.hasOwnProperty.call(PX.chg,r.k)?PX.chg[r.k]:null;
-const isStill=r=>{const v=pxOf(r);return v!==null&&v>=0};
+const pxGet=(m,r)=>PX&&PX[m]&&Object.prototype.hasOwnProperty.call(PX[m],r.k)&&typeof PX[m][r.k]==='number'?PX[m][r.k]:null;
+const pxOf=r=>pxGet('chg',r);
+/* 아직 안 빠진 곳: 주가 그림에서 보이는 흐름과 맞게 세 가지를 함께 본다. 1년 전보다 내리지 않았고, 자료의 첫 값(길게는 3년 전)보다도 내리지 않았고,
+   최근 1년 가장 높았던 값의 절반 이상. 셋 중 하나라도 모르면 넣지 않는다. (1년 전 하루와만 견주면 3년 내내 내려온 회사가 섞인다) */
+const pxKnown=r=>pxOf(r)!==null&&pxGet('hi',r)!==null&&pxGet('st',r)!==null;
+const isStill=r=>pxKnown(r)&&pxOf(r)>=0&&pxGet('st',r)>=0&&pxGet('hi',r)>=-50;
 const warned=t=>ROWS.filter(r=>r[TERM[t].f]&&r.t&&(withX||!r.x));
 const pool=t=>still?warned(t).filter(isStill):warned(t);
 const pxTxt=v=>v>=100?`주가 1년 새 ${(1+v/100).toFixed(1)}배`:v>=5?`주가 1년 새 +${v}%`:'주가 1년 전과 비슷';
@@ -428,8 +432,8 @@ function listBody(o){
     :`<div class="secs" role="group" aria-label="업종 고르기">${by.map(([s,i,n])=>`<button type="button" data-s="${i}" aria-pressed="${i===sector}"><span title="${s}">${SHORTSEC[i]}</span><b class="num">${n}<small>곳</small></b><i style="--v:${(100*n/max).toFixed(1)}%"></i></button>`).join('')}</div>`;
   const list=all.filter(r=>sector<0||r.s===sector).sort((a,b)=>b.cap-a.cap);
   const left=list.length-shown,xs=ROWS.filter(r=>r[TERM[term].f]&&r.t&&r.x&&(!still||isStill(r))).length;
-  const b0=warned(term),nStill=b0.filter(isStill).length,known=b0.filter(r=>pxOf(r)!==null).length;
-  const fl=PX&&(nStill||still)?`<div class="fl"><button type="button" data-still aria-pressed="${still}">아직 안 빠진 곳 <span class="num">${nStill}</span></button>${still?`<p>주가가 1년 전보다 내리지 않은 회사예요. 주가를 아는 ${known}곳 중에서 골랐어요. <span class="tag">주가 ${ymdK(PX.day)}까지</span></p>`:''}</div>`:'';
+  const b0=warned(term),nStill=b0.filter(isStill).length,known=b0.filter(pxKnown).length;
+  const fl=PX&&(nStill||still)?`<div class="fl"><button type="button" data-still aria-pressed="${still}">아직 안 빠진 곳 <span class="num">${nStill}</span></button>${still?`<p>주가가 1년 전보다도, 길게는 3년 전보다도 내리지 않았고 1년 최고가의 절반을 넘는 회사예요. 주가를 아는 ${known}곳 중에서 골랐어요. <span class="tag">주가 ${ymdK(PX.day)}까지</span></p>`:''}</div>`:'';
   return def+fl+secs+`<ul class="rows"><li class="rh" aria-hidden="true"><span>티커</span><span>회사</span><span>섹터</span><span class="cs">눈에 띄는 점</span><span>경고</span></li>${list.length?list.slice(0,shown).map(r=>`<li>${rowHtml(r,true)}</li>`).join(''):`<li><p class="empty">${still?'없음':'경고 없음'}</p></li>`}</ul>`
     +(left>0?`<button type="button" class="more" data-more>${comma(left)}곳 더 보기</button>`:'')
     +(xs?`<label class="opt"><input type="checkbox" data-opt${withX?' checked':''}><span>발행 소식이 이미 나왔거나 장외로 옮긴 ${xs}곳도 보기</span></label>`:'');
@@ -552,7 +556,7 @@ fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
   drawList();if($('q').value.trim())search();
 }).catch(()=>{failed=true;drawList()});
 /* 최근 1년 주가 변화. 파일이 없거나 모양이 다르거나, 가장 새 주가가 75일 넘게 옛것이면 단추가 나오지 않는다. */
-fetch(PX_URL).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.chg&&typeof j.chg==='object'&&/^\d{4}-\d\d-\d\d$/.test(j.day||'')&&Date.now()-Date.parse(j.day)<75*864e5){PX=j;drawList()}}).catch(()=>{});
+fetch(PX_URL).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.chg&&typeof j.chg==='object'&&j.hi&&typeof j.hi==='object'&&j.st&&typeof j.st==='object'&&/^\d{4}-\d\d-\d\d$/.test(j.day||'')&&Date.now()-Date.parse(j.day)<75*864e5){PX=j;drawList()}}).catch(()=>{});
 /* 경고를 마지막으로 확인한 날을 맨 아래에 적는다. 파일이 없거나 날짜 모양이 아니면 아무것도 적지 않는다. */
 fetch(UPD_URL).then(r=>r.ok?r.json():null).then(j=>{const d=j&&String(j.warnings||'');if(d&&/^\d{4}-\d\d-\d\d/.test(d))$('upd').textContent=` 경고는 ${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일에 계산했어요.`}).catch(()=>{});
 </script>
