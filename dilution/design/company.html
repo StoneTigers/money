@@ -95,6 +95,7 @@ main{padding:22px 0 8px}
 .ch .hv{pointer-events:none}
 .ch .hv text{font-size:13px}
 .ch .hv .hd{font-weight:600;fill:var(--dim)}
+/* (예전에는 처음·마지막 달러 값을 그림에 적어 두고 커서를 올리면 가렸다. 지금은 달러 값을 커서를 올렸을 때만 적는다) */
 .ch svg.on .pl0,.ch svg.end .pl1{visibility:hidden}   /* 같은 값을 두 번 적지 않게, 처음 값 글자와 (마지막 날을 짚었을 때) 마지막 값 글자를 가린다 */
 .key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;padding:0;list-style:none;font:600 12.5px/1.4 var(--f);color:var(--dim)}
 .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
@@ -226,6 +227,17 @@ body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 @media(min-width:860px){.u2{grid-template-columns:1fr 1fr}.u2.one{grid-template-columns:1fr}}
 .ub li.etc{color:var(--dim)}
 .ub li.etc i::before{background:var(--faint)}
+/* 같은 업종 ETF 견주기, 분기 매출과 본업 이익 */
+.key i.ln.e{background:var(--faint)}
+.cmps{display:inline-flex;gap:2px;max-width:100%;margin-top:14px;padding:3px;border-radius:99px;background:var(--soft)}
+.cmps button{border:0;border-radius:99px;background:none;padding:7px 12px;font:700 13px/1 var(--f);color:var(--dim);white-space:nowrap;cursor:pointer}
+.cmps button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.cmps span{padding:7px 12px;font:700 13px/1 var(--f);color:var(--dim);white-space:nowrap}
+.gy{font-size:11.5px;font-weight:500;fill:var(--faint);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.fs{margin-top:6px;font:800 17px/1.45 var(--f);letter-spacing:-.02em}
+.fs small{display:block;margin-top:2px;font:500 13.5px/1.5 var(--f);letter-spacing:0;color:var(--dim)}
+.fw{margin-top:10px;border-radius:14px;padding:12px 14px;background:var(--soft);font:600 14px/1.5 var(--f)}
+.fw b{font-weight:800}
 </style>
 </head>
 <body class="hero">
@@ -338,7 +350,7 @@ function secShares(c,o={}){
 ${o.nolead?'':`<p class="lead">${c.yrs}년 사이 <em>${c.multTxt}</em>${c.multEnd}</p>`}
 ${up?`<p class="say">주가가 1년 새 <em>${up.r>=2?up.r.toFixed(1)+'배</em>가 됐어요':Math.round((up.r-1)*100)+'%</em> 올랐어요'}</p><p class="saysub">이렇게 오른 뒤에도 희석 경고가 켜진 경우, ${RISE_OK}은 1년 안에 주식 수가 크게 늘었어요.</p>`:''}
 ${c.sh.length>=MINPTS?`<div class="ch" data-ch="sh"></div>
-<ul class="key"><li><i style="background:var(--other)"></i>${ym(a[0])}에 있던 주식</li><li><i style="background:var(--eq)"></i>그 뒤 늘어난 주식</li>${on?`<li><i class="ln"></i>주가</li>`:''}</ul>`:`<p class="cap num">${shs(a[1])===shs(b[1])?`${ym(a[0])}부터 ${ym(b[0])}까지 ${shs(b[1])}로 거의 그대로예요`:`${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}`}</p>`}
+<ul class="key"><li><i style="background:var(--other)"></i>${ym(a[0])}에 있던 주식</li><li><i style="background:var(--eq)"></i>그 뒤 늘어난 주식</li>${on?`<li><i class="ln"></i>${cmpOf(c)&&cmpOf(c).k?'이 회사 주가':'주가'}</li>`:''}${on&&cmpOf(c)&&cmpOf(c).k?`<li><i class="ln e"></i>${cmpOf(c).k==='IWM'?'':'같은 업종 '}${cmpOf(c).name}</li>`:''}</ul>${on?cmpBase(c):''}`:`<p class="cap num">${shs(a[1])===shs(b[1])?`${ym(a[0])}부터 ${ym(b[0])}까지 ${shs(b[1])}로 거의 그대로예요`:`${ym(a[0])} ${shs(a[1])} → ${ym(b[0])} ${shs(b[1])}`}</p>`}
 ${c.mult>=2?`<p class="keep"><span>${c.yrs}년 전 지분 10%를 그대로 들고 있었다면 지금은 <b class="num">약 ${c.keep.toFixed(1)}%</b></span></p>`:''}
 ${on?`<p class="note">주가는 SEC가 공개한 자료에 적힌 종가예요. 값이 없는 날은 비워 뒀고, 마지막 값은 ${ymd(pb[0])}이에요.</p>`:''}
 ${c.split?`<p class="note">${ym(c.split[0])} 주식 병합(${c.split[2]}) 전의 주식 수${on?'와 주가':''}는 병합 뒤 기준으로 바꿔 적었어요.</p>`:''}</section>`;
@@ -359,7 +371,7 @@ function secCash(c,o={}){
 ${o.nolead?'':`<p class="lead">남은 현금은 지금 속도로 쓰면 <em class="k">${c.moTxt}</em></p>`}
 ${c.q.length>=MINPTS?`<div class="ch" data-ch="cash"></div>
 <ul class="key"><li><i style="background:var(--have)"></i>분기 말에 가진 현금</li><li><i style="background:var(--ink)"></i>그 분기 영업에 쓴 돈</li></ul>`:''}
-${led(c)}</section>`;
+${finIn(c)}${led(c)}</section>`;
 }
 /* 낸 서류 */
 const mk=k=>`<i class="mk ${k}"></i>`;
@@ -459,7 +471,8 @@ function pxPath(pts){
 }
 let PXH=null;   // 커서를 올렸을 때 짚을 주가 점들(그림을 그릴 때마다 새로 채운다)
 function shSVG(c,W){
-  const pon=c.pxOk,PW=W-(pon?64:0);   // 주가를 그릴 때는 오른쪽에 마지막 값을 적을 자리를 둔다
+  /* 주가를 그릴 때는 오른쪽에 선 끝의 변화율을 적을 자리를 둔다. 기준일을 바꿔도 그림이 흔들리지 않게 두 기준일 가운데 긴 글자에 맞춘다 */
+  const pon=c.pxOk,m0=pon?cmpOf(c):null,ll=m0?Math.max(...[m0.all,m0.y1].filter(Boolean).map(v=>Math.max(pct(v.co).length,v.base?pct(v.etf).length:0))):4,PW=W-(pon?Math.max(56,18+ll*8.2):0);
   const H=W>520?230:190,d=c.sh,n=d.length,top=30,bot=24,h=H-top-bot,gap=Math.max(3,Math.min(10,PW/n*.2)),bw=(PW-gap*(n-1))/n;
   const max=Math.max(...d.map(x=>x[1])),base=d[0][1],y0=top+h;
   let s='',yr='',ticks=[];
@@ -480,17 +493,37 @@ function shSVG(c,W){
     /* 막대는 보고서마다 하나씩 같은 간격이므로, 날짜를 이웃한 두 막대 사이의 자리로 옮겨 같은 가로축에 놓는다 */
     const ts=d.map(x=>T(x[0])),cx=i=>i*(bw+gap)+bw/2;
     const xOf=t=>{let i=ts.findIndex(v=>v>t);if(i<0)i=n-1;if(i<1)i=1;const f=(t-ts[i-1])/(ts[i]-ts[i-1]);return Math.max(0,Math.min(PW,cx(i-1)+f*(cx(i)-cx(i-1))))};
-    const pm=Math.max(...c.px.map(x=>x[1])),a=c.px[0],b=c.px[c.px.length-1];
-    const pT=y0+32,pH=76,pB=pT+pH;HH=pB+bot;
-    const pts=c.px.map(([t,v])=>[xOf(T(t)),pB-v/pm*pH,T(t)]),[path,dots]=pxPath(pts),f=pts[0],e=pts[pts.length-1];
-    s+=`<line x1="0" x2="${PW}" y1="${pB}" y2="${pB}" stroke="var(--line)"/><path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><g fill="var(--ink)">${dots}<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3"/><circle cx="${f[0].toFixed(1)}" cy="${f[1].toFixed(1)}" r="3"/></g>`;
-    {
-      /* 마지막 값은 점 오른쪽 빈 자리에 적어 선과 겹치지 않게 한다. 처음 값은 점 위에, 그 자리에 선이 지나가면 점 아래에 적는다 */
-      const txt=pr(a[1]),tw=txt.length*7.5+8,x0=Math.max(0,f[0]-3),hit=(y0,y1)=>pts.filter(z=>z[0]>=x0-3&&z[0]<=x0+tw+3&&z[1]>y0&&z[1]<y1).length;
-      const up=hit(f[1]-24,f[1]-5),dn=f[1]+22<pB?hit(f[1]+5,f[1]+24):1e9;
-      s+=`${txt===pr(b[1])?'':`<text class="vl pl0" x="${x0}" y="${(dn<up?f[1]+19:f[1]-9).toFixed(1)}">${txt}</text>`}<text class="vb pl1" style="font-size:13px" x="${(e[0]+8).toFixed(1)}" y="${(e[1]+4.5).toFixed(1)}">${pr(b[1])}</text>`;
+    const a=c.px[0],b=c.px[c.px.length-1],m=cmpOf(c),cp=m?cmpPer(m):{co:b[1]/a[1]-1,from:a[0],p0:a[1]};
+    /* 세로축은 견주는 기간 첫날보다 몇 % 달라졌나. 달러 주가는 커서를 올렸을 때만 보인다.
+       같은 업종 ETF 선도 그날 0%에서 출발한다. 그래서 그 뒤 두 선의 높이 차이가 곧 수익률 차이다 */
+    const ep=cp.base?[[cp.from,0]].concat(ETF.px[m.k].filter(x=>x[0]>cp.from&&x[0]<=b[0]).map(([t,v])=>[t,v/cp.base-1])):[];
+    const cv=c.px.map(x=>x[1]/cp.p0-1);
+    let lo=Math.min(0,...cv,...ep.map(x=>x[1])),hi=Math.max(0,...cv,...ep.map(x=>x[1]));
+    if(hi-lo<.2){const add=(.2-(hi-lo))/2;hi+=add;lo-=add}   // 거의 안 움직인 주가를 크게 부풀려 그리지 않는다
+    const pT=y0+34,pH=100,pB=pT+pH,Y=v=>pB-(v-lo)/(hi-lo)*pH;HH=pB+bot;
+    /* 눈금: 0%와 그 위아래로 서너 줄 */
+    const step=[.05,.1,.2,.25,.5,1,2,5,10,20,50,100,200,500].find(x=>(hi-lo)/x<=3.6)||1000;
+    let gy='';   // 눈금 글자는 선 위에 얹어 선에 가려지지 않게 한다
+    for(let v=Math.ceil(lo/step-1e-9)*step;v<=hi+1e-9;v+=step){
+      const y=Y(v),z=Math.abs(v)<1e-9;
+      s+=`<line x1="0" x2="${PW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--${z?'faint':'line'})"${z?'':' stroke-dasharray="2 4"'}/>`;
+      if(y>=pT+11)gy+=`<text class="gy" x="0" y="${(y-4).toFixed(1)}">${pct(z?0:v)}</text>`;
     }
-    alt=` 주가는 ${ymd(a[0])} ${pr(a[1])}에서 ${ymd(b[0])} ${pr(b[1])}`;
+    const pts=c.px.map(([t,v],i)=>[xOf(T(t)),Y(cv[i]),T(t)]),[path,dots]=pxPath(pts),f=pts[0],e=pts[pts.length-1];
+    const eps=ep.map(([t,v])=>[xOf(T(t)),Y(v),T(t)]),ee=eps[eps.length-1];
+    if(eps.length>1)s+=`<path class="el" d="${pxPath(eps)[0]}" fill="none" stroke="var(--faint)" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s+=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><g fill="var(--ink)">${dots}<circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3"/><circle cx="${f[0].toFixed(1)}" cy="${f[1].toFixed(1)}" r="3"/></g>${cp.from!==a[0]?`<circle class="e0" cx="${xOf(T(cp.from)).toFixed(1)}" cy="${Y(0).toFixed(1)}" r="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"/>`:''}`;
+    {
+      /* 선 끝 오른쪽 빈 자리에 달라진 정도를 적는다. 두 글자가 겹치면 위아래로 벌린다 */
+      let yc=e[1],ye=eps.length>1?ee[1]:null;
+      if(ye!=null){
+        if(Math.abs(yc-ye)<15){const mid=(yc+ye)/2,d=yc<=ye?-1:1;yc=mid+d*7.5;ye=mid-d*7.5}
+        const sh=Math.max(0,pT-Math.min(yc,ye))-Math.max(0,Math.max(yc,ye)-pB);yc+=sh;ye+=sh;
+        s+=`<text class="vl pe" x="${(e[0]+8).toFixed(1)}" y="${(ye+4.5).toFixed(1)}">${pct(cp.etf)}</text>`;
+      }
+      s+=`${gy}<text class="vb pc" style="font-size:13px" x="${(e[0]+8).toFixed(1)}" y="${(yc+4.5).toFixed(1)}">${pct(cp.co)}</text>`;
+    }
+    alt=` 주가는 ${ymd(a[0])} ${pr(a[1])}에서 ${ymd(b[0])} ${pr(b[1])}. ${ym(cp.from)}보다 ${pct(cp.co)}${cp.base?`, ${m.name} ${pct(cp.etf)}`:''}`;
     /* 커서를 올리면 뜨는 것: 세로 점선, 점, 날짜와 주가. 글자는 막대와 주가 선 사이 빈 띠에 적는다 */
     PXH={p:pts.map((z,i)=>[z[0],z[1],c.px[i][0],c.px[i][1]]),W};
     hov=`<g class="hv" visibility="hidden"><line y1="${pT-4}" y2="${pB}" stroke="var(--dim)" stroke-dasharray="2 3"/><circle r="3.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.8"/><text class="vb" y="${pT-11}" text-anchor="middle"><tspan class="hd"></tspan><tspan dx="7"></tspan></text></g><rect class="hit" x="0" y="${pT-26}" width="${W}" height="${HH-pT+26}" fill="transparent"/>`;
@@ -511,8 +544,81 @@ function cashSVG(c,W){
   const iu=d.findIndex(x=>x[1]===up),id=d.findIndex(x=>-x[2]===dn);
   const used=[c.liq,c.debt,c.free,c.burn,c.ocf].map(usd);
   if(!used.includes(usd(up)))s+=lab(iu,top-7,usd(up),'vl');
-  if(dn>0&&!used.includes(usd(dn)))s+=lab(id,z+dn/(up+dn)*h+16,'−'+usd(dn),'vl');
+  /* 실적 글이 마지막 분기에 영업으로 나간 현금을 적으면 그림은 같은 값을 다시 적지 않는다 */
+  const fq=finQ(c);
+  if(dn>0&&!used.includes(usd(dn))&&!(fq!=null&&fq<0&&id===n-1))s+=lab(id,z+dn/(up+dn)*h+16,'−'+usd(dn),'vl');
   return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 말 현금과 그 분기 영업에 쓴 돈 막대 그림. 최근 분기 말 현금 ${usd(L[1])}">${s}${yearTicks(ticks,W,H)}</svg>`;
+}
+/* ── 같은 업종 ETF 견주기와 분기 실적 ──
+   ETF: 같은 업종 ETF 주가 {of:{회사:ETF},name,px}. 회사 주가와 같은 SEC 자료에서 뽑고, 회사와 ETF는 업종 번호(SIC) 표로 잇는다(build/next/build_etf.py).
+   회사가 그 ETF에 실제로 담겼는지는 확인하지 않았으므로 "같은 업종 ETF"라고만 적는다. 표에 없는 업종은 소형주 ETF(IWM)와 견주고 "소형주 ETF"라고 적는다.
+   c.rv: 분기 매출과 본업 이익 [[분기 끝날, 매출, 본업 이익 또는 null]]. 매출이 없는 회사는 c.rv가 없고 칸도 없다.
+   자료가 없으면(ETF가 null, c.rv 없음) 아무것도 그리지 않고 예전 화면 그대로다. */
+let ETF=null;
+let CP='all';   // 견주는 기간: all 그림의 첫날부터, y1 최근 1년
+const pct=v=>{const n=Math.round(Math.abs(v)*100);return n?`${v<0?'−':'+'}${n.toLocaleString('en-US')}%`:'0%'};
+function etfAt(k,t){   // 그날 값, 없으면 앞뒤 7일 안에서 가장 가까운 값. 그것도 없으면 견주지 않는다
+  const px=ETF.px[k];let lo=0,hi=px.length-1,i=-1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(T(px[m][0])<=t){i=m;lo=m+1}else hi=m-1}
+  const A=i>=0?t-T(px[i][0]):1e18,B=i+1<px.length?T(px[i+1][0])-t:1e18;
+  return Math.min(A,B)>7*864e5?null:A<=B?px[i][1]:px[i+1][1];
+}
+function cmpOf(c){
+  if(!c.pxOk||!Array.isArray(c.px)||c.px.length<2)return null;
+  if(c._cmp!==undefined)return c._cmp;
+  const px=c.px,a=px[0],b=px[px.length-1],o={all:{co:b[1]/a[1]-1,from:a[0],p0:a[1]}};c._cmp=o;
+  /* 1년 전 값은 목록 화면(px1y.json)과 같은 규칙: 365일 앞의 앞뒤 30일 안에서 가장 가까운 값. 자료가 1년 남짓뿐이면 두 기간이 같은 말이라 하나만 둔다 */
+  const f=T(b[0])-365*864e5,y=px.reduce((m,x)=>Math.abs(T(x[0])-f)<Math.abs(T(m[0])-f)?x:m,a);
+  if(Math.abs(T(y[0])-f)<=30*864e5&&T(y[0])-T(a[0])>=120*864e5)o.y1={co:b[1]/y[1]-1,from:y[0],p0:y[1]};
+  const k=ETF&&ETF.of&&ETF.of[c.k];
+  if(k&&ETF.px[k]){
+    const ea=etfAt(k,T(a[0])),eb=etfAt(k,T(b[0]));
+    if(ea&&eb){
+      o.k=k;o.name=`${ETF.name[k]}(${k})`;o.all.etf=eb/ea-1;o.all.base=ea;
+      const ey=o.y1&&etfAt(k,T(y[0]));if(ey){o.y1.etf=eb/ey-1;o.y1.base=ey}
+    }
+  }
+  return o;
+}
+const cmpPer=m=>CP==='y1'&&m.y1?m.y1:m.all;
+/* 주가 그림 아래: 어느 날을 0%로 놓았는지. 기간에 따라 답이 달라지므로 1년 전 값이 있으면 기준일을 바꿔 볼 단추를 둔다 */
+function cmpBase(c){
+  const m=cmpOf(c);if(!m)return '';
+  const p=cmpPer(m),t0=`${ym(m.all.from)} 대비`;
+  return m.y1?`<div class="cmps" role="group" aria-label="주가 변화를 재는 기준일"><button type="button" data-cp="all" aria-pressed="${p===m.all}">${t0}</button><button type="button" data-cp="y1" aria-pressed="${p===m.y1}">1년 전 대비</button></div>`:`<div class="cmps"><span>${t0}</span></div>`;
+}
+/* 분기 매출과 본업 이익 */
+const qn=e=>{const m=+e.slice(5,7);return `${(m+9)%12+1}~${m}월`};
+const rvOk=c=>Array.isArray(c.rv)&&c.rv.length>=4&&Array.isArray(c.rv[c.rv.length-1])&&c.rv[c.rv.length-1][1]!=null;
+/* 실적 글에 적는 마지막 분기 영업 현금. 적지 않으면 null */
+const finQ=c=>{if(!rvOk(c))return null;const L=c.rv[c.rv.length-1],z=c.q&&c.q.length?c.q[c.q.length-1]:null,q=z&&z[0]===L[0]?z[2]:null;return q!=null&&L[2]>0&&q<0?q:null};
+function finSay(c){
+  const r=c.rv,L=r[r.length-1],[e,rev,op]=L,q=c.q&&c.q.length&&c.q[c.q.length-1][0]===e?c.q[c.q.length-1][2]:null;
+  const lead=`${qn(e)} 매출 약 ${usd(rev)}${op==null?'':op<0?`, 본업 손실 약 ${usd(op)}`:`, 본업 이익 약 ${usd(op)}`}`;
+  const p=r.find(x=>Math.abs(T(e)-T(x[0])-365*864e5)<=12*864e5),g=p&&p[1]>0&&rev>0?rev/p[1]-1:null;
+  /* 공개 값이 앞 두 자리 어림이라 작은 차이는 믿을 수 없다. 5% 안쪽은 "비슷해요" */
+  const yoy=g==null?'':Math.abs(g)<.05?'매출은 1년 전 같은 분기와 비슷해요':`매출은 1년 전 같은 분기보다 ${g>=1?`약 ${(1+g).toFixed(1)}배로`:`약 ${Math.round(Math.abs(g)*100)}%`} ${g>0?'늘었어요':'줄었어요'}`;
+  const gap=op>0&&q!=null&&q<0?`본업 이익은 났지만 영업으로는 현금이 <b class="num">약 ${usd(q)}</b> 나갔어요`:'';
+  return {lead,yoy,gap};
+}
+const finHead=c=>{const t=finSay(c);return `<p class="fs num">${t.lead}${t.yoy?`<small>${t.yoy}</small>`:''}</p>${t.gap?`<p class="fw">${t.gap}</p>`:''}`};
+const finKey=`<ul class="key"><li><i style="background:var(--other)"></i>매출</li><li><i style="background:var(--ink)"></i>본업 이익(위)과 손실(아래)</li></ul>`;
+/* 현금 카드 안에, 현금 그림과 같은 분기 자리에 맞춰 그린다 */
+const finIn=c=>rvOk(c)?`<div class="ch" data-ch="fin" style="margin-top:22px"></div>${finKey}<p class="ledh">매출과 본업 이익(영업이익)</p>${finHead(c)}`:'';
+function finSVG(c,W){
+  /* 현금 그림이 있으면 그 분기들과 같은 자리에 놓는다(위아래로 견줘 보게). 없으면 실적 분기만으로 놓는다 */
+  const ax=c.q&&c.q.length>=MINPTS?c.q.map(x=>x[0]):c.rv.map(x=>x[0]),by={};c.rv.forEach(x=>by[x[0]]=x);
+  const d=ax.map(t=>by[t]||[t,null,null]),n=d.length,H=W>520?180:160,top=22,bot=24,h=H-top-bot,gap=Math.max(3,Math.min(10,W/n*.2)),bw=(W-gap*(n-1))/n;
+  const up=Math.max(1,...d.map(x=>Math.max(x[1]||0,x[2]||0))),dn=Math.max(0,...d.map(x=>-(x[2]||0))),z=top+h*up/(up+dn);
+  let s='',yr='',ticks=[];
+  d.forEach(([t,rev,op],i)=>{
+    const x=i*(bw+gap),hr=(rev||0)/(up+dn)*h,ho=Math.abs(op||0)/(up+dn)*h,ow=Math.max(3,bw*.44);
+    if(hr>.5)s+=`<rect x="${x.toFixed(1)}" y="${(z-hr).toFixed(1)}" width="${bw.toFixed(1)}" height="${hr.toFixed(1)}" rx="3" fill="var(--other)"/>`;
+    if(ho>.5)s+=`<rect x="${(x+(bw-ow)/2).toFixed(1)}" y="${(op>0?z-ho:z+1).toFixed(1)}" width="${ow.toFixed(1)}" height="${ho.toFixed(1)}" rx="2" fill="var(--ink)"/>`;
+    const y=t.slice(0,4);if(y!==yr){ticks.push([x,y]);yr=y}
+  });
+  const L=c.rv[c.rv.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 매출과 본업 이익 막대 그림. ${qn(L[0])} 매출 약 ${usd(L[1])}${L[2]==null?'':L[2]<0?`, 본업 손실 약 ${usd(L[2])}`:`, 본업 이익 약 ${usd(L[2])}`}"><line x1="0" x2="${W}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="var(--line)"/>${s}${yearTicks(ticks,W,H)}</svg>`;
 }
 /* ── 짜임 ── */
 /* 그 회사만의 한마디는 맨 위에 작게. 한마디가 말한 숫자는 아래 상자에서 다시 적지 않는다. 할 말이 없으면 한마디를 비운다. */
@@ -527,7 +633,7 @@ function nonePage(c){
 }
 
 function paint(){
-  const c=CO[C],F={sh:shSVG,cash:cashSVG};
+  const c=CO[C],F={sh:shSVG,cash:cashSVG,fin:finSVG};
   document.querySelectorAll('[data-ch]').forEach(el=>{const W=Math.floor(el.clientWidth);if(W>40)el.innerHTML=F[el.dataset.ch](c,W)});
 }
 function render(keep){
@@ -558,6 +664,7 @@ function dupes(){
     const parts=[],led=new Set(),ub=new Set();
     roots.forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){
       const el=n.parentElement;if(skip&&el.closest(skip))continue;
+      if(el.closest('.gy,.pc,.pe,.fs,.fw'))continue;   // 주가 변화율과 분기 실적은 뜻이 다른 값과 어림이 우연히 같을 수 있어 여기서 세지 않고 모든 회사 검사(all_companies_check.js)가 뜻으로 가려 센다
       const g=el.closest('.led dd')?led:el.closest('.ub b')?ub:null;
       if(g)(n.nodeValue.match(RE)||[]).forEach(t=>g.add(cl(t)));else parts.push(n.nodeValue)}});
     const m=(parts.join(' | ').match(RE)||[]).map(cl).concat([...led],[...ub]),n={};
@@ -579,6 +686,12 @@ function selfCheck(){
   document.body.prepend(el);
   return bad;
 }
+/* 견주는 기간 단추. 화면의 다른 단추와 이름이 겹치지 않게 .cmps 안의 것만 본다 */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('.cmps [data-cp]');if(!b||(b.dataset.cp!=='all'&&b.dataset.cp!=='y1')||b.dataset.cp===CP)return;
+  CP=b.dataset.cp;render(true);
+  const n=document.querySelector(`.cmps [data-cp="${CP}"]`);if(n)n.focus({preventScroll:true});
+});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(paint,120)});
 /* 주가 그림 위에 커서를 올리거나 손가락으로 짚으면 가장 가까운 날의 날짜와 주가를 보여 준다.
    실제로 값이 있는 날만 짚는다. 값이 없는 구간(선이 끊긴 곳)에서는 아무것도 띄우지 않는다. */
