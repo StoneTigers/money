@@ -252,7 +252,7 @@ body.hero .story em.k{box-shadow:inset 0 -.38em rgba(111,181,152,.88)}
 
 <script>
 /* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다. */
-const SCORE={6:{t:'6개월',ok:64},12:{t:'1년',ok:77}};
+const SCORE={6:{t:'6개월',ok:62},12:{t:'1년',ok:73}};   // 성적 화면(score.html)의 SCORE와 같은 값
 const SCORE_PAGE='score.html';
 const TODAY='2026-12-25';
 const UPD_URL='updated.json';
@@ -361,7 +361,7 @@ const cell=(on,label,tag,strong)=>`<div class="wc${on?' on':''}"><small>${label}
 let UPD='';   // 경고를 마지막으로 확인한 날(updated.json). 읽히면 경고 제목 옆에 적는다.
 /* 보고서 뒤에 이미 발행 소식이 났거나 장외에서 거래되는 회사는 경고 아래에 한 줄로 알린다 */
 const wnote=c=>[c.x&&!(c.otc&&c.x==='장외 거래')?(c.x==='보고서 뒤 이미 발행 소식'?'보고서 뒤에 발행 소식이 있어요':esc(c.x)):'',c.otc?'거래소에서 빠졌거나 장외에서 거래되는 회사예요':''].filter(Boolean).map(t=>`<p class="wnote">${t}</p>`).join('');
-const warn=c=>`<div><p class="wl">주가 희석 위험${UPD?` · ${ymd(UPD)} 계산`:''}</p><div class="wb">${cell(c.a6,'6개월 안')}${cell(c.a12,'1년 안','아직 확인 중',c.s12)}</div>${wnote(c)}</div>`;
+const warn=c=>`<div><p class="wl">주가 희석 위험${UPD?` · ${ymd(UPD)} 계산`:''}</p><div class="wb">${cell(c.a6,'6개월 안')}${cell(c.a12,'1년 안','2027년 말 최종 확인',c.s12)}</div>${wnote(c)}</div>`;
 /* 성적은 경고가 있는 회사에만 한 줄. 큰 그림은 성적 화면에만 둔다. */
 const which=c=>c.a6?6:c.a12?12:0;
 function trust(c){

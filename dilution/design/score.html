@@ -123,10 +123,10 @@ footer{padding:26px 0 60px;font:500 13px/1.6 var(--f);color:var(--faint)}
 <script>
 /* 성적 숫자는 여기 한 곳에만 둔다. 점수 식이 바뀌면 이 줄만 고친다.
    N 확인한 횟수(회사가 낸 보고서 하나가 한 번), C 회사, W 경고한 횟수, H 맞은 경고, P 실제로 희석된(주식 수가 10% 넘게 늘어난) 횟수(어림),
-   first 지난 1년 동안 발행이 없던 회사에서 미리 경고한 수(100번 중, 화면에 씀), big 덩치가 큰 회사에서의 수(화면에는 안 씀). 출처: dilution-test/v2/result.md 36) */
+   first 지난 1년 동안 발행이 없던 회사에서 미리 경고한 수(100번 중, 화면에 씀), big 덩치가 큰 회사에서의 수(화면에는 안 씀). 출처: dilution-test/retest/result.md 7번(2026-12-30. 두 번의 정식 시험을 건수대로 합친 값. 사용자: 범위 말고 숫자 하나로 고정) */
 const SCORE={
-  6:{t:'6개월',N:9740,C:1296,W:604,H:386,P:1393,first:1,big:4},
-  12:{t:'1년',tag:'아직 확인 중',N:7361,C:1081,W:946,H:724,P:1825,first:7,big:9}
+  6:{t:'6개월',N:15469,C:1968,W:776,H:480,P:1992,first:1,big:3},
+  12:{t:'1년',tag:'2027년 말 최종 확인',N:12679,C:1704,W:1308,H:959,P:2812,first:6,big:7}
 };
 const qs=new URLSearchParams(location.search);
 let TERM=qs.get('t')==='12'?12:6;
