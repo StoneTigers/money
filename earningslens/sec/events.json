@@ -5294,21 +5294,5 @@
   "report_date": "2025-11-25",
   "timing": "BMO",
   "tk": "TSM"
- },
- {
-  "accepted": "2025-11-24T21:29:39.000Z",
-  "accn": "0001628280-25-053816",
-  "desc": "8-K",
-  "ex99_url": null,
-  "filed": "2025-11-24",
-  "form": "8-K",
-  "id": "MRNA:0001628280-25-053816",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053816/",
-  "items": "1.01,2.03,9.01",
-  "kind": "other8k",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1682852/000162828025053816/mrna-20251119.htm",
-  "report_date": "2025-11-19",
-  "timing": "AMC",
-  "tk": "MRNA"
  }
 ]
