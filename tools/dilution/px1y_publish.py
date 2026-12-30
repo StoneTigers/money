@@ -20,8 +20,9 @@ P={}
 for r in S['rows']:
     o=dict(zip(c,r));f=f"{repo}/dilution/co/{o['c']}.json"
     if not os.path.exists(f):continue
-    px=json.load(open(f)).get('px')
-    if px and len(px)>1:P[o['k']]=px
+    J=json.load(open(f));px=J.get('px')
+    # 값이 1년에 60일 미만으로 드물거나 주식 수 기록이 없어 병합을 맞춰 볼 수 없는 회사는 목록의 "아직 안 빠진 곳" 판정에 쓰지 않는다(회사 화면에만 그림)
+    if px and len(px)>1 and J.get('sh') and sum(D(px[-1][0])-D(d)<=365 for d,_ in px)>=60:P[o['k']]=px
 day=max(px[-1][0] for px in P.values())
 out={};hi={};st={};skip={'옛 주가':0,'1년 전 값 없음':0,'값이 크게 끊김':0}
 for k,px in P.items():
