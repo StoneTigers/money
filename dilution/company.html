@@ -865,8 +865,12 @@ const etfGet=e=>EP[e]||(EP[e]=opt(`etf/${e}.json`).then(x=>{
   return !!ok}));
 const rvGood=r=>Array.isArray(r)&&r.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&(x[1]==null||Number.isFinite(x[1]))&&(x[2]==null||Number.isFinite(x[2])));
 let ROWS=null;
-const getRows=()=>ROWS||(ROWS=fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}));
-const opt=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>x&&typeof x==='object'?x:null);
+/* 받기에 한 번 실패해도(접속이 잠깐 끊김, 서버 오류, 덜 받은 파일) 그림이 빠지지 않게 두 번까지 다시 받는다(0.4초, 1.2초 뒤).
+   파일이 없다는 답(404)은 그 회사에 자료가 없다는 뜻이라 다시 받지 않는다. */
+const again=(f,n=0)=>f().catch(e=>{if(e==='none'||n>=2)throw e;return new Promise(r=>setTimeout(r,n?1200:400)).then(()=>again(f,n+1))});
+const grab=u=>again(()=>fetch(u).then(r=>{if(r.status===404)throw 'none';if(!r.ok)throw 0;return r.json()}));
+const getRows=()=>ROWS||(ROWS=grab(DATA_URL));
+const opt=u=>grab(u).catch(()=>null).then(x=>x&&typeof x==='object'?x:null);
 function load(k){
   return getRows().then(j=>{
     const row=j.rows.find(r=>r[0]===k);
