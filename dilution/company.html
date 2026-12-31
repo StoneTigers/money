@@ -75,7 +75,7 @@ h1,h2,h3,p{margin:0}
 main{padding:22px 0 8px}
 .card{background:var(--card);border-radius:24px;padding:20px 18px}
 .stack{display:grid;gap:12px}
-.tvc .tvw{margin-top:12px;min-height:220px}
+.tvc .tvw{margin-top:8px;min-height:360px}
 .tvc.wait{position:fixed;left:0;top:0;width:min(100vw,560px);margin:0;opacity:0;pointer-events:none;z-index:-1}
 .sec>h3,.sec>.hd h3{font:700 14px/1.3 var(--f);color:var(--dim)}
 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
@@ -687,13 +687,16 @@ function finSVG(c,W){
   return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="분기 매출과 본업 이익 막대 그림. ${qn(L[0])} 매출 약 ${usd(L[1])}${L[2]==null?'':L[2]<0?`, 본업 손실 약 ${usd(L[2])}`:`, 본업 이익 약 ${usd(L[2])}`}"><line x1="0" x2="${W}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}" stroke="var(--line)"/>${s}${yearTicks(ticks,W,H)}</svg>`;
 }
 /* ── 주가 자료가 없는 회사: TradingView 주가 창 ──
-   TradingView가 주는 공식 끼워 넣기 창(미니 차트)을 그대로 쓴다. 값은 받아 두지 않고 창이 직접 그린다.
-   그림이 다 그려졌다는 알림(tv-widget-ready)이 온 뒤에만 칸을 보여 준다. 이 창은 화면에 들어와 있을 때만 그림을 그리므로(화면 밖이나 크기 0이면 알림이 안 옴),
-   기다리는 동안은 칸을 화면 왼쪽 위에 제 크기로 두되 투명하게 한다(.wait). 종목이 없다는 알림(tv-widget-no-data)이 오면 다음 거래소 이름으로 한 번씩 더 해 보고,
-   끝까지 없거나 접속이 막히거나 10초 안에 그려지지 않으면 칸을 지운다. 그래서 빈칸이나 오류 상자가 화면에 남지 않는다.
+   TradingView가 주는 공식 끼워 넣기 창을 그대로 쓴다. 값은 받아 두지 않고 창이 직접 그린다.
+   보여 주는 창은 "심볼 오버뷰"다: 커서를 올리면 세로선과 그날 날짜·주가가 뜨고, 1달·3달·1년·5년·전체 단추가 있다.
+   그런데 이 창은 종목이 있는지 없는지를 바깥에 알려 주지 않는다(없으면 창 안에 "잘못된 심볼" 그림이 뜬다).
+   그래서 먼저 "미니 차트" 창을 투명하게 띄워 종목을 확인한다. 미니 차트는 그림이 다 그려지면 tv-widget-ready, 종목이 없으면 tv-widget-no-data 알림을 보낸다.
+   없다는 알림이 오면 다음 거래소 이름으로 한 번씩 더 해 보고, 그려진 이름을 찾으면 그 이름으로 심볼 오버뷰를 띄운 뒤 칸을 보여 준다.
+   끝까지 없거나 접속이 막히거나 10초 안에 안 되면 칸을 지운다. 그래서 빈칸이나 오류 상자가 화면에 남지 않는다.
+   미니 차트는 화면에 들어와 있을 때만 그림을 그리므로(화면 밖이나 크기 0이면 알림이 안 옴), 기다리는 동안은 칸을 화면 왼쪽 위에 제 크기로 두되 투명하게 한다(.wait).
    거래소 이름을 꼭 붙인다(이름 없이 찾으면 다른 나라의 같은 기호 종목이 뜰 수 있다).
    창 아래 출처 글과 링크는 TradingView 이용 조건이라 지우지 않는다. 서비스가 유료나 광고로 바뀌면 이 칸을 뺀다. */
-const TVON=!qs.has('notv'),TV_SRC='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js',TV_FROM='https://www.tradingview-widget.com',TVOK={};
+const TVON=!qs.has('notv'),TV_BASE='https://s3.tradingview.com/external-embedding/',TV_SRC=TV_BASE+'embed-widget-mini-symbol-overview.js',TV_VIEW=TV_BASE+'embed-widget-symbol-overview.js',TV_FROM='https://www.tradingview-widget.com',TV_H=360,TVOK={};
 function tvList(c){
   if(!TVON||!c||c.none||c.pxOk)return [];
   const t=String(c.t||'').toUpperCase();
@@ -704,21 +707,40 @@ function secTv(c){
   if(!tvList(c).length||TVOK[c.t]===0)return '';
   return `<section class="card sec tvc${TVOK[c.t]?'':' wait" aria-hidden="true" inert="'}" id="tv"><h3>주가 흐름</h3><div class="tvw"></div></section>`;
 }
+function tvBox(src,cfg){
+  const w=document.createElement('div'),s=document.createElement('script');
+  w.className='tradingview-widget-container';
+  w.innerHTML='<div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">트레이딩뷰에서 모든 시장 추적</span></a></div>';
+  s.async=true;s.src=src;s.text=JSON.stringify(Object.assign({width:'100%',locale:'kr',colorTheme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',isTransparent:true,autosize:false},cfg));
+  w.append(s);return [w,s];
+}
 let tvT=0,tvRun=0;
 function tvMount(){
   clearTimeout(tvT);const run=++tvRun,el=document.getElementById('tv'),c=CO[C];if(!el||!c)return;
-  const list=TVOK[c.t]?[TVOK[c.t]]:tvList(c),box=el.querySelector('.tvw'),live=()=>run===tvRun&&el.isConnected;
-  const one=i=>{
+  const list=tvList(c),box=el.querySelector('.tvw'),live=()=>run===tvRun&&el.isConnected;
+  /* 확인된 이름으로 보여 줄 창(심볼 오버뷰)을 띄우고, 창이 다 불러와지면 칸을 보여 준다 */
+  const view=sym=>{
+    const [w,s]=tvBox(TV_VIEW,{symbols:[[sym+'|12M']],height:TV_H,chartOnly:false,hideDateRanges:false,hideMarketStatus:true,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'10',noTimeScale:false,valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,dateRanges:['1m|30','3m|60','12m|1D','60m|1W','all|1M']});
+    let over=0;
+    const end=ok=>{
+      if(over)return;over=1;clearTimeout(to);clearInterval(iv);
+      if(!live())return;
+      if(ok){TVOK[c.t]=sym;el.classList.remove('wait');el.removeAttribute('aria-hidden');el.removeAttribute('inert')}else el.remove();
+    };
+    const iv=setInterval(()=>{const f=w.querySelector('iframe');if(!f)return;clearInterval(iv);f.addEventListener('load',()=>setTimeout(()=>end(1),700))},50);
+    s.onerror=()=>end(0);const to=setTimeout(()=>end(0),10000);
+    box.replaceChildren(w);
+  };
+  /* 미니 차트로 종목이 있는지 확인한다 */
+  const probe=i=>{
     if(!live())return;
     if(i>=list.length){TVOK[c.t]=0;el.remove();return}
-    const sym=list[i],w=document.createElement('div'),s=document.createElement('script');let over=0;
-    w.className='tradingview-widget-container';
-    w.innerHTML='<div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://kr.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">트레이딩뷰에서 모든 시장 추적</span></a></div>';
+    const sym=list[i],[w,s]=tvBox(TV_SRC,{symbol:sym,height:220,dateRange:'12M',largeChartUrl:''});let over=0;
     const end=r=>{
       if(over)return;over=1;removeEventListener('message',on);clearTimeout(to);
       if(!live())return;
-      if(r==='ok'){TVOK[c.t]=sym;el.classList.remove('wait');el.removeAttribute('aria-hidden');el.removeAttribute('inert')}
-      else if(r==='none'){w.remove();one(i+1)}
+      if(r==='ok')view(sym);
+      else if(r==='none'){w.remove();probe(i+1)}
       else el.remove();
     };
     const on=e=>{
@@ -728,11 +750,9 @@ function tvMount(){
       if(d&&d.name==='tv-widget-ready')end('ok');else if(d&&d.name==='tv-widget-no-data')end('none');
     };
     addEventListener('message',on);s.onerror=()=>end('fail');const to=setTimeout(()=>end('fail'),10000);
-    s.async=true;s.src=TV_SRC;
-    s.text=JSON.stringify({symbol:sym,width:'100%',height:220,locale:'kr',dateRange:'12M',colorTheme:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light',isTransparent:true,autosize:false,largeChartUrl:''});
-    w.append(s);box.replaceChildren(w);
+    box.replaceChildren(w);
   };
-  tvT=setTimeout(()=>one(0),200);
+  tvT=setTimeout(()=>TVOK[c.t]?view(TVOK[c.t]):probe(0),200);
 }
 /* ── 짜임 ── */
 /* 그 회사만의 한마디는 맨 위에 작게. 한마디가 말한 숫자는 아래 상자에서 다시 적지 않는다. 할 말이 없으면 한마디를 비운다. */
