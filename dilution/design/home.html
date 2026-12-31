@@ -551,14 +551,17 @@ function bindFind(){
 
 /* ── 시작 ── */
 render();
-fetch(DATA_URL).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+/* 받기에 한 번 실패해도(접속이 잠깐 끊김, 서버 오류, 덜 받은 파일) 목록이나 단추가 빠지지 않게 두 번까지 다시 받는다(0.4초, 1.2초 뒤). 파일이 없다는 답(404)은 다시 받지 않는다. */
+const again=(f,n=0)=>f().catch(e=>{if(e==='none'||n>=2)throw e;return new Promise(r=>setTimeout(r,n?1200:400)).then(()=>again(f,n+1))});
+const grab=u=>again(()=>fetch(u).then(r=>{if(r.status===404)throw 'none';if(!r.ok)throw 0;return r.json()}));
+grab(DATA_URL).then(j=>{
   ROWS=j.rows.map(r=>Object.fromEntries(j.cols.map((c,i)=>[c,r[i]])));
   drawList();if($('q').value.trim())search();
 }).catch(()=>{failed=true;drawList()});
 /* 최근 1년 주가 변화. 파일이 없거나 모양이 다르거나, 가장 새 주가가 75일 넘게 옛것이면 단추가 나오지 않는다. */
-fetch(PX_URL).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.chg&&typeof j.chg==='object'&&j.hi&&typeof j.hi==='object'&&j.st&&typeof j.st==='object'&&/^\d{4}-\d\d-\d\d$/.test(j.day||'')&&Date.now()-Date.parse(j.day)<75*864e5){PX=j;drawList()}}).catch(()=>{});
+grab(PX_URL).catch(()=>null).then(j=>{if(j&&j.chg&&typeof j.chg==='object'&&j.hi&&typeof j.hi==='object'&&j.st&&typeof j.st==='object'&&/^\d{4}-\d\d-\d\d$/.test(j.day||'')&&Date.now()-Date.parse(j.day)<75*864e5){PX=j;drawList()}}).catch(()=>{});
 /* 경고를 마지막으로 확인한 날을 맨 아래에 적는다. 파일이 없거나 날짜 모양이 아니면 아무것도 적지 않는다. */
-fetch(UPD_URL).then(r=>r.ok?r.json():null).then(j=>{const d=j&&String(j.warnings||'');if(d&&/^\d{4}-\d\d-\d\d/.test(d))$('upd').textContent=` 경고는 ${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일에 계산했어요.`}).catch(()=>{});
+grab(UPD_URL).catch(()=>null).then(j=>{const d=j&&String(j.warnings||'');if(d&&/^\d{4}-\d\d-\d\d/.test(d))$('upd').textContent=` 경고는 ${d.slice(0,4)}년 ${+d.slice(5,7)}월 ${+d.slice(8,10)}일에 계산했어요.`}).catch(()=>{});
 </script>
 <script>/*dx:start*/
 /* 주주가치 희석 그림 설명창. 혼자 도는 부품: 이 파일 하나를 <script>로 넣으면 끝.
