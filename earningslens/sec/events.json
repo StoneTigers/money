@@ -5262,37 +5262,5 @@
   "report_date": "2025-11-26",
   "timing": "BMO",
   "tk": "TSM"
- },
- {
-  "accepted": "2025-11-25T11:26:57.000Z",
-  "accn": "0001046179-25-000133",
-  "desc": "6-K",
-  "ex99_url": null,
-  "filed": "2025-11-25",
-  "form": "6-K",
-  "id": "TSM:0001046179-25-000133",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000133/",
-  "items": null,
-  "kind": "foreign",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000133/tsm-monthend6kx20251125.htm",
-  "report_date": "2025-10-31",
-  "timing": "BMO",
-  "tk": "TSM"
- },
- {
-  "accepted": "2025-11-25T11:24:33.000Z",
-  "accn": "0001046179-25-000130",
-  "desc": "6-K",
-  "ex99_url": null,
-  "filed": "2025-11-25",
-  "form": "6-K",
-  "id": "TSM:0001046179-25-000130",
-  "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000130/",
-  "items": null,
-  "kind": "foreign",
-  "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000130/a20251125tsmcmediastatement.htm",
-  "report_date": "2025-11-25",
-  "timing": "BMO",
-  "tk": "TSM"
  }
 ]
