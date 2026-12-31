@@ -692,7 +692,9 @@ function finSVG(c,W){
    그런데 이 창은 종목이 있는지 없는지를 바깥에 알려 주지 않는다(없으면 창 안에 "잘못된 심볼" 그림이 뜬다).
    그래서 먼저 "미니 차트" 창을 투명하게 띄워 종목을 확인한다. 미니 차트는 그림이 다 그려지면 tv-widget-ready, 종목이 없으면 tv-widget-no-data 알림을 보낸다.
    없다는 알림이 오면 다음 거래소 이름으로 한 번씩 더 해 보고, 그려진 이름을 찾으면 그 이름으로 심볼 오버뷰를 띄운 뒤 칸을 보여 준다.
-   끝까지 없거나 접속이 막히거나 10초 안에 안 되면 칸을 지운다. 그래서 빈칸이나 오류 상자가 화면에 남지 않는다.
+   어느 거래소 이름으로도 없거나 스크립트를 못 받으면 칸을 지운다. 그래서 빈칸이나 오류 상자가 화면에 남지 않는다.
+   시간 제한은 두지 않는다: 기다리는 칸은 투명해서 오래 기다려도 해가 없고, 탭이 뒤에 열려 있거나 접속이 느리면 알림이 한참 뒤에 오기 때문이다(예전 10초 제한은 그럴 때 칸을 지워 버렸다).
+   칸이 나타나면서 읽던 곳이 아래로 밀리지 않게, 칸이 화면 위쪽에 생겼으면 밀린 만큼 스크롤을 맞춘다.
    미니 차트는 화면에 들어와 있을 때만 그림을 그리므로(화면 밖이나 크기 0이면 알림이 안 옴), 기다리는 동안은 칸을 화면 왼쪽 위에 제 크기로 두되 투명하게 한다(.wait).
    거래소 이름을 꼭 붙인다(이름 없이 찾으면 다른 나라의 같은 기호 종목이 뜰 수 있다).
    창 아래 출처 글과 링크는 TradingView 이용 조건이라 지우지 않는다. 서비스가 유료나 광고로 바뀌면 이 칸을 뺀다. */
@@ -723,12 +725,16 @@ function tvMount(){
     const [w,s]=tvBox(TV_VIEW,{symbols:[[sym+'|12M']],height:TV_H,chartOnly:false,hideDateRanges:false,hideMarketStatus:true,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'10',noTimeScale:false,valuesTracking:'1',changeMode:'price-and-percent',chartType:'area',lineWidth:2,lineType:0,dateRanges:['1m|30','3m|60','12m|1D','60m|1W','all|1M']});
     let over=0;
     const end=ok=>{
-      if(over)return;over=1;clearTimeout(to);clearInterval(iv);
+      if(over)return;over=1;clearInterval(iv);
       if(!live())return;
-      if(ok){TVOK[c.t]=sym;el.classList.remove('wait');el.removeAttribute('aria-hidden');el.removeAttribute('inert')}else el.remove();
+      if(!ok){el.remove();return}
+      const ref=document.elementFromPoint(innerWidth/2,innerHeight/2),y0=ref?ref.getBoundingClientRect().top:0;
+      TVOK[c.t]=sym;el.classList.remove('wait');el.removeAttribute('aria-hidden');el.removeAttribute('inert');
+      const d=ref&&ref.isConnected?ref.getBoundingClientRect().top-y0:0;
+      if(d>1&&el.getBoundingClientRect().top<innerHeight/2)scrollBy(0,d);
     };
     const iv=setInterval(()=>{const f=w.querySelector('iframe');if(!f)return;clearInterval(iv);f.addEventListener('load',()=>setTimeout(()=>end(1),700))},50);
-    s.onerror=()=>end(0);const to=setTimeout(()=>end(0),10000);
+    s.onerror=()=>end(0);
     box.replaceChildren(w);
   };
   /* 미니 차트로 종목이 있는지 확인한다 */
@@ -737,7 +743,7 @@ function tvMount(){
     if(i>=list.length){TVOK[c.t]=0;el.remove();return}
     const sym=list[i],[w,s]=tvBox(TV_SRC,{symbol:sym,height:220,dateRange:'12M',largeChartUrl:''});let over=0;
     const end=r=>{
-      if(over)return;over=1;removeEventListener('message',on);clearTimeout(to);
+      if(over)return;over=1;removeEventListener('message',on);
       if(!live())return;
       if(r==='ok')view(sym);
       else if(r==='none'){w.remove();probe(i+1)}
@@ -749,7 +755,7 @@ function tvMount(){
       let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}
       if(d&&d.name==='tv-widget-ready')end('ok');else if(d&&d.name==='tv-widget-no-data')end('none');
     };
-    addEventListener('message',on);s.onerror=()=>end('fail');const to=setTimeout(()=>end('fail'),10000);
+    addEventListener('message',on);s.onerror=()=>end('fail');
     box.replaceChildren(w);
   };
   tvT=setTimeout(()=>TVOK[c.t]?view(TVOK[c.t]):probe(0),200);
@@ -760,9 +766,10 @@ function page(c){
   let ev;
   if(c.ev){const n=c.fin12.length;ev=secEv(c,{nolead:1,h:n?`최근 1년에 주식 발행 서류를 <em>${n}건</em> 냈어요`:'최근 1년에 낸 주식 발행 서류가 없어요'})}
   else ev=secPrep(c);
-  const sh=c.sh?secShares(c,{nolead:1,h:'주식 수 흐름'}):c.pxOk?secPx(c):'',cash=secCash(c);
+  /* TradingView 주가 창은 주식 수 카드 바로 아래에 둔다(넓은 화면에서는 왼쪽 칸의 빈자리, 폰에서는 주식 수 다음). 주식 수 카드가 없으면 현금 카드 아래. */
+  const sh=c.sh?secShares(c,{nolead:1,h:'주식 수 흐름'}):c.pxOk?secPx(c):'',cash=secCash(c),tv=secTv(c);
   return {top:`<div class="w">${bar()}<div class="heroco"><div>${idn(c)}${story(c)}</div><div>${warn(c)}${trust(c)}</div></div></div>`,
-    main:`<div class="w"><div class="stack">${sh?`<div class="g2 stack">${sh}${cash}</div>`:cash}${secTv(c)}${secUse(c)}${ev}${secFlags(c)}</div></div>`};
+    main:`<div class="w"><div class="stack">${sh?`<div class="g2 stack">${tv?`<div class="stack">${sh}${tv}</div>`:sh}${cash}</div>`:cash+tv}${secUse(c)}${ev}${secFlags(c)}</div></div>`};
 }
 function nonePage(c){
   return {top:`<div class="w">${bar()}</div>`,main:`<div class="w"><section class="card none">${idn(c)}<span class="pill">${c.msg||'점수 없음'}</span><a class="btn" href="./">다른 회사 찾기</a></section></div>`};
