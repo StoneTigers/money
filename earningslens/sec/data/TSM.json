@@ -826,20 +826,6 @@
    "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000137/tsm-revenue20251210.htm",
    "report_date": "2025-11-30",
    "timing": "BMO"
-  },
-  {
-   "accepted": "2025-11-26T11:06:45.000Z",
-   "accn": "0001046179-25-000135",
-   "desc": "6-K",
-   "ex99_url": null,
-   "filed": "2025-11-26",
-   "form": "6-K",
-   "index_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000135/",
-   "items": null,
-   "kind": "foreign",
-   "primary_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617925000135/tsm-dividendadjustmentx202.htm",
-   "report_date": "2025-11-26",
-   "timing": "BMO"
   }
  ],
  "fetched_at": "2026-12-23",
